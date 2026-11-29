@@ -3560,7 +3560,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"entity\": {\n    \"id\": \"id\",\n    \"type\": \"campaign\",\n    \"variantId\": \"variantId\"\n  },\n  \"html\": \"html\",\n  \"locale\": \"en\",\n  \"personalized\": true,\n  \"previewText\": \"previewText\",\n  \"subject\": \"subject\",\n  \"success\": true,\n  \"trackingApplied\": true,\n  \"unevaluatedConditions\": [\n    {\n      \"description\": \"Tag contains extended\",\n      \"field\": \"tag\",\n      \"hint\": \"hint\",\n      \"operator\": \"contains\",\n      \"reason\": \"requires_stored_subscriber\",\n      \"value\": \"extended\"\n    }\n  ],\n  \"unresolvedMergeTags\": [\n    {\n      \"reason\": \"unknown\",\n      \"tag\": \"discountCode\"\n    }\n  ]\n}",
+        "body": "{\n  \"entity\": {\n    \"id\": \"id\",\n    \"type\": \"campaign\",\n    \"variantId\": \"variantId\"\n  },\n  \"html\": \"html\",\n  \"locale\": \"en\",\n  \"personalized\": true,\n  \"previewText\": \"previewText\",\n  \"subject\": \"subject\",\n  \"success\": true,\n  \"trackingApplied\": true,\n  \"unevaluatedConditions\": [\n    {\n      \"description\": \"Tag contains extended\",\n      \"field\": \"tag\",\n      \"hint\": \"hint\",\n      \"operator\": \"contains\",\n      \"reason\": \"requires_stored_subscriber\",\n      \"value\": \"extended\"\n    }\n  ],\n  \"unresolvedMergeTags\": [\n    {\n      \"reason\": \"unknown\",\n      \"tag\": \"discountCode\"\n    }\n  ],\n  \"warnings\": [\n    \"warnings\"\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -12738,7 +12738,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"entity\": {\n    \"id\": \"id\",\n    \"type\": \"campaign\",\n    \"variantId\": \"variantId\"\n  },\n  \"html\": \"html\",\n  \"locale\": \"en\",\n  \"personalized\": true,\n  \"previewText\": \"previewText\",\n  \"subject\": \"subject\",\n  \"success\": true,\n  \"trackingApplied\": true,\n  \"unevaluatedConditions\": [\n    {\n      \"description\": \"Tag contains extended\",\n      \"field\": \"tag\",\n      \"hint\": \"hint\",\n      \"operator\": \"contains\",\n      \"reason\": \"requires_stored_subscriber\",\n      \"value\": \"extended\"\n    }\n  ],\n  \"unresolvedMergeTags\": [\n    {\n      \"reason\": \"unknown\",\n      \"tag\": \"discountCode\"\n    }\n  ]\n}",
+        "body": "{\n  \"entity\": {\n    \"id\": \"id\",\n    \"type\": \"campaign\",\n    \"variantId\": \"variantId\"\n  },\n  \"html\": \"html\",\n  \"locale\": \"en\",\n  \"personalized\": true,\n  \"previewText\": \"previewText\",\n  \"subject\": \"subject\",\n  \"success\": true,\n  \"trackingApplied\": true,\n  \"unevaluatedConditions\": [\n    {\n      \"description\": \"Tag contains extended\",\n      \"field\": \"tag\",\n      \"hint\": \"hint\",\n      \"operator\": \"contains\",\n      \"reason\": \"requires_stored_subscriber\",\n      \"value\": \"extended\"\n    }\n  ],\n  \"unresolvedMergeTags\": [\n    {\n      \"reason\": \"unknown\",\n      \"tag\": \"discountCode\"\n    }\n  ],\n  \"warnings\": [\n    \"warnings\"\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -15243,12 +15243,43 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"entity\": {\n    \"id\": \"id\",\n    \"type\": \"campaign\",\n    \"variantId\": \"variantId\"\n  },\n  \"html\": \"html\",\n  \"locale\": \"en\",\n  \"personalized\": true,\n  \"previewText\": \"previewText\",\n  \"subject\": \"subject\",\n  \"success\": true,\n  \"trackingApplied\": true,\n  \"unevaluatedConditions\": [\n    {\n      \"description\": \"Tag contains extended\",\n      \"field\": \"tag\",\n      \"hint\": \"hint\",\n      \"operator\": \"contains\",\n      \"reason\": \"requires_stored_subscriber\",\n      \"value\": \"extended\"\n    }\n  ],\n  \"unresolvedMergeTags\": [\n    {\n      \"reason\": \"unknown\",\n      \"tag\": \"discountCode\"\n    }\n  ]\n}",
+        "body": "{\n  \"entity\": {\n    \"id\": \"id\",\n    \"type\": \"campaign\",\n    \"variantId\": \"variantId\"\n  },\n  \"html\": \"html\",\n  \"locale\": \"en\",\n  \"personalized\": true,\n  \"previewText\": \"previewText\",\n  \"subject\": \"subject\",\n  \"success\": true,\n  \"trackingApplied\": true,\n  \"unevaluatedConditions\": [\n    {\n      \"description\": \"Tag contains extended\",\n      \"field\": \"tag\",\n      \"hint\": \"hint\",\n      \"operator\": \"contains\",\n      \"reason\": \"requires_stored_subscriber\",\n      \"value\": \"extended\"\n    }\n  ],\n  \"unresolvedMergeTags\": [\n    {\n      \"reason\": \"unknown\",\n      \"tag\": \"discountCode\"\n    }\n  ],\n  \"warnings\": [\n    \"warnings\"\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
       },
       "uuid": "222b3ffc-ab64-49f0-9ee5-d6b1e1651634",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "0db3b2b2-186a-49e4-81ab-7093682a08ac",
+      "name": "Render template preview from blocks or HTML - default",
+      "request": {
+        "urlPathTemplate": "/templates/render",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"entity\": {\n    \"id\": \"id\",\n    \"type\": \"campaign\",\n    \"variantId\": \"variantId\"\n  },\n  \"html\": \"html\",\n  \"locale\": \"en\",\n  \"personalized\": true,\n  \"previewText\": \"previewText\",\n  \"subject\": \"subject\",\n  \"success\": true,\n  \"trackingApplied\": true,\n  \"unevaluatedConditions\": [\n    {\n      \"description\": \"Tag contains extended\",\n      \"field\": \"tag\",\n      \"hint\": \"hint\",\n      \"operator\": \"contains\",\n      \"reason\": \"requires_stored_subscriber\",\n      \"value\": \"extended\"\n    }\n  ],\n  \"unresolvedMergeTags\": [\n    {\n      \"reason\": \"unknown\",\n      \"tag\": \"discountCode\"\n    }\n  ],\n  \"warnings\": [\n    \"warnings\"\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "0db3b2b2-186a-49e4-81ab-7093682a08ac",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -17872,6 +17903,6 @@
     }
   ],
   "meta": {
-    "total": 516
+    "total": 517
   }
 }

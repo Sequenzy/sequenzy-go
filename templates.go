@@ -554,6 +554,173 @@ func (r *RenderTemplatesRequest) MarshalJSON() ([]byte, error) {
 }
 
 var (
+	renderInlineTemplateRequestFieldBlocks          = big.NewInt(1 << 0)
+	renderInlineTemplateRequestFieldEmailDirection  = big.NewInt(1 << 1)
+	renderInlineTemplateRequestFieldEmailTheme      = big.NewInt(1 << 2)
+	renderInlineTemplateRequestFieldFontFamily      = big.NewInt(1 << 3)
+	renderInlineTemplateRequestFieldHTML            = big.NewInt(1 << 4)
+	renderInlineTemplateRequestFieldIsTransactional = big.NewInt(1 << 5)
+	renderInlineTemplateRequestFieldLocale          = big.NewInt(1 << 6)
+	renderInlineTemplateRequestFieldPreviewText     = big.NewInt(1 << 7)
+	renderInlineTemplateRequestFieldSubject         = big.NewInt(1 << 8)
+	renderInlineTemplateRequestFieldSubscriber      = big.NewInt(1 << 9)
+	renderInlineTemplateRequestFieldSubscriberID    = big.NewInt(1 << 10)
+	renderInlineTemplateRequestFieldTracking        = big.NewInt(1 << 11)
+	renderInlineTemplateRequestFieldVariables       = big.NewInt(1 << 12)
+)
+
+type RenderInlineTemplateRequest struct {
+	// Sequenzy email block JSON array to render. Mutually exclusive with html.
+	Blocks []map[string]any `json:"blocks,omitempty" url:"-"`
+	// Optional text direction (ltr or rtl). Omit or pass null to use the company's email direction.
+	EmailDirection *RenderInlineTemplateRequestEmailDirection `json:"emailDirection,omitempty" url:"-"`
+	// Optional full or partial emailTheme override. Omit or pass null to use the company's email theme.
+	EmailTheme map[string]any `json:"emailTheme,omitempty" url:"-"`
+	// Optional font family override. Omit or pass null to use the company's font family.
+	FontFamily *string `json:"fontFamily,omitempty" url:"-"`
+	// Raw HTML email content to render. Mutually exclusive with blocks.
+	HTML *string `json:"html,omitempty" url:"-"`
+	// When true, omits the unsubscribe footer and treats variables as transactional sender variables, matching transactional email sends.
+	IsTransactional *bool `json:"isTransactional,omitempty" url:"-"`
+	// Locale code used for date/number formatting and company footer localization. Defaults to the company's language or en.
+	Locale *string `json:"locale,omitempty" url:"-"`
+	// Optional inbox preview text.
+	PreviewText *string `json:"previewText,omitempty" url:"-"`
+	// Optional subject line. Merge tags are resolved and returned in subject.
+	Subject *string `json:"subject,omitempty" url:"-"`
+	// Personalize as an ad-hoc contact. Mutually exclusive with subscriberId.
+	Subscriber *RenderInlineTemplateRequestSubscriber `json:"subscriber,omitempty" url:"-"`
+	// Personalize as this stored subscriber. Mutually exclusive with subscriber. The rendered HTML then carries that subscriber's details, so this field additionally requires the subscribers:read scope.
+	SubscriberID *string `json:"subscriberId,omitempty" url:"-"`
+	// Apply the company's auto-UTM link decoration as a real send would. Per-send click redirects and the open pixel need a real email send record and are never present in a render.
+	Tracking *bool `json:"tracking,omitempty" url:"-"`
+	// Extra merge variables layered over the contact's attributes.
+	Variables map[string]any `json:"variables,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (r *RenderInlineTemplateRequest) require(field *big.Int) {
+	if r.explicitFields == nil {
+		r.explicitFields = big.NewInt(0)
+	}
+	r.explicitFields.Or(r.explicitFields, field)
+}
+
+// SetBlocks sets the Blocks field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RenderInlineTemplateRequest) SetBlocks(blocks []map[string]any) {
+	r.Blocks = blocks
+	r.require(renderInlineTemplateRequestFieldBlocks)
+}
+
+// SetEmailDirection sets the EmailDirection field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RenderInlineTemplateRequest) SetEmailDirection(emailDirection *RenderInlineTemplateRequestEmailDirection) {
+	r.EmailDirection = emailDirection
+	r.require(renderInlineTemplateRequestFieldEmailDirection)
+}
+
+// SetEmailTheme sets the EmailTheme field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RenderInlineTemplateRequest) SetEmailTheme(emailTheme map[string]any) {
+	r.EmailTheme = emailTheme
+	r.require(renderInlineTemplateRequestFieldEmailTheme)
+}
+
+// SetFontFamily sets the FontFamily field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RenderInlineTemplateRequest) SetFontFamily(fontFamily *string) {
+	r.FontFamily = fontFamily
+	r.require(renderInlineTemplateRequestFieldFontFamily)
+}
+
+// SetHTML sets the HTML field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RenderInlineTemplateRequest) SetHTML(html *string) {
+	r.HTML = html
+	r.require(renderInlineTemplateRequestFieldHTML)
+}
+
+// SetIsTransactional sets the IsTransactional field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RenderInlineTemplateRequest) SetIsTransactional(isTransactional *bool) {
+	r.IsTransactional = isTransactional
+	r.require(renderInlineTemplateRequestFieldIsTransactional)
+}
+
+// SetLocale sets the Locale field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RenderInlineTemplateRequest) SetLocale(locale *string) {
+	r.Locale = locale
+	r.require(renderInlineTemplateRequestFieldLocale)
+}
+
+// SetPreviewText sets the PreviewText field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RenderInlineTemplateRequest) SetPreviewText(previewText *string) {
+	r.PreviewText = previewText
+	r.require(renderInlineTemplateRequestFieldPreviewText)
+}
+
+// SetSubject sets the Subject field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RenderInlineTemplateRequest) SetSubject(subject *string) {
+	r.Subject = subject
+	r.require(renderInlineTemplateRequestFieldSubject)
+}
+
+// SetSubscriber sets the Subscriber field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RenderInlineTemplateRequest) SetSubscriber(subscriber *RenderInlineTemplateRequestSubscriber) {
+	r.Subscriber = subscriber
+	r.require(renderInlineTemplateRequestFieldSubscriber)
+}
+
+// SetSubscriberID sets the SubscriberID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RenderInlineTemplateRequest) SetSubscriberID(subscriberID *string) {
+	r.SubscriberID = subscriberID
+	r.require(renderInlineTemplateRequestFieldSubscriberID)
+}
+
+// SetTracking sets the Tracking field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RenderInlineTemplateRequest) SetTracking(tracking *bool) {
+	r.Tracking = tracking
+	r.require(renderInlineTemplateRequestFieldTracking)
+}
+
+// SetVariables sets the Variables field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RenderInlineTemplateRequest) SetVariables(variables map[string]any) {
+	r.Variables = variables
+	r.require(renderInlineTemplateRequestFieldVariables)
+}
+
+func (r *RenderInlineTemplateRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler RenderInlineTemplateRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*r = RenderInlineTemplateRequest(body)
+	return nil
+}
+
+func (r *RenderInlineTemplateRequest) MarshalJSON() ([]byte, error) {
+	type embed RenderInlineTemplateRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*r),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	revokeShareLinkTemplatesRequestFieldTemplateID = big.NewInt(1 << 0)
 )
 
@@ -4354,6 +4521,179 @@ func (p *PreviewFromExampleTemplatesResponsePreview) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", p)
+}
+
+// Optional text direction (ltr or rtl). Omit or pass null to use the company's email direction.
+type RenderInlineTemplateRequestEmailDirection string
+
+const (
+	RenderInlineTemplateRequestEmailDirectionLtr RenderInlineTemplateRequestEmailDirection = "ltr"
+	RenderInlineTemplateRequestEmailDirectionRtl RenderInlineTemplateRequestEmailDirection = "rtl"
+)
+
+func NewRenderInlineTemplateRequestEmailDirectionFromString(s string) (RenderInlineTemplateRequestEmailDirection, error) {
+	switch s {
+	case "ltr":
+		return RenderInlineTemplateRequestEmailDirectionLtr, nil
+	case "rtl":
+		return RenderInlineTemplateRequestEmailDirectionRtl, nil
+	}
+	var t RenderInlineTemplateRequestEmailDirection
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (r RenderInlineTemplateRequestEmailDirection) Ptr() *RenderInlineTemplateRequestEmailDirection {
+	return &r
+}
+
+// Personalize as an ad-hoc contact. Mutually exclusive with subscriberId.
+var (
+	renderInlineTemplateRequestSubscriberFieldCustomAttributes = big.NewInt(1 << 0)
+	renderInlineTemplateRequestSubscriberFieldEmail            = big.NewInt(1 << 1)
+	renderInlineTemplateRequestSubscriberFieldFirstName        = big.NewInt(1 << 2)
+	renderInlineTemplateRequestSubscriberFieldLastName         = big.NewInt(1 << 3)
+	renderInlineTemplateRequestSubscriberFieldTags             = big.NewInt(1 << 4)
+)
+
+type RenderInlineTemplateRequestSubscriber struct {
+	CustomAttributes map[string]any `json:"customAttributes,omitempty" url:"customAttributes,omitempty"`
+	Email            string         `json:"email" url:"email"`
+	FirstName        *string        `json:"firstName,omitempty" url:"firstName,omitempty"`
+	LastName         *string        `json:"lastName,omitempty" url:"lastName,omitempty"`
+	// Tags this ad-hoc contact carries, used to evaluate tag block conditions. Nothing is stored.
+	Tags []string `json:"tags,omitempty" url:"tags,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (r *RenderInlineTemplateRequestSubscriber) GetCustomAttributes() map[string]any {
+	if r == nil {
+		return nil
+	}
+	return r.CustomAttributes
+}
+
+func (r *RenderInlineTemplateRequestSubscriber) GetEmail() string {
+	if r == nil {
+		return ""
+	}
+	return r.Email
+}
+
+func (r *RenderInlineTemplateRequestSubscriber) GetFirstName() *string {
+	if r == nil {
+		return nil
+	}
+	return r.FirstName
+}
+
+func (r *RenderInlineTemplateRequestSubscriber) GetLastName() *string {
+	if r == nil {
+		return nil
+	}
+	return r.LastName
+}
+
+func (r *RenderInlineTemplateRequestSubscriber) GetTags() []string {
+	if r == nil {
+		return nil
+	}
+	return r.Tags
+}
+
+func (r *RenderInlineTemplateRequestSubscriber) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
+	return r.extraProperties
+}
+
+func (r *RenderInlineTemplateRequestSubscriber) require(field *big.Int) {
+	if r.explicitFields == nil {
+		r.explicitFields = big.NewInt(0)
+	}
+	r.explicitFields.Or(r.explicitFields, field)
+}
+
+// SetCustomAttributes sets the CustomAttributes field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RenderInlineTemplateRequestSubscriber) SetCustomAttributes(customAttributes map[string]any) {
+	r.CustomAttributes = customAttributes
+	r.require(renderInlineTemplateRequestSubscriberFieldCustomAttributes)
+}
+
+// SetEmail sets the Email field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RenderInlineTemplateRequestSubscriber) SetEmail(email string) {
+	r.Email = email
+	r.require(renderInlineTemplateRequestSubscriberFieldEmail)
+}
+
+// SetFirstName sets the FirstName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RenderInlineTemplateRequestSubscriber) SetFirstName(firstName *string) {
+	r.FirstName = firstName
+	r.require(renderInlineTemplateRequestSubscriberFieldFirstName)
+}
+
+// SetLastName sets the LastName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RenderInlineTemplateRequestSubscriber) SetLastName(lastName *string) {
+	r.LastName = lastName
+	r.require(renderInlineTemplateRequestSubscriberFieldLastName)
+}
+
+// SetTags sets the Tags field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RenderInlineTemplateRequestSubscriber) SetTags(tags []string) {
+	r.Tags = tags
+	r.require(renderInlineTemplateRequestSubscriberFieldTags)
+}
+
+func (r *RenderInlineTemplateRequestSubscriber) UnmarshalJSON(data []byte) error {
+	type unmarshaler RenderInlineTemplateRequestSubscriber
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*r = RenderInlineTemplateRequestSubscriber(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *r)
+	if err != nil {
+		return err
+	}
+	r.extraProperties = extraProperties
+	r.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (r *RenderInlineTemplateRequestSubscriber) MarshalJSON() ([]byte, error) {
+	type embed RenderInlineTemplateRequestSubscriber
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*r),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (r *RenderInlineTemplateRequestSubscriber) String() string {
+	if r == nil {
+		return "<nil>"
+	}
+	if len(r.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(r); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", r)
 }
 
 var (

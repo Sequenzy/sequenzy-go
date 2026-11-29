@@ -298,6 +298,31 @@ func (c *Client) Render(
 	return response.Body, nil
 }
 
+// Render unsaved Sequenzy email blocks or raw HTML to email-safe HTML without creating or updating a template. Read-only: requires templates:read (plus subscribers:read when subscriberId is passed) and never saves or sends anything.
+//
+// Example:
+//
+//	request := &sequenzygo.RenderInlineTemplateRequest{}
+//	client.Templates.RenderBlocks(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) RenderBlocks(
+	ctx context.Context,
+	request *sequenzygo.RenderInlineTemplateRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.RenderEmailResponse, error) {
+	response, err := c.WithRawResponse.RenderBlocks(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Revokes the email's public view-in-browser link. The shared URL returns 404 immediately; sharing again later mints a different URL. Returns revoked=false when no link was active.
 //
 // Example:

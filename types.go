@@ -9013,6 +9013,7 @@ var (
 	renderEmailResponseFieldTrackingApplied       = big.NewInt(1 << 7)
 	renderEmailResponseFieldUnevaluatedConditions = big.NewInt(1 << 8)
 	renderEmailResponseFieldUnresolvedMergeTags   = big.NewInt(1 << 9)
+	renderEmailResponseFieldWarnings              = big.NewInt(1 << 10)
 )
 
 type RenderEmailResponse struct {
@@ -9034,6 +9035,8 @@ type RenderEmailResponse struct {
 	UnevaluatedConditions []*RenderEmailResponseUnevaluatedConditionsItem `json:"unevaluatedConditions" url:"unevaluatedConditions"`
 	// Merge tags that rendered as an empty string. An unrecognized tag and a recognized but blank one are identical in the HTML, so this is the only way to tell them apart. Empty when every tag resolved.
 	UnresolvedMergeTags []*RenderEmailResponseUnresolvedMergeTagsItem `json:"unresolvedMergeTags" url:"unresolvedMergeTags"`
+	// Non-fatal warnings about unknown, ignored, or repeated fields in inline blocks input, present only when warnings were detected.
+	Warnings []string `json:"warnings,omitempty" url:"warnings,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -9110,6 +9113,13 @@ func (r *RenderEmailResponse) GetUnresolvedMergeTags() []*RenderEmailResponseUnr
 		return nil
 	}
 	return r.UnresolvedMergeTags
+}
+
+func (r *RenderEmailResponse) GetWarnings() []string {
+	if r == nil {
+		return nil
+	}
+	return r.Warnings
 }
 
 func (r *RenderEmailResponse) GetExtraProperties() map[string]interface{} {
@@ -9196,6 +9206,13 @@ func (r *RenderEmailResponse) SetUnresolvedMergeTags(unresolvedMergeTags []*Rend
 	r.require(renderEmailResponseFieldUnresolvedMergeTags)
 }
 
+// SetWarnings sets the Warnings field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RenderEmailResponse) SetWarnings(warnings []string) {
+	r.Warnings = warnings
+	r.require(renderEmailResponseFieldWarnings)
+}
+
 func (r *RenderEmailResponse) UnmarshalJSON(data []byte) error {
 	type unmarshaler RenderEmailResponse
 	var value unmarshaler
@@ -9245,7 +9262,7 @@ var (
 )
 
 type RenderEmailResponseEntity struct {
-	ID        string                        `json:"id" url:"id"`
+	ID        *string                       `json:"id,omitempty" url:"id,omitempty"`
 	Type      RenderEmailResponseEntityType `json:"type" url:"type"`
 	VariantID *string                       `json:"variantId,omitempty" url:"variantId,omitempty"`
 
@@ -9256,9 +9273,9 @@ type RenderEmailResponseEntity struct {
 	rawJSON         json.RawMessage
 }
 
-func (r *RenderEmailResponseEntity) GetID() string {
+func (r *RenderEmailResponseEntity) GetID() *string {
 	if r == nil {
-		return ""
+		return nil
 	}
 	return r.ID
 }
@@ -9293,7 +9310,7 @@ func (r *RenderEmailResponseEntity) require(field *big.Int) {
 
 // SetID sets the ID field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (r *RenderEmailResponseEntity) SetID(id string) {
+func (r *RenderEmailResponseEntity) SetID(id *string) {
 	r.ID = id
 	r.require(renderEmailResponseEntityFieldID)
 }
@@ -9360,6 +9377,7 @@ const (
 	RenderEmailResponseEntityTypeCampaign     RenderEmailResponseEntityType = "campaign"
 	RenderEmailResponseEntityTypeSequenceStep RenderEmailResponseEntityType = "sequence_step"
 	RenderEmailResponseEntityTypeTemplate     RenderEmailResponseEntityType = "template"
+	RenderEmailResponseEntityTypeInline       RenderEmailResponseEntityType = "inline"
 )
 
 func NewRenderEmailResponseEntityTypeFromString(s string) (RenderEmailResponseEntityType, error) {
@@ -9370,6 +9388,8 @@ func NewRenderEmailResponseEntityTypeFromString(s string) (RenderEmailResponseEn
 		return RenderEmailResponseEntityTypeSequenceStep, nil
 	case "template":
 		return RenderEmailResponseEntityTypeTemplate, nil
+	case "inline":
+		return RenderEmailResponseEntityTypeInline, nil
 	}
 	var t RenderEmailResponseEntityType
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
