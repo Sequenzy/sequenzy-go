@@ -33297,7 +33297,7 @@ client.Subscribers.ListOperations(
 <dl>
 <dd>
 
-Requires subscribers:read. Tagging and cancelling a tagging task also require subscribers:tag; creating tag definitions requires tags:write; triggering automations requires automations:trigger. Personal keys retain current company role restrictions. Company keys retain company-scoped authority. Workers recheck authority on every page. Returns immediately with a durable ID. Retry the same requestKey after an uncertain response. Active tasks have a seven-day processing deadline. Completed/failed/cancelled records are retained seven days. Inspect failures before retrying interrupted tagging; an uncertain action is never automatically replayed.
+Requires subscribers:read. Tagging and cancelling a tagging task also require subscribers:tag; creating tag definitions requires tags:write. Updating custom attributes and cancelling an attribute task require subscribers:write. Triggering automations requires automations:trigger. Personal keys retain current company role restrictions. Company keys retain company-scoped authority. Workers recheck authority on every page. Returns immediately with a durable ID. Retry the same requestKey after an uncertain response. Active tasks have a seven-day processing deadline. Completed/failed/cancelled records are retained seven days. Inspect failures before retrying interrupted work; an uncertain action is never automatically replayed.
 </dd>
 </dl>
 </dd>
@@ -33315,9 +33315,6 @@ Requires subscribers:read. Tagging and cancelling a tagging task also require su
 request := &sequenzygo.SubscriberOperationStart{
     Kind: sequenzygo.SubscriberOperationStartKindAddTags,
     RequestKey: "requestKey",
-    Tags: []string{
-        "tags",
-    },
 }
 client.Subscribers.StartOperation(
     context.TODO(),
@@ -33333,6 +33330,14 @@ client.Subscribers.StartOperation(
 
 <dl>
 <dd>
+
+<dl>
+<dd>
+
+**attributes:** `map[string]any` — Required for update_attributes. Custom attributes to set (keeping JSON value types) or null to clear. Reserved names (email, firstName, lastName, internal) are rejected.
+    
+</dd>
+</dl>
 
 <dl>
 <dd>
@@ -33353,6 +33358,14 @@ client.Subscribers.StartOperation(
 <dl>
 <dd>
 
+**onlyIfMissing:** `*bool` — update_attributes only. When true, skips keys that already have a non-empty value on each contact (preserves 0 and false; fills missing, null, and empty string). Cannot be combined with null values.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **requestKey:** `string` — Reuse after an uncertain response. Different normalized settings with the same company/key return 409.
     
 </dd>
@@ -33361,7 +33374,7 @@ client.Subscribers.StartOperation(
 <dl>
 <dd>
 
-**tags:** `[]string` — Tag names, normalized like single-contact tags.
+**tags:** `[]string` — Required for add_tags. Tag names, normalized like single-contact tags.
     
 </dd>
 </dl>

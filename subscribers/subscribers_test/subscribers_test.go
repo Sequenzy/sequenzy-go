@@ -726,9 +726,6 @@ func TestSubscribersStartOperationWithWireMock(
 	request := &sequenzygo.SubscriberOperationStart{
 		Kind:       sequenzygo.SubscriberOperationStartKindAddTags,
 		RequestKey: "requestKey",
-		Tags: []string{
-			"tags",
-		},
 	}
 	_, invocationErr := client.Subscribers.StartOperation(
 		context.TODO(),

@@ -708,16 +708,13 @@ func (c *Client) ListOperations(
 	return response.Body, nil
 }
 
-// Requires subscribers:read. Tagging and cancelling a tagging task also require subscribers:tag; creating tag definitions requires tags:write; triggering automations requires automations:trigger. Personal keys retain current company role restrictions. Company keys retain company-scoped authority. Workers recheck authority on every page. Returns immediately with a durable ID. Retry the same requestKey after an uncertain response. Active tasks have a seven-day processing deadline. Completed/failed/cancelled records are retained seven days. Inspect failures before retrying interrupted tagging; an uncertain action is never automatically replayed.
+// Requires subscribers:read. Tagging and cancelling a tagging task also require subscribers:tag; creating tag definitions requires tags:write. Updating custom attributes and cancelling an attribute task require subscribers:write. Triggering automations requires automations:trigger. Personal keys retain current company role restrictions. Company keys retain company-scoped authority. Workers recheck authority on every page. Returns immediately with a durable ID. Retry the same requestKey after an uncertain response. Active tasks have a seven-day processing deadline. Completed/failed/cancelled records are retained seven days. Inspect failures before retrying interrupted work; an uncertain action is never automatically replayed.
 //
 // Example:
 //
 //	request := &sequenzygo.SubscriberOperationStart{
 //	    Kind: sequenzygo.SubscriberOperationStartKindAddTags,
 //	    RequestKey: "requestKey",
-//	    Tags: []string{
-//	        "tags",
-//	    },
 //	}
 //	client.Subscribers.StartOperation(
 //	    context.TODO(),

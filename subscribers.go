@@ -1129,21 +1129,27 @@ func (l *ListNotesByExternalIDSubscribersRequest) SetExternalID(externalID strin
 }
 
 var (
-	subscriberOperationStartFieldAudience           = big.NewInt(1 << 0)
-	subscriberOperationStartFieldKind               = big.NewInt(1 << 1)
-	subscriberOperationStartFieldRequestKey         = big.NewInt(1 << 2)
-	subscriberOperationStartFieldTags               = big.NewInt(1 << 3)
-	subscriberOperationStartFieldTriggerAutomations = big.NewInt(1 << 4)
+	subscriberOperationStartFieldAttributes         = big.NewInt(1 << 0)
+	subscriberOperationStartFieldAudience           = big.NewInt(1 << 1)
+	subscriberOperationStartFieldKind               = big.NewInt(1 << 2)
+	subscriberOperationStartFieldOnlyIfMissing      = big.NewInt(1 << 3)
+	subscriberOperationStartFieldRequestKey         = big.NewInt(1 << 4)
+	subscriberOperationStartFieldTags               = big.NewInt(1 << 5)
+	subscriberOperationStartFieldTriggerAutomations = big.NewInt(1 << 6)
 )
 
 type SubscriberOperationStart struct {
+	// Required for update_attributes. Custom attributes to set (keeping JSON value types) or null to clear. Reserved names (email, firstName, lastName, internal) are rejected.
+	Attributes map[string]any `json:"attributes,omitempty" url:"-"`
 	// Defaults to all contacts. Selection walks live pages before mutations, excludes contacts created after the request, and is not a point-in-time database snapshot. Provide root or filters, never both.
 	Audience *SubscriberOperationStartAudience `json:"audience,omitempty" url:"-"`
 	Kind     SubscriberOperationStartKind      `json:"kind" url:"-"`
+	// update_attributes only. When true, skips keys that already have a non-empty value on each contact (preserves 0 and false; fills missing, null, and empty string). Cannot be combined with null values.
+	OnlyIfMissing *bool `json:"onlyIfMissing,omitempty" url:"-"`
 	// Reuse after an uncertain response. Different normalized settings with the same company/key return 409.
 	RequestKey string `json:"requestKey" url:"-"`
-	// Tag names, normalized like single-contact tags.
-	Tags []string `json:"tags" url:"-"`
+	// Required for add_tags. Tag names, normalized like single-contact tags.
+	Tags []string `json:"tags,omitempty" url:"-"`
 	// Requires automations:trigger.
 	TriggerAutomations *bool `json:"triggerAutomations,omitempty" url:"-"`
 
@@ -1158,6 +1164,13 @@ func (s *SubscriberOperationStart) require(field *big.Int) {
 	s.explicitFields.Or(s.explicitFields, field)
 }
 
+// SetAttributes sets the Attributes field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SubscriberOperationStart) SetAttributes(attributes map[string]any) {
+	s.Attributes = attributes
+	s.require(subscriberOperationStartFieldAttributes)
+}
+
 // SetAudience sets the Audience field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (s *SubscriberOperationStart) SetAudience(audience *SubscriberOperationStartAudience) {
@@ -1170,6 +1183,13 @@ func (s *SubscriberOperationStart) SetAudience(audience *SubscriberOperationStar
 func (s *SubscriberOperationStart) SetKind(kind SubscriberOperationStartKind) {
 	s.Kind = kind
 	s.require(subscriberOperationStartFieldKind)
+}
+
+// SetOnlyIfMissing sets the OnlyIfMissing field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SubscriberOperationStart) SetOnlyIfMissing(onlyIfMissing *bool) {
+	s.OnlyIfMissing = onlyIfMissing
+	s.require(subscriberOperationStartFieldOnlyIfMissing)
 }
 
 // SetRequestKey sets the RequestKey field and marks it as non-optional;
@@ -5534,13 +5554,16 @@ func (s *SubscriberOperationFailuresItem) String() string {
 type SubscriberOperationKind string
 
 const (
-	SubscriberOperationKindAddTags SubscriberOperationKind = "add_tags"
+	SubscriberOperationKindAddTags          SubscriberOperationKind = "add_tags"
+	SubscriberOperationKindUpdateAttributes SubscriberOperationKind = "update_attributes"
 )
 
 func NewSubscriberOperationKindFromString(s string) (SubscriberOperationKind, error) {
 	switch s {
 	case "add_tags":
 		return SubscriberOperationKindAddTags, nil
+	case "update_attributes":
+		return SubscriberOperationKindUpdateAttributes, nil
 	}
 	var t SubscriberOperationKind
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -10449,13 +10472,16 @@ func (s SubscriberOperationStartAudienceFilterJoinOperator) Ptr() *SubscriberOpe
 type SubscriberOperationStartKind string
 
 const (
-	SubscriberOperationStartKindAddTags SubscriberOperationStartKind = "add_tags"
+	SubscriberOperationStartKindAddTags          SubscriberOperationStartKind = "add_tags"
+	SubscriberOperationStartKindUpdateAttributes SubscriberOperationStartKind = "update_attributes"
 )
 
 func NewSubscriberOperationStartKindFromString(s string) (SubscriberOperationStartKind, error) {
 	switch s {
 	case "add_tags":
 		return SubscriberOperationStartKindAddTags, nil
+	case "update_attributes":
+		return SubscriberOperationStartKindUpdateAttributes, nil
 	}
 	var t SubscriberOperationStartKind
 	return "", fmt.Errorf("%s is not a valid %T", s, t)

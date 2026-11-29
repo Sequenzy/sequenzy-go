@@ -2783,6 +2783,14 @@ func TestSettersMarkExplicitListNotesByExternalIDSubscribersRequest(t *testing.T
 }
 
 func TestSettersSubscriberOperationStart(t *testing.T) {
+	t.Run("SetAttributes", func(t *testing.T) {
+		obj := &SubscriberOperationStart{}
+		var fernTestValueAttributes map[string]any
+		obj.SetAttributes(fernTestValueAttributes)
+		assert.Equal(t, fernTestValueAttributes, obj.Attributes)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetAudience", func(t *testing.T) {
 		obj := &SubscriberOperationStart{}
 		var fernTestValueAudience *SubscriberOperationStartAudience
@@ -2796,6 +2804,14 @@ func TestSettersSubscriberOperationStart(t *testing.T) {
 		var fernTestValueKind SubscriberOperationStartKind
 		obj.SetKind(fernTestValueKind)
 		assert.Equal(t, fernTestValueKind, obj.Kind)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetOnlyIfMissing", func(t *testing.T) {
+		obj := &SubscriberOperationStart{}
+		var fernTestValueOnlyIfMissing *bool
+		obj.SetOnlyIfMissing(fernTestValueOnlyIfMissing)
+		assert.Equal(t, fernTestValueOnlyIfMissing, obj.OnlyIfMissing)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -2826,6 +2842,37 @@ func TestSettersSubscriberOperationStart(t *testing.T) {
 }
 
 func TestSettersMarkExplicitSubscriberOperationStart(t *testing.T) {
+	t.Run("SetAttributes_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubscriberOperationStart{}
+		var fernTestValueAttributes map[string]any
+
+		// Act
+		obj.SetAttributes(fernTestValueAttributes)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetAudience_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -2865,6 +2912,37 @@ func TestSettersMarkExplicitSubscriberOperationStart(t *testing.T) {
 
 		// Act
 		obj.SetKind(fernTestValueKind)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetOnlyIfMissing_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SubscriberOperationStart{}
+		var fernTestValueOnlyIfMissing *bool
+
+		// Act
+		obj.SetOnlyIfMissing(fernTestValueOnlyIfMissing)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -30492,6 +30570,13 @@ func TestEnumSubscriberOperationKind(t *testing.T) {
 		assert.Equal(t, SubscriberOperationKind("add_tags"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_update_attributes", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSubscriberOperationKindFromString("update_attributes")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SubscriberOperationKind("update_attributes"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewSubscriberOperationKindFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -30541,6 +30626,13 @@ func TestEnumSubscriberOperationStartKind(t *testing.T) {
 		val, err := NewSubscriberOperationStartKindFromString("add_tags")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, SubscriberOperationStartKind("add_tags"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_update_attributes", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSubscriberOperationStartKindFromString("update_attributes")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SubscriberOperationStartKind("update_attributes"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
