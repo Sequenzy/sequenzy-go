@@ -860,6 +860,33 @@ func (c *Client) RevokeShareLink(
 	return response.Body, nil
 }
 
+// Converts a campaign's non-trivial audience rules (custom filters, multi-list or multi-segment rules, invertible exclusions, and resend non-opener exclusions) into a saved dynamic segment. Refuses trivial audiences (all active subscribers, a single list, or a single existing segment) and exclusions whose operators cannot be inverted losslessly. Manual contact additions and removals are omitted. Requires campaigns:read and segments:write.
+//
+// Example:
+//
+//	request := &sequenzygo.SaveAudienceAsSegmentCampaignsRequest{
+//	    CampaignID: "campaignId",
+//	}
+//	client.Campaigns.SaveAudienceAsSegment(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) SaveAudienceAsSegment(
+	ctx context.Context,
+	request *sequenzygo.SaveAudienceAsSegmentCampaignsRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.SaveAudienceAsSegmentCampaignsResponse, error) {
+	response, err := c.WithRawResponse.SaveAudienceAsSegment(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Schedules a draft or already scheduled campaign for a future send time. Requires a verified sending domain. Campaigns that require safety review are held in waiting_approval and scheduled after a reviewer approves them. A waiting_approval result is a normal 200 outcome and is most common on new accounts and recently registered sending domains; retrying the schedule call does not clear the hold, so branch on campaign.status and poll GET /campaigns/{campaignId} instead. See https://docs.sequenzy.com/concepts/campaigns#safety-review
 //
 // Example:

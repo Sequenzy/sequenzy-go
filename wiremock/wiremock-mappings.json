@@ -3725,6 +3725,42 @@
       }
     },
     {
+      "id": "7da5edfe-305f-4d0d-baef-d88fc2b91771",
+      "name": "Save campaign audience as segment - default",
+      "request": {
+        "urlPathTemplate": "/campaigns/{campaignId}/save-segment",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "campaignId": {
+            "equalTo": "campaignId"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"campaignId\": \"campaignId\",\n  \"includesOpenerExclusions\": true,\n  \"omitsManualAdjustments\": true,\n  \"segment\": {\n    \"filterJoinOperator\": \"and\",\n    \"filters\": [\n      {\n        \"key\": \"value\"\n      }\n    ],\n    \"format\": \"v1\",\n    \"id\": \"id\",\n    \"name\": \"name\",\n    \"root\": {\n      \"key\": \"value\"\n    }\n  },\n  \"success\": true,\n  \"warnings\": [\n    \"warnings\"\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "7da5edfe-305f-4d0d-baef-d88fc2b91771",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "2ac52f81-1b6e-4948-82d5-17e0bb41447b",
       "name": "Schedule campaign - Schedule all active subscribers",
       "request": {
@@ -10561,7 +10597,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"segment\": {\n    \"activeSubscriberCount\": 1,\n    \"filterJoinOperator\": \"and\",\n    \"filters\": [\n      {\n        \"field\": \"status\",\n        \"id\": \"id\",\n        \"kind\": \"filter\",\n        \"operator\": \"is\",\n        \"value\": \"value\"\n      },\n      {\n        \"field\": \"status\",\n        \"id\": \"id\",\n        \"kind\": \"filter\",\n        \"operator\": \"is\",\n        \"value\": \"value\"\n      }\n    ],\n    \"format\": \"v1\",\n    \"id\": \"id\",\n    \"name\": \"name\",\n    \"root\": {\n      \"children\": [\n        {\n          \"kind\": \"filter\",\n          \"field\": \"status\",\n          \"id\": \"id\",\n          \"operator\": \"is\",\n          \"value\": \"value\"\n        },\n        {\n          \"kind\": \"filter\",\n          \"field\": \"status\",\n          \"id\": \"id\",\n          \"operator\": \"is\",\n          \"value\": \"value\"\n        }\n      ],\n      \"id\": \"id\",\n      \"joinOperator\": \"and\",\n      \"kind\": \"group\"\n    },\n    \"subscriberCount\": 1\n  },\n  \"success\": true,\n  \"warnings\": [\n    \"warnings\",\n    \"warnings\"\n  ]\n}",
+        "body": "{\n  \"segment\": {\n    \"activeSubscriberCount\": 1,\n    \"filterJoinOperator\": \"and\",\n    \"filters\": [\n      {\n        \"field\": \"status\",\n        \"id\": \"id\",\n        \"kind\": \"filter\",\n        \"operator\": \"is\",\n        \"propertyFilters\": [\n          {\n            \"operator\": \"exists\",\n            \"path\": \"path\"\n          },\n          {\n            \"operator\": \"exists\",\n            \"path\": \"path\"\n          }\n        ],\n        \"value\": \"value\"\n      },\n      {\n        \"field\": \"status\",\n        \"id\": \"id\",\n        \"kind\": \"filter\",\n        \"operator\": \"is\",\n        \"propertyFilters\": [\n          {\n            \"operator\": \"exists\",\n            \"path\": \"path\"\n          },\n          {\n            \"operator\": \"exists\",\n            \"path\": \"path\"\n          }\n        ],\n        \"value\": \"value\"\n      }\n    ],\n    \"format\": \"v1\",\n    \"id\": \"id\",\n    \"name\": \"name\",\n    \"root\": {\n      \"children\": [\n        {\n          \"kind\": \"filter\",\n          \"field\": \"status\",\n          \"id\": \"id\",\n          \"operator\": \"is\",\n          \"propertyFilters\": [],\n          \"value\": \"value\"\n        },\n        {\n          \"kind\": \"filter\",\n          \"field\": \"status\",\n          \"id\": \"id\",\n          \"operator\": \"is\",\n          \"propertyFilters\": [],\n          \"value\": \"value\"\n        }\n      ],\n      \"id\": \"id\",\n      \"joinOperator\": \"and\",\n      \"kind\": \"group\"\n    },\n    \"subscriberCount\": 1\n  },\n  \"success\": true,\n  \"warnings\": [\n    \"warnings\",\n    \"warnings\"\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -17903,6 +17939,6 @@
     }
   ],
   "meta": {
-    "total": 517
+    "total": 518
   }
 }

@@ -870,6 +870,32 @@ func TestCampaignsRevokeShareLinkWithWireMock(
 	VerifyRequestCount(t, "TestCampaignsRevokeShareLinkWithWireMock", "DELETE", "/campaigns/campaignId/share-link", nil, 1)
 }
 
+func TestCampaignsSaveAudienceAsSegmentWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.SaveAudienceAsSegmentCampaignsRequest{
+		CampaignID: "campaignId",
+	}
+	_, invocationErr := client.Campaigns.SaveAudienceAsSegment(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestCampaignsSaveAudienceAsSegmentWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestCampaignsSaveAudienceAsSegmentWithWireMock", "POST", "/campaigns/campaignId/save-segment", nil, 1)
+}
+
 func TestCampaignsScheduleWithWireMock(
 	t *testing.T,
 ) {

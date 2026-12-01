@@ -8988,6 +8988,82 @@ client.Campaigns.RevokeShareLink(
 </dl>
 </details>
 
+<details><summary><code>client.Campaigns.SaveAudienceAsSegment(CampaignID, request) -> *sequenzygo.SaveAudienceAsSegmentCampaignsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Converts a campaign's non-trivial audience rules (custom filters, multi-list or multi-segment rules, invertible exclusions, and resend non-opener exclusions) into a saved dynamic segment. Refuses trivial audiences (all active subscribers, a single list, or a single existing segment) and exclusions whose operators cannot be inverted losslessly. Manual contact additions and removals are omitted. Requires campaigns:read and segments:write.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &sequenzygo.SaveAudienceAsSegmentCampaignsRequest{
+    CampaignID: "campaignId",
+}
+client.Campaigns.SaveAudienceAsSegment(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**campaignID:** `string` — Campaign ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**description:** `*string` — Optional segment description.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `*string` — Segment name (unique per company). Defaults to "<campaign name> audience" when omitted.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Campaigns.Schedule(CampaignID, request) -> *sequenzygo.ScheduleCampaignsResponse</code></summary>
 <dl>
 <dd>

@@ -1776,6 +1776,73 @@ func (r *RevokeShareLinkCampaignsRequest) SetCampaignID(campaignID string) {
 }
 
 var (
+	saveAudienceAsSegmentCampaignsRequestFieldCampaignID  = big.NewInt(1 << 0)
+	saveAudienceAsSegmentCampaignsRequestFieldDescription = big.NewInt(1 << 1)
+	saveAudienceAsSegmentCampaignsRequestFieldName        = big.NewInt(1 << 2)
+)
+
+type SaveAudienceAsSegmentCampaignsRequest struct {
+	// Campaign ID
+	CampaignID string `json:"-" url:"-"`
+	// Optional segment description.
+	Description *string `json:"description,omitempty" url:"-"`
+	// Segment name (unique per company). Defaults to "<campaign name> audience" when omitted.
+	Name *string `json:"name,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (s *SaveAudienceAsSegmentCampaignsRequest) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetCampaignID sets the CampaignID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SaveAudienceAsSegmentCampaignsRequest) SetCampaignID(campaignID string) {
+	s.CampaignID = campaignID
+	s.require(saveAudienceAsSegmentCampaignsRequestFieldCampaignID)
+}
+
+// SetDescription sets the Description field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SaveAudienceAsSegmentCampaignsRequest) SetDescription(description *string) {
+	s.Description = description
+	s.require(saveAudienceAsSegmentCampaignsRequestFieldDescription)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SaveAudienceAsSegmentCampaignsRequest) SetName(name *string) {
+	s.Name = name
+	s.require(saveAudienceAsSegmentCampaignsRequestFieldName)
+}
+
+func (s *SaveAudienceAsSegmentCampaignsRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler SaveAudienceAsSegmentCampaignsRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*s = SaveAudienceAsSegmentCampaignsRequest(body)
+	return nil
+}
+
+func (s *SaveAudienceAsSegmentCampaignsRequest) MarshalJSON() ([]byte, error) {
+	type embed SaveAudienceAsSegmentCampaignsRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	scheduleCampaignsRequestFieldCampaignID              = big.NewInt(1 << 0)
 	scheduleCampaignsRequestFieldListIDs                 = big.NewInt(1 << 1)
 	scheduleCampaignsRequestFieldMaxRecipients           = big.NewInt(1 << 2)
@@ -12700,6 +12767,378 @@ func (r *RevokeShareLinkCampaignsResponse) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", r)
+}
+
+var (
+	saveAudienceAsSegmentCampaignsResponseFieldCampaignID               = big.NewInt(1 << 0)
+	saveAudienceAsSegmentCampaignsResponseFieldIncludesOpenerExclusions = big.NewInt(1 << 1)
+	saveAudienceAsSegmentCampaignsResponseFieldOmitsManualAdjustments   = big.NewInt(1 << 2)
+	saveAudienceAsSegmentCampaignsResponseFieldSegment                  = big.NewInt(1 << 3)
+	saveAudienceAsSegmentCampaignsResponseFieldSuccess                  = big.NewInt(1 << 4)
+	saveAudienceAsSegmentCampaignsResponseFieldWarnings                 = big.NewInt(1 << 5)
+)
+
+type SaveAudienceAsSegmentCampaignsResponse struct {
+	CampaignID               *string                                        `json:"campaignId,omitempty" url:"campaignId,omitempty"`
+	IncludesOpenerExclusions *bool                                          `json:"includesOpenerExclusions,omitempty" url:"includesOpenerExclusions,omitempty"`
+	OmitsManualAdjustments   *bool                                          `json:"omitsManualAdjustments,omitempty" url:"omitsManualAdjustments,omitempty"`
+	Segment                  *SaveAudienceAsSegmentCampaignsResponseSegment `json:"segment,omitempty" url:"segment,omitempty"`
+	Success                  *bool                                          `json:"success,omitempty" url:"success,omitempty"`
+	Warnings                 []string                                       `json:"warnings,omitempty" url:"warnings,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SaveAudienceAsSegmentCampaignsResponse) GetCampaignID() *string {
+	if s == nil {
+		return nil
+	}
+	return s.CampaignID
+}
+
+func (s *SaveAudienceAsSegmentCampaignsResponse) GetIncludesOpenerExclusions() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.IncludesOpenerExclusions
+}
+
+func (s *SaveAudienceAsSegmentCampaignsResponse) GetOmitsManualAdjustments() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.OmitsManualAdjustments
+}
+
+func (s *SaveAudienceAsSegmentCampaignsResponse) GetSegment() *SaveAudienceAsSegmentCampaignsResponseSegment {
+	if s == nil {
+		return nil
+	}
+	return s.Segment
+}
+
+func (s *SaveAudienceAsSegmentCampaignsResponse) GetSuccess() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.Success
+}
+
+func (s *SaveAudienceAsSegmentCampaignsResponse) GetWarnings() []string {
+	if s == nil {
+		return nil
+	}
+	return s.Warnings
+}
+
+func (s *SaveAudienceAsSegmentCampaignsResponse) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SaveAudienceAsSegmentCampaignsResponse) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetCampaignID sets the CampaignID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SaveAudienceAsSegmentCampaignsResponse) SetCampaignID(campaignID *string) {
+	s.CampaignID = campaignID
+	s.require(saveAudienceAsSegmentCampaignsResponseFieldCampaignID)
+}
+
+// SetIncludesOpenerExclusions sets the IncludesOpenerExclusions field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SaveAudienceAsSegmentCampaignsResponse) SetIncludesOpenerExclusions(includesOpenerExclusions *bool) {
+	s.IncludesOpenerExclusions = includesOpenerExclusions
+	s.require(saveAudienceAsSegmentCampaignsResponseFieldIncludesOpenerExclusions)
+}
+
+// SetOmitsManualAdjustments sets the OmitsManualAdjustments field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SaveAudienceAsSegmentCampaignsResponse) SetOmitsManualAdjustments(omitsManualAdjustments *bool) {
+	s.OmitsManualAdjustments = omitsManualAdjustments
+	s.require(saveAudienceAsSegmentCampaignsResponseFieldOmitsManualAdjustments)
+}
+
+// SetSegment sets the Segment field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SaveAudienceAsSegmentCampaignsResponse) SetSegment(segment *SaveAudienceAsSegmentCampaignsResponseSegment) {
+	s.Segment = segment
+	s.require(saveAudienceAsSegmentCampaignsResponseFieldSegment)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SaveAudienceAsSegmentCampaignsResponse) SetSuccess(success *bool) {
+	s.Success = success
+	s.require(saveAudienceAsSegmentCampaignsResponseFieldSuccess)
+}
+
+// SetWarnings sets the Warnings field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SaveAudienceAsSegmentCampaignsResponse) SetWarnings(warnings []string) {
+	s.Warnings = warnings
+	s.require(saveAudienceAsSegmentCampaignsResponseFieldWarnings)
+}
+
+func (s *SaveAudienceAsSegmentCampaignsResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler SaveAudienceAsSegmentCampaignsResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SaveAudienceAsSegmentCampaignsResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SaveAudienceAsSegmentCampaignsResponse) MarshalJSON() ([]byte, error) {
+	type embed SaveAudienceAsSegmentCampaignsResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SaveAudienceAsSegmentCampaignsResponse) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	saveAudienceAsSegmentCampaignsResponseSegmentFieldFilterJoinOperator = big.NewInt(1 << 0)
+	saveAudienceAsSegmentCampaignsResponseSegmentFieldFilters            = big.NewInt(1 << 1)
+	saveAudienceAsSegmentCampaignsResponseSegmentFieldFormat             = big.NewInt(1 << 2)
+	saveAudienceAsSegmentCampaignsResponseSegmentFieldID                 = big.NewInt(1 << 3)
+	saveAudienceAsSegmentCampaignsResponseSegmentFieldName               = big.NewInt(1 << 4)
+	saveAudienceAsSegmentCampaignsResponseSegmentFieldRoot               = big.NewInt(1 << 5)
+)
+
+type SaveAudienceAsSegmentCampaignsResponseSegment struct {
+	FilterJoinOperator *SaveAudienceAsSegmentCampaignsResponseSegmentFilterJoinOperator `json:"filterJoinOperator,omitempty" url:"filterJoinOperator,omitempty"`
+	Filters            []map[string]any                                                 `json:"filters,omitempty" url:"filters,omitempty"`
+	Format             *SaveAudienceAsSegmentCampaignsResponseSegmentFormat             `json:"format,omitempty" url:"format,omitempty"`
+	ID                 *string                                                          `json:"id,omitempty" url:"id,omitempty"`
+	Name               *string                                                          `json:"name,omitempty" url:"name,omitempty"`
+	Root               map[string]any                                                   `json:"root,omitempty" url:"root,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SaveAudienceAsSegmentCampaignsResponseSegment) GetFilterJoinOperator() *SaveAudienceAsSegmentCampaignsResponseSegmentFilterJoinOperator {
+	if s == nil {
+		return nil
+	}
+	return s.FilterJoinOperator
+}
+
+func (s *SaveAudienceAsSegmentCampaignsResponseSegment) GetFilters() []map[string]any {
+	if s == nil {
+		return nil
+	}
+	return s.Filters
+}
+
+func (s *SaveAudienceAsSegmentCampaignsResponseSegment) GetFormat() *SaveAudienceAsSegmentCampaignsResponseSegmentFormat {
+	if s == nil {
+		return nil
+	}
+	return s.Format
+}
+
+func (s *SaveAudienceAsSegmentCampaignsResponseSegment) GetID() *string {
+	if s == nil {
+		return nil
+	}
+	return s.ID
+}
+
+func (s *SaveAudienceAsSegmentCampaignsResponseSegment) GetName() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Name
+}
+
+func (s *SaveAudienceAsSegmentCampaignsResponseSegment) GetRoot() map[string]any {
+	if s == nil {
+		return nil
+	}
+	return s.Root
+}
+
+func (s *SaveAudienceAsSegmentCampaignsResponseSegment) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SaveAudienceAsSegmentCampaignsResponseSegment) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetFilterJoinOperator sets the FilterJoinOperator field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SaveAudienceAsSegmentCampaignsResponseSegment) SetFilterJoinOperator(filterJoinOperator *SaveAudienceAsSegmentCampaignsResponseSegmentFilterJoinOperator) {
+	s.FilterJoinOperator = filterJoinOperator
+	s.require(saveAudienceAsSegmentCampaignsResponseSegmentFieldFilterJoinOperator)
+}
+
+// SetFilters sets the Filters field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SaveAudienceAsSegmentCampaignsResponseSegment) SetFilters(filters []map[string]any) {
+	s.Filters = filters
+	s.require(saveAudienceAsSegmentCampaignsResponseSegmentFieldFilters)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SaveAudienceAsSegmentCampaignsResponseSegment) SetFormat(format *SaveAudienceAsSegmentCampaignsResponseSegmentFormat) {
+	s.Format = format
+	s.require(saveAudienceAsSegmentCampaignsResponseSegmentFieldFormat)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SaveAudienceAsSegmentCampaignsResponseSegment) SetID(id *string) {
+	s.ID = id
+	s.require(saveAudienceAsSegmentCampaignsResponseSegmentFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SaveAudienceAsSegmentCampaignsResponseSegment) SetName(name *string) {
+	s.Name = name
+	s.require(saveAudienceAsSegmentCampaignsResponseSegmentFieldName)
+}
+
+// SetRoot sets the Root field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SaveAudienceAsSegmentCampaignsResponseSegment) SetRoot(root map[string]any) {
+	s.Root = root
+	s.require(saveAudienceAsSegmentCampaignsResponseSegmentFieldRoot)
+}
+
+func (s *SaveAudienceAsSegmentCampaignsResponseSegment) UnmarshalJSON(data []byte) error {
+	type unmarshaler SaveAudienceAsSegmentCampaignsResponseSegment
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SaveAudienceAsSegmentCampaignsResponseSegment(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SaveAudienceAsSegmentCampaignsResponseSegment) MarshalJSON() ([]byte, error) {
+	type embed SaveAudienceAsSegmentCampaignsResponseSegment
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SaveAudienceAsSegmentCampaignsResponseSegment) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+type SaveAudienceAsSegmentCampaignsResponseSegmentFilterJoinOperator string
+
+const (
+	SaveAudienceAsSegmentCampaignsResponseSegmentFilterJoinOperatorAnd SaveAudienceAsSegmentCampaignsResponseSegmentFilterJoinOperator = "and"
+	SaveAudienceAsSegmentCampaignsResponseSegmentFilterJoinOperatorOr  SaveAudienceAsSegmentCampaignsResponseSegmentFilterJoinOperator = "or"
+)
+
+func NewSaveAudienceAsSegmentCampaignsResponseSegmentFilterJoinOperatorFromString(s string) (SaveAudienceAsSegmentCampaignsResponseSegmentFilterJoinOperator, error) {
+	switch s {
+	case "and":
+		return SaveAudienceAsSegmentCampaignsResponseSegmentFilterJoinOperatorAnd, nil
+	case "or":
+		return SaveAudienceAsSegmentCampaignsResponseSegmentFilterJoinOperatorOr, nil
+	}
+	var t SaveAudienceAsSegmentCampaignsResponseSegmentFilterJoinOperator
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SaveAudienceAsSegmentCampaignsResponseSegmentFilterJoinOperator) Ptr() *SaveAudienceAsSegmentCampaignsResponseSegmentFilterJoinOperator {
+	return &s
+}
+
+type SaveAudienceAsSegmentCampaignsResponseSegmentFormat string
+
+const (
+	SaveAudienceAsSegmentCampaignsResponseSegmentFormatV1 SaveAudienceAsSegmentCampaignsResponseSegmentFormat = "v1"
+	SaveAudienceAsSegmentCampaignsResponseSegmentFormatV2 SaveAudienceAsSegmentCampaignsResponseSegmentFormat = "v2"
+)
+
+func NewSaveAudienceAsSegmentCampaignsResponseSegmentFormatFromString(s string) (SaveAudienceAsSegmentCampaignsResponseSegmentFormat, error) {
+	switch s {
+	case "v1":
+		return SaveAudienceAsSegmentCampaignsResponseSegmentFormatV1, nil
+	case "v2":
+		return SaveAudienceAsSegmentCampaignsResponseSegmentFormatV2, nil
+	}
+	var t SaveAudienceAsSegmentCampaignsResponseSegmentFormat
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SaveAudienceAsSegmentCampaignsResponseSegmentFormat) Ptr() *SaveAudienceAsSegmentCampaignsResponseSegmentFormat {
+	return &s
 }
 
 // Repeat the campaign on a cadence starting at scheduledAt. The campaign becomes a recurring template - each run is duplicated and sent automatically, re-evaluating audience membership every time. Omit or send null for a one-shot send; scheduling again without it stops the recurrence.

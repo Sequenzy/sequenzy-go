@@ -6329,11 +6329,12 @@ func (f FilterGroupKind) Ptr() *FilterGroupKind {
 
 // A single subscriber filter rule.
 var (
-	filterLeafFieldField    = big.NewInt(1 << 0)
-	filterLeafFieldID       = big.NewInt(1 << 1)
-	filterLeafFieldKind     = big.NewInt(1 << 2)
-	filterLeafFieldOperator = big.NewInt(1 << 3)
-	filterLeafFieldValue    = big.NewInt(1 << 4)
+	filterLeafFieldField           = big.NewInt(1 << 0)
+	filterLeafFieldID              = big.NewInt(1 << 1)
+	filterLeafFieldKind            = big.NewInt(1 << 2)
+	filterLeafFieldOperator        = big.NewInt(1 << 3)
+	filterLeafFieldPropertyFilters = big.NewInt(1 << 4)
+	filterLeafFieldValue           = big.NewInt(1 << 5)
 )
 
 type FilterLeaf struct {
@@ -6343,6 +6344,8 @@ type FilterLeaf struct {
 	Kind *FilterLeafKind `json:"kind,omitempty" url:"kind,omitempty"`
 	// Valid operators depend on the field. status/segment: is, is_not. smsStatus: is, is_not (values: subscribed, unsubscribed, not_subscribed). phone: is_not_empty, is_empty (empty value), or starts_with, not_starts_with, contains, not_contains with digits matched against the stored E.164 number (for example +44 or +1 415; negative operators only match contacts with a phone). phoneCountry: is, is_not with ISO 3166-1 alpha-2 codes, comma-separated for several (for example GB or US,CA); only contacts with a phone match. tag: contains, not_contains, is_empty, is_not_empty. email: contains, not_contains for domain or substring matching, is, is_not for an exact case-insensitive address. emailProvider/list: is, is_not, is_empty, is_not_empty. firstName/lastName: contains, not_contains, is_empty, is_not_empty. added: less_than, more_than. attribute: is, is_not, is_empty, is_not_empty, gte, lte, gt, lt, contains, not_contains. event and email engagement fields: is, is_not, at_least, less_than_count. emailBounced also supports is_temporary_bounce and is_permanent_bounce. stripeProduct: is, is_not, at_least, less_than_count. stripeCurrentProduct/stripeTrialProduct: is, is_not, gte, lte, gt, lt. commerceProduct/commerceCollection: is, is_not, at_least, less_than_count. pushDevice: is, is_not (values: any, web, ios, android; matches active push devices). pushSent/pushDelivered/pushClicked: is, is_not with a time range such as 30d or all (test sends are ignored).
 	Operator FilterLeafOperator `json:"operator" url:"operator"`
+	// Optional event-property conditions when `field` is `event`. Every condition in the array must match on the same event row (for example `path: plan`, `operator: equals`, `value: pro`). Rejected on non-event fields.
+	PropertyFilters []*FilterLeafPropertyFiltersItem `json:"propertyFilters,omitempty" url:"propertyFilters,omitempty"`
 	// Event filters use `eventName:30d` or `eventName:5:30d`. Segment filters use a segment ID. Email engagement fields use a rolling time window (`24h`, `7d`, `30d`, `90d`, `180d`, `all`; whole hours from `1h` to `8760h` are measured to the exact hour; count filters are exact up to `168h`), a specific campaign via `campaign:<campaign_id>`, an email-type scope via `marketing:<timeRange>` (marketing-policy campaign, automation, and Send API traffic) or `transactional:<timeRange>` (transactional-policy sends; with is/is_not or the emailBounced subtype operators; scopes require a send-time policy snapshot, so ambiguous older events remain unscoped), or `count:timeRange` (such as `10:30d` or `10:all`) with at_least/less_than_count. Stripe product filters use `prod_123` for bought/current/trialing checks, `prod_123:3` for payment thresholds, and product-scoped values such as `prod_123:is_canceled`, `prod_123:cancels_at:2026-05-26`, `prod_123:end_at:2026-05-26`, or `prod_123:start_at:7 days ago`. Commerce product filters use `provider:productId` (provider one of `shopify`, `woocommerce`, `api`), optionally with an order-count threshold (`shopify:42:2`); a bare product ID matches the ID on any provider. Commerce collection filters use a collection ID or handle (`skincare`), optionally provider-prefixed and/or with an order-count threshold (`shopify:skincare:2`), and match anyone whose orders contain any product currently in that collection. Push device filters use `any`, `web`, `ios`, or `android`. Push sent, delivered, and clicked filters use a time range (`7d`, `30d`, `all`).
 	Value string `json:"value" url:"value"`
 
@@ -6379,6 +6382,13 @@ func (f *FilterLeaf) GetOperator() FilterLeafOperator {
 		return ""
 	}
 	return f.Operator
+}
+
+func (f *FilterLeaf) GetPropertyFilters() []*FilterLeafPropertyFiltersItem {
+	if f == nil {
+		return nil
+	}
+	return f.PropertyFilters
 }
 
 func (f *FilterLeaf) GetValue() string {
@@ -6428,6 +6438,13 @@ func (f *FilterLeaf) SetKind(kind *FilterLeafKind) {
 func (f *FilterLeaf) SetOperator(operator FilterLeafOperator) {
 	f.Operator = operator
 	f.require(filterLeafFieldOperator)
+}
+
+// SetPropertyFilters sets the PropertyFilters field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (f *FilterLeaf) SetPropertyFilters(propertyFilters []*FilterLeafPropertyFiltersItem) {
+	f.PropertyFilters = propertyFilters
+	f.require(filterLeafFieldPropertyFilters)
 }
 
 // SetValue sets the Value field and marks it as non-optional;
@@ -6671,6 +6688,331 @@ func NewFilterLeafOperatorFromString(s string) (FilterLeafOperator, error) {
 
 func (f FilterLeafOperator) Ptr() *FilterLeafOperator {
 	return &f
+}
+
+var (
+	filterLeafPropertyFiltersItemFieldOperator = big.NewInt(1 << 0)
+	filterLeafPropertyFiltersItemFieldPath     = big.NewInt(1 << 1)
+	filterLeafPropertyFiltersItemFieldValue    = big.NewInt(1 << 2)
+)
+
+type FilterLeafPropertyFiltersItem struct {
+	Operator FilterLeafPropertyFiltersItemOperator `json:"operator" url:"operator"`
+	// Dot-separated property path (letters, numbers, `_`, `-`, `$`, optional `[]` for arrays, up to 8 levels deep).
+	Path string `json:"path" url:"path"`
+	// Scalar string, number, or boolean for comparison operators, or an array of up to 50 strings/numbers for `one_of`. Omit for `exists` and `not_exists`.
+	Value *FilterLeafPropertyFiltersItemValue `json:"value,omitempty" url:"value,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (f *FilterLeafPropertyFiltersItem) GetOperator() FilterLeafPropertyFiltersItemOperator {
+	if f == nil {
+		return ""
+	}
+	return f.Operator
+}
+
+func (f *FilterLeafPropertyFiltersItem) GetPath() string {
+	if f == nil {
+		return ""
+	}
+	return f.Path
+}
+
+func (f *FilterLeafPropertyFiltersItem) GetValue() *FilterLeafPropertyFiltersItemValue {
+	if f == nil {
+		return nil
+	}
+	return f.Value
+}
+
+func (f *FilterLeafPropertyFiltersItem) GetExtraProperties() map[string]interface{} {
+	if f == nil {
+		return nil
+	}
+	return f.extraProperties
+}
+
+func (f *FilterLeafPropertyFiltersItem) require(field *big.Int) {
+	if f.explicitFields == nil {
+		f.explicitFields = big.NewInt(0)
+	}
+	f.explicitFields.Or(f.explicitFields, field)
+}
+
+// SetOperator sets the Operator field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (f *FilterLeafPropertyFiltersItem) SetOperator(operator FilterLeafPropertyFiltersItemOperator) {
+	f.Operator = operator
+	f.require(filterLeafPropertyFiltersItemFieldOperator)
+}
+
+// SetPath sets the Path field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (f *FilterLeafPropertyFiltersItem) SetPath(path string) {
+	f.Path = path
+	f.require(filterLeafPropertyFiltersItemFieldPath)
+}
+
+// SetValue sets the Value field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (f *FilterLeafPropertyFiltersItem) SetValue(value *FilterLeafPropertyFiltersItemValue) {
+	f.Value = value
+	f.require(filterLeafPropertyFiltersItemFieldValue)
+}
+
+func (f *FilterLeafPropertyFiltersItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler FilterLeafPropertyFiltersItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*f = FilterLeafPropertyFiltersItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *f)
+	if err != nil {
+		return err
+	}
+	f.extraProperties = extraProperties
+	f.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (f *FilterLeafPropertyFiltersItem) MarshalJSON() ([]byte, error) {
+	type embed FilterLeafPropertyFiltersItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*f),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, f.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (f *FilterLeafPropertyFiltersItem) String() string {
+	if f == nil {
+		return "<nil>"
+	}
+	if len(f.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(f.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(f); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", f)
+}
+
+type FilterLeafPropertyFiltersItemOperator string
+
+const (
+	FilterLeafPropertyFiltersItemOperatorExists      FilterLeafPropertyFiltersItemOperator = "exists"
+	FilterLeafPropertyFiltersItemOperatorNotExists   FilterLeafPropertyFiltersItemOperator = "not_exists"
+	FilterLeafPropertyFiltersItemOperatorEquals      FilterLeafPropertyFiltersItemOperator = "equals"
+	FilterLeafPropertyFiltersItemOperatorNotEquals   FilterLeafPropertyFiltersItemOperator = "not_equals"
+	FilterLeafPropertyFiltersItemOperatorOneOf       FilterLeafPropertyFiltersItemOperator = "one_of"
+	FilterLeafPropertyFiltersItemOperatorContains    FilterLeafPropertyFiltersItemOperator = "contains"
+	FilterLeafPropertyFiltersItemOperatorGreaterThan FilterLeafPropertyFiltersItemOperator = "greater_than"
+	FilterLeafPropertyFiltersItemOperatorLessThan    FilterLeafPropertyFiltersItemOperator = "less_than"
+)
+
+func NewFilterLeafPropertyFiltersItemOperatorFromString(s string) (FilterLeafPropertyFiltersItemOperator, error) {
+	switch s {
+	case "exists":
+		return FilterLeafPropertyFiltersItemOperatorExists, nil
+	case "not_exists":
+		return FilterLeafPropertyFiltersItemOperatorNotExists, nil
+	case "equals":
+		return FilterLeafPropertyFiltersItemOperatorEquals, nil
+	case "not_equals":
+		return FilterLeafPropertyFiltersItemOperatorNotEquals, nil
+	case "one_of":
+		return FilterLeafPropertyFiltersItemOperatorOneOf, nil
+	case "contains":
+		return FilterLeafPropertyFiltersItemOperatorContains, nil
+	case "greater_than":
+		return FilterLeafPropertyFiltersItemOperatorGreaterThan, nil
+	case "less_than":
+		return FilterLeafPropertyFiltersItemOperatorLessThan, nil
+	}
+	var t FilterLeafPropertyFiltersItemOperator
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (f FilterLeafPropertyFiltersItemOperator) Ptr() *FilterLeafPropertyFiltersItemOperator {
+	return &f
+}
+
+// Scalar string, number, or boolean for comparison operators, or an array of up to 50 strings/numbers for `one_of`. Omit for `exists` and `not_exists`.
+type FilterLeafPropertyFiltersItemValue struct {
+	String                                          string
+	Double                                          float64
+	Boolean                                         bool
+	FilterLeafPropertyFiltersItemValueThreeItemList []*FilterLeafPropertyFiltersItemValueThreeItem
+
+	typ string
+}
+
+func (f *FilterLeafPropertyFiltersItemValue) GetString() string {
+	if f == nil {
+		return ""
+	}
+	return f.String
+}
+
+func (f *FilterLeafPropertyFiltersItemValue) GetDouble() float64 {
+	if f == nil {
+		return 0
+	}
+	return f.Double
+}
+
+func (f *FilterLeafPropertyFiltersItemValue) GetBoolean() bool {
+	if f == nil {
+		return false
+	}
+	return f.Boolean
+}
+
+func (f *FilterLeafPropertyFiltersItemValue) GetFilterLeafPropertyFiltersItemValueThreeItemList() []*FilterLeafPropertyFiltersItemValueThreeItem {
+	if f == nil {
+		return nil
+	}
+	return f.FilterLeafPropertyFiltersItemValueThreeItemList
+}
+
+func (f *FilterLeafPropertyFiltersItemValue) UnmarshalJSON(data []byte) error {
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		f.typ = "String"
+		f.String = valueString
+		return nil
+	}
+	var valueDouble float64
+	if err := json.Unmarshal(data, &valueDouble); err == nil {
+		f.typ = "Double"
+		f.Double = valueDouble
+		return nil
+	}
+	var valueBoolean bool
+	if err := json.Unmarshal(data, &valueBoolean); err == nil {
+		f.typ = "Boolean"
+		f.Boolean = valueBoolean
+		return nil
+	}
+	var valueFilterLeafPropertyFiltersItemValueThreeItemList []*FilterLeafPropertyFiltersItemValueThreeItem
+	if err := json.Unmarshal(data, &valueFilterLeafPropertyFiltersItemValueThreeItemList); err == nil {
+		f.typ = "FilterLeafPropertyFiltersItemValueThreeItemList"
+		f.FilterLeafPropertyFiltersItemValueThreeItemList = valueFilterLeafPropertyFiltersItemValueThreeItemList
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, f)
+}
+
+func (f FilterLeafPropertyFiltersItemValue) MarshalJSON() ([]byte, error) {
+	if f.typ == "String" || f.String != "" {
+		return json.Marshal(f.String)
+	}
+	if f.typ == "Double" || f.Double != 0 {
+		return json.Marshal(f.Double)
+	}
+	if f.typ == "Boolean" || f.Boolean != false {
+		return json.Marshal(f.Boolean)
+	}
+	if f.typ == "FilterLeafPropertyFiltersItemValueThreeItemList" || f.FilterLeafPropertyFiltersItemValueThreeItemList != nil {
+		return json.Marshal(f.FilterLeafPropertyFiltersItemValueThreeItemList)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", f)
+}
+
+type FilterLeafPropertyFiltersItemValueVisitor interface {
+	VisitString(string) error
+	VisitDouble(float64) error
+	VisitBoolean(bool) error
+	VisitFilterLeafPropertyFiltersItemValueThreeItemList([]*FilterLeafPropertyFiltersItemValueThreeItem) error
+}
+
+func (f *FilterLeafPropertyFiltersItemValue) Accept(visitor FilterLeafPropertyFiltersItemValueVisitor) error {
+	if f.typ == "String" || f.String != "" {
+		return visitor.VisitString(f.String)
+	}
+	if f.typ == "Double" || f.Double != 0 {
+		return visitor.VisitDouble(f.Double)
+	}
+	if f.typ == "Boolean" || f.Boolean != false {
+		return visitor.VisitBoolean(f.Boolean)
+	}
+	if f.typ == "FilterLeafPropertyFiltersItemValueThreeItemList" || f.FilterLeafPropertyFiltersItemValueThreeItemList != nil {
+		return visitor.VisitFilterLeafPropertyFiltersItemValueThreeItemList(f.FilterLeafPropertyFiltersItemValueThreeItemList)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", f)
+}
+
+type FilterLeafPropertyFiltersItemValueThreeItem struct {
+	String string
+	Double float64
+
+	typ string
+}
+
+func (f *FilterLeafPropertyFiltersItemValueThreeItem) GetString() string {
+	if f == nil {
+		return ""
+	}
+	return f.String
+}
+
+func (f *FilterLeafPropertyFiltersItemValueThreeItem) GetDouble() float64 {
+	if f == nil {
+		return 0
+	}
+	return f.Double
+}
+
+func (f *FilterLeafPropertyFiltersItemValueThreeItem) UnmarshalJSON(data []byte) error {
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		f.typ = "String"
+		f.String = valueString
+		return nil
+	}
+	var valueDouble float64
+	if err := json.Unmarshal(data, &valueDouble); err == nil {
+		f.typ = "Double"
+		f.Double = valueDouble
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, f)
+}
+
+func (f FilterLeafPropertyFiltersItemValueThreeItem) MarshalJSON() ([]byte, error) {
+	if f.typ == "String" || f.String != "" {
+		return json.Marshal(f.String)
+	}
+	if f.typ == "Double" || f.Double != 0 {
+		return json.Marshal(f.Double)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", f)
+}
+
+type FilterLeafPropertyFiltersItemValueThreeItemVisitor interface {
+	VisitString(string) error
+	VisitDouble(float64) error
+}
+
+func (f *FilterLeafPropertyFiltersItemValueThreeItem) Accept(visitor FilterLeafPropertyFiltersItemValueThreeItemVisitor) error {
+	if f.typ == "String" || f.String != "" {
+		return visitor.VisitString(f.String)
+	}
+	if f.typ == "Double" || f.Double != 0 {
+		return visitor.VisitDouble(f.Double)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", f)
 }
 
 var (

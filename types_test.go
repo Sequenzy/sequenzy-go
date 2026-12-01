@@ -13884,6 +13884,14 @@ func TestSettersFilterLeaf(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetPropertyFilters", func(t *testing.T) {
+		obj := &FilterLeaf{}
+		var fernTestValuePropertyFilters []*FilterLeafPropertyFiltersItem
+		obj.SetPropertyFilters(fernTestValuePropertyFilters)
+		assert.Equal(t, fernTestValuePropertyFilters, obj.PropertyFilters)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetValue", func(t *testing.T) {
 		obj := &FilterLeaf{}
 		var fernTestValueValue string
@@ -13995,6 +14003,39 @@ func TestGettersFilterLeaf(t *testing.T) {
 			}
 		}()
 		_ = obj.GetOperator() // Should return zero value
+	})
+
+	t.Run("GetPropertyFilters", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FilterLeaf{}
+		var expected []*FilterLeafPropertyFiltersItem
+		obj.PropertyFilters = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPropertyFilters(), "getter should return the property value")
+	})
+
+	t.Run("GetPropertyFilters_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FilterLeaf{}
+		obj.PropertyFilters = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPropertyFilters(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPropertyFilters_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *FilterLeaf
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPropertyFilters() // Should return zero value
 	})
 
 	t.Run("GetValue", func(t *testing.T) {
@@ -14147,6 +14188,37 @@ func TestSettersMarkExplicitFilterLeaf(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetPropertyFilters_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FilterLeaf{}
+		var fernTestValuePropertyFilters []*FilterLeafPropertyFiltersItem
+
+		// Act
+		obj.SetPropertyFilters(fernTestValuePropertyFilters)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetValue_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -14176,6 +14248,365 @@ func TestSettersMarkExplicitFilterLeaf(t *testing.T) {
 
 		// Note: This does not explicitly assert the presence of a specific JSON field
 		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersFilterLeafPropertyFiltersItem(t *testing.T) {
+	t.Run("SetOperator", func(t *testing.T) {
+		obj := &FilterLeafPropertyFiltersItem{}
+		var fernTestValueOperator FilterLeafPropertyFiltersItemOperator
+		obj.SetOperator(fernTestValueOperator)
+		assert.Equal(t, fernTestValueOperator, obj.Operator)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetPath", func(t *testing.T) {
+		obj := &FilterLeafPropertyFiltersItem{}
+		var fernTestValuePath string
+		obj.SetPath(fernTestValuePath)
+		assert.Equal(t, fernTestValuePath, obj.Path)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetValue", func(t *testing.T) {
+		obj := &FilterLeafPropertyFiltersItem{}
+		var fernTestValueValue *FilterLeafPropertyFiltersItemValue
+		obj.SetValue(fernTestValueValue)
+		assert.Equal(t, fernTestValueValue, obj.Value)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersFilterLeafPropertyFiltersItem(t *testing.T) {
+	t.Run("GetOperator", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FilterLeafPropertyFiltersItem{}
+		var expected FilterLeafPropertyFiltersItemOperator
+		obj.Operator = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetOperator(), "getter should return the property value")
+	})
+
+	t.Run("GetOperator_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *FilterLeafPropertyFiltersItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetOperator() // Should return zero value
+	})
+
+	t.Run("GetPath", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FilterLeafPropertyFiltersItem{}
+		var expected string
+		obj.Path = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPath(), "getter should return the property value")
+	})
+
+	t.Run("GetPath_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *FilterLeafPropertyFiltersItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPath() // Should return zero value
+	})
+
+	t.Run("GetValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FilterLeafPropertyFiltersItem{}
+		var expected *FilterLeafPropertyFiltersItemValue
+		obj.Value = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetValue(), "getter should return the property value")
+	})
+
+	t.Run("GetValue_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FilterLeafPropertyFiltersItem{}
+		obj.Value = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetValue(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetValue_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *FilterLeafPropertyFiltersItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetValue() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitFilterLeafPropertyFiltersItem(t *testing.T) {
+	t.Run("SetOperator_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FilterLeafPropertyFiltersItem{}
+		var fernTestValueOperator FilterLeafPropertyFiltersItemOperator
+
+		// Act
+		obj.SetOperator(fernTestValueOperator)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPath_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FilterLeafPropertyFiltersItem{}
+		var fernTestValuePath string
+
+		// Act
+		obj.SetPath(fernTestValuePath)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetValue_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FilterLeafPropertyFiltersItem{}
+		var fernTestValueValue *FilterLeafPropertyFiltersItemValue
+
+		// Act
+		obj.SetValue(fernTestValueValue)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestGettersFilterLeafPropertyFiltersItemValue(t *testing.T) {
+	t.Run("GetString", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FilterLeafPropertyFiltersItemValue{}
+		var expected string
+		obj.String = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetString(), "getter should return the property value")
+	})
+
+	t.Run("GetString_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *FilterLeafPropertyFiltersItemValue
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetString() // Should return zero value
+	})
+
+	t.Run("GetDouble", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FilterLeafPropertyFiltersItemValue{}
+		var expected float64
+		obj.Double = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDouble(), "getter should return the property value")
+	})
+
+	t.Run("GetDouble_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *FilterLeafPropertyFiltersItemValue
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDouble() // Should return zero value
+	})
+
+	t.Run("GetBoolean", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FilterLeafPropertyFiltersItemValue{}
+		var expected bool
+		obj.Boolean = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetBoolean(), "getter should return the property value")
+	})
+
+	t.Run("GetBoolean_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *FilterLeafPropertyFiltersItemValue
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetBoolean() // Should return zero value
+	})
+
+	t.Run("GetFilterLeafPropertyFiltersItemValueThreeItemList", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FilterLeafPropertyFiltersItemValue{}
+		var expected []*FilterLeafPropertyFiltersItemValueThreeItem
+		obj.FilterLeafPropertyFiltersItemValueThreeItemList = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFilterLeafPropertyFiltersItemValueThreeItemList(), "getter should return the property value")
+	})
+
+	t.Run("GetFilterLeafPropertyFiltersItemValueThreeItemList_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FilterLeafPropertyFiltersItemValue{}
+		obj.FilterLeafPropertyFiltersItemValueThreeItemList = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFilterLeafPropertyFiltersItemValueThreeItemList(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFilterLeafPropertyFiltersItemValueThreeItemList_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *FilterLeafPropertyFiltersItemValue
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFilterLeafPropertyFiltersItemValueThreeItemList() // Should return zero value
+	})
+
+}
+
+func TestGettersFilterLeafPropertyFiltersItemValueThreeItem(t *testing.T) {
+	t.Run("GetString", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FilterLeafPropertyFiltersItemValueThreeItem{}
+		var expected string
+		obj.String = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetString(), "getter should return the property value")
+	})
+
+	t.Run("GetString_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *FilterLeafPropertyFiltersItemValueThreeItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetString() // Should return zero value
+	})
+
+	t.Run("GetDouble", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FilterLeafPropertyFiltersItemValueThreeItem{}
+		var expected float64
+		obj.Double = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDouble(), "getter should return the property value")
+	})
+
+	t.Run("GetDouble_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *FilterLeafPropertyFiltersItemValueThreeItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDouble() // Should return zero value
 	})
 
 }
@@ -25950,6 +26381,39 @@ func TestJSONMarshalingFilterLeaf(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingFilterLeafPropertyFiltersItem(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &FilterLeafPropertyFiltersItem{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled FilterLeafPropertyFiltersItem
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj FilterLeafPropertyFiltersItem
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj FilterLeafPropertyFiltersItem
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingGetMcpDiscoveryResponse(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -27547,6 +28011,22 @@ func TestStringFilterLeaf(t *testing.T) {
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *FilterLeaf
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringFilterLeafPropertyFiltersItem(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &FilterLeafPropertyFiltersItem{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *FilterLeafPropertyFiltersItem
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -29880,6 +30360,77 @@ func TestEnumFilterLeafOperator(t *testing.T) {
 	})
 }
 
+func TestEnumFilterLeafPropertyFiltersItemOperator(t *testing.T) {
+	t.Run("NewFromString_exists", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFilterLeafPropertyFiltersItemOperatorFromString("exists")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FilterLeafPropertyFiltersItemOperator("exists"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_not_exists", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFilterLeafPropertyFiltersItemOperatorFromString("not_exists")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FilterLeafPropertyFiltersItemOperator("not_exists"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_equals", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFilterLeafPropertyFiltersItemOperatorFromString("equals")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FilterLeafPropertyFiltersItemOperator("equals"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_not_equals", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFilterLeafPropertyFiltersItemOperatorFromString("not_equals")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FilterLeafPropertyFiltersItemOperator("not_equals"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_one_of", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFilterLeafPropertyFiltersItemOperatorFromString("one_of")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FilterLeafPropertyFiltersItemOperator("one_of"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_contains", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFilterLeafPropertyFiltersItemOperatorFromString("contains")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FilterLeafPropertyFiltersItemOperator("contains"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_greater_than", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFilterLeafPropertyFiltersItemOperatorFromString("greater_than")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FilterLeafPropertyFiltersItemOperator("greater_than"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_less_than", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewFilterLeafPropertyFiltersItemOperatorFromString("less_than")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, FilterLeafPropertyFiltersItemOperator("less_than"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewFilterLeafPropertyFiltersItemOperatorFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewFilterLeafPropertyFiltersItemOperatorFromString("exists")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumGetMcpDiscoveryResponseDescription(t *testing.T) {
 	t.Run("NewFromString_AI_native_email_marketing_tool_for_SaaS", func(t *testing.T) {
 		t.Parallel()
@@ -31056,6 +31607,29 @@ func TestExtraPropertiesFilterLeaf(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *FilterLeaf
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesFilterLeafPropertyFiltersItem(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &FilterLeafPropertyFiltersItem{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *FilterLeafPropertyFiltersItem
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
