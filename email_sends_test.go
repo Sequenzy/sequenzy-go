@@ -88,6 +88,14 @@ func TestSettersListEmailSendsRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetCaptured", func(t *testing.T) {
+		obj := &ListEmailSendsRequest{}
+		var fernTestValueCaptured *bool
+		obj.SetCaptured(fernTestValueCaptured)
+		assert.Equal(t, fernTestValueCaptured, obj.Captured)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetDays", func(t *testing.T) {
 		obj := &ListEmailSendsRequest{}
 		var fernTestValueDays *int
@@ -312,6 +320,37 @@ func TestSettersMarkExplicitListEmailSendsRequest(t *testing.T) {
 
 		// Act
 		obj.SetCampaignID(fernTestValueCampaignID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCaptured_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListEmailSendsRequest{}
+		var fernTestValueCaptured *bool
+
+		// Act
+		obj.SetCaptured(fernTestValueCaptured)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -891,6 +930,14 @@ func TestSettersEmailSend(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetCaptured", func(t *testing.T) {
+		obj := &EmailSend{}
+		var fernTestValueCaptured *bool
+		obj.SetCaptured(fernTestValueCaptured)
+		assert.Equal(t, fernTestValueCaptured, obj.Captured)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetClickedAt", func(t *testing.T) {
 		obj := &EmailSend{}
 		var fernTestValueClickedAt *time.Time
@@ -944,6 +991,14 @@ func TestSettersEmailSend(t *testing.T) {
 		var fernTestValueEmailBody *string
 		obj.SetEmailBody(fernTestValueEmailBody)
 		assert.Equal(t, fernTestValueEmailBody, obj.EmailBody)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetEmailText", func(t *testing.T) {
+		obj := &EmailSend{}
+		var fernTestValueEmailText *string
+		obj.SetEmailText(fernTestValueEmailText)
+		assert.Equal(t, fernTestValueEmailText, obj.EmailText)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -1545,6 +1600,39 @@ func TestGettersEmailSend(t *testing.T) {
 		_ = obj.GetCampaignID() // Should return zero value
 	})
 
+	t.Run("GetCaptured", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EmailSend{}
+		var expected *bool
+		obj.Captured = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCaptured(), "getter should return the property value")
+	})
+
+	t.Run("GetCaptured_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EmailSend{}
+		obj.Captured = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCaptured(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCaptured_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EmailSend
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCaptured() // Should return zero value
+	})
+
 	t.Run("GetClickedAt", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -1774,6 +1862,39 @@ func TestGettersEmailSend(t *testing.T) {
 			}
 		}()
 		_ = obj.GetEmailBody() // Should return zero value
+	})
+
+	t.Run("GetEmailText", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EmailSend{}
+		var expected *string
+		obj.EmailText = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEmailText(), "getter should return the property value")
+	})
+
+	t.Run("GetEmailText_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EmailSend{}
+		obj.EmailText = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetEmailText(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetEmailText_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EmailSend
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEmailText() // Should return zero value
 	})
 
 	t.Run("GetEmailType", func(t *testing.T) {
@@ -3077,6 +3198,37 @@ func TestSettersMarkExplicitEmailSend(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetCaptured_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EmailSend{}
+		var fernTestValueCaptured *bool
+
+		// Act
+		obj.SetCaptured(fernTestValueCaptured)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetClickedAt_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -3271,6 +3423,37 @@ func TestSettersMarkExplicitEmailSend(t *testing.T) {
 
 		// Act
 		obj.SetEmailBody(fernTestValueEmailBody)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetEmailText_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EmailSend{}
+		var fernTestValueEmailText *string
+
+		// Act
+		obj.SetEmailText(fernTestValueEmailText)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -7371,6 +7554,14 @@ func TestSettersListEmailSendsResponseEmailSendsItem(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetCaptured", func(t *testing.T) {
+		obj := &ListEmailSendsResponseEmailSendsItem{}
+		var fernTestValueCaptured *bool
+		obj.SetCaptured(fernTestValueCaptured)
+		assert.Equal(t, fernTestValueCaptured, obj.Captured)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetClickedAt", func(t *testing.T) {
 		obj := &ListEmailSendsResponseEmailSendsItem{}
 		var fernTestValueClickedAt *time.Time
@@ -7424,6 +7615,14 @@ func TestSettersListEmailSendsResponseEmailSendsItem(t *testing.T) {
 		var fernTestValueEmailBody *string
 		obj.SetEmailBody(fernTestValueEmailBody)
 		assert.Equal(t, fernTestValueEmailBody, obj.EmailBody)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetEmailText", func(t *testing.T) {
+		obj := &ListEmailSendsResponseEmailSendsItem{}
+		var fernTestValueEmailText *string
+		obj.SetEmailText(fernTestValueEmailText)
+		assert.Equal(t, fernTestValueEmailText, obj.EmailText)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -8049,6 +8248,39 @@ func TestGettersListEmailSendsResponseEmailSendsItem(t *testing.T) {
 		_ = obj.GetCampaignID() // Should return zero value
 	})
 
+	t.Run("GetCaptured", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListEmailSendsResponseEmailSendsItem{}
+		var expected *bool
+		obj.Captured = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCaptured(), "getter should return the property value")
+	})
+
+	t.Run("GetCaptured_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListEmailSendsResponseEmailSendsItem{}
+		obj.Captured = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCaptured(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCaptured_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ListEmailSendsResponseEmailSendsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCaptured() // Should return zero value
+	})
+
 	t.Run("GetClickedAt", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -8278,6 +8510,39 @@ func TestGettersListEmailSendsResponseEmailSendsItem(t *testing.T) {
 			}
 		}()
 		_ = obj.GetEmailBody() // Should return zero value
+	})
+
+	t.Run("GetEmailText", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListEmailSendsResponseEmailSendsItem{}
+		var expected *string
+		obj.EmailText = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEmailText(), "getter should return the property value")
+	})
+
+	t.Run("GetEmailText_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListEmailSendsResponseEmailSendsItem{}
+		obj.EmailText = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetEmailText(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetEmailText_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ListEmailSendsResponseEmailSendsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEmailText() // Should return zero value
 	})
 
 	t.Run("GetEmailType", func(t *testing.T) {
@@ -9680,6 +9945,37 @@ func TestSettersMarkExplicitListEmailSendsResponseEmailSendsItem(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetCaptured_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListEmailSendsResponseEmailSendsItem{}
+		var fernTestValueCaptured *bool
+
+		// Act
+		obj.SetCaptured(fernTestValueCaptured)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetClickedAt_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -9874,6 +10170,37 @@ func TestSettersMarkExplicitListEmailSendsResponseEmailSendsItem(t *testing.T) {
 
 		// Act
 		obj.SetEmailBody(fernTestValueEmailBody)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetEmailText_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListEmailSendsResponseEmailSendsItem{}
+		var fernTestValueEmailText *string
+
+		// Act
+		obj.SetEmailText(fernTestValueEmailText)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)

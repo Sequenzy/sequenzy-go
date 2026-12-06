@@ -7842,12 +7842,13 @@ var (
 	getCampaignMetricsResponseFieldCampaignID      = big.NewInt(1 << 0)
 	getCampaignMetricsResponseFieldClickedLinks    = big.NewInt(1 << 1)
 	getCampaignMetricsResponseFieldGoals           = big.NewInt(1 << 2)
-	getCampaignMetricsResponseFieldMailboxProvider = big.NewInt(1 << 3)
-	getCampaignMetricsResponseFieldPeriod          = big.NewInt(1 << 4)
-	getCampaignMetricsResponseFieldPolls           = big.NewInt(1 << 5)
-	getCampaignMetricsResponseFieldRecommendations = big.NewInt(1 << 6)
-	getCampaignMetricsResponseFieldStats           = big.NewInt(1 << 7)
-	getCampaignMetricsResponseFieldSuccess         = big.NewInt(1 << 8)
+	getCampaignMetricsResponseFieldImported        = big.NewInt(1 << 3)
+	getCampaignMetricsResponseFieldMailboxProvider = big.NewInt(1 << 4)
+	getCampaignMetricsResponseFieldPeriod          = big.NewInt(1 << 5)
+	getCampaignMetricsResponseFieldPolls           = big.NewInt(1 << 6)
+	getCampaignMetricsResponseFieldRecommendations = big.NewInt(1 << 7)
+	getCampaignMetricsResponseFieldStats           = big.NewInt(1 << 8)
+	getCampaignMetricsResponseFieldSuccess         = big.NewInt(1 << 9)
 )
 
 type GetCampaignMetricsResponse struct {
@@ -7856,6 +7857,8 @@ type GetCampaignMetricsResponse struct {
 	ClickedLinks []*ClickedLink `json:"clickedLinks,omitempty" url:"clickedLinks,omitempty"`
 	// Conversion goals attached to this campaign, including zero-conversion goals. Omitted when no goals are attached.
 	Goals []*CampaignGoalMetrics `json:"goals,omitempty" url:"goals,omitempty"`
+	// Present and `true` when the campaign was imported from another platform and `stats` holds the totals that platform reported. Per-recipient breakdowns such as `clickedLinks` are left out for these campaigns.
+	Imported *bool `json:"imported,omitempty" url:"imported,omitempty"`
 	// Echoed back when `mailboxProvider` is provided.
 	MailboxProvider *string `json:"mailboxProvider,omitempty" url:"mailboxProvider,omitempty"`
 	// Echoed back when `period` is provided.
@@ -7892,6 +7895,13 @@ func (g *GetCampaignMetricsResponse) GetGoals() []*CampaignGoalMetrics {
 		return nil
 	}
 	return g.Goals
+}
+
+func (g *GetCampaignMetricsResponse) GetImported() *bool {
+	if g == nil {
+		return nil
+	}
+	return g.Imported
 }
 
 func (g *GetCampaignMetricsResponse) GetMailboxProvider() *string {
@@ -7969,6 +7979,13 @@ func (g *GetCampaignMetricsResponse) SetClickedLinks(clickedLinks []*ClickedLink
 func (g *GetCampaignMetricsResponse) SetGoals(goals []*CampaignGoalMetrics) {
 	g.Goals = goals
 	g.require(getCampaignMetricsResponseFieldGoals)
+}
+
+// SetImported sets the Imported field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetCampaignMetricsResponse) SetImported(imported *bool) {
+	g.Imported = imported
+	g.require(getCampaignMetricsResponseFieldImported)
 }
 
 // SetMailboxProvider sets the MailboxProvider field and marks it as non-optional;
@@ -8090,12 +8107,13 @@ var (
 	getCampaignStatsLegacyResponseFieldCampaignID      = big.NewInt(1 << 0)
 	getCampaignStatsLegacyResponseFieldClickedLinks    = big.NewInt(1 << 1)
 	getCampaignStatsLegacyResponseFieldGoals           = big.NewInt(1 << 2)
-	getCampaignStatsLegacyResponseFieldMailboxProvider = big.NewInt(1 << 3)
-	getCampaignStatsLegacyResponseFieldPeriod          = big.NewInt(1 << 4)
-	getCampaignStatsLegacyResponseFieldPolls           = big.NewInt(1 << 5)
-	getCampaignStatsLegacyResponseFieldRecommendations = big.NewInt(1 << 6)
-	getCampaignStatsLegacyResponseFieldStats           = big.NewInt(1 << 7)
-	getCampaignStatsLegacyResponseFieldSuccess         = big.NewInt(1 << 8)
+	getCampaignStatsLegacyResponseFieldImported        = big.NewInt(1 << 3)
+	getCampaignStatsLegacyResponseFieldMailboxProvider = big.NewInt(1 << 4)
+	getCampaignStatsLegacyResponseFieldPeriod          = big.NewInt(1 << 5)
+	getCampaignStatsLegacyResponseFieldPolls           = big.NewInt(1 << 6)
+	getCampaignStatsLegacyResponseFieldRecommendations = big.NewInt(1 << 7)
+	getCampaignStatsLegacyResponseFieldStats           = big.NewInt(1 << 8)
+	getCampaignStatsLegacyResponseFieldSuccess         = big.NewInt(1 << 9)
 )
 
 type GetCampaignStatsLegacyResponse struct {
@@ -8104,6 +8122,8 @@ type GetCampaignStatsLegacyResponse struct {
 	ClickedLinks []*ClickedLink `json:"clickedLinks,omitempty" url:"clickedLinks,omitempty"`
 	// Conversion goals attached to this campaign, including zero-conversion goals. Omitted when no goals are attached.
 	Goals []*CampaignGoalMetrics `json:"goals,omitempty" url:"goals,omitempty"`
+	// Present and `true` when the campaign was imported from another platform and `stats` holds the totals that platform reported. Per-recipient breakdowns such as `clickedLinks` are left out for these campaigns.
+	Imported *bool `json:"imported,omitempty" url:"imported,omitempty"`
 	// Echoed back when `mailboxProvider` is provided.
 	MailboxProvider *string `json:"mailboxProvider,omitempty" url:"mailboxProvider,omitempty"`
 	Period          *string `json:"period,omitempty" url:"period,omitempty"`
@@ -8139,6 +8159,13 @@ func (g *GetCampaignStatsLegacyResponse) GetGoals() []*CampaignGoalMetrics {
 		return nil
 	}
 	return g.Goals
+}
+
+func (g *GetCampaignStatsLegacyResponse) GetImported() *bool {
+	if g == nil {
+		return nil
+	}
+	return g.Imported
 }
 
 func (g *GetCampaignStatsLegacyResponse) GetMailboxProvider() *string {
@@ -8216,6 +8243,13 @@ func (g *GetCampaignStatsLegacyResponse) SetClickedLinks(clickedLinks []*Clicked
 func (g *GetCampaignStatsLegacyResponse) SetGoals(goals []*CampaignGoalMetrics) {
 	g.Goals = goals
 	g.require(getCampaignStatsLegacyResponseFieldGoals)
+}
+
+// SetImported sets the Imported field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetCampaignStatsLegacyResponse) SetImported(imported *bool) {
+	g.Imported = imported
+	g.require(getCampaignStatsLegacyResponseFieldImported)
 }
 
 // SetMailboxProvider sets the MailboxProvider field and marks it as non-optional;

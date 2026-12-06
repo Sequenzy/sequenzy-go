@@ -11,12 +11,80 @@ import (
 )
 
 var (
-	setTrackingDomainRequestFieldDomain = big.NewInt(1 << 0)
+	getTrackingDomainRequestFieldSendingDomain = big.NewInt(1 << 0)
+)
+
+type GetTrackingDomainRequest struct {
+	// Optional configured sending domain hostname to inspect its resolved tracking domain.
+	SendingDomain *string `json:"-" url:"sendingDomain,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (g *GetTrackingDomainRequest) require(field *big.Int) {
+	if g.explicitFields == nil {
+		g.explicitFields = big.NewInt(0)
+	}
+	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetSendingDomain sets the SendingDomain field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetTrackingDomainRequest) SetSendingDomain(sendingDomain *string) {
+	g.SendingDomain = sendingDomain
+	g.require(getTrackingDomainRequestFieldSendingDomain)
+}
+
+var (
+	removeTrackingDomainRequestFieldDomain        = big.NewInt(1 << 0)
+	removeTrackingDomainRequestFieldSendingDomain = big.NewInt(1 << 1)
+)
+
+type RemoveTrackingDomainRequest struct {
+	// Optional tracking domain hostname to remove directly.
+	Domain *string `json:"-" url:"domain,omitempty"`
+	// Optional configured sending domain hostname whose tracking domain should be removed.
+	SendingDomain *string `json:"-" url:"sendingDomain,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (r *RemoveTrackingDomainRequest) require(field *big.Int) {
+	if r.explicitFields == nil {
+		r.explicitFields = big.NewInt(0)
+	}
+	r.explicitFields.Or(r.explicitFields, field)
+}
+
+// SetDomain sets the Domain field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RemoveTrackingDomainRequest) SetDomain(domain *string) {
+	r.Domain = domain
+	r.require(removeTrackingDomainRequestFieldDomain)
+}
+
+// SetSendingDomain sets the SendingDomain field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RemoveTrackingDomainRequest) SetSendingDomain(sendingDomain *string) {
+	r.SendingDomain = sendingDomain
+	r.require(removeTrackingDomainRequestFieldSendingDomain)
+}
+
+var (
+	setTrackingDomainRequestFieldDomain        = big.NewInt(1 << 0)
+	setTrackingDomainRequestFieldSendingDomain = big.NewInt(1 << 1)
+	setTrackingDomainRequestFieldUseShared     = big.NewInt(1 << 2)
 )
 
 type SetTrackingDomainRequest struct {
-	// Tracking hostname, a subdomain such as links.example.com. A leading https:// and trailing path are ignored.
-	Domain string `json:"domain" url:"-"`
+	// Tracking hostname, a subdomain such as links.example.com. Required unless useShared is true with sendingDomain. A leading https:// and trailing path are ignored.
+	Domain *string `json:"domain,omitempty" url:"-"`
+	// Optional configured sending domain hostname to override instead of the workspace default.
+	SendingDomain *string `json:"sendingDomain,omitempty" url:"-"`
+	// When true with sendingDomain, routes that sending domain's links through Sequenzy's shared tracking domain instead of a custom tracker.
+	UseShared *bool `json:"useShared,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -31,9 +99,23 @@ func (s *SetTrackingDomainRequest) require(field *big.Int) {
 
 // SetDomain sets the Domain field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SetTrackingDomainRequest) SetDomain(domain string) {
+func (s *SetTrackingDomainRequest) SetDomain(domain *string) {
 	s.Domain = domain
 	s.require(setTrackingDomainRequestFieldDomain)
+}
+
+// SetSendingDomain sets the SendingDomain field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetTrackingDomainRequest) SetSendingDomain(sendingDomain *string) {
+	s.SendingDomain = sendingDomain
+	s.require(setTrackingDomainRequestFieldSendingDomain)
+}
+
+// SetUseShared sets the UseShared field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetTrackingDomainRequest) SetUseShared(useShared *bool) {
+	s.UseShared = useShared
+	s.require(setTrackingDomainRequestFieldUseShared)
 }
 
 func (s *SetTrackingDomainRequest) UnmarshalJSON(data []byte) error {
@@ -455,15 +537,24 @@ func (t TrackingDomainStatus) Ptr() *TrackingDomainStatus {
 
 var (
 	getTrackingDomainResponseFieldRequireCustomTracking = big.NewInt(1 << 0)
-	getTrackingDomainResponseFieldSuccess               = big.NewInt(1 << 1)
-	getTrackingDomainResponseFieldTrackingDomain        = big.NewInt(1 << 2)
+	getTrackingDomainResponseFieldSendingDomain         = big.NewInt(1 << 1)
+	getTrackingDomainResponseFieldSendingDomains        = big.NewInt(1 << 2)
+	getTrackingDomainResponseFieldSuccess               = big.NewInt(1 << 3)
+	getTrackingDomainResponseFieldTrackingDomain        = big.NewInt(1 << 4)
+	getTrackingDomainResponseFieldTrackingDomains       = big.NewInt(1 << 5)
 )
 
 type GetTrackingDomainResponse struct {
 	// True when this workspace's sending policy requires a verified custom tracking domain and disallows fallback to shared tracking domains.
-	RequireCustomTracking *bool           `json:"requireCustomTracking,omitempty" url:"requireCustomTracking,omitempty"`
-	Success               *bool           `json:"success,omitempty" url:"success,omitempty"`
-	TrackingDomain        *TrackingDomain `json:"trackingDomain,omitempty" url:"trackingDomain,omitempty"`
+	RequireCustomTracking *bool `json:"requireCustomTracking,omitempty" url:"requireCustomTracking,omitempty"`
+	// Echoed when filtered to one sending domain.
+	SendingDomain *string `json:"sendingDomain,omitempty" url:"sendingDomain,omitempty"`
+	// Resolved tracking domain for each custom sending domain in the workspace.
+	SendingDomains []*GetTrackingDomainResponseSendingDomainsItem `json:"sendingDomains,omitempty" url:"sendingDomains,omitempty"`
+	Success        *bool                                          `json:"success,omitempty" url:"success,omitempty"`
+	TrackingDomain *TrackingDomain                                `json:"trackingDomain,omitempty" url:"trackingDomain,omitempty"`
+	// All active tracking domains configured in the workspace.
+	TrackingDomains []*GetTrackingDomainResponseTrackingDomainsItem `json:"trackingDomains,omitempty" url:"trackingDomains,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -479,6 +570,20 @@ func (g *GetTrackingDomainResponse) GetRequireCustomTracking() *bool {
 	return g.RequireCustomTracking
 }
 
+func (g *GetTrackingDomainResponse) GetSendingDomain() *string {
+	if g == nil {
+		return nil
+	}
+	return g.SendingDomain
+}
+
+func (g *GetTrackingDomainResponse) GetSendingDomains() []*GetTrackingDomainResponseSendingDomainsItem {
+	if g == nil {
+		return nil
+	}
+	return g.SendingDomains
+}
+
 func (g *GetTrackingDomainResponse) GetSuccess() *bool {
 	if g == nil {
 		return nil
@@ -491,6 +596,13 @@ func (g *GetTrackingDomainResponse) GetTrackingDomain() *TrackingDomain {
 		return nil
 	}
 	return g.TrackingDomain
+}
+
+func (g *GetTrackingDomainResponse) GetTrackingDomains() []*GetTrackingDomainResponseTrackingDomainsItem {
+	if g == nil {
+		return nil
+	}
+	return g.TrackingDomains
 }
 
 func (g *GetTrackingDomainResponse) GetExtraProperties() map[string]interface{} {
@@ -514,6 +626,20 @@ func (g *GetTrackingDomainResponse) SetRequireCustomTracking(requireCustomTracki
 	g.require(getTrackingDomainResponseFieldRequireCustomTracking)
 }
 
+// SetSendingDomain sets the SendingDomain field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetTrackingDomainResponse) SetSendingDomain(sendingDomain *string) {
+	g.SendingDomain = sendingDomain
+	g.require(getTrackingDomainResponseFieldSendingDomain)
+}
+
+// SetSendingDomains sets the SendingDomains field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetTrackingDomainResponse) SetSendingDomains(sendingDomains []*GetTrackingDomainResponseSendingDomainsItem) {
+	g.SendingDomains = sendingDomains
+	g.require(getTrackingDomainResponseFieldSendingDomains)
+}
+
 // SetSuccess sets the Success field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (g *GetTrackingDomainResponse) SetSuccess(success *bool) {
@@ -526,6 +652,13 @@ func (g *GetTrackingDomainResponse) SetSuccess(success *bool) {
 func (g *GetTrackingDomainResponse) SetTrackingDomain(trackingDomain *TrackingDomain) {
 	g.TrackingDomain = trackingDomain
 	g.require(getTrackingDomainResponseFieldTrackingDomain)
+}
+
+// SetTrackingDomains sets the TrackingDomains field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetTrackingDomainResponse) SetTrackingDomains(trackingDomains []*GetTrackingDomainResponseTrackingDomainsItem) {
+	g.TrackingDomains = trackingDomains
+	g.require(getTrackingDomainResponseFieldTrackingDomains)
 }
 
 func (g *GetTrackingDomainResponse) UnmarshalJSON(data []byte) error {
@@ -571,16 +704,380 @@ func (g *GetTrackingDomainResponse) String() string {
 }
 
 var (
+	getTrackingDomainResponseSendingDomainsItemFieldDomain         = big.NewInt(1 << 0)
+	getTrackingDomainResponseSendingDomainsItemFieldTrackingDomain = big.NewInt(1 << 1)
+)
+
+type GetTrackingDomainResponseSendingDomainsItem struct {
+	Domain         *string         `json:"domain,omitempty" url:"domain,omitempty"`
+	TrackingDomain *TrackingDomain `json:"trackingDomain,omitempty" url:"trackingDomain,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (g *GetTrackingDomainResponseSendingDomainsItem) GetDomain() *string {
+	if g == nil {
+		return nil
+	}
+	return g.Domain
+}
+
+func (g *GetTrackingDomainResponseSendingDomainsItem) GetTrackingDomain() *TrackingDomain {
+	if g == nil {
+		return nil
+	}
+	return g.TrackingDomain
+}
+
+func (g *GetTrackingDomainResponseSendingDomainsItem) GetExtraProperties() map[string]interface{} {
+	if g == nil {
+		return nil
+	}
+	return g.extraProperties
+}
+
+func (g *GetTrackingDomainResponseSendingDomainsItem) require(field *big.Int) {
+	if g.explicitFields == nil {
+		g.explicitFields = big.NewInt(0)
+	}
+	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetDomain sets the Domain field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetTrackingDomainResponseSendingDomainsItem) SetDomain(domain *string) {
+	g.Domain = domain
+	g.require(getTrackingDomainResponseSendingDomainsItemFieldDomain)
+}
+
+// SetTrackingDomain sets the TrackingDomain field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetTrackingDomainResponseSendingDomainsItem) SetTrackingDomain(trackingDomain *TrackingDomain) {
+	g.TrackingDomain = trackingDomain
+	g.require(getTrackingDomainResponseSendingDomainsItemFieldTrackingDomain)
+}
+
+func (g *GetTrackingDomainResponseSendingDomainsItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler GetTrackingDomainResponseSendingDomainsItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*g = GetTrackingDomainResponseSendingDomainsItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *g)
+	if err != nil {
+		return err
+	}
+	g.extraProperties = extraProperties
+	g.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (g *GetTrackingDomainResponseSendingDomainsItem) MarshalJSON() ([]byte, error) {
+	type embed GetTrackingDomainResponseSendingDomainsItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*g),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, g.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (g *GetTrackingDomainResponseSendingDomainsItem) String() string {
+	if g == nil {
+		return "<nil>"
+	}
+	if len(g.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(g.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(g); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", g)
+}
+
+var (
+	getTrackingDomainResponseTrackingDomainsItemFieldActive        = big.NewInt(1 << 0)
+	getTrackingDomainResponseTrackingDomainsItemFieldCnameRecord   = big.NewInt(1 << 1)
+	getTrackingDomainResponseTrackingDomainsItemFieldDomain        = big.NewInt(1 << 2)
+	getTrackingDomainResponseTrackingDomainsItemFieldError         = big.NewInt(1 << 3)
+	getTrackingDomainResponseTrackingDomainsItemFieldEverVerified  = big.NewInt(1 << 4)
+	getTrackingDomainResponseTrackingDomainsItemFieldLastCheckedAt = big.NewInt(1 << 5)
+	getTrackingDomainResponseTrackingDomainsItemFieldSslStatus     = big.NewInt(1 << 6)
+	getTrackingDomainResponseTrackingDomainsItemFieldStatus        = big.NewInt(1 << 7)
+	getTrackingDomainResponseTrackingDomainsItemFieldVerifiedAt    = big.NewInt(1 << 8)
+	getTrackingDomainResponseTrackingDomainsItemFieldID            = big.NewInt(1 << 9)
+	getTrackingDomainResponseTrackingDomainsItemFieldIsDefault     = big.NewInt(1 << 10)
+)
+
+type GetTrackingDomainResponseTrackingDomainsItem struct {
+	// True when the custom domain is verified and used for new emails. A shared routing override leaves the verification status intact and sets active to false.
+	Active bool `json:"active" url:"active"`
+	// The DNS record to publish.
+	CnameRecord *TrackingDomainCnameRecord `json:"cnameRecord" url:"cnameRecord"`
+	// Tracking hostname, for example links.example.com.
+	Domain string `json:"domain" url:"domain"`
+	// Latest verification problem, if any.
+	Error *string `json:"error,omitempty" url:"error,omitempty"`
+	// True once this hostname has verified. A failed domain that was verified before is broken rather than unfinished.
+	EverVerified  bool       `json:"everVerified" url:"everVerified"`
+	LastCheckedAt *time.Time `json:"lastCheckedAt,omitempty" url:"lastCheckedAt,omitempty"`
+	SslStatus     *string    `json:"sslStatus,omitempty" url:"sslStatus,omitempty"`
+	// Verification status of the CNAME and HTTPS certificate. not_started until the DNS setup is confirmed or checked.
+	Status     TrackingDomainStatus `json:"status" url:"status"`
+	VerifiedAt *time.Time           `json:"verifiedAt,omitempty" url:"verifiedAt,omitempty"`
+	ID         *string              `json:"id,omitempty" url:"id,omitempty"`
+	IsDefault  *bool                `json:"isDefault,omitempty" url:"isDefault,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (g *GetTrackingDomainResponseTrackingDomainsItem) GetActive() bool {
+	if g == nil {
+		return false
+	}
+	return g.Active
+}
+
+func (g *GetTrackingDomainResponseTrackingDomainsItem) GetCnameRecord() *TrackingDomainCnameRecord {
+	if g == nil {
+		return nil
+	}
+	return g.CnameRecord
+}
+
+func (g *GetTrackingDomainResponseTrackingDomainsItem) GetDomain() string {
+	if g == nil {
+		return ""
+	}
+	return g.Domain
+}
+
+func (g *GetTrackingDomainResponseTrackingDomainsItem) GetError() *string {
+	if g == nil {
+		return nil
+	}
+	return g.Error
+}
+
+func (g *GetTrackingDomainResponseTrackingDomainsItem) GetEverVerified() bool {
+	if g == nil {
+		return false
+	}
+	return g.EverVerified
+}
+
+func (g *GetTrackingDomainResponseTrackingDomainsItem) GetLastCheckedAt() *time.Time {
+	if g == nil {
+		return nil
+	}
+	return g.LastCheckedAt
+}
+
+func (g *GetTrackingDomainResponseTrackingDomainsItem) GetSslStatus() *string {
+	if g == nil {
+		return nil
+	}
+	return g.SslStatus
+}
+
+func (g *GetTrackingDomainResponseTrackingDomainsItem) GetStatus() TrackingDomainStatus {
+	if g == nil {
+		return ""
+	}
+	return g.Status
+}
+
+func (g *GetTrackingDomainResponseTrackingDomainsItem) GetVerifiedAt() *time.Time {
+	if g == nil {
+		return nil
+	}
+	return g.VerifiedAt
+}
+
+func (g *GetTrackingDomainResponseTrackingDomainsItem) GetID() *string {
+	if g == nil {
+		return nil
+	}
+	return g.ID
+}
+
+func (g *GetTrackingDomainResponseTrackingDomainsItem) GetIsDefault() *bool {
+	if g == nil {
+		return nil
+	}
+	return g.IsDefault
+}
+
+func (g *GetTrackingDomainResponseTrackingDomainsItem) GetExtraProperties() map[string]interface{} {
+	if g == nil {
+		return nil
+	}
+	return g.extraProperties
+}
+
+func (g *GetTrackingDomainResponseTrackingDomainsItem) require(field *big.Int) {
+	if g.explicitFields == nil {
+		g.explicitFields = big.NewInt(0)
+	}
+	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetActive sets the Active field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetTrackingDomainResponseTrackingDomainsItem) SetActive(active bool) {
+	g.Active = active
+	g.require(getTrackingDomainResponseTrackingDomainsItemFieldActive)
+}
+
+// SetCnameRecord sets the CnameRecord field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetTrackingDomainResponseTrackingDomainsItem) SetCnameRecord(cnameRecord *TrackingDomainCnameRecord) {
+	g.CnameRecord = cnameRecord
+	g.require(getTrackingDomainResponseTrackingDomainsItemFieldCnameRecord)
+}
+
+// SetDomain sets the Domain field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetTrackingDomainResponseTrackingDomainsItem) SetDomain(domain string) {
+	g.Domain = domain
+	g.require(getTrackingDomainResponseTrackingDomainsItemFieldDomain)
+}
+
+// SetError sets the Error field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetTrackingDomainResponseTrackingDomainsItem) SetError(error_ *string) {
+	g.Error = error_
+	g.require(getTrackingDomainResponseTrackingDomainsItemFieldError)
+}
+
+// SetEverVerified sets the EverVerified field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetTrackingDomainResponseTrackingDomainsItem) SetEverVerified(everVerified bool) {
+	g.EverVerified = everVerified
+	g.require(getTrackingDomainResponseTrackingDomainsItemFieldEverVerified)
+}
+
+// SetLastCheckedAt sets the LastCheckedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetTrackingDomainResponseTrackingDomainsItem) SetLastCheckedAt(lastCheckedAt *time.Time) {
+	g.LastCheckedAt = lastCheckedAt
+	g.require(getTrackingDomainResponseTrackingDomainsItemFieldLastCheckedAt)
+}
+
+// SetSslStatus sets the SslStatus field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetTrackingDomainResponseTrackingDomainsItem) SetSslStatus(sslStatus *string) {
+	g.SslStatus = sslStatus
+	g.require(getTrackingDomainResponseTrackingDomainsItemFieldSslStatus)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetTrackingDomainResponseTrackingDomainsItem) SetStatus(status TrackingDomainStatus) {
+	g.Status = status
+	g.require(getTrackingDomainResponseTrackingDomainsItemFieldStatus)
+}
+
+// SetVerifiedAt sets the VerifiedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetTrackingDomainResponseTrackingDomainsItem) SetVerifiedAt(verifiedAt *time.Time) {
+	g.VerifiedAt = verifiedAt
+	g.require(getTrackingDomainResponseTrackingDomainsItemFieldVerifiedAt)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetTrackingDomainResponseTrackingDomainsItem) SetID(id *string) {
+	g.ID = id
+	g.require(getTrackingDomainResponseTrackingDomainsItemFieldID)
+}
+
+// SetIsDefault sets the IsDefault field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetTrackingDomainResponseTrackingDomainsItem) SetIsDefault(isDefault *bool) {
+	g.IsDefault = isDefault
+	g.require(getTrackingDomainResponseTrackingDomainsItemFieldIsDefault)
+}
+
+func (g *GetTrackingDomainResponseTrackingDomainsItem) UnmarshalJSON(data []byte) error {
+	type embed GetTrackingDomainResponseTrackingDomainsItem
+	var unmarshaler = struct {
+		embed
+		LastCheckedAt *internal.DateTime `json:"lastCheckedAt,omitempty"`
+		VerifiedAt    *internal.DateTime `json:"verifiedAt,omitempty"`
+	}{
+		embed: embed(*g),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*g = GetTrackingDomainResponseTrackingDomainsItem(unmarshaler.embed)
+	g.LastCheckedAt = unmarshaler.LastCheckedAt.TimePtr()
+	g.VerifiedAt = unmarshaler.VerifiedAt.TimePtr()
+	extraProperties, err := internal.ExtractExtraProperties(data, *g)
+	if err != nil {
+		return err
+	}
+	g.extraProperties = extraProperties
+	g.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (g *GetTrackingDomainResponseTrackingDomainsItem) MarshalJSON() ([]byte, error) {
+	type embed GetTrackingDomainResponseTrackingDomainsItem
+	var marshaler = struct {
+		embed
+		LastCheckedAt *internal.DateTime `json:"lastCheckedAt,omitempty"`
+		VerifiedAt    *internal.DateTime `json:"verifiedAt,omitempty"`
+	}{
+		embed:         embed(*g),
+		LastCheckedAt: internal.NewOptionalDateTime(g.LastCheckedAt),
+		VerifiedAt:    internal.NewOptionalDateTime(g.VerifiedAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, g.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (g *GetTrackingDomainResponseTrackingDomainsItem) String() string {
+	if g == nil {
+		return "<nil>"
+	}
+	if len(g.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(g.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(g); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", g)
+}
+
+var (
 	removeTrackingDomainResponseFieldRemoved        = big.NewInt(1 << 0)
-	removeTrackingDomainResponseFieldSuccess        = big.NewInt(1 << 1)
-	removeTrackingDomainResponseFieldTrackingDomain = big.NewInt(1 << 2)
+	removeTrackingDomainResponseFieldSendingDomain  = big.NewInt(1 << 1)
+	removeTrackingDomainResponseFieldSuccess        = big.NewInt(1 << 2)
+	removeTrackingDomainResponseFieldTrackingDomain = big.NewInt(1 << 3)
 )
 
 type RemoveTrackingDomainResponse struct {
 	// False when no tracking domain was set.
-	Removed        *bool `json:"removed,omitempty" url:"removed,omitempty"`
-	Success        *bool `json:"success,omitempty" url:"success,omitempty"`
-	TrackingDomain any   `json:"trackingDomain,omitempty" url:"trackingDomain,omitempty"`
+	Removed        *bool   `json:"removed,omitempty" url:"removed,omitempty"`
+	SendingDomain  *string `json:"sendingDomain,omitempty" url:"sendingDomain,omitempty"`
+	Success        *bool   `json:"success,omitempty" url:"success,omitempty"`
+	TrackingDomain any     `json:"trackingDomain,omitempty" url:"trackingDomain,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -594,6 +1091,13 @@ func (r *RemoveTrackingDomainResponse) GetRemoved() *bool {
 		return nil
 	}
 	return r.Removed
+}
+
+func (r *RemoveTrackingDomainResponse) GetSendingDomain() *string {
+	if r == nil {
+		return nil
+	}
+	return r.SendingDomain
 }
 
 func (r *RemoveTrackingDomainResponse) GetSuccess() *bool {
@@ -629,6 +1133,13 @@ func (r *RemoveTrackingDomainResponse) require(field *big.Int) {
 func (r *RemoveTrackingDomainResponse) SetRemoved(removed *bool) {
 	r.Removed = removed
 	r.require(removeTrackingDomainResponseFieldRemoved)
+}
+
+// SetSendingDomain sets the SendingDomain field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RemoveTrackingDomainResponse) SetSendingDomain(sendingDomain *string) {
+	r.SendingDomain = sendingDomain
+	r.require(removeTrackingDomainResponseFieldSendingDomain)
 }
 
 // SetSuccess sets the Success field and marks it as non-optional;
@@ -689,13 +1200,15 @@ func (r *RemoveTrackingDomainResponse) String() string {
 
 var (
 	setTrackingDomainResponseFieldMessage        = big.NewInt(1 << 0)
-	setTrackingDomainResponseFieldSuccess        = big.NewInt(1 << 1)
-	setTrackingDomainResponseFieldTrackingDomain = big.NewInt(1 << 2)
+	setTrackingDomainResponseFieldSendingDomain  = big.NewInt(1 << 1)
+	setTrackingDomainResponseFieldSuccess        = big.NewInt(1 << 2)
+	setTrackingDomainResponseFieldTrackingDomain = big.NewInt(1 << 3)
 )
 
 type SetTrackingDomainResponse struct {
 	// The next step, usually the CNAME to add.
 	Message        *string         `json:"message,omitempty" url:"message,omitempty"`
+	SendingDomain  *string         `json:"sendingDomain,omitempty" url:"sendingDomain,omitempty"`
 	Success        *bool           `json:"success,omitempty" url:"success,omitempty"`
 	TrackingDomain *TrackingDomain `json:"trackingDomain,omitempty" url:"trackingDomain,omitempty"`
 
@@ -711,6 +1224,13 @@ func (s *SetTrackingDomainResponse) GetMessage() *string {
 		return nil
 	}
 	return s.Message
+}
+
+func (s *SetTrackingDomainResponse) GetSendingDomain() *string {
+	if s == nil {
+		return nil
+	}
+	return s.SendingDomain
 }
 
 func (s *SetTrackingDomainResponse) GetSuccess() *bool {
@@ -746,6 +1266,13 @@ func (s *SetTrackingDomainResponse) require(field *big.Int) {
 func (s *SetTrackingDomainResponse) SetMessage(message *string) {
 	s.Message = message
 	s.require(setTrackingDomainResponseFieldMessage)
+}
+
+// SetSendingDomain sets the SendingDomain field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SetTrackingDomainResponse) SetSendingDomain(sendingDomain *string) {
+	s.SendingDomain = sendingDomain
+	s.require(setTrackingDomainResponseFieldSendingDomain)
 }
 
 // SetSuccess sets the Success field and marks it as non-optional;
@@ -936,4 +1463,81 @@ func (v *VerifyTrackingDomainResponse) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", v)
+}
+
+var (
+	verifyTrackingDomainRequestFieldDomain                                   = big.NewInt(1 << 0)
+	verifyTrackingDomainRequestFieldSendingDomain                            = big.NewInt(1 << 1)
+	verifyTrackingDomainRequestFieldVerifyTrackingDomainRequestDomain        = big.NewInt(1 << 2)
+	verifyTrackingDomainRequestFieldVerifyTrackingDomainRequestSendingDomain = big.NewInt(1 << 3)
+)
+
+type VerifyTrackingDomainRequest struct {
+	// Optional tracking hostname to verify directly.
+	Domain *string `json:"-" url:"domain,omitempty"`
+	// Optional configured sending domain hostname whose tracking domain to verify.
+	SendingDomain *string `json:"-" url:"sendingDomain,omitempty"`
+	// Optional tracking hostname to verify directly.
+	VerifyTrackingDomainRequestDomain *string `json:"domain,omitempty" url:"-"`
+	// Optional configured sending domain hostname whose tracking domain to verify.
+	VerifyTrackingDomainRequestSendingDomain *string `json:"sendingDomain,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (v *VerifyTrackingDomainRequest) require(field *big.Int) {
+	if v.explicitFields == nil {
+		v.explicitFields = big.NewInt(0)
+	}
+	v.explicitFields.Or(v.explicitFields, field)
+}
+
+// SetDomain sets the Domain field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (v *VerifyTrackingDomainRequest) SetDomain(domain *string) {
+	v.Domain = domain
+	v.require(verifyTrackingDomainRequestFieldDomain)
+}
+
+// SetSendingDomain sets the SendingDomain field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (v *VerifyTrackingDomainRequest) SetSendingDomain(sendingDomain *string) {
+	v.SendingDomain = sendingDomain
+	v.require(verifyTrackingDomainRequestFieldSendingDomain)
+}
+
+// SetVerifyTrackingDomainRequestDomain sets the VerifyTrackingDomainRequestDomain field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (v *VerifyTrackingDomainRequest) SetVerifyTrackingDomainRequestDomain(verifyTrackingDomainRequestDomain *string) {
+	v.VerifyTrackingDomainRequestDomain = verifyTrackingDomainRequestDomain
+	v.require(verifyTrackingDomainRequestFieldVerifyTrackingDomainRequestDomain)
+}
+
+// SetVerifyTrackingDomainRequestSendingDomain sets the VerifyTrackingDomainRequestSendingDomain field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (v *VerifyTrackingDomainRequest) SetVerifyTrackingDomainRequestSendingDomain(verifyTrackingDomainRequestSendingDomain *string) {
+	v.VerifyTrackingDomainRequestSendingDomain = verifyTrackingDomainRequestSendingDomain
+	v.require(verifyTrackingDomainRequestFieldVerifyTrackingDomainRequestSendingDomain)
+}
+
+func (v *VerifyTrackingDomainRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler VerifyTrackingDomainRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*v = VerifyTrackingDomainRequest(body)
+	return nil
+}
+
+func (v *VerifyTrackingDomainRequest) MarshalJSON() ([]byte, error) {
+	type embed VerifyTrackingDomainRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*v),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, v.explicitFields)
+	return json.Marshal(explicitMarshaler)
 }

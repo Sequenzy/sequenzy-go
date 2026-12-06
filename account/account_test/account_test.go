@@ -147,6 +147,50 @@ func TestAccountGetIntegrationGuideWithWireMock(
 	VerifyRequestCount(t, "TestAccountGetIntegrationGuideWithWireMock", "POST", "/integration-guide", nil, 1)
 }
 
+func TestAccountGetUsageWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	_, invocationErr := client.Account.GetUsage(
+		context.TODO(),
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestAccountGetUsageWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestAccountGetUsageWithWireMock", "GET", "/account/usage", nil, 1)
+}
+
+func TestAccountGetWorkspaceBriefWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	_, invocationErr := client.Account.GetWorkspaceBrief(
+		context.TODO(),
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestAccountGetWorkspaceBriefWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestAccountGetWorkspaceBriefWithWireMock", "GET", "/workspace/brief", nil, 1)
+}
+
 func TestAccountListAPIKeysWithWireMock(
 	t *testing.T,
 ) {

@@ -10,15 +10,17 @@ import (
 )
 
 var (
-	submitFeedbackRequestFieldActual      = big.NewInt(1 << 0)
-	submitFeedbackRequestFieldCategory    = big.NewInt(1 << 1)
-	submitFeedbackRequestFieldContext     = big.NewInt(1 << 2)
-	submitFeedbackRequestFieldExpected    = big.NewInt(1 << 3)
-	submitFeedbackRequestFieldMessage     = big.NewInt(1 << 4)
-	submitFeedbackRequestFieldResourceIDs = big.NewInt(1 << 5)
-	submitFeedbackRequestFieldSource      = big.NewInt(1 << 6)
-	submitFeedbackRequestFieldToolCalls   = big.NewInt(1 << 7)
-	submitFeedbackRequestFieldUserIntent  = big.NewInt(1 << 8)
+	submitFeedbackRequestFieldActual       = big.NewInt(1 << 0)
+	submitFeedbackRequestFieldCategory     = big.NewInt(1 << 1)
+	submitFeedbackRequestFieldClientFamily = big.NewInt(1 << 2)
+	submitFeedbackRequestFieldContext      = big.NewInt(1 << 3)
+	submitFeedbackRequestFieldExpected     = big.NewInt(1 << 4)
+	submitFeedbackRequestFieldMessage      = big.NewInt(1 << 5)
+	submitFeedbackRequestFieldProfile      = big.NewInt(1 << 6)
+	submitFeedbackRequestFieldResourceIDs  = big.NewInt(1 << 7)
+	submitFeedbackRequestFieldSource       = big.NewInt(1 << 8)
+	submitFeedbackRequestFieldToolCalls    = big.NewInt(1 << 9)
+	submitFeedbackRequestFieldUserIntent   = big.NewInt(1 << 10)
 )
 
 type SubmitFeedbackRequest struct {
@@ -26,12 +28,16 @@ type SubmitFeedbackRequest struct {
 	Actual *string `json:"actual,omitempty" url:"-"`
 	// Feedback category. Use missing_capability when a needed workflow is not supported. Defaults to other.
 	Category *SubmitFeedbackRequestCategory `json:"category,omitempty" url:"-"`
+	// Optional client family label (for example, claude-code, cursor, cli).
+	ClientFamily *string `json:"clientFamily,omitempty" url:"-"`
 	// Optional description of what you were trying to accomplish when you hit the gap.
 	Context *string `json:"context,omitempty" url:"-"`
 	// What you expected to happen.
 	Expected *string `json:"expected,omitempty" url:"-"`
 	// The feedback itself. Be specific about what was needed and what was missing or wrong.
 	Message string `json:"message" url:"-"`
+	// Optional MCP profile name that originated the feedback (for example, standard).
+	Profile *string `json:"profile,omitempty" url:"-"`
 	// IDs of the affected resources so the team can correlate the report with server logs.
 	ResourceIDs []string `json:"resourceIds,omitempty" url:"-"`
 	// Where the feedback was submitted from. Defaults to api.
@@ -66,6 +72,13 @@ func (s *SubmitFeedbackRequest) SetCategory(category *SubmitFeedbackRequestCateg
 	s.require(submitFeedbackRequestFieldCategory)
 }
 
+// SetClientFamily sets the ClientFamily field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SubmitFeedbackRequest) SetClientFamily(clientFamily *string) {
+	s.ClientFamily = clientFamily
+	s.require(submitFeedbackRequestFieldClientFamily)
+}
+
 // SetContext sets the Context field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (s *SubmitFeedbackRequest) SetContext(context *string) {
@@ -85,6 +98,13 @@ func (s *SubmitFeedbackRequest) SetExpected(expected *string) {
 func (s *SubmitFeedbackRequest) SetMessage(message string) {
 	s.Message = message
 	s.require(submitFeedbackRequestFieldMessage)
+}
+
+// SetProfile sets the Profile field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SubmitFeedbackRequest) SetProfile(profile *string) {
+	s.Profile = profile
+	s.require(submitFeedbackRequestFieldProfile)
 }
 
 // SetResourceIDs sets the ResourceIDs field and marks it as non-optional;

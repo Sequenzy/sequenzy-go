@@ -551,6 +551,70 @@
       }
     },
     {
+      "id": "1b704f52-197b-4c34-852a-be5e9a5d280e",
+      "name": "Get plan usage and credits - default",
+      "request": {
+        "urlPathTemplate": "/account/usage",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"success\": true,\n  \"usage\": {\n    \"key\": \"value\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "1b704f52-197b-4c34-852a-be5e9a5d280e",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "e49e32b7-06e2-4884-bcc5-7b8cdbf2b8ce",
+      "name": "Get workspace orientation brief - default",
+      "request": {
+        "urlPathTemplate": "/workspace/brief",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"brief\": {\n    \"key\": \"value\"\n  },\n  \"success\": true\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "e49e32b7-06e2-4884-bcc5-7b8cdbf2b8ce",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
       "id": "6cf4eeac-1e9f-4869-902f-c64e0ca87159",
       "name": "List API keys - default",
       "request": {
@@ -1528,7 +1592,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"campaignId\": \"campaignId\",\n  \"clickedLinks\": [\n    {\n      \"clicks\": 1,\n      \"percentage\": 1.1,\n      \"url\": \"url\"\n    }\n  ],\n  \"goals\": [\n    {\n      \"conversions\": 1,\n      \"goalId\": \"goalId\",\n      \"name\": \"name\",\n      \"trackedValue\": 1.1\n    }\n  ],\n  \"mailboxProvider\": \"mailboxProvider\",\n  \"period\": \"period\",\n  \"polls\": [\n    {\n      \"allowMultiple\": true,\n      \"answers\": [\n        {}\n      ],\n      \"attributeKey\": \"attributeKey\",\n      \"blockId\": \"blockId\",\n      \"question\": \"question\",\n      \"totalResponses\": 1,\n      \"variant\": \"options\"\n    }\n  ],\n  \"recommendations\": {\n    \"clickers\": 1,\n    \"clicks\": 1,\n    \"impressions\": 1,\n    \"orders\": 1,\n    \"recipients\": 1,\n    \"revenueByCurrency\": [\n      {}\n    ],\n    \"revenueCents\": 1,\n    \"topProducts\": [\n      {}\n    ]\n  },\n  \"stats\": {\n    \"bounced\": 1,\n    \"bounceRate\": 1.1,\n    \"clicked\": 1,\n    \"clickRate\": 1.1,\n    \"conversions\": 1,\n    \"delivered\": 1,\n    \"deliveryRate\": 1.1,\n    \"opened\": 1,\n    \"openRate\": 1.1,\n    \"rateDenominator\": 1,\n    \"rateDenominatorBasis\": \"delivered\",\n    \"replies\": 1,\n    \"replyRate\": 1.1,\n    \"revenueCents\": 1,\n    \"sent\": 1,\n    \"unsubscribed\": 1,\n    \"unsubscribeRate\": 1.1\n  },\n  \"success\": true\n}",
+        "body": "{\n  \"campaignId\": \"campaignId\",\n  \"clickedLinks\": [\n    {\n      \"clicks\": 1,\n      \"percentage\": 1.1,\n      \"url\": \"url\"\n    }\n  ],\n  \"goals\": [\n    {\n      \"conversions\": 1,\n      \"goalId\": \"goalId\",\n      \"name\": \"name\",\n      \"trackedValue\": 1.1\n    }\n  ],\n  \"imported\": true,\n  \"mailboxProvider\": \"mailboxProvider\",\n  \"period\": \"period\",\n  \"polls\": [\n    {\n      \"allowMultiple\": true,\n      \"answers\": [\n        {}\n      ],\n      \"attributeKey\": \"attributeKey\",\n      \"blockId\": \"blockId\",\n      \"question\": \"question\",\n      \"totalResponses\": 1,\n      \"variant\": \"options\"\n    }\n  ],\n  \"recommendations\": {\n    \"clickers\": 1,\n    \"clicks\": 1,\n    \"impressions\": 1,\n    \"orders\": 1,\n    \"recipients\": 1,\n    \"revenueByCurrency\": [\n      {}\n    ],\n    \"revenueCents\": 1,\n    \"topProducts\": [\n      {}\n    ]\n  },\n  \"stats\": {\n    \"bounced\": 1,\n    \"bounceRate\": 1.1,\n    \"clicked\": 1,\n    \"clickRate\": 1.1,\n    \"conversions\": 1,\n    \"delivered\": 1,\n    \"deliveryRate\": 1.1,\n    \"opened\": 1,\n    \"openRate\": 1.1,\n    \"rateDenominator\": 1,\n    \"rateDenominatorBasis\": \"delivered\",\n    \"replies\": 1,\n    \"replyRate\": 1.1,\n    \"revenueCents\": 1,\n    \"sent\": 1,\n    \"unsubscribed\": 1,\n    \"unsubscribeRate\": 1.1\n  },\n  \"success\": true\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -1564,7 +1628,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"campaignId\": \"campaignId\",\n  \"clickedLinks\": [\n    {\n      \"clicks\": 1,\n      \"percentage\": 1.1,\n      \"url\": \"url\"\n    }\n  ],\n  \"goals\": [\n    {\n      \"conversions\": 1,\n      \"goalId\": \"goalId\",\n      \"name\": \"name\",\n      \"trackedValue\": 1.1\n    }\n  ],\n  \"mailboxProvider\": \"mailboxProvider\",\n  \"period\": \"period\",\n  \"polls\": [\n    {\n      \"allowMultiple\": true,\n      \"answers\": [\n        {}\n      ],\n      \"attributeKey\": \"attributeKey\",\n      \"blockId\": \"blockId\",\n      \"question\": \"question\",\n      \"totalResponses\": 1,\n      \"variant\": \"options\"\n    }\n  ],\n  \"recommendations\": {\n    \"clickers\": 1,\n    \"clicks\": 1,\n    \"impressions\": 1,\n    \"orders\": 1,\n    \"recipients\": 1,\n    \"revenueByCurrency\": [\n      {}\n    ],\n    \"revenueCents\": 1,\n    \"topProducts\": [\n      {}\n    ]\n  },\n  \"stats\": {\n    \"bounced\": 1,\n    \"bounceRate\": 1.1,\n    \"clicked\": 1,\n    \"clickRate\": 1.1,\n    \"conversions\": 1,\n    \"delivered\": 1,\n    \"deliveryRate\": 1.1,\n    \"opened\": 1,\n    \"openRate\": 1.1,\n    \"rateDenominator\": 1,\n    \"rateDenominatorBasis\": \"delivered\",\n    \"replies\": 1,\n    \"replyRate\": 1.1,\n    \"revenueCents\": 1,\n    \"sent\": 1,\n    \"unsubscribed\": 1,\n    \"unsubscribeRate\": 1.1\n  },\n  \"success\": true\n}",
+        "body": "{\n  \"campaignId\": \"campaignId\",\n  \"clickedLinks\": [\n    {\n      \"clicks\": 1,\n      \"percentage\": 1.1,\n      \"url\": \"url\"\n    }\n  ],\n  \"goals\": [\n    {\n      \"conversions\": 1,\n      \"goalId\": \"goalId\",\n      \"name\": \"name\",\n      \"trackedValue\": 1.1\n    }\n  ],\n  \"imported\": true,\n  \"mailboxProvider\": \"mailboxProvider\",\n  \"period\": \"period\",\n  \"polls\": [\n    {\n      \"allowMultiple\": true,\n      \"answers\": [\n        {}\n      ],\n      \"attributeKey\": \"attributeKey\",\n      \"blockId\": \"blockId\",\n      \"question\": \"question\",\n      \"totalResponses\": 1,\n      \"variant\": \"options\"\n    }\n  ],\n  \"recommendations\": {\n    \"clickers\": 1,\n    \"clicks\": 1,\n    \"impressions\": 1,\n    \"orders\": 1,\n    \"recipients\": 1,\n    \"revenueByCurrency\": [\n      {}\n    ],\n    \"revenueCents\": 1,\n    \"topProducts\": [\n      {}\n    ]\n  },\n  \"stats\": {\n    \"bounced\": 1,\n    \"bounceRate\": 1.1,\n    \"clicked\": 1,\n    \"clickRate\": 1.1,\n    \"conversions\": 1,\n    \"delivered\": 1,\n    \"deliveryRate\": 1.1,\n    \"opened\": 1,\n    \"openRate\": 1.1,\n    \"rateDenominator\": 1,\n    \"rateDenominatorBasis\": \"delivered\",\n    \"replies\": 1,\n    \"replyRate\": 1.1,\n    \"revenueCents\": 1,\n    \"sent\": 1,\n    \"unsubscribed\": 1,\n    \"unsubscribeRate\": 1.1\n  },\n  \"success\": true\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -2690,7 +2754,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"campaign\": {\n    \"attachments\": [\n      {\n        \"filename\": \"weekly-report.pdf\",\n        \"path\": \"https://files.sequenzy.com/email-attachments/comp_abc123/3f1c.../weekly-report.pdf\"\n      }\n    ],\n    \"bccEmails\": [\n      \"bccEmails\"\n    ],\n    \"blocks\": [\n      {\n        \"conditions\": [\n          {\n            \"field\": \"variable\",\n            \"id\": \"c1\",\n            \"operator\": \"is\",\n            \"value\": \"plan:pro\"\n          }\n        ],\n        \"content\": \"<h1>Hello</h1>\",\n        \"id\": \"block_123\",\n        \"styles\": {\n          \"backgroundColor\": \"#f8fafc\",\n          \"backgroundOpacity\": 80,\n          \"borderColor\": \"#cbd5e1\",\n          \"borderRadius\": 12,\n          \"borderWidth\": 1,\n          \"textColor\": \"#111827\"\n        },\n        \"type\": \"text\"\n      }\n    ],\n    \"campaignData\": {\n      \"key\": \"value\"\n    },\n    \"ccEmails\": [\n      \"ccEmails\"\n    ],\n    \"computedLists\": [\n      {\n        \"key\": \"value\"\n      }\n    ],\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"emailId\": \"email_abc123\",\n    \"emailPreset\": \"branded\",\n    \"emailTheme\": {\n      \"key\": \"value\"\n    },\n    \"fontFamily\": \"fontFamily\",\n    \"fromEmail\": \"fromEmail\",\n    \"fromName\": \"fromName\",\n    \"hasAudience\": true,\n    \"id\": \"camp_abc123\",\n    \"labels\": [\n      \"edm\",\n      \"api\"\n    ],\n    \"maxRecipients\": 1,\n    \"name\": \"April Launch\",\n    \"preheader\": \"Latest product news\",\n    \"preheaderText\": \"Latest product news\",\n    \"rejectionComment\": \"rejectionComment\",\n    \"replyProfileId\": \"reply_abc123\",\n    \"replyToEmail\": \"support@example.com\",\n    \"replyToName\": \"Support\",\n    \"scheduledAt\": \"2024-01-15T09:30:00Z\",\n    \"scheduledTimezone\": \"America/New_York\",\n    \"senderProfileId\": \"senderProfileId\",\n    \"sendInRecipientTimezone\": true,\n    \"sendTimeOptimization\": true,\n    \"sendTimeWindowHours\": 12,\n    \"sentAt\": \"2024-01-15T09:30:00Z\",\n    \"shareUrl\": \"https://sequenzy.com/view/campaign/8f2kL9qWm3ZxYv71TnB4c5RdVaEuGh0s\",\n    \"spreadOverHours\": 6,\n    \"status\": \"draft\",\n    \"subject\": \"A quick update\",\n    \"targetLists\": {\n      \"key\": \"value\"\n    },\n    \"trackingCode\": \"trackingCode\",\n    \"type\": \"email\"\n  },\n  \"success\": true\n}",
+        "body": "{\n  \"campaign\": {\n    \"archiveLive\": false,\n    \"archiveUrl\": \"https://sequenzy.com/lp/archive/comp_abc123/april-launch\",\n    \"attachments\": [\n      {\n        \"filename\": \"weekly-report.pdf\",\n        \"path\": \"https://files.sequenzy.com/email-attachments/comp_abc123/3f1c.../weekly-report.pdf\"\n      }\n    ],\n    \"bccEmails\": [\n      \"bccEmails\"\n    ],\n    \"blocks\": [\n      {\n        \"conditions\": [\n          {\n            \"field\": \"variable\",\n            \"id\": \"c1\",\n            \"operator\": \"is\",\n            \"value\": \"plan:pro\"\n          }\n        ],\n        \"content\": \"<h1>Hello</h1>\",\n        \"id\": \"block_123\",\n        \"styles\": {\n          \"backgroundColor\": \"#f8fafc\",\n          \"backgroundOpacity\": 80,\n          \"borderColor\": \"#cbd5e1\",\n          \"borderRadius\": 12,\n          \"borderWidth\": 1,\n          \"textColor\": \"#111827\"\n        },\n        \"type\": \"text\"\n      }\n    ],\n    \"campaignData\": {\n      \"key\": \"value\"\n    },\n    \"ccEmails\": [\n      \"ccEmails\"\n    ],\n    \"computedLists\": [\n      {\n        \"key\": \"value\"\n      }\n    ],\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"emailId\": \"email_abc123\",\n    \"emailPreset\": \"branded\",\n    \"emailTheme\": {\n      \"key\": \"value\"\n    },\n    \"fontFamily\": \"fontFamily\",\n    \"fromEmail\": \"fromEmail\",\n    \"fromName\": \"fromName\",\n    \"hasAudience\": true,\n    \"id\": \"camp_abc123\",\n    \"labels\": [\n      \"edm\",\n      \"api\"\n    ],\n    \"maxRecipients\": 1,\n    \"name\": \"April Launch\",\n    \"preheader\": \"Latest product news\",\n    \"preheaderText\": \"Latest product news\",\n    \"publicArchive\": true,\n    \"rejectionComment\": \"rejectionComment\",\n    \"replyProfileId\": \"reply_abc123\",\n    \"replyToEmail\": \"support@example.com\",\n    \"replyToName\": \"Support\",\n    \"scheduledAt\": \"2024-01-15T09:30:00Z\",\n    \"scheduledTimezone\": \"America/New_York\",\n    \"senderProfileId\": \"senderProfileId\",\n    \"sendInRecipientTimezone\": true,\n    \"sendTimeOptimization\": true,\n    \"sendTimeWindowHours\": 12,\n    \"sentAt\": \"2024-01-15T09:30:00Z\",\n    \"shareUrl\": \"https://sequenzy.com/view/campaign/8f2kL9qWm3ZxYv71TnB4c5RdVaEuGh0s\",\n    \"spreadOverHours\": 6,\n    \"status\": \"draft\",\n    \"subject\": \"A quick update\",\n    \"targetLists\": {\n      \"key\": \"value\"\n    },\n    \"trackingCode\": \"trackingCode\",\n    \"type\": \"email\"\n  },\n  \"success\": true\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -3046,7 +3110,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"campaign\": {\n    \"attachments\": [\n      {\n        \"filename\": \"weekly-report.pdf\",\n        \"path\": \"https://files.sequenzy.com/email-attachments/comp_abc123/3f1c.../weekly-report.pdf\"\n      }\n    ],\n    \"bccEmails\": [\n      \"bccEmails\"\n    ],\n    \"blocks\": [\n      {\n        \"conditions\": [\n          {\n            \"field\": \"variable\",\n            \"id\": \"c1\",\n            \"operator\": \"is\",\n            \"value\": \"plan:pro\"\n          }\n        ],\n        \"content\": \"<h1>Hello</h1>\",\n        \"id\": \"block_123\",\n        \"styles\": {\n          \"backgroundColor\": \"#f8fafc\",\n          \"backgroundOpacity\": 80,\n          \"borderColor\": \"#cbd5e1\",\n          \"borderRadius\": 12,\n          \"borderWidth\": 1,\n          \"textColor\": \"#111827\"\n        },\n        \"type\": \"text\"\n      }\n    ],\n    \"campaignData\": {\n      \"key\": \"value\"\n    },\n    \"ccEmails\": [\n      \"ccEmails\"\n    ],\n    \"computedLists\": [\n      {\n        \"key\": \"value\"\n      }\n    ],\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"emailId\": \"emailId\",\n    \"emailPreset\": \"branded\",\n    \"emailTheme\": {\n      \"key\": \"value\"\n    },\n    \"fontFamily\": \"fontFamily\",\n    \"fromEmail\": \"fromEmail\",\n    \"fromName\": \"fromName\",\n    \"hasAudience\": true,\n    \"id\": \"camp_abc123\",\n    \"labels\": [\n      \"edm\",\n      \"api\"\n    ],\n    \"maxRecipients\": 1,\n    \"name\": \"April Launch\",\n    \"preheader\": \"Latest product news\",\n    \"preheaderText\": \"Latest product news\",\n    \"rejectionComment\": \"rejectionComment\",\n    \"replyProfileId\": \"reply_abc123\",\n    \"replyToEmail\": \"support@example.com\",\n    \"replyToName\": \"Support\",\n    \"scheduledAt\": \"2024-01-15T09:30:00Z\",\n    \"scheduledTimezone\": \"America/New_York\",\n    \"senderProfileId\": \"senderProfileId\",\n    \"sendInRecipientTimezone\": true,\n    \"sendTimeOptimization\": true,\n    \"sendTimeWindowHours\": 12,\n    \"sentAt\": \"2024-01-15T09:30:00Z\",\n    \"shareUrl\": \"https://sequenzy.com/view/campaign/8f2kL9qWm3ZxYv71TnB4c5RdVaEuGh0s\",\n    \"spreadOverHours\": 6,\n    \"status\": \"draft\",\n    \"subject\": \"A quick update\",\n    \"targetLists\": {\n      \"key\": \"value\"\n    },\n    \"trackingCode\": \"trackingCode\",\n    \"type\": \"email\"\n  },\n  \"success\": true\n}",
+        "body": "{\n  \"campaign\": {\n    \"archiveLive\": false,\n    \"archiveUrl\": \"https://sequenzy.com/lp/archive/comp_abc123/april-launch\",\n    \"attachments\": [\n      {\n        \"filename\": \"weekly-report.pdf\",\n        \"path\": \"https://files.sequenzy.com/email-attachments/comp_abc123/3f1c.../weekly-report.pdf\"\n      }\n    ],\n    \"bccEmails\": [\n      \"bccEmails\"\n    ],\n    \"blocks\": [\n      {\n        \"conditions\": [\n          {\n            \"field\": \"variable\",\n            \"id\": \"c1\",\n            \"operator\": \"is\",\n            \"value\": \"plan:pro\"\n          }\n        ],\n        \"content\": \"<h1>Hello</h1>\",\n        \"id\": \"block_123\",\n        \"styles\": {\n          \"backgroundColor\": \"#f8fafc\",\n          \"backgroundOpacity\": 80,\n          \"borderColor\": \"#cbd5e1\",\n          \"borderRadius\": 12,\n          \"borderWidth\": 1,\n          \"textColor\": \"#111827\"\n        },\n        \"type\": \"text\"\n      }\n    ],\n    \"campaignData\": {\n      \"key\": \"value\"\n    },\n    \"ccEmails\": [\n      \"ccEmails\"\n    ],\n    \"computedLists\": [\n      {\n        \"key\": \"value\"\n      }\n    ],\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"emailId\": \"emailId\",\n    \"emailPreset\": \"branded\",\n    \"emailTheme\": {\n      \"key\": \"value\"\n    },\n    \"fontFamily\": \"fontFamily\",\n    \"fromEmail\": \"fromEmail\",\n    \"fromName\": \"fromName\",\n    \"hasAudience\": true,\n    \"id\": \"camp_abc123\",\n    \"labels\": [\n      \"edm\",\n      \"api\"\n    ],\n    \"maxRecipients\": 1,\n    \"name\": \"April Launch\",\n    \"preheader\": \"Latest product news\",\n    \"preheaderText\": \"Latest product news\",\n    \"publicArchive\": true,\n    \"rejectionComment\": \"rejectionComment\",\n    \"replyProfileId\": \"reply_abc123\",\n    \"replyToEmail\": \"support@example.com\",\n    \"replyToName\": \"Support\",\n    \"scheduledAt\": \"2024-01-15T09:30:00Z\",\n    \"scheduledTimezone\": \"America/New_York\",\n    \"senderProfileId\": \"senderProfileId\",\n    \"sendInRecipientTimezone\": true,\n    \"sendTimeOptimization\": true,\n    \"sendTimeWindowHours\": 12,\n    \"sentAt\": \"2024-01-15T09:30:00Z\",\n    \"shareUrl\": \"https://sequenzy.com/view/campaign/8f2kL9qWm3ZxYv71TnB4c5RdVaEuGh0s\",\n    \"spreadOverHours\": 6,\n    \"status\": \"draft\",\n    \"subject\": \"A quick update\",\n    \"targetLists\": {\n      \"key\": \"value\"\n    },\n    \"trackingCode\": \"trackingCode\",\n    \"type\": \"email\"\n  },\n  \"success\": true\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -3193,7 +3257,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"campaign\": {\n    \"attachments\": [\n      {\n        \"filename\": \"weekly-report.pdf\",\n        \"path\": \"https://files.sequenzy.com/email-attachments/comp_abc123/3f1c.../weekly-report.pdf\"\n      }\n    ],\n    \"bccEmails\": [\n      \"bccEmails\"\n    ],\n    \"blocks\": [\n      {\n        \"conditions\": [\n          {\n            \"field\": \"variable\",\n            \"id\": \"c1\",\n            \"operator\": \"is\",\n            \"value\": \"plan:pro\"\n          }\n        ],\n        \"content\": \"<h1>Hello</h1>\",\n        \"id\": \"block_123\",\n        \"styles\": {\n          \"backgroundColor\": \"#f8fafc\",\n          \"backgroundOpacity\": 80,\n          \"borderColor\": \"#cbd5e1\",\n          \"borderRadius\": 12,\n          \"borderWidth\": 1,\n          \"textColor\": \"#111827\"\n        },\n        \"type\": \"text\"\n      }\n    ],\n    \"campaignData\": {\n      \"key\": \"value\"\n    },\n    \"ccEmails\": [\n      \"ccEmails\"\n    ],\n    \"computedLists\": [\n      {\n        \"key\": \"value\"\n      }\n    ],\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"emailId\": \"email_abc123\",\n    \"emailPreset\": \"branded\",\n    \"emailTheme\": {\n      \"key\": \"value\"\n    },\n    \"fontFamily\": \"fontFamily\",\n    \"fromEmail\": \"fromEmail\",\n    \"fromName\": \"fromName\",\n    \"hasAudience\": true,\n    \"id\": \"camp_abc123\",\n    \"labels\": [\n      \"edm\",\n      \"api\"\n    ],\n    \"maxRecipients\": 1,\n    \"name\": \"April Launch\",\n    \"preheader\": \"Latest product news\",\n    \"preheaderText\": \"Latest product news\",\n    \"rejectionComment\": \"rejectionComment\",\n    \"replyProfileId\": \"reply_abc123\",\n    \"replyToEmail\": \"support@example.com\",\n    \"replyToName\": \"Support\",\n    \"scheduledAt\": \"2024-01-15T09:30:00Z\",\n    \"scheduledTimezone\": \"America/New_York\",\n    \"senderProfileId\": \"senderProfileId\",\n    \"sendInRecipientTimezone\": true,\n    \"sendTimeOptimization\": true,\n    \"sendTimeWindowHours\": 12,\n    \"sentAt\": \"2024-01-15T09:30:00Z\",\n    \"shareUrl\": \"https://sequenzy.com/view/campaign/8f2kL9qWm3ZxYv71TnB4c5RdVaEuGh0s\",\n    \"spreadOverHours\": 6,\n    \"status\": \"draft\",\n    \"subject\": \"A quick update\",\n    \"targetLists\": {\n      \"key\": \"value\"\n    },\n    \"trackingCode\": \"trackingCode\",\n    \"type\": \"email\"\n  },\n  \"success\": true\n}",
+        "body": "{\n  \"campaign\": {\n    \"archiveLive\": false,\n    \"archiveUrl\": \"https://sequenzy.com/lp/archive/comp_abc123/april-launch\",\n    \"attachments\": [\n      {\n        \"filename\": \"weekly-report.pdf\",\n        \"path\": \"https://files.sequenzy.com/email-attachments/comp_abc123/3f1c.../weekly-report.pdf\"\n      }\n    ],\n    \"bccEmails\": [\n      \"bccEmails\"\n    ],\n    \"blocks\": [\n      {\n        \"conditions\": [\n          {\n            \"field\": \"variable\",\n            \"id\": \"c1\",\n            \"operator\": \"is\",\n            \"value\": \"plan:pro\"\n          }\n        ],\n        \"content\": \"<h1>Hello</h1>\",\n        \"id\": \"block_123\",\n        \"styles\": {\n          \"backgroundColor\": \"#f8fafc\",\n          \"backgroundOpacity\": 80,\n          \"borderColor\": \"#cbd5e1\",\n          \"borderRadius\": 12,\n          \"borderWidth\": 1,\n          \"textColor\": \"#111827\"\n        },\n        \"type\": \"text\"\n      }\n    ],\n    \"campaignData\": {\n      \"key\": \"value\"\n    },\n    \"ccEmails\": [\n      \"ccEmails\"\n    ],\n    \"computedLists\": [\n      {\n        \"key\": \"value\"\n      }\n    ],\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"emailId\": \"email_abc123\",\n    \"emailPreset\": \"branded\",\n    \"emailTheme\": {\n      \"key\": \"value\"\n    },\n    \"fontFamily\": \"fontFamily\",\n    \"fromEmail\": \"fromEmail\",\n    \"fromName\": \"fromName\",\n    \"hasAudience\": true,\n    \"id\": \"camp_abc123\",\n    \"labels\": [\n      \"edm\",\n      \"api\"\n    ],\n    \"maxRecipients\": 1,\n    \"name\": \"April Launch\",\n    \"preheader\": \"Latest product news\",\n    \"preheaderText\": \"Latest product news\",\n    \"publicArchive\": true,\n    \"rejectionComment\": \"rejectionComment\",\n    \"replyProfileId\": \"reply_abc123\",\n    \"replyToEmail\": \"support@example.com\",\n    \"replyToName\": \"Support\",\n    \"scheduledAt\": \"2024-01-15T09:30:00Z\",\n    \"scheduledTimezone\": \"America/New_York\",\n    \"senderProfileId\": \"senderProfileId\",\n    \"sendInRecipientTimezone\": true,\n    \"sendTimeOptimization\": true,\n    \"sendTimeWindowHours\": 12,\n    \"sentAt\": \"2024-01-15T09:30:00Z\",\n    \"shareUrl\": \"https://sequenzy.com/view/campaign/8f2kL9qWm3ZxYv71TnB4c5RdVaEuGh0s\",\n    \"spreadOverHours\": 6,\n    \"status\": \"draft\",\n    \"subject\": \"A quick update\",\n    \"targetLists\": {\n      \"key\": \"value\"\n    },\n    \"trackingCode\": \"trackingCode\",\n    \"type\": \"email\"\n  },\n  \"success\": true\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -3335,7 +3399,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"campaigns\": [\n    {\n      \"createdAt\": \"2024-01-15T09:30:00Z\",\n      \"emailId\": \"email_abc123\",\n      \"emailPreset\": \"branded\",\n      \"hasAudience\": true,\n      \"id\": \"camp_abc123\",\n      \"labels\": [\n        \"edm\",\n        \"api\"\n      ],\n      \"maxRecipients\": 1,\n      \"name\": \"April Launch\",\n      \"rejectionComment\": \"rejectionComment\",\n      \"scheduledAt\": \"2024-01-15T09:30:00Z\",\n      \"scheduledTimezone\": \"America/New_York\",\n      \"sendInRecipientTimezone\": true,\n      \"sendTimeOptimization\": true,\n      \"sendTimeWindowHours\": 12,\n      \"sentAt\": \"2024-01-15T09:30:00Z\",\n      \"spreadOverHours\": 6,\n      \"status\": \"draft\",\n      \"subject\": \"A quick update\",\n      \"trackingCode\": \"trackingCode\",\n      \"type\": \"email\"\n    }\n  ],\n  \"pagination\": {\n    \"count\": 50,\n    \"hasMore\": true,\n    \"limit\": 50,\n    \"offset\": 0,\n    \"page\": 1,\n    \"total\": 125,\n    \"totalPages\": 3\n  },\n  \"success\": true\n}",
+        "body": "{\n  \"campaigns\": [\n    {\n      \"archiveLive\": false,\n      \"archiveUrl\": \"https://sequenzy.com/lp/archive/comp_abc123/april-launch\",\n      \"createdAt\": \"2024-01-15T09:30:00Z\",\n      \"emailId\": \"email_abc123\",\n      \"emailPreset\": \"branded\",\n      \"hasAudience\": true,\n      \"id\": \"camp_abc123\",\n      \"labels\": [\n        \"edm\",\n        \"api\"\n      ],\n      \"maxRecipients\": 1,\n      \"name\": \"April Launch\",\n      \"publicArchive\": true,\n      \"rejectionComment\": \"rejectionComment\",\n      \"scheduledAt\": \"2024-01-15T09:30:00Z\",\n      \"scheduledTimezone\": \"America/New_York\",\n      \"sendInRecipientTimezone\": true,\n      \"sendTimeOptimization\": true,\n      \"sendTimeWindowHours\": 12,\n      \"sentAt\": \"2024-01-15T09:30:00Z\",\n      \"spreadOverHours\": 6,\n      \"status\": \"draft\",\n      \"subject\": \"A quick update\",\n      \"trackingCode\": \"trackingCode\",\n      \"type\": \"email\"\n    }\n  ],\n  \"pagination\": {\n    \"count\": 50,\n    \"hasMore\": true,\n    \"limit\": 50,\n    \"offset\": 0,\n    \"page\": 1,\n    \"total\": 125,\n    \"totalPages\": 3\n  },\n  \"success\": true\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -3488,7 +3552,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"campaign\": {\n    \"attachments\": [\n      {\n        \"filename\": \"weekly-report.pdf\",\n        \"path\": \"https://files.sequenzy.com/email-attachments/comp_abc123/3f1c.../weekly-report.pdf\"\n      }\n    ],\n    \"bccEmails\": [\n      \"bccEmails\"\n    ],\n    \"blocks\": [\n      {\n        \"conditions\": [\n          {\n            \"field\": \"variable\",\n            \"id\": \"c1\",\n            \"operator\": \"is\",\n            \"value\": \"plan:pro\"\n          }\n        ],\n        \"content\": \"<h1>Hello</h1>\",\n        \"id\": \"block_123\",\n        \"styles\": {\n          \"backgroundColor\": \"#f8fafc\",\n          \"backgroundOpacity\": 80,\n          \"borderColor\": \"#cbd5e1\",\n          \"borderRadius\": 12,\n          \"borderWidth\": 1,\n          \"textColor\": \"#111827\"\n        },\n        \"type\": \"text\"\n      }\n    ],\n    \"campaignData\": {\n      \"key\": \"value\"\n    },\n    \"ccEmails\": [\n      \"ccEmails\"\n    ],\n    \"computedLists\": [\n      {\n        \"key\": \"value\"\n      }\n    ],\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"emailId\": \"email_abc123\",\n    \"emailPreset\": \"branded\",\n    \"emailTheme\": {\n      \"key\": \"value\"\n    },\n    \"fontFamily\": \"fontFamily\",\n    \"fromEmail\": \"fromEmail\",\n    \"fromName\": \"fromName\",\n    \"hasAudience\": true,\n    \"id\": \"camp_abc123\",\n    \"labels\": [\n      \"edm\",\n      \"api\"\n    ],\n    \"maxRecipients\": 1,\n    \"name\": \"April Launch\",\n    \"preheader\": \"Latest product news\",\n    \"preheaderText\": \"Latest product news\",\n    \"rejectionComment\": \"rejectionComment\",\n    \"replyProfileId\": \"reply_abc123\",\n    \"replyToEmail\": \"support@example.com\",\n    \"replyToName\": \"Support\",\n    \"scheduledAt\": \"2024-01-15T09:30:00Z\",\n    \"scheduledTimezone\": \"America/New_York\",\n    \"senderProfileId\": \"senderProfileId\",\n    \"sendInRecipientTimezone\": true,\n    \"sendTimeOptimization\": true,\n    \"sendTimeWindowHours\": 12,\n    \"sentAt\": \"2024-01-15T09:30:00Z\",\n    \"shareUrl\": \"https://sequenzy.com/view/campaign/8f2kL9qWm3ZxYv71TnB4c5RdVaEuGh0s\",\n    \"spreadOverHours\": 6,\n    \"status\": \"draft\",\n    \"subject\": \"A quick update\",\n    \"targetLists\": {\n      \"key\": \"value\"\n    },\n    \"trackingCode\": \"trackingCode\",\n    \"type\": \"email\"\n  },\n  \"success\": true\n}",
+        "body": "{\n  \"campaign\": {\n    \"archiveLive\": false,\n    \"archiveUrl\": \"https://sequenzy.com/lp/archive/comp_abc123/april-launch\",\n    \"attachments\": [\n      {\n        \"filename\": \"weekly-report.pdf\",\n        \"path\": \"https://files.sequenzy.com/email-attachments/comp_abc123/3f1c.../weekly-report.pdf\"\n      }\n    ],\n    \"bccEmails\": [\n      \"bccEmails\"\n    ],\n    \"blocks\": [\n      {\n        \"conditions\": [\n          {\n            \"field\": \"variable\",\n            \"id\": \"c1\",\n            \"operator\": \"is\",\n            \"value\": \"plan:pro\"\n          }\n        ],\n        \"content\": \"<h1>Hello</h1>\",\n        \"id\": \"block_123\",\n        \"styles\": {\n          \"backgroundColor\": \"#f8fafc\",\n          \"backgroundOpacity\": 80,\n          \"borderColor\": \"#cbd5e1\",\n          \"borderRadius\": 12,\n          \"borderWidth\": 1,\n          \"textColor\": \"#111827\"\n        },\n        \"type\": \"text\"\n      }\n    ],\n    \"campaignData\": {\n      \"key\": \"value\"\n    },\n    \"ccEmails\": [\n      \"ccEmails\"\n    ],\n    \"computedLists\": [\n      {\n        \"key\": \"value\"\n      }\n    ],\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"emailId\": \"email_abc123\",\n    \"emailPreset\": \"branded\",\n    \"emailTheme\": {\n      \"key\": \"value\"\n    },\n    \"fontFamily\": \"fontFamily\",\n    \"fromEmail\": \"fromEmail\",\n    \"fromName\": \"fromName\",\n    \"hasAudience\": true,\n    \"id\": \"camp_abc123\",\n    \"labels\": [\n      \"edm\",\n      \"api\"\n    ],\n    \"maxRecipients\": 1,\n    \"name\": \"April Launch\",\n    \"preheader\": \"Latest product news\",\n    \"preheaderText\": \"Latest product news\",\n    \"publicArchive\": true,\n    \"rejectionComment\": \"rejectionComment\",\n    \"replyProfileId\": \"reply_abc123\",\n    \"replyToEmail\": \"support@example.com\",\n    \"replyToName\": \"Support\",\n    \"scheduledAt\": \"2024-01-15T09:30:00Z\",\n    \"scheduledTimezone\": \"America/New_York\",\n    \"senderProfileId\": \"senderProfileId\",\n    \"sendInRecipientTimezone\": true,\n    \"sendTimeOptimization\": true,\n    \"sendTimeWindowHours\": 12,\n    \"sentAt\": \"2024-01-15T09:30:00Z\",\n    \"shareUrl\": \"https://sequenzy.com/view/campaign/8f2kL9qWm3ZxYv71TnB4c5RdVaEuGh0s\",\n    \"spreadOverHours\": 6,\n    \"status\": \"draft\",\n    \"subject\": \"A quick update\",\n    \"targetLists\": {\n      \"key\": \"value\"\n    },\n    \"trackingCode\": \"trackingCode\",\n    \"type\": \"email\"\n  },\n  \"success\": true\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -3530,6 +3594,42 @@
         }
       },
       "uuid": "c39c1533-b654-4a8a-9ce1-f9ce246e7f75",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "ce71ff5b-9525-4331-a4a5-0582747ce60d",
+      "name": "Publish to public archive - default",
+      "request": {
+        "urlPathTemplate": "/campaigns/{campaignId}/public-archive",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "campaignId": {
+            "equalTo": "campaignId"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"archiveLive\": true,\n  \"archiveSlug\": \"april-launch\",\n  \"archiveUrl\": \"https://sequenzy.com/lp/archive/comp_abc123/april-launch\",\n  \"campaignId\": \"campaignId\",\n  \"publicArchive\": true,\n  \"success\": true\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "ce71ff5b-9525-4331-a4a5-0582747ce60d",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -3596,7 +3696,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"campaign\": {\n    \"attachments\": [\n      {\n        \"filename\": \"weekly-report.pdf\",\n        \"path\": \"https://files.sequenzy.com/email-attachments/comp_abc123/3f1c.../weekly-report.pdf\"\n      }\n    ],\n    \"bccEmails\": [\n      \"bccEmails\"\n    ],\n    \"blocks\": [\n      {\n        \"conditions\": [\n          {\n            \"field\": \"variable\",\n            \"id\": \"c1\",\n            \"operator\": \"is\",\n            \"value\": \"plan:pro\"\n          }\n        ],\n        \"content\": \"<h1>Hello</h1>\",\n        \"id\": \"block_123\",\n        \"styles\": {\n          \"backgroundColor\": \"#f8fafc\",\n          \"backgroundOpacity\": 80,\n          \"borderColor\": \"#cbd5e1\",\n          \"borderRadius\": 12,\n          \"borderWidth\": 1,\n          \"textColor\": \"#111827\"\n        },\n        \"type\": \"text\"\n      }\n    ],\n    \"campaignData\": {\n      \"key\": \"value\"\n    },\n    \"ccEmails\": [\n      \"ccEmails\"\n    ],\n    \"computedLists\": [\n      {\n        \"key\": \"value\"\n      }\n    ],\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"emailId\": \"emailId\",\n    \"emailPreset\": \"branded\",\n    \"emailTheme\": {\n      \"key\": \"value\"\n    },\n    \"fontFamily\": \"fontFamily\",\n    \"fromEmail\": \"fromEmail\",\n    \"fromName\": \"fromName\",\n    \"hasAudience\": true,\n    \"id\": \"camp_abc123\",\n    \"labels\": [\n      \"edm\",\n      \"api\"\n    ],\n    \"maxRecipients\": 1,\n    \"name\": \"April Launch\",\n    \"preheader\": \"Latest product news\",\n    \"preheaderText\": \"Latest product news\",\n    \"rejectionComment\": \"rejectionComment\",\n    \"replyProfileId\": \"reply_abc123\",\n    \"replyToEmail\": \"support@example.com\",\n    \"replyToName\": \"Support\",\n    \"scheduledAt\": \"2024-01-15T09:30:00Z\",\n    \"scheduledTimezone\": \"America/New_York\",\n    \"senderProfileId\": \"senderProfileId\",\n    \"sendInRecipientTimezone\": true,\n    \"sendTimeOptimization\": true,\n    \"sendTimeWindowHours\": 12,\n    \"sentAt\": \"2024-01-15T09:30:00Z\",\n    \"shareUrl\": \"https://sequenzy.com/view/campaign/8f2kL9qWm3ZxYv71TnB4c5RdVaEuGh0s\",\n    \"spreadOverHours\": 6,\n    \"status\": \"draft\",\n    \"subject\": \"A quick update\",\n    \"targetLists\": {\n      \"key\": \"value\"\n    },\n    \"trackingCode\": \"trackingCode\",\n    \"type\": \"email\"\n  },\n  \"estimatedNonOpenerCount\": 1,\n  \"success\": true\n}",
+        "body": "{\n  \"campaign\": {\n    \"archiveLive\": false,\n    \"archiveUrl\": \"https://sequenzy.com/lp/archive/comp_abc123/april-launch\",\n    \"attachments\": [\n      {\n        \"filename\": \"weekly-report.pdf\",\n        \"path\": \"https://files.sequenzy.com/email-attachments/comp_abc123/3f1c.../weekly-report.pdf\"\n      }\n    ],\n    \"bccEmails\": [\n      \"bccEmails\"\n    ],\n    \"blocks\": [\n      {\n        \"conditions\": [\n          {\n            \"field\": \"variable\",\n            \"id\": \"c1\",\n            \"operator\": \"is\",\n            \"value\": \"plan:pro\"\n          }\n        ],\n        \"content\": \"<h1>Hello</h1>\",\n        \"id\": \"block_123\",\n        \"styles\": {\n          \"backgroundColor\": \"#f8fafc\",\n          \"backgroundOpacity\": 80,\n          \"borderColor\": \"#cbd5e1\",\n          \"borderRadius\": 12,\n          \"borderWidth\": 1,\n          \"textColor\": \"#111827\"\n        },\n        \"type\": \"text\"\n      }\n    ],\n    \"campaignData\": {\n      \"key\": \"value\"\n    },\n    \"ccEmails\": [\n      \"ccEmails\"\n    ],\n    \"computedLists\": [\n      {\n        \"key\": \"value\"\n      }\n    ],\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"emailId\": \"emailId\",\n    \"emailPreset\": \"branded\",\n    \"emailTheme\": {\n      \"key\": \"value\"\n    },\n    \"fontFamily\": \"fontFamily\",\n    \"fromEmail\": \"fromEmail\",\n    \"fromName\": \"fromName\",\n    \"hasAudience\": true,\n    \"id\": \"camp_abc123\",\n    \"labels\": [\n      \"edm\",\n      \"api\"\n    ],\n    \"maxRecipients\": 1,\n    \"name\": \"April Launch\",\n    \"preheader\": \"Latest product news\",\n    \"preheaderText\": \"Latest product news\",\n    \"publicArchive\": true,\n    \"rejectionComment\": \"rejectionComment\",\n    \"replyProfileId\": \"reply_abc123\",\n    \"replyToEmail\": \"support@example.com\",\n    \"replyToName\": \"Support\",\n    \"scheduledAt\": \"2024-01-15T09:30:00Z\",\n    \"scheduledTimezone\": \"America/New_York\",\n    \"senderProfileId\": \"senderProfileId\",\n    \"sendInRecipientTimezone\": true,\n    \"sendTimeOptimization\": true,\n    \"sendTimeWindowHours\": 12,\n    \"sentAt\": \"2024-01-15T09:30:00Z\",\n    \"shareUrl\": \"https://sequenzy.com/view/campaign/8f2kL9qWm3ZxYv71TnB4c5RdVaEuGh0s\",\n    \"spreadOverHours\": 6,\n    \"status\": \"draft\",\n    \"subject\": \"A quick update\",\n    \"targetLists\": {\n      \"key\": \"value\"\n    },\n    \"trackingCode\": \"trackingCode\",\n    \"type\": \"email\"\n  },\n  \"estimatedNonOpenerCount\": 1,\n  \"success\": true\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -3671,7 +3771,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"campaign\": {\n    \"attachments\": [\n      {\n        \"filename\": \"weekly-report.pdf\",\n        \"path\": \"https://files.sequenzy.com/email-attachments/comp_abc123/3f1c.../weekly-report.pdf\"\n      }\n    ],\n    \"bccEmails\": [\n      \"bccEmails\"\n    ],\n    \"blocks\": [\n      {\n        \"conditions\": [\n          {\n            \"field\": \"variable\",\n            \"id\": \"c1\",\n            \"operator\": \"is\",\n            \"value\": \"plan:pro\"\n          }\n        ],\n        \"content\": \"<h1>Hello</h1>\",\n        \"id\": \"block_123\",\n        \"styles\": {\n          \"backgroundColor\": \"#f8fafc\",\n          \"backgroundOpacity\": 80,\n          \"borderColor\": \"#cbd5e1\",\n          \"borderRadius\": 12,\n          \"borderWidth\": 1,\n          \"textColor\": \"#111827\"\n        },\n        \"type\": \"text\"\n      }\n    ],\n    \"campaignData\": {\n      \"key\": \"value\"\n    },\n    \"ccEmails\": [\n      \"ccEmails\"\n    ],\n    \"computedLists\": [\n      {\n        \"key\": \"value\"\n      }\n    ],\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"emailId\": \"email_abc123\",\n    \"emailPreset\": \"branded\",\n    \"emailTheme\": {\n      \"key\": \"value\"\n    },\n    \"fontFamily\": \"fontFamily\",\n    \"fromEmail\": \"fromEmail\",\n    \"fromName\": \"fromName\",\n    \"hasAudience\": true,\n    \"id\": \"camp_abc123\",\n    \"labels\": [\n      \"edm\",\n      \"api\"\n    ],\n    \"maxRecipients\": 1,\n    \"name\": \"April Launch\",\n    \"preheader\": \"Latest product news\",\n    \"preheaderText\": \"Latest product news\",\n    \"rejectionComment\": \"rejectionComment\",\n    \"replyProfileId\": \"reply_abc123\",\n    \"replyToEmail\": \"support@example.com\",\n    \"replyToName\": \"Support\",\n    \"scheduledAt\": \"2024-01-15T09:30:00Z\",\n    \"scheduledTimezone\": \"America/New_York\",\n    \"senderProfileId\": \"senderProfileId\",\n    \"sendInRecipientTimezone\": true,\n    \"sendTimeOptimization\": true,\n    \"sendTimeWindowHours\": 12,\n    \"sentAt\": \"2024-01-15T09:30:00Z\",\n    \"shareUrl\": \"https://sequenzy.com/view/campaign/8f2kL9qWm3ZxYv71TnB4c5RdVaEuGh0s\",\n    \"spreadOverHours\": 6,\n    \"status\": \"draft\",\n    \"subject\": \"A quick update\",\n    \"targetLists\": {\n      \"key\": \"value\"\n    },\n    \"trackingCode\": \"trackingCode\",\n    \"type\": \"email\"\n  },\n  \"success\": true\n}",
+        "body": "{\n  \"campaign\": {\n    \"archiveLive\": false,\n    \"archiveUrl\": \"https://sequenzy.com/lp/archive/comp_abc123/april-launch\",\n    \"attachments\": [\n      {\n        \"filename\": \"weekly-report.pdf\",\n        \"path\": \"https://files.sequenzy.com/email-attachments/comp_abc123/3f1c.../weekly-report.pdf\"\n      }\n    ],\n    \"bccEmails\": [\n      \"bccEmails\"\n    ],\n    \"blocks\": [\n      {\n        \"conditions\": [\n          {\n            \"field\": \"variable\",\n            \"id\": \"c1\",\n            \"operator\": \"is\",\n            \"value\": \"plan:pro\"\n          }\n        ],\n        \"content\": \"<h1>Hello</h1>\",\n        \"id\": \"block_123\",\n        \"styles\": {\n          \"backgroundColor\": \"#f8fafc\",\n          \"backgroundOpacity\": 80,\n          \"borderColor\": \"#cbd5e1\",\n          \"borderRadius\": 12,\n          \"borderWidth\": 1,\n          \"textColor\": \"#111827\"\n        },\n        \"type\": \"text\"\n      }\n    ],\n    \"campaignData\": {\n      \"key\": \"value\"\n    },\n    \"ccEmails\": [\n      \"ccEmails\"\n    ],\n    \"computedLists\": [\n      {\n        \"key\": \"value\"\n      }\n    ],\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"emailId\": \"email_abc123\",\n    \"emailPreset\": \"branded\",\n    \"emailTheme\": {\n      \"key\": \"value\"\n    },\n    \"fontFamily\": \"fontFamily\",\n    \"fromEmail\": \"fromEmail\",\n    \"fromName\": \"fromName\",\n    \"hasAudience\": true,\n    \"id\": \"camp_abc123\",\n    \"labels\": [\n      \"edm\",\n      \"api\"\n    ],\n    \"maxRecipients\": 1,\n    \"name\": \"April Launch\",\n    \"preheader\": \"Latest product news\",\n    \"preheaderText\": \"Latest product news\",\n    \"publicArchive\": true,\n    \"rejectionComment\": \"rejectionComment\",\n    \"replyProfileId\": \"reply_abc123\",\n    \"replyToEmail\": \"support@example.com\",\n    \"replyToName\": \"Support\",\n    \"scheduledAt\": \"2024-01-15T09:30:00Z\",\n    \"scheduledTimezone\": \"America/New_York\",\n    \"senderProfileId\": \"senderProfileId\",\n    \"sendInRecipientTimezone\": true,\n    \"sendTimeOptimization\": true,\n    \"sendTimeWindowHours\": 12,\n    \"sentAt\": \"2024-01-15T09:30:00Z\",\n    \"shareUrl\": \"https://sequenzy.com/view/campaign/8f2kL9qWm3ZxYv71TnB4c5RdVaEuGh0s\",\n    \"spreadOverHours\": 6,\n    \"status\": \"draft\",\n    \"subject\": \"A quick update\",\n    \"targetLists\": {\n      \"key\": \"value\"\n    },\n    \"trackingCode\": \"trackingCode\",\n    \"type\": \"email\"\n  },\n  \"success\": true\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -3797,6 +3897,42 @@
       }
     },
     {
+      "id": "f7c2ffa0-88df-4f59-9234-235ad2739d16",
+      "name": "Send campaign immediately - default",
+      "request": {
+        "urlPathTemplate": "/campaigns/{campaignId}/send",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "campaignId": {
+            "equalTo": "campaignId"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"campaign\": {\n    \"key\": \"value\"\n  },\n  \"previewUrl\": \"previewUrl\",\n  \"scheduledAt\": \"2024-01-15T09:30:00Z\",\n  \"success\": true\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "f7c2ffa0-88df-4f59-9234-235ad2739d16",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "17adc081-9e50-429c-83e6-a37d4eaa02ae",
       "name": "Send campaign test - default",
       "request": {
@@ -3833,6 +3969,42 @@
       }
     },
     {
+      "id": "0cf81fd8-3fc6-4d50-8225-0148cdf5a155",
+      "name": "Unpublish from public archive - default",
+      "request": {
+        "urlPathTemplate": "/campaigns/{campaignId}/public-archive",
+        "method": "DELETE",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "campaignId": {
+            "equalTo": "campaignId"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"archiveLive\": true,\n  \"archiveSlug\": \"april-launch\",\n  \"archiveUrl\": \"https://sequenzy.com/lp/archive/comp_abc123/april-launch\",\n  \"campaignId\": \"campaignId\",\n  \"publicArchive\": false,\n  \"success\": true\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "0cf81fd8-3fc6-4d50-8225-0148cdf5a155",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "9a347ff0-ce1c-4c76-94c4-1add1a442c82",
       "name": "Unschedule campaign - default",
       "request": {
@@ -3851,7 +4023,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"campaign\": {\n    \"attachments\": [\n      {\n        \"filename\": \"weekly-report.pdf\",\n        \"path\": \"https://files.sequenzy.com/email-attachments/comp_abc123/3f1c.../weekly-report.pdf\"\n      }\n    ],\n    \"bccEmails\": [\n      \"bccEmails\"\n    ],\n    \"blocks\": [\n      {\n        \"conditions\": [\n          {\n            \"field\": \"variable\",\n            \"id\": \"c1\",\n            \"operator\": \"is\",\n            \"value\": \"plan:pro\"\n          }\n        ],\n        \"content\": \"<h1>Hello</h1>\",\n        \"id\": \"block_123\",\n        \"styles\": {\n          \"backgroundColor\": \"#f8fafc\",\n          \"backgroundOpacity\": 80,\n          \"borderColor\": \"#cbd5e1\",\n          \"borderRadius\": 12,\n          \"borderWidth\": 1,\n          \"textColor\": \"#111827\"\n        },\n        \"type\": \"text\"\n      }\n    ],\n    \"campaignData\": {\n      \"key\": \"value\"\n    },\n    \"ccEmails\": [\n      \"ccEmails\"\n    ],\n    \"computedLists\": [\n      {\n        \"key\": \"value\"\n      }\n    ],\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"emailId\": \"email_abc123\",\n    \"emailPreset\": \"branded\",\n    \"emailTheme\": {\n      \"key\": \"value\"\n    },\n    \"fontFamily\": \"fontFamily\",\n    \"fromEmail\": \"fromEmail\",\n    \"fromName\": \"fromName\",\n    \"hasAudience\": true,\n    \"id\": \"camp_abc123\",\n    \"labels\": [\n      \"edm\",\n      \"api\"\n    ],\n    \"maxRecipients\": 1,\n    \"name\": \"April Launch\",\n    \"preheader\": \"Latest product news\",\n    \"preheaderText\": \"Latest product news\",\n    \"rejectionComment\": \"rejectionComment\",\n    \"replyProfileId\": \"reply_abc123\",\n    \"replyToEmail\": \"support@example.com\",\n    \"replyToName\": \"Support\",\n    \"scheduledAt\": \"2024-01-15T09:30:00Z\",\n    \"scheduledTimezone\": \"America/New_York\",\n    \"senderProfileId\": \"senderProfileId\",\n    \"sendInRecipientTimezone\": true,\n    \"sendTimeOptimization\": true,\n    \"sendTimeWindowHours\": 12,\n    \"sentAt\": \"2024-01-15T09:30:00Z\",\n    \"shareUrl\": \"https://sequenzy.com/view/campaign/8f2kL9qWm3ZxYv71TnB4c5RdVaEuGh0s\",\n    \"spreadOverHours\": 6,\n    \"status\": \"draft\",\n    \"subject\": \"A quick update\",\n    \"targetLists\": {\n      \"key\": \"value\"\n    },\n    \"trackingCode\": \"trackingCode\",\n    \"type\": \"email\"\n  },\n  \"success\": true\n}",
+        "body": "{\n  \"campaign\": {\n    \"archiveLive\": false,\n    \"archiveUrl\": \"https://sequenzy.com/lp/archive/comp_abc123/april-launch\",\n    \"attachments\": [\n      {\n        \"filename\": \"weekly-report.pdf\",\n        \"path\": \"https://files.sequenzy.com/email-attachments/comp_abc123/3f1c.../weekly-report.pdf\"\n      }\n    ],\n    \"bccEmails\": [\n      \"bccEmails\"\n    ],\n    \"blocks\": [\n      {\n        \"conditions\": [\n          {\n            \"field\": \"variable\",\n            \"id\": \"c1\",\n            \"operator\": \"is\",\n            \"value\": \"plan:pro\"\n          }\n        ],\n        \"content\": \"<h1>Hello</h1>\",\n        \"id\": \"block_123\",\n        \"styles\": {\n          \"backgroundColor\": \"#f8fafc\",\n          \"backgroundOpacity\": 80,\n          \"borderColor\": \"#cbd5e1\",\n          \"borderRadius\": 12,\n          \"borderWidth\": 1,\n          \"textColor\": \"#111827\"\n        },\n        \"type\": \"text\"\n      }\n    ],\n    \"campaignData\": {\n      \"key\": \"value\"\n    },\n    \"ccEmails\": [\n      \"ccEmails\"\n    ],\n    \"computedLists\": [\n      {\n        \"key\": \"value\"\n      }\n    ],\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"emailId\": \"email_abc123\",\n    \"emailPreset\": \"branded\",\n    \"emailTheme\": {\n      \"key\": \"value\"\n    },\n    \"fontFamily\": \"fontFamily\",\n    \"fromEmail\": \"fromEmail\",\n    \"fromName\": \"fromName\",\n    \"hasAudience\": true,\n    \"id\": \"camp_abc123\",\n    \"labels\": [\n      \"edm\",\n      \"api\"\n    ],\n    \"maxRecipients\": 1,\n    \"name\": \"April Launch\",\n    \"preheader\": \"Latest product news\",\n    \"preheaderText\": \"Latest product news\",\n    \"publicArchive\": true,\n    \"rejectionComment\": \"rejectionComment\",\n    \"replyProfileId\": \"reply_abc123\",\n    \"replyToEmail\": \"support@example.com\",\n    \"replyToName\": \"Support\",\n    \"scheduledAt\": \"2024-01-15T09:30:00Z\",\n    \"scheduledTimezone\": \"America/New_York\",\n    \"senderProfileId\": \"senderProfileId\",\n    \"sendInRecipientTimezone\": true,\n    \"sendTimeOptimization\": true,\n    \"sendTimeWindowHours\": 12,\n    \"sentAt\": \"2024-01-15T09:30:00Z\",\n    \"shareUrl\": \"https://sequenzy.com/view/campaign/8f2kL9qWm3ZxYv71TnB4c5RdVaEuGh0s\",\n    \"spreadOverHours\": 6,\n    \"status\": \"draft\",\n    \"subject\": \"A quick update\",\n    \"targetLists\": {\n      \"key\": \"value\"\n    },\n    \"trackingCode\": \"trackingCode\",\n    \"type\": \"email\"\n  },\n  \"success\": true\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -5635,7 +5807,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"emailSend\": {\n    \"abTestVariantId\": \"abTestVariantId\",\n    \"additionalRecipients\": {\n      \"bcc\": [\n        \"bcc\"\n      ],\n      \"cc\": [\n        \"cc\"\n      ],\n      \"to\": [\n        \"to\"\n      ]\n    },\n    \"authenticatedDomainId\": \"authenticatedDomainId\",\n    \"automation\": {\n      \"id\": \"id\",\n      \"name\": \"name\"\n    },\n    \"automationNodeId\": \"automationNodeId\",\n    \"automationTokenId\": \"automationTokenId\",\n    \"bouncedAt\": \"2024-01-15T09:30:00Z\",\n    \"bounceSubType\": \"bounceSubType\",\n    \"bounceType\": \"bounceType\",\n    \"campaign\": {\n      \"id\": \"id\",\n      \"name\": \"name\"\n    },\n    \"campaignId\": \"campaignId\",\n    \"clickedAt\": \"2024-01-15T09:30:00Z\",\n    \"companyId\": \"company_123\",\n    \"complainedAt\": \"2024-01-15T09:30:00Z\",\n    \"complaintType\": \"complaintType\",\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"deliveredAt\": \"2024-01-15T09:30:00Z\",\n    \"emailBody\": \"emailBody\",\n    \"emailType\": \"marketing\",\n    \"errorMessage\": \"errorMessage\",\n    \"id\": \"send_123\",\n    \"internalFailureCode\": \"transport_exhausted\",\n    \"isCopiedRecipient\": true,\n    \"isTestEmail\": true,\n    \"isTransactional\": true,\n    \"observedSendingIpAddress\": \"observedSendingIpAddress\",\n    \"openedAt\": \"2024-01-15T09:30:00Z\",\n    \"originalReplyTo\": \"originalReplyTo\",\n    \"outcome\": \"bounced\",\n    \"primaryEmailSendId\": \"primaryEmailSendId\",\n    \"reason\": \"reason\",\n    \"recipientEmail\": \"recipientEmail\",\n    \"senderEmail\": \"senderEmail\",\n    \"senderName\": \"senderName\",\n    \"sendingIpAddress\": \"sendingIpAddress\",\n    \"sentAt\": \"2024-01-15T09:30:00Z\",\n    \"sesMessageId\": \"sesMessageId\",\n    \"status\": \"pending\",\n    \"subject\": \"Welcome\",\n    \"subscriber\": {\n      \"email\": \"email\",\n      \"firstName\": \"firstName\",\n      \"id\": \"id\",\n      \"lastName\": \"lastName\"\n    },\n    \"subscriberExternalId\": \"subscriberExternalId\",\n    \"subscriberId\": \"subscriberId\",\n    \"suppressedAt\": \"2024-01-15T09:30:00Z\",\n    \"suppressionReason\": \"bounced\",\n    \"transactionalEmailId\": \"transactionalEmailId\",\n    \"type\": \"campaign\",\n    \"unsubscribedAt\": \"2024-01-15T09:30:00Z\"\n  },\n  \"events\": [\n    {\n      \"abTestId\": \"abTestId\",\n      \"abTestVariantId\": \"abTestVariantId\",\n      \"bounceSubType\": \"bounceSubType\",\n      \"bounceType\": \"bounceType\",\n      \"campaignId\": \"campaignId\",\n      \"clickedUrl\": \"clickedUrl\",\n      \"companyId\": \"company_123\",\n      \"complaintType\": \"complaintType\",\n      \"countryCode\": \"countryCode\",\n      \"deliveryPolicy\": \"marketing\",\n      \"email\": \"email\",\n      \"emailName\": \"Welcome\",\n      \"emailSendId\": \"send_123\",\n      \"emailType\": \"campaign\",\n      \"eventTime\": \"2024-01-15T09:30:00Z\",\n      \"eventType\": \"delivery\",\n      \"id\": \"evt_123\",\n      \"ipAddress\": \"ipAddress\",\n      \"metadata\": {\n        \"key\": \"value\"\n      },\n      \"subscriberId\": \"subscriberId\",\n      \"transactionalEmailId\": \"transactionalEmailId\",\n      \"userAgent\": \"userAgent\"\n    }\n  ],\n  \"message\": \"message\",\n  \"source\": \"database\",\n  \"success\": true\n}",
+        "body": "{\n  \"emailSend\": {\n    \"abTestVariantId\": \"abTestVariantId\",\n    \"additionalRecipients\": {\n      \"bcc\": [\n        \"bcc\"\n      ],\n      \"cc\": [\n        \"cc\"\n      ],\n      \"to\": [\n        \"to\"\n      ]\n    },\n    \"authenticatedDomainId\": \"authenticatedDomainId\",\n    \"automation\": {\n      \"id\": \"id\",\n      \"name\": \"name\"\n    },\n    \"automationNodeId\": \"automationNodeId\",\n    \"automationTokenId\": \"automationTokenId\",\n    \"bouncedAt\": \"2024-01-15T09:30:00Z\",\n    \"bounceSubType\": \"bounceSubType\",\n    \"bounceType\": \"bounceType\",\n    \"campaign\": {\n      \"id\": \"id\",\n      \"name\": \"name\"\n    },\n    \"campaignId\": \"campaignId\",\n    \"captured\": true,\n    \"clickedAt\": \"2024-01-15T09:30:00Z\",\n    \"companyId\": \"company_123\",\n    \"complainedAt\": \"2024-01-15T09:30:00Z\",\n    \"complaintType\": \"complaintType\",\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"deliveredAt\": \"2024-01-15T09:30:00Z\",\n    \"emailBody\": \"emailBody\",\n    \"emailText\": \"emailText\",\n    \"emailType\": \"marketing\",\n    \"errorMessage\": \"errorMessage\",\n    \"id\": \"send_123\",\n    \"internalFailureCode\": \"transport_exhausted\",\n    \"isCopiedRecipient\": true,\n    \"isTestEmail\": true,\n    \"isTransactional\": true,\n    \"observedSendingIpAddress\": \"observedSendingIpAddress\",\n    \"openedAt\": \"2024-01-15T09:30:00Z\",\n    \"originalReplyTo\": \"originalReplyTo\",\n    \"outcome\": \"bounced\",\n    \"primaryEmailSendId\": \"primaryEmailSendId\",\n    \"reason\": \"reason\",\n    \"recipientEmail\": \"recipientEmail\",\n    \"senderEmail\": \"senderEmail\",\n    \"senderName\": \"senderName\",\n    \"sendingIpAddress\": \"sendingIpAddress\",\n    \"sentAt\": \"2024-01-15T09:30:00Z\",\n    \"sesMessageId\": \"sesMessageId\",\n    \"status\": \"pending\",\n    \"subject\": \"Welcome\",\n    \"subscriber\": {\n      \"email\": \"email\",\n      \"firstName\": \"firstName\",\n      \"id\": \"id\",\n      \"lastName\": \"lastName\"\n    },\n    \"subscriberExternalId\": \"subscriberExternalId\",\n    \"subscriberId\": \"subscriberId\",\n    \"suppressedAt\": \"2024-01-15T09:30:00Z\",\n    \"suppressionReason\": \"bounced\",\n    \"transactionalEmailId\": \"transactionalEmailId\",\n    \"type\": \"campaign\",\n    \"unsubscribedAt\": \"2024-01-15T09:30:00Z\"\n  },\n  \"events\": [\n    {\n      \"abTestId\": \"abTestId\",\n      \"abTestVariantId\": \"abTestVariantId\",\n      \"bounceSubType\": \"bounceSubType\",\n      \"bounceType\": \"bounceType\",\n      \"campaignId\": \"campaignId\",\n      \"clickedUrl\": \"clickedUrl\",\n      \"companyId\": \"company_123\",\n      \"complaintType\": \"complaintType\",\n      \"countryCode\": \"countryCode\",\n      \"deliveryPolicy\": \"marketing\",\n      \"email\": \"email\",\n      \"emailName\": \"Welcome\",\n      \"emailSendId\": \"send_123\",\n      \"emailType\": \"campaign\",\n      \"eventTime\": \"2024-01-15T09:30:00Z\",\n      \"eventType\": \"delivery\",\n      \"id\": \"evt_123\",\n      \"ipAddress\": \"ipAddress\",\n      \"metadata\": {\n        \"key\": \"value\"\n      },\n      \"subscriberId\": \"subscriberId\",\n      \"transactionalEmailId\": \"transactionalEmailId\",\n      \"userAgent\": \"userAgent\"\n    }\n  ],\n  \"message\": \"message\",\n  \"source\": \"database\",\n  \"success\": true\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -5666,7 +5838,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"emailSends\": [\n    {\n      \"abTestVariantId\": \"abTestVariantId\",\n      \"authenticatedDomainId\": \"authenticatedDomainId\",\n      \"automationNodeId\": \"automationNodeId\",\n      \"automationTokenId\": \"automationTokenId\",\n      \"bouncedAt\": \"2024-01-15T09:30:00Z\",\n      \"bounceSubType\": \"bounceSubType\",\n      \"bounceType\": \"bounceType\",\n      \"campaignId\": \"campaignId\",\n      \"clicked\": true,\n      \"clickedAt\": \"2024-01-15T09:30:00Z\",\n      \"companyId\": \"company_123\",\n      \"complainedAt\": \"2024-01-15T09:30:00Z\",\n      \"complaintType\": \"complaintType\",\n      \"createdAt\": \"2024-01-15T09:30:00Z\",\n      \"deliveredAt\": \"2024-01-15T09:30:00Z\",\n      \"emailBody\": \"emailBody\",\n      \"emailType\": \"marketing\",\n      \"errorMessage\": \"errorMessage\",\n      \"eventAt\": \"2024-01-15T09:30:00Z\",\n      \"id\": \"send_123\",\n      \"internalFailureCode\": \"transport_exhausted\",\n      \"isCopiedRecipient\": true,\n      \"isTestEmail\": true,\n      \"isTransactional\": true,\n      \"observedSendingIpAddress\": \"observedSendingIpAddress\",\n      \"opened\": true,\n      \"openedAt\": \"2024-01-15T09:30:00Z\",\n      \"originalReplyTo\": \"originalReplyTo\",\n      \"outcome\": \"bounced\",\n      \"primaryEmailSendId\": \"primaryEmailSendId\",\n      \"reason\": \"reason\",\n      \"recipientEmail\": \"recipientEmail\",\n      \"senderEmail\": \"senderEmail\",\n      \"senderName\": \"senderName\",\n      \"sendingIpAddress\": \"sendingIpAddress\",\n      \"sentAt\": \"2024-01-15T09:30:00Z\",\n      \"sesMessageId\": \"sesMessageId\",\n      \"status\": \"pending\",\n      \"subject\": \"Welcome\",\n      \"subscriberExternalId\": \"subscriberExternalId\",\n      \"subscriberId\": \"subscriberId\",\n      \"suppressedAt\": \"2024-01-15T09:30:00Z\",\n      \"suppressionReason\": \"bounced\",\n      \"transactionalEmailId\": \"transactionalEmailId\",\n      \"type\": \"campaign\",\n      \"unsubscribedAt\": \"2024-01-15T09:30:00Z\"\n    }\n  ],\n  \"pagination\": {\n    \"limit\": 20,\n    \"page\": 1,\n    \"total\": 100,\n    \"totalPages\": 5\n  },\n  \"retentionDays\": 14,\n  \"success\": true\n}",
+        "body": "{\n  \"emailSends\": [\n    {\n      \"abTestVariantId\": \"abTestVariantId\",\n      \"authenticatedDomainId\": \"authenticatedDomainId\",\n      \"automationNodeId\": \"automationNodeId\",\n      \"automationTokenId\": \"automationTokenId\",\n      \"bouncedAt\": \"2024-01-15T09:30:00Z\",\n      \"bounceSubType\": \"bounceSubType\",\n      \"bounceType\": \"bounceType\",\n      \"campaignId\": \"campaignId\",\n      \"captured\": true,\n      \"clicked\": true,\n      \"clickedAt\": \"2024-01-15T09:30:00Z\",\n      \"companyId\": \"company_123\",\n      \"complainedAt\": \"2024-01-15T09:30:00Z\",\n      \"complaintType\": \"complaintType\",\n      \"createdAt\": \"2024-01-15T09:30:00Z\",\n      \"deliveredAt\": \"2024-01-15T09:30:00Z\",\n      \"emailBody\": \"emailBody\",\n      \"emailText\": \"emailText\",\n      \"emailType\": \"marketing\",\n      \"errorMessage\": \"errorMessage\",\n      \"eventAt\": \"2024-01-15T09:30:00Z\",\n      \"id\": \"send_123\",\n      \"internalFailureCode\": \"transport_exhausted\",\n      \"isCopiedRecipient\": true,\n      \"isTestEmail\": true,\n      \"isTransactional\": true,\n      \"observedSendingIpAddress\": \"observedSendingIpAddress\",\n      \"opened\": true,\n      \"openedAt\": \"2024-01-15T09:30:00Z\",\n      \"originalReplyTo\": \"originalReplyTo\",\n      \"outcome\": \"bounced\",\n      \"primaryEmailSendId\": \"primaryEmailSendId\",\n      \"reason\": \"reason\",\n      \"recipientEmail\": \"recipientEmail\",\n      \"senderEmail\": \"senderEmail\",\n      \"senderName\": \"senderName\",\n      \"sendingIpAddress\": \"sendingIpAddress\",\n      \"sentAt\": \"2024-01-15T09:30:00Z\",\n      \"sesMessageId\": \"sesMessageId\",\n      \"status\": \"pending\",\n      \"subject\": \"Welcome\",\n      \"subscriberExternalId\": \"subscriberExternalId\",\n      \"subscriberId\": \"subscriberId\",\n      \"suppressedAt\": \"2024-01-15T09:30:00Z\",\n      \"suppressionReason\": \"bounced\",\n      \"transactionalEmailId\": \"transactionalEmailId\",\n      \"type\": \"campaign\",\n      \"unsubscribedAt\": \"2024-01-15T09:30:00Z\"\n    }\n  ],\n  \"pagination\": {\n    \"limit\": 20,\n    \"page\": 1,\n    \"total\": 100,\n    \"totalPages\": 5\n  },\n  \"retentionDays\": 14,\n  \"success\": true\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -9047,6 +9219,69 @@
       }
     },
     {
+      "id": "61fc6aeb-7158-4beb-8757-e55bb1a7c094",
+      "name": "Get public archive - default",
+      "request": {
+        "urlPathTemplate": "/public-archive",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"publicArchive\": {\n    \"enabled\": true,\n    \"rssUrl\": \"https://sequenzy.com/lp/archive/comp_abc123/rss.xml\",\n    \"url\": \"https://sequenzy.com/lp/archive/comp_abc123\"\n  },\n  \"success\": true\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "61fc6aeb-7158-4beb-8757-e55bb1a7c094",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "9f8e8c18-02b9-4386-85ac-8238f21ead91",
+      "name": "Update public archive - default",
+      "request": {
+        "urlPathTemplate": "/public-archive",
+        "method": "PATCH",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"publicArchive\": {\n    \"enabled\": true,\n    \"rssUrl\": \"https://sequenzy.com/lp/archive/comp_abc123/rss.xml\",\n    \"url\": \"https://sequenzy.com/lp/archive/comp_abc123\"\n  },\n  \"success\": true\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "9f8e8c18-02b9-4386-85ac-8238f21ead91",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "ce1df081-d1ef-4796-b9c8-150b9b3c3352",
       "name": "Add CSV rows to a push import - default",
       "request": {
@@ -11126,7 +11361,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"success\": true,\n  \"webhook\": {\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"eventName\": \"eventName\",\n    \"fieldMapping\": {\n      \"email\": \"email\",\n      \"firstName\": \"firstName\",\n      \"lastName\": \"lastName\",\n      \"properties\": {\n        \"key\": \"value\"\n      }\n    },\n    \"id\": \"id\",\n    \"mappingCheck\": {\n      \"missingFields\": [\n        {\n          \"field\": \"field\",\n          \"path\": \"path\"\n        }\n      ],\n      \"status\": \"ok\"\n    },\n    \"sampleCapturedAt\": \"2024-01-15T09:30:00Z\",\n    \"samplePayload\": {\n      \"key\": \"value\"\n    },\n    \"secret\": \"secret\",\n    \"status\": \"pending_setup\",\n    \"url\": \"url\"\n  }\n}",
+        "body": "{\n  \"success\": true,\n  \"webhook\": {\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"eventName\": \"eventName\",\n    \"fieldMapping\": {\n      \"email\": \"email\",\n      \"emailFallbacks\": [\n        \"emailFallbacks\"\n      ],\n      \"eventNamePath\": \"eventNamePath\",\n      \"eventNamePrefix\": \"eventNamePrefix\",\n      \"firstName\": \"firstName\",\n      \"lastName\": \"lastName\",\n      \"passthroughPayload\": true,\n      \"properties\": {\n        \"key\": \"value\"\n      }\n    },\n    \"id\": \"id\",\n    \"mappingCheck\": {\n      \"missingFields\": [\n        {\n          \"field\": \"field\",\n          \"path\": \"path\"\n        }\n      ],\n      \"status\": \"ok\"\n    },\n    \"sampleCapturedAt\": \"2024-01-15T09:30:00Z\",\n    \"samplePayload\": {\n      \"key\": \"value\"\n    },\n    \"secret\": \"secret\",\n    \"status\": \"pending_setup\",\n    \"url\": \"url\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -12027,7 +12262,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"success\": true,\n  \"webhook\": {\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"eventName\": \"eventName\",\n    \"fieldMapping\": {\n      \"email\": \"email\",\n      \"firstName\": \"firstName\",\n      \"lastName\": \"lastName\",\n      \"properties\": {\n        \"key\": \"value\"\n      }\n    },\n    \"id\": \"id\",\n    \"mappingCheck\": {\n      \"missingFields\": [\n        {\n          \"field\": \"field\",\n          \"path\": \"path\"\n        }\n      ],\n      \"status\": \"ok\"\n    },\n    \"sampleCapturedAt\": \"2024-01-15T09:30:00Z\",\n    \"samplePayload\": {\n      \"key\": \"value\"\n    },\n    \"secret\": \"secret\",\n    \"status\": \"pending_setup\",\n    \"url\": \"url\"\n  }\n}",
+        "body": "{\n  \"success\": true,\n  \"webhook\": {\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"eventName\": \"eventName\",\n    \"fieldMapping\": {\n      \"email\": \"email\",\n      \"emailFallbacks\": [\n        \"emailFallbacks\"\n      ],\n      \"eventNamePath\": \"eventNamePath\",\n      \"eventNamePrefix\": \"eventNamePrefix\",\n      \"firstName\": \"firstName\",\n      \"lastName\": \"lastName\",\n      \"passthroughPayload\": true,\n      \"properties\": {\n        \"key\": \"value\"\n      }\n    },\n    \"id\": \"id\",\n    \"mappingCheck\": {\n      \"missingFields\": [\n        {\n          \"field\": \"field\",\n          \"path\": \"path\"\n        }\n      ],\n      \"status\": \"ok\"\n    },\n    \"sampleCapturedAt\": \"2024-01-15T09:30:00Z\",\n    \"samplePayload\": {\n      \"key\": \"value\"\n    },\n    \"secret\": \"secret\",\n    \"status\": \"pending_setup\",\n    \"url\": \"url\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -12882,7 +13117,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"success\": true,\n  \"webhook\": {\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"eventName\": \"eventName\",\n    \"fieldMapping\": {\n      \"email\": \"email\",\n      \"firstName\": \"firstName\",\n      \"lastName\": \"lastName\",\n      \"properties\": {\n        \"key\": \"value\"\n      }\n    },\n    \"id\": \"id\",\n    \"mappingCheck\": {\n      \"missingFields\": [\n        {\n          \"field\": \"field\",\n          \"path\": \"path\"\n        }\n      ],\n      \"status\": \"ok\"\n    },\n    \"sampleCapturedAt\": \"2024-01-15T09:30:00Z\",\n    \"samplePayload\": {\n      \"key\": \"value\"\n    },\n    \"secret\": \"secret\",\n    \"status\": \"pending_setup\",\n    \"url\": \"url\"\n  }\n}",
+        "body": "{\n  \"success\": true,\n  \"webhook\": {\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"eventName\": \"eventName\",\n    \"fieldMapping\": {\n      \"email\": \"email\",\n      \"emailFallbacks\": [\n        \"emailFallbacks\"\n      ],\n      \"eventNamePath\": \"eventNamePath\",\n      \"eventNamePrefix\": \"eventNamePrefix\",\n      \"firstName\": \"firstName\",\n      \"lastName\": \"lastName\",\n      \"passthroughPayload\": true,\n      \"properties\": {\n        \"key\": \"value\"\n      }\n    },\n    \"id\": \"id\",\n    \"mappingCheck\": {\n      \"missingFields\": [\n        {\n          \"field\": \"field\",\n          \"path\": \"path\"\n        }\n      ],\n      \"status\": \"ok\"\n    },\n    \"sampleCapturedAt\": \"2024-01-15T09:30:00Z\",\n    \"samplePayload\": {\n      \"key\": \"value\"\n    },\n    \"secret\": \"secret\",\n    \"status\": \"pending_setup\",\n    \"url\": \"url\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -13572,7 +13807,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"optIn\": {\n    \"emailQueued\": true,\n    \"required\": true\n  },\n  \"sequenceTriggersRan\": true,\n  \"sequenceTriggersSkippedReason\": \"missing_scope\",\n  \"subscriber\": {\n    \"created\": true,\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"customAttributes\": {\n      \"plan\": \"pro\",\n      \"signupSource\": \"website\"\n    },\n    \"email\": \"user@example.com\",\n    \"emailProvider\": \"gmail\",\n    \"externalId\": \"user_123\",\n    \"firstName\": \"John\",\n    \"id\": \"sub_abc123\",\n    \"lastName\": \"Doe\",\n    \"phone\": \"+15551234567\",\n    \"phoneCountry\": \"US\",\n    \"skipped\": false,\n    \"smsStatus\": \"not_subscribed\",\n    \"status\": \"active\",\n    \"tags\": [\n      \"premium\",\n      \"newsletter\"\n    ],\n    \"timezone\": \"America/New_York\",\n    \"unsubscribedAt\": \"2024-01-15T09:30:00Z\",\n    \"updated\": false,\n    \"updatedAt\": \"2024-01-15T09:30:00Z\"\n  },\n  \"success\": true,\n  \"warnings\": [\n    \"No sequences were started and no waiting sequence steps were resumed: this API key is missing the automations:trigger scope. The rest of the request was applied. Add automations:trigger to the key (or use a preset that includes it) to start sequences from API calls.\"\n  ]\n}",
+        "body": "{\n  \"optIn\": {\n    \"emailQueued\": true,\n    \"required\": true\n  },\n  \"sequencesStarted\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\"\n    }\n  ],\n  \"sequenceTriggersRan\": true,\n  \"sequenceTriggersSkippedReason\": \"missing_scope\",\n  \"subscriber\": {\n    \"created\": true,\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"customAttributes\": {\n      \"plan\": \"pro\",\n      \"signupSource\": \"website\"\n    },\n    \"email\": \"user@example.com\",\n    \"emailProvider\": \"gmail\",\n    \"externalId\": \"user_123\",\n    \"firstName\": \"John\",\n    \"id\": \"sub_abc123\",\n    \"lastName\": \"Doe\",\n    \"phone\": \"+15551234567\",\n    \"phoneCountry\": \"US\",\n    \"skipped\": false,\n    \"smsStatus\": \"not_subscribed\",\n    \"status\": \"active\",\n    \"tags\": [\n      \"premium\",\n      \"newsletter\"\n    ],\n    \"timezone\": \"America/New_York\",\n    \"unsubscribedAt\": \"2024-01-15T09:30:00Z\",\n    \"updated\": false,\n    \"updatedAt\": \"2024-01-15T09:30:00Z\"\n  },\n  \"success\": true,\n  \"warnings\": [\n    \"No sequences were started and no waiting sequence steps were resumed: this API key is missing the automations:trigger scope. The rest of the request was applied. Add automations:trigger to the key (or use a preset that includes it) to start sequences from API calls.\"\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -14248,6 +14483,37 @@
         }
       },
       "postServeActions": []
+    },
+    {
+      "id": "36ea7cf5-76a8-48cd-9a24-a61307f11d35",
+      "name": "Preview sequences for adding a subscriber - default",
+      "request": {
+        "urlPathTemplate": "/subscribers/sequences-preview",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"sequences\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\"\n    }\n  ],\n  \"success\": true\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "36ea7cf5-76a8-48cd-9a24-a61307f11d35",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
     },
     {
       "id": "ea6e0952-c623-41c7-90c5-8401f2a713d4",
@@ -15519,7 +15785,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"requireCustomTracking\": true,\n  \"success\": true,\n  \"trackingDomain\": {\n    \"active\": true,\n    \"cnameRecord\": {\n      \"name\": \"links.example.com\",\n      \"type\": \"CNAME\",\n      \"value\": \"links1.sequenzydns.com\"\n    },\n    \"domain\": \"links.example.com\",\n    \"error\": \"error\",\n    \"everVerified\": true,\n    \"lastCheckedAt\": \"2024-01-15T09:30:00Z\",\n    \"sslStatus\": \"sslStatus\",\n    \"status\": \"not_started\",\n    \"verifiedAt\": \"2024-01-15T09:30:00Z\"\n  }\n}",
+        "body": "{\n  \"requireCustomTracking\": true,\n  \"sendingDomain\": \"sendingDomain\",\n  \"sendingDomains\": [\n    {\n      \"domain\": \"domain\",\n      \"trackingDomain\": {\n        \"active\": true,\n        \"cnameRecord\": {\n          \"name\": \"links.example.com\",\n          \"value\": \"links1.sequenzydns.com\"\n        },\n        \"domain\": \"links.example.com\",\n        \"everVerified\": true,\n        \"status\": \"not_started\"\n      }\n    }\n  ],\n  \"success\": true,\n  \"trackingDomain\": {\n    \"active\": true,\n    \"cnameRecord\": {\n      \"name\": \"links.example.com\",\n      \"type\": \"CNAME\",\n      \"value\": \"links1.sequenzydns.com\"\n    },\n    \"domain\": \"links.example.com\",\n    \"error\": \"error\",\n    \"everVerified\": true,\n    \"lastCheckedAt\": \"2024-01-15T09:30:00Z\",\n    \"sslStatus\": \"sslStatus\",\n    \"status\": \"not_started\",\n    \"verifiedAt\": \"2024-01-15T09:30:00Z\"\n  },\n  \"trackingDomains\": [\n    {\n      \"active\": true,\n      \"cnameRecord\": {\n        \"name\": \"links.example.com\",\n        \"value\": \"links1.sequenzydns.com\"\n      },\n      \"domain\": \"links.example.com\",\n      \"error\": \"error\",\n      \"everVerified\": true,\n      \"id\": \"id\",\n      \"isDefault\": true,\n      \"lastCheckedAt\": \"2024-01-15T09:30:00Z\",\n      \"sslStatus\": \"sslStatus\",\n      \"status\": \"not_started\",\n      \"verifiedAt\": \"2024-01-15T09:30:00Z\"\n    }\n  ]\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -15551,7 +15817,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"removed\": true,\n  \"success\": true,\n  \"trackingDomain\": {\n    \"key\": \"value\"\n  }\n}",
+        "body": "{\n  \"removed\": true,\n  \"sendingDomain\": \"sendingDomain\",\n  \"success\": true,\n  \"trackingDomain\": {\n    \"key\": \"value\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -15582,7 +15848,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"message\": \"message\",\n  \"success\": true,\n  \"trackingDomain\": {\n    \"active\": true,\n    \"cnameRecord\": {\n      \"name\": \"links.example.com\",\n      \"type\": \"CNAME\",\n      \"value\": \"links1.sequenzydns.com\"\n    },\n    \"domain\": \"links.example.com\",\n    \"error\": \"error\",\n    \"everVerified\": true,\n    \"lastCheckedAt\": \"2024-01-15T09:30:00Z\",\n    \"sslStatus\": \"sslStatus\",\n    \"status\": \"not_started\",\n    \"verifiedAt\": \"2024-01-15T09:30:00Z\"\n  }\n}",
+        "body": "{\n  \"message\": \"message\",\n  \"sendingDomain\": \"sendingDomain\",\n  \"success\": true,\n  \"trackingDomain\": {\n    \"active\": true,\n    \"cnameRecord\": {\n      \"name\": \"links.example.com\",\n      \"type\": \"CNAME\",\n      \"value\": \"links1.sequenzydns.com\"\n    },\n    \"domain\": \"links.example.com\",\n    \"error\": \"error\",\n    \"everVerified\": true,\n    \"lastCheckedAt\": \"2024-01-15T09:30:00Z\",\n    \"sslStatus\": \"sslStatus\",\n    \"status\": \"not_started\",\n    \"verifiedAt\": \"2024-01-15T09:30:00Z\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -15922,7 +16188,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"bcc\": [\n    \"bcc\"\n  ],\n  \"cc\": [\n    \"cc\"\n  ],\n  \"diagnostics\": {\n    \"message\": \"Email was queued. A required variable is missing and will render as an empty string.\",\n    \"missingRequiredVariables\": [\n      {\n        \"lookupName\": \"reset_url\",\n        \"message\": \"Email was queued. Required variable \\\"RESET_URL\\\" is missing and will render as an empty string.\",\n        \"name\": \"RESET_URL\",\n        \"suggestions\": [\n          \"resetpasswordlink\"\n        ],\n        \"usedIn\": [\n          {\n            \"blockId\": \"reset-button\",\n            \"blockType\": \"button\",\n            \"field\": \"url\"\n          }\n        ]\n      }\n    ],\n    \"status\": \"warning\",\n    \"unusedVariables\": [\n      {\n        \"message\": \"Variable \\\"resetpasswordlink\\\" was provided but is not used by the email template.\",\n        \"name\": \"resetpasswordlink\",\n        \"suggestions\": [\n          \"reset_url\"\n        ]\n      }\n    ]\n  },\n  \"emailSendId\": \"send_abc123\",\n  \"emailType\": \"marketing\",\n  \"idempotentReplay\": true,\n  \"ignoredHeaders\": [\n    {\n      \"name\": \"List-Unsubscribe\",\n      \"reason\": \"managed_in_marketing_mode\"\n    }\n  ],\n  \"success\": true,\n  \"to\": \"to\",\n  \"transactional\": {\n    \"id\": \"id\",\n    \"name\": \"name\",\n    \"slug\": \"slug\"\n  }\n}",
+        "body": "{\n  \"bcc\": [\n    \"bcc\"\n  ],\n  \"captured\": true,\n  \"cc\": [\n    \"cc\"\n  ],\n  \"diagnostics\": {\n    \"message\": \"Email was queued. A required variable is missing and will render as an empty string.\",\n    \"missingRequiredVariables\": [\n      {\n        \"lookupName\": \"reset_url\",\n        \"message\": \"Email was queued. Required variable \\\"RESET_URL\\\" is missing and will render as an empty string.\",\n        \"name\": \"RESET_URL\",\n        \"suggestions\": [\n          \"resetpasswordlink\"\n        ],\n        \"usedIn\": [\n          {\n            \"blockId\": \"reset-button\",\n            \"blockType\": \"button\",\n            \"field\": \"url\"\n          }\n        ]\n      }\n    ],\n    \"status\": \"warning\",\n    \"unusedVariables\": [\n      {\n        \"message\": \"Variable \\\"resetpasswordlink\\\" was provided but is not used by the email template.\",\n        \"name\": \"resetpasswordlink\",\n        \"suggestions\": [\n          \"reset_url\"\n        ]\n      }\n    ]\n  },\n  \"emailSendId\": \"send_abc123\",\n  \"emailType\": \"marketing\",\n  \"idempotentReplay\": true,\n  \"ignoredHeaders\": [\n    {\n      \"name\": \"List-Unsubscribe\",\n      \"reason\": \"managed_in_marketing_mode\"\n    }\n  ],\n  \"success\": true,\n  \"to\": \"to\",\n  \"transactional\": {\n    \"id\": \"id\",\n    \"name\": \"name\",\n    \"slug\": \"slug\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -17939,6 +18205,6 @@
     }
   ],
   "meta": {
-    "total": 518
+    "total": 526
   }
 }

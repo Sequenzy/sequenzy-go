@@ -1591,6 +1591,32 @@ func (p *PreviewComputedDataCampaignsRequest) MarshalJSON() ([]byte, error) {
 }
 
 var (
+	publishToPublicArchiveCampaignsRequestFieldCampaignID = big.NewInt(1 << 0)
+)
+
+type PublishToPublicArchiveCampaignsRequest struct {
+	// Campaign ID
+	CampaignID string `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (p *PublishToPublicArchiveCampaignsRequest) require(field *big.Int) {
+	if p.explicitFields == nil {
+		p.explicitFields = big.NewInt(0)
+	}
+	p.explicitFields.Or(p.explicitFields, field)
+}
+
+// SetCampaignID sets the CampaignID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PublishToPublicArchiveCampaignsRequest) SetCampaignID(campaignID string) {
+	p.CampaignID = campaignID
+	p.require(publishToPublicArchiveCampaignsRequestFieldCampaignID)
+}
+
+var (
 	renderCampaignsRequestFieldCampaignID = big.NewInt(1 << 0)
 )
 
@@ -1992,6 +2018,113 @@ func (s *ScheduleCampaignsRequest) MarshalJSON() ([]byte, error) {
 }
 
 var (
+	sendCampaignsRequestFieldCampaignID           = big.NewInt(1 << 0)
+	sendCampaignsRequestFieldListIDs              = big.NewInt(1 << 1)
+	sendCampaignsRequestFieldMaxRecipients        = big.NewInt(1 << 2)
+	sendCampaignsRequestFieldSendTimeOptimization = big.NewInt(1 << 3)
+	sendCampaignsRequestFieldSendTimeWindowHours  = big.NewInt(1 << 4)
+	sendCampaignsRequestFieldSpreadOverHours      = big.NewInt(1 << 5)
+	sendCampaignsRequestFieldTargetLists          = big.NewInt(1 << 6)
+)
+
+type SendCampaignsRequest struct {
+	// Campaign ID
+	CampaignID string `json:"-" url:"-"`
+	// Shorthand list IDs to target. Mutually exclusive with targetLists.
+	ListIDs []string `json:"listIds,omitempty" url:"-"`
+	// Optional cap on recipients (1-10,000,000), or null to clear a saved cap.
+	MaxRecipients *int `json:"maxRecipients,omitempty" url:"-"`
+	// Deliver each recipient at their predicted best open hour within sendTimeWindowHours.
+	SendTimeOptimization *bool `json:"sendTimeOptimization,omitempty" url:"-"`
+	// STO delivery window in hours (1-24, default 12).
+	SendTimeWindowHours *int `json:"sendTimeWindowHours,omitempty" url:"-"`
+	// Spread delivery linearly over 1-72 hours.
+	SpreadOverHours *float64 `json:"spreadOverHours,omitempty" url:"-"`
+	// Optional targeting object. Omit to reuse saved targeting or all active subscribers. Mutually exclusive with listIds.
+	TargetLists map[string]any `json:"targetLists,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (s *SendCampaignsRequest) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetCampaignID sets the CampaignID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SendCampaignsRequest) SetCampaignID(campaignID string) {
+	s.CampaignID = campaignID
+	s.require(sendCampaignsRequestFieldCampaignID)
+}
+
+// SetListIDs sets the ListIDs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SendCampaignsRequest) SetListIDs(listIDs []string) {
+	s.ListIDs = listIDs
+	s.require(sendCampaignsRequestFieldListIDs)
+}
+
+// SetMaxRecipients sets the MaxRecipients field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SendCampaignsRequest) SetMaxRecipients(maxRecipients *int) {
+	s.MaxRecipients = maxRecipients
+	s.require(sendCampaignsRequestFieldMaxRecipients)
+}
+
+// SetSendTimeOptimization sets the SendTimeOptimization field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SendCampaignsRequest) SetSendTimeOptimization(sendTimeOptimization *bool) {
+	s.SendTimeOptimization = sendTimeOptimization
+	s.require(sendCampaignsRequestFieldSendTimeOptimization)
+}
+
+// SetSendTimeWindowHours sets the SendTimeWindowHours field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SendCampaignsRequest) SetSendTimeWindowHours(sendTimeWindowHours *int) {
+	s.SendTimeWindowHours = sendTimeWindowHours
+	s.require(sendCampaignsRequestFieldSendTimeWindowHours)
+}
+
+// SetSpreadOverHours sets the SpreadOverHours field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SendCampaignsRequest) SetSpreadOverHours(spreadOverHours *float64) {
+	s.SpreadOverHours = spreadOverHours
+	s.require(sendCampaignsRequestFieldSpreadOverHours)
+}
+
+// SetTargetLists sets the TargetLists field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SendCampaignsRequest) SetTargetLists(targetLists map[string]any) {
+	s.TargetLists = targetLists
+	s.require(sendCampaignsRequestFieldTargetLists)
+}
+
+func (s *SendCampaignsRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler SendCampaignsRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*s = SendCampaignsRequest(body)
+	return nil
+}
+
+func (s *SendCampaignsRequest) MarshalJSON() ([]byte, error) {
+	type embed SendCampaignsRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	sendTestCampaignsRequestFieldCampaignID = big.NewInt(1 << 0)
 	sendTestCampaignsRequestFieldTo         = big.NewInt(1 << 1)
 )
@@ -2215,48 +2348,55 @@ func (c CampaignChannel) Ptr() *CampaignChannel {
 }
 
 var (
-	campaignDetailFieldCreatedAt               = big.NewInt(1 << 0)
-	campaignDetailFieldEmailID                 = big.NewInt(1 << 1)
-	campaignDetailFieldEmailPreset             = big.NewInt(1 << 2)
-	campaignDetailFieldHasAudience             = big.NewInt(1 << 3)
-	campaignDetailFieldID                      = big.NewInt(1 << 4)
-	campaignDetailFieldLabels                  = big.NewInt(1 << 5)
-	campaignDetailFieldMaxRecipients           = big.NewInt(1 << 6)
-	campaignDetailFieldName                    = big.NewInt(1 << 7)
-	campaignDetailFieldRejectionComment        = big.NewInt(1 << 8)
-	campaignDetailFieldScheduledAt             = big.NewInt(1 << 9)
-	campaignDetailFieldScheduledTimezone       = big.NewInt(1 << 10)
-	campaignDetailFieldSendInRecipientTimezone = big.NewInt(1 << 11)
-	campaignDetailFieldSendTimeOptimization    = big.NewInt(1 << 12)
-	campaignDetailFieldSendTimeWindowHours     = big.NewInt(1 << 13)
-	campaignDetailFieldSentAt                  = big.NewInt(1 << 14)
-	campaignDetailFieldSpreadOverHours         = big.NewInt(1 << 15)
-	campaignDetailFieldStatus                  = big.NewInt(1 << 16)
-	campaignDetailFieldSubject                 = big.NewInt(1 << 17)
-	campaignDetailFieldTrackingCode            = big.NewInt(1 << 18)
-	campaignDetailFieldType                    = big.NewInt(1 << 19)
-	campaignDetailFieldAttachments             = big.NewInt(1 << 20)
-	campaignDetailFieldBccEmails               = big.NewInt(1 << 21)
-	campaignDetailFieldBlocks                  = big.NewInt(1 << 22)
-	campaignDetailFieldCampaignData            = big.NewInt(1 << 23)
-	campaignDetailFieldCcEmails                = big.NewInt(1 << 24)
-	campaignDetailFieldComputedLists           = big.NewInt(1 << 25)
-	campaignDetailFieldEmailTheme              = big.NewInt(1 << 26)
-	campaignDetailFieldFontFamily              = big.NewInt(1 << 27)
-	campaignDetailFieldFromEmail               = big.NewInt(1 << 28)
-	campaignDetailFieldFromName                = big.NewInt(1 << 29)
-	campaignDetailFieldPreheader               = big.NewInt(1 << 30)
-	campaignDetailFieldPreheaderText           = big.NewInt(1 << 31)
-	campaignDetailFieldReplyProfileID          = big.NewInt(1 << 32)
-	campaignDetailFieldReplyToEmail            = big.NewInt(1 << 33)
-	campaignDetailFieldReplyToName             = big.NewInt(1 << 34)
-	campaignDetailFieldSenderProfileID         = big.NewInt(1 << 35)
-	campaignDetailFieldShareURL                = big.NewInt(1 << 36)
-	campaignDetailFieldTargetLists             = big.NewInt(1 << 37)
+	campaignDetailFieldArchiveLive             = big.NewInt(1 << 0)
+	campaignDetailFieldArchiveURL              = big.NewInt(1 << 1)
+	campaignDetailFieldCreatedAt               = big.NewInt(1 << 2)
+	campaignDetailFieldEmailID                 = big.NewInt(1 << 3)
+	campaignDetailFieldEmailPreset             = big.NewInt(1 << 4)
+	campaignDetailFieldHasAudience             = big.NewInt(1 << 5)
+	campaignDetailFieldID                      = big.NewInt(1 << 6)
+	campaignDetailFieldLabels                  = big.NewInt(1 << 7)
+	campaignDetailFieldMaxRecipients           = big.NewInt(1 << 8)
+	campaignDetailFieldName                    = big.NewInt(1 << 9)
+	campaignDetailFieldPublicArchive           = big.NewInt(1 << 10)
+	campaignDetailFieldRejectionComment        = big.NewInt(1 << 11)
+	campaignDetailFieldScheduledAt             = big.NewInt(1 << 12)
+	campaignDetailFieldScheduledTimezone       = big.NewInt(1 << 13)
+	campaignDetailFieldSendInRecipientTimezone = big.NewInt(1 << 14)
+	campaignDetailFieldSendTimeOptimization    = big.NewInt(1 << 15)
+	campaignDetailFieldSendTimeWindowHours     = big.NewInt(1 << 16)
+	campaignDetailFieldSentAt                  = big.NewInt(1 << 17)
+	campaignDetailFieldSpreadOverHours         = big.NewInt(1 << 18)
+	campaignDetailFieldStatus                  = big.NewInt(1 << 19)
+	campaignDetailFieldSubject                 = big.NewInt(1 << 20)
+	campaignDetailFieldTrackingCode            = big.NewInt(1 << 21)
+	campaignDetailFieldType                    = big.NewInt(1 << 22)
+	campaignDetailFieldAttachments             = big.NewInt(1 << 23)
+	campaignDetailFieldBccEmails               = big.NewInt(1 << 24)
+	campaignDetailFieldBlocks                  = big.NewInt(1 << 25)
+	campaignDetailFieldCampaignData            = big.NewInt(1 << 26)
+	campaignDetailFieldCcEmails                = big.NewInt(1 << 27)
+	campaignDetailFieldComputedLists           = big.NewInt(1 << 28)
+	campaignDetailFieldEmailTheme              = big.NewInt(1 << 29)
+	campaignDetailFieldFontFamily              = big.NewInt(1 << 30)
+	campaignDetailFieldFromEmail               = big.NewInt(1 << 31)
+	campaignDetailFieldFromName                = big.NewInt(1 << 32)
+	campaignDetailFieldPreheader               = big.NewInt(1 << 33)
+	campaignDetailFieldPreheaderText           = big.NewInt(1 << 34)
+	campaignDetailFieldReplyProfileID          = big.NewInt(1 << 35)
+	campaignDetailFieldReplyToEmail            = big.NewInt(1 << 36)
+	campaignDetailFieldReplyToName             = big.NewInt(1 << 37)
+	campaignDetailFieldSenderProfileID         = big.NewInt(1 << 38)
+	campaignDetailFieldShareURL                = big.NewInt(1 << 39)
+	campaignDetailFieldTargetLists             = big.NewInt(1 << 40)
 )
 
 type CampaignDetail struct {
-	CreatedAt *time.Time `json:"createdAt,omitempty" url:"createdAt,omitempty"`
+	// True while the company archive is enabled, the campaign is published, and it is a sent email campaign. It does not reflect account standing, which the public page also needs.
+	ArchiveLive *bool `json:"archiveLive,omitempty" url:"archiveLive,omitempty"`
+	// Where the issue is or will be listed in the public archive. Null when the campaign is not published.
+	ArchiveURL *string    `json:"archiveUrl,omitempty" url:"archiveUrl,omitempty"`
+	CreatedAt  *time.Time `json:"createdAt,omitempty" url:"createdAt,omitempty"`
 	// The linked email body. The same record is returned by the templates endpoints and can be passed as `templateId` when creating campaigns to reuse the design. Null for SMS campaigns.
 	EmailID *string `json:"emailId,omitempty" url:"emailId,omitempty"`
 	// Style > Format of the linked email. Null for SMS campaigns and for an email stored as a single raw HTML block.
@@ -2269,6 +2409,8 @@ type CampaignDetail struct {
 	// Recipient cap applied when the audience is resolved at send time. The first N matching subscribers (by subscriber id) receive the campaign after every audience and suppression rule; recipients already reached count against the cap when a paused send resumes. Null means the whole audience is targeted.
 	MaxRecipients *int    `json:"maxRecipients,omitempty" url:"maxRecipients,omitempty"`
 	Name          *string `json:"name,omitempty" url:"name,omitempty"`
+	// Whether the campaign is published to the public newsletter archive. Change it with POST or DELETE /campaigns/{campaignId}/public-archive.
+	PublicArchive *bool `json:"publicArchive,omitempty" url:"publicArchive,omitempty"`
 	// Reviewer feedback when the campaign status is rejected. Stays null while a campaign is still in waiting_approval.
 	RejectionComment *string    `json:"rejectionComment,omitempty" url:"rejectionComment,omitempty"`
 	ScheduledAt      *time.Time `json:"scheduledAt,omitempty" url:"scheduledAt,omitempty"`
@@ -2321,6 +2463,20 @@ type CampaignDetail struct {
 
 	extraProperties map[string]interface{}
 	rawJSON         json.RawMessage
+}
+
+func (c *CampaignDetail) GetArchiveLive() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.ArchiveLive
+}
+
+func (c *CampaignDetail) GetArchiveURL() *string {
+	if c == nil {
+		return nil
+	}
+	return c.ArchiveURL
 }
 
 func (c *CampaignDetail) GetCreatedAt() *time.Time {
@@ -2377,6 +2533,13 @@ func (c *CampaignDetail) GetName() *string {
 		return nil
 	}
 	return c.Name
+}
+
+func (c *CampaignDetail) GetPublicArchive() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.PublicArchive
 }
 
 func (c *CampaignDetail) GetRejectionComment() *string {
@@ -2603,6 +2766,20 @@ func (c *CampaignDetail) require(field *big.Int) {
 	c.explicitFields.Or(c.explicitFields, field)
 }
 
+// SetArchiveLive sets the ArchiveLive field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignDetail) SetArchiveLive(archiveLive *bool) {
+	c.ArchiveLive = archiveLive
+	c.require(campaignDetailFieldArchiveLive)
+}
+
+// SetArchiveURL sets the ArchiveURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignDetail) SetArchiveURL(archiveURL *string) {
+	c.ArchiveURL = archiveURL
+	c.require(campaignDetailFieldArchiveURL)
+}
+
 // SetCreatedAt sets the CreatedAt field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *CampaignDetail) SetCreatedAt(createdAt *time.Time) {
@@ -2657,6 +2834,13 @@ func (c *CampaignDetail) SetMaxRecipients(maxRecipients *int) {
 func (c *CampaignDetail) SetName(name *string) {
 	c.Name = name
 	c.require(campaignDetailFieldName)
+}
+
+// SetPublicArchive sets the PublicArchive field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignDetail) SetPublicArchive(publicArchive *bool) {
+	c.PublicArchive = publicArchive
+	c.require(campaignDetailFieldPublicArchive)
 }
 
 // SetRejectionComment sets the RejectionComment field and marks it as non-optional;
@@ -3688,30 +3872,37 @@ func (c CampaignStatus) Ptr() *CampaignStatus {
 }
 
 var (
-	campaignSummaryFieldCreatedAt               = big.NewInt(1 << 0)
-	campaignSummaryFieldEmailID                 = big.NewInt(1 << 1)
-	campaignSummaryFieldEmailPreset             = big.NewInt(1 << 2)
-	campaignSummaryFieldHasAudience             = big.NewInt(1 << 3)
-	campaignSummaryFieldID                      = big.NewInt(1 << 4)
-	campaignSummaryFieldLabels                  = big.NewInt(1 << 5)
-	campaignSummaryFieldMaxRecipients           = big.NewInt(1 << 6)
-	campaignSummaryFieldName                    = big.NewInt(1 << 7)
-	campaignSummaryFieldRejectionComment        = big.NewInt(1 << 8)
-	campaignSummaryFieldScheduledAt             = big.NewInt(1 << 9)
-	campaignSummaryFieldScheduledTimezone       = big.NewInt(1 << 10)
-	campaignSummaryFieldSendInRecipientTimezone = big.NewInt(1 << 11)
-	campaignSummaryFieldSendTimeOptimization    = big.NewInt(1 << 12)
-	campaignSummaryFieldSendTimeWindowHours     = big.NewInt(1 << 13)
-	campaignSummaryFieldSentAt                  = big.NewInt(1 << 14)
-	campaignSummaryFieldSpreadOverHours         = big.NewInt(1 << 15)
-	campaignSummaryFieldStatus                  = big.NewInt(1 << 16)
-	campaignSummaryFieldSubject                 = big.NewInt(1 << 17)
-	campaignSummaryFieldTrackingCode            = big.NewInt(1 << 18)
-	campaignSummaryFieldType                    = big.NewInt(1 << 19)
+	campaignSummaryFieldArchiveLive             = big.NewInt(1 << 0)
+	campaignSummaryFieldArchiveURL              = big.NewInt(1 << 1)
+	campaignSummaryFieldCreatedAt               = big.NewInt(1 << 2)
+	campaignSummaryFieldEmailID                 = big.NewInt(1 << 3)
+	campaignSummaryFieldEmailPreset             = big.NewInt(1 << 4)
+	campaignSummaryFieldHasAudience             = big.NewInt(1 << 5)
+	campaignSummaryFieldID                      = big.NewInt(1 << 6)
+	campaignSummaryFieldLabels                  = big.NewInt(1 << 7)
+	campaignSummaryFieldMaxRecipients           = big.NewInt(1 << 8)
+	campaignSummaryFieldName                    = big.NewInt(1 << 9)
+	campaignSummaryFieldPublicArchive           = big.NewInt(1 << 10)
+	campaignSummaryFieldRejectionComment        = big.NewInt(1 << 11)
+	campaignSummaryFieldScheduledAt             = big.NewInt(1 << 12)
+	campaignSummaryFieldScheduledTimezone       = big.NewInt(1 << 13)
+	campaignSummaryFieldSendInRecipientTimezone = big.NewInt(1 << 14)
+	campaignSummaryFieldSendTimeOptimization    = big.NewInt(1 << 15)
+	campaignSummaryFieldSendTimeWindowHours     = big.NewInt(1 << 16)
+	campaignSummaryFieldSentAt                  = big.NewInt(1 << 17)
+	campaignSummaryFieldSpreadOverHours         = big.NewInt(1 << 18)
+	campaignSummaryFieldStatus                  = big.NewInt(1 << 19)
+	campaignSummaryFieldSubject                 = big.NewInt(1 << 20)
+	campaignSummaryFieldTrackingCode            = big.NewInt(1 << 21)
+	campaignSummaryFieldType                    = big.NewInt(1 << 22)
 )
 
 type CampaignSummary struct {
-	CreatedAt *time.Time `json:"createdAt,omitempty" url:"createdAt,omitempty"`
+	// True while the company archive is enabled, the campaign is published, and it is a sent email campaign. It does not reflect account standing, which the public page also needs.
+	ArchiveLive *bool `json:"archiveLive,omitempty" url:"archiveLive,omitempty"`
+	// Where the issue is or will be listed in the public archive. Null when the campaign is not published.
+	ArchiveURL *string    `json:"archiveUrl,omitempty" url:"archiveUrl,omitempty"`
+	CreatedAt  *time.Time `json:"createdAt,omitempty" url:"createdAt,omitempty"`
 	// The linked email body. The same record is returned by the templates endpoints and can be passed as `templateId` when creating campaigns to reuse the design. Null for SMS campaigns.
 	EmailID *string `json:"emailId,omitempty" url:"emailId,omitempty"`
 	// Style > Format of the linked email. Null for SMS campaigns and for an email stored as a single raw HTML block.
@@ -3724,6 +3915,8 @@ type CampaignSummary struct {
 	// Recipient cap applied when the audience is resolved at send time. The first N matching subscribers (by subscriber id) receive the campaign after every audience and suppression rule; recipients already reached count against the cap when a paused send resumes. Null means the whole audience is targeted.
 	MaxRecipients *int    `json:"maxRecipients,omitempty" url:"maxRecipients,omitempty"`
 	Name          *string `json:"name,omitempty" url:"name,omitempty"`
+	// Whether the campaign is published to the public newsletter archive. Change it with POST or DELETE /campaigns/{campaignId}/public-archive.
+	PublicArchive *bool `json:"publicArchive,omitempty" url:"publicArchive,omitempty"`
 	// Reviewer feedback when the campaign status is rejected. Stays null while a campaign is still in waiting_approval.
 	RejectionComment *string    `json:"rejectionComment,omitempty" url:"rejectionComment,omitempty"`
 	ScheduledAt      *time.Time `json:"scheduledAt,omitempty" url:"scheduledAt,omitempty"`
@@ -3750,6 +3943,20 @@ type CampaignSummary struct {
 
 	extraProperties map[string]interface{}
 	rawJSON         json.RawMessage
+}
+
+func (c *CampaignSummary) GetArchiveLive() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.ArchiveLive
+}
+
+func (c *CampaignSummary) GetArchiveURL() *string {
+	if c == nil {
+		return nil
+	}
+	return c.ArchiveURL
 }
 
 func (c *CampaignSummary) GetCreatedAt() *time.Time {
@@ -3806,6 +4013,13 @@ func (c *CampaignSummary) GetName() *string {
 		return nil
 	}
 	return c.Name
+}
+
+func (c *CampaignSummary) GetPublicArchive() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.PublicArchive
 }
 
 func (c *CampaignSummary) GetRejectionComment() *string {
@@ -3906,6 +4120,20 @@ func (c *CampaignSummary) require(field *big.Int) {
 	c.explicitFields.Or(c.explicitFields, field)
 }
 
+// SetArchiveLive sets the ArchiveLive field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignSummary) SetArchiveLive(archiveLive *bool) {
+	c.ArchiveLive = archiveLive
+	c.require(campaignSummaryFieldArchiveLive)
+}
+
+// SetArchiveURL sets the ArchiveURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignSummary) SetArchiveURL(archiveURL *string) {
+	c.ArchiveURL = archiveURL
+	c.require(campaignSummaryFieldArchiveURL)
+}
+
 // SetCreatedAt sets the CreatedAt field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *CampaignSummary) SetCreatedAt(createdAt *time.Time) {
@@ -3960,6 +4188,13 @@ func (c *CampaignSummary) SetMaxRecipients(maxRecipients *int) {
 func (c *CampaignSummary) SetName(name *string) {
 	c.Name = name
 	c.require(campaignSummaryFieldName)
+}
+
+// SetPublicArchive sets the PublicArchive field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignSummary) SetPublicArchive(publicArchive *bool) {
+	c.PublicArchive = publicArchive
+	c.require(campaignSummaryFieldPublicArchive)
 }
 
 // SetRejectionComment sets the RejectionComment field and marks it as non-optional;
@@ -8628,47 +8863,54 @@ func (d *DuplicateCampaignsResponse) String() string {
 }
 
 var (
-	duplicateCampaignsResponseCampaignFieldAttachments             = big.NewInt(1 << 0)
-	duplicateCampaignsResponseCampaignFieldBccEmails               = big.NewInt(1 << 1)
-	duplicateCampaignsResponseCampaignFieldBlocks                  = big.NewInt(1 << 2)
-	duplicateCampaignsResponseCampaignFieldCampaignData            = big.NewInt(1 << 3)
-	duplicateCampaignsResponseCampaignFieldCcEmails                = big.NewInt(1 << 4)
-	duplicateCampaignsResponseCampaignFieldComputedLists           = big.NewInt(1 << 5)
-	duplicateCampaignsResponseCampaignFieldCreatedAt               = big.NewInt(1 << 6)
-	duplicateCampaignsResponseCampaignFieldEmailID                 = big.NewInt(1 << 7)
-	duplicateCampaignsResponseCampaignFieldEmailPreset             = big.NewInt(1 << 8)
-	duplicateCampaignsResponseCampaignFieldEmailTheme              = big.NewInt(1 << 9)
-	duplicateCampaignsResponseCampaignFieldFontFamily              = big.NewInt(1 << 10)
-	duplicateCampaignsResponseCampaignFieldFromEmail               = big.NewInt(1 << 11)
-	duplicateCampaignsResponseCampaignFieldFromName                = big.NewInt(1 << 12)
-	duplicateCampaignsResponseCampaignFieldHasAudience             = big.NewInt(1 << 13)
-	duplicateCampaignsResponseCampaignFieldID                      = big.NewInt(1 << 14)
-	duplicateCampaignsResponseCampaignFieldLabels                  = big.NewInt(1 << 15)
-	duplicateCampaignsResponseCampaignFieldMaxRecipients           = big.NewInt(1 << 16)
-	duplicateCampaignsResponseCampaignFieldName                    = big.NewInt(1 << 17)
-	duplicateCampaignsResponseCampaignFieldPreheader               = big.NewInt(1 << 18)
-	duplicateCampaignsResponseCampaignFieldPreheaderText           = big.NewInt(1 << 19)
-	duplicateCampaignsResponseCampaignFieldRejectionComment        = big.NewInt(1 << 20)
-	duplicateCampaignsResponseCampaignFieldReplyProfileID          = big.NewInt(1 << 21)
-	duplicateCampaignsResponseCampaignFieldReplyToEmail            = big.NewInt(1 << 22)
-	duplicateCampaignsResponseCampaignFieldReplyToName             = big.NewInt(1 << 23)
-	duplicateCampaignsResponseCampaignFieldScheduledAt             = big.NewInt(1 << 24)
-	duplicateCampaignsResponseCampaignFieldScheduledTimezone       = big.NewInt(1 << 25)
-	duplicateCampaignsResponseCampaignFieldSenderProfileID         = big.NewInt(1 << 26)
-	duplicateCampaignsResponseCampaignFieldSendInRecipientTimezone = big.NewInt(1 << 27)
-	duplicateCampaignsResponseCampaignFieldSendTimeOptimization    = big.NewInt(1 << 28)
-	duplicateCampaignsResponseCampaignFieldSendTimeWindowHours     = big.NewInt(1 << 29)
-	duplicateCampaignsResponseCampaignFieldSentAt                  = big.NewInt(1 << 30)
-	duplicateCampaignsResponseCampaignFieldShareURL                = big.NewInt(1 << 31)
-	duplicateCampaignsResponseCampaignFieldSpreadOverHours         = big.NewInt(1 << 32)
-	duplicateCampaignsResponseCampaignFieldStatus                  = big.NewInt(1 << 33)
-	duplicateCampaignsResponseCampaignFieldSubject                 = big.NewInt(1 << 34)
-	duplicateCampaignsResponseCampaignFieldTargetLists             = big.NewInt(1 << 35)
-	duplicateCampaignsResponseCampaignFieldTrackingCode            = big.NewInt(1 << 36)
-	duplicateCampaignsResponseCampaignFieldType                    = big.NewInt(1 << 37)
+	duplicateCampaignsResponseCampaignFieldArchiveLive             = big.NewInt(1 << 0)
+	duplicateCampaignsResponseCampaignFieldArchiveURL              = big.NewInt(1 << 1)
+	duplicateCampaignsResponseCampaignFieldAttachments             = big.NewInt(1 << 2)
+	duplicateCampaignsResponseCampaignFieldBccEmails               = big.NewInt(1 << 3)
+	duplicateCampaignsResponseCampaignFieldBlocks                  = big.NewInt(1 << 4)
+	duplicateCampaignsResponseCampaignFieldCampaignData            = big.NewInt(1 << 5)
+	duplicateCampaignsResponseCampaignFieldCcEmails                = big.NewInt(1 << 6)
+	duplicateCampaignsResponseCampaignFieldComputedLists           = big.NewInt(1 << 7)
+	duplicateCampaignsResponseCampaignFieldCreatedAt               = big.NewInt(1 << 8)
+	duplicateCampaignsResponseCampaignFieldEmailID                 = big.NewInt(1 << 9)
+	duplicateCampaignsResponseCampaignFieldEmailPreset             = big.NewInt(1 << 10)
+	duplicateCampaignsResponseCampaignFieldEmailTheme              = big.NewInt(1 << 11)
+	duplicateCampaignsResponseCampaignFieldFontFamily              = big.NewInt(1 << 12)
+	duplicateCampaignsResponseCampaignFieldFromEmail               = big.NewInt(1 << 13)
+	duplicateCampaignsResponseCampaignFieldFromName                = big.NewInt(1 << 14)
+	duplicateCampaignsResponseCampaignFieldHasAudience             = big.NewInt(1 << 15)
+	duplicateCampaignsResponseCampaignFieldID                      = big.NewInt(1 << 16)
+	duplicateCampaignsResponseCampaignFieldLabels                  = big.NewInt(1 << 17)
+	duplicateCampaignsResponseCampaignFieldMaxRecipients           = big.NewInt(1 << 18)
+	duplicateCampaignsResponseCampaignFieldName                    = big.NewInt(1 << 19)
+	duplicateCampaignsResponseCampaignFieldPreheader               = big.NewInt(1 << 20)
+	duplicateCampaignsResponseCampaignFieldPreheaderText           = big.NewInt(1 << 21)
+	duplicateCampaignsResponseCampaignFieldPublicArchive           = big.NewInt(1 << 22)
+	duplicateCampaignsResponseCampaignFieldRejectionComment        = big.NewInt(1 << 23)
+	duplicateCampaignsResponseCampaignFieldReplyProfileID          = big.NewInt(1 << 24)
+	duplicateCampaignsResponseCampaignFieldReplyToEmail            = big.NewInt(1 << 25)
+	duplicateCampaignsResponseCampaignFieldReplyToName             = big.NewInt(1 << 26)
+	duplicateCampaignsResponseCampaignFieldScheduledAt             = big.NewInt(1 << 27)
+	duplicateCampaignsResponseCampaignFieldScheduledTimezone       = big.NewInt(1 << 28)
+	duplicateCampaignsResponseCampaignFieldSenderProfileID         = big.NewInt(1 << 29)
+	duplicateCampaignsResponseCampaignFieldSendInRecipientTimezone = big.NewInt(1 << 30)
+	duplicateCampaignsResponseCampaignFieldSendTimeOptimization    = big.NewInt(1 << 31)
+	duplicateCampaignsResponseCampaignFieldSendTimeWindowHours     = big.NewInt(1 << 32)
+	duplicateCampaignsResponseCampaignFieldSentAt                  = big.NewInt(1 << 33)
+	duplicateCampaignsResponseCampaignFieldShareURL                = big.NewInt(1 << 34)
+	duplicateCampaignsResponseCampaignFieldSpreadOverHours         = big.NewInt(1 << 35)
+	duplicateCampaignsResponseCampaignFieldStatus                  = big.NewInt(1 << 36)
+	duplicateCampaignsResponseCampaignFieldSubject                 = big.NewInt(1 << 37)
+	duplicateCampaignsResponseCampaignFieldTargetLists             = big.NewInt(1 << 38)
+	duplicateCampaignsResponseCampaignFieldTrackingCode            = big.NewInt(1 << 39)
+	duplicateCampaignsResponseCampaignFieldType                    = big.NewInt(1 << 40)
 )
 
 type DuplicateCampaignsResponseCampaign struct {
+	// True while the company archive is enabled, the campaign is published, and it is a sent email campaign. It does not reflect account standing, which the public page also needs.
+	ArchiveLive *bool `json:"archiveLive,omitempty" url:"archiveLive,omitempty"`
+	// Where the issue is or will be listed in the public archive. Null when the campaign is not published.
+	ArchiveURL *string `json:"archiveUrl,omitempty" url:"archiveUrl,omitempty"`
 	// Files sent with every recipient's email for this campaign, or null when there are none.
 	Attachments []*StoredCampaignAttachment `json:"attachments,omitempty" url:"attachments,omitempty"`
 	// Addresses BCC'd on every recipient's email for this campaign.
@@ -8700,6 +8942,8 @@ type DuplicateCampaignsResponseCampaign struct {
 	Preheader     *string `json:"preheader,omitempty" url:"preheader,omitempty"`
 	// Compatibility alias for preheader.
 	PreheaderText *string `json:"preheaderText,omitempty" url:"preheaderText,omitempty"`
+	// Whether the campaign is published to the public newsletter archive. Change it with POST or DELETE /campaigns/{campaignId}/public-archive.
+	PublicArchive *bool `json:"publicArchive,omitempty" url:"publicArchive,omitempty"`
 	// Reviewer feedback when the campaign status is rejected. Stays null while a campaign is still in waiting_approval.
 	RejectionComment *string    `json:"rejectionComment,omitempty" url:"rejectionComment,omitempty"`
 	ReplyProfileID   *string    `json:"replyProfileId,omitempty" url:"replyProfileId,omitempty"`
@@ -8734,6 +8978,20 @@ type DuplicateCampaignsResponseCampaign struct {
 
 	extraProperties map[string]interface{}
 	rawJSON         json.RawMessage
+}
+
+func (d *DuplicateCampaignsResponseCampaign) GetArchiveLive() *bool {
+	if d == nil {
+		return nil
+	}
+	return d.ArchiveLive
+}
+
+func (d *DuplicateCampaignsResponseCampaign) GetArchiveURL() *string {
+	if d == nil {
+		return nil
+	}
+	return d.ArchiveURL
 }
 
 func (d *DuplicateCampaignsResponseCampaign) GetAttachments() []*StoredCampaignAttachment {
@@ -8876,6 +9134,13 @@ func (d *DuplicateCampaignsResponseCampaign) GetPreheaderText() *string {
 	return d.PreheaderText
 }
 
+func (d *DuplicateCampaignsResponseCampaign) GetPublicArchive() *bool {
+	if d == nil {
+		return nil
+	}
+	return d.PublicArchive
+}
+
 func (d *DuplicateCampaignsResponseCampaign) GetRejectionComment() *string {
 	if d == nil {
 		return nil
@@ -9016,6 +9281,20 @@ func (d *DuplicateCampaignsResponseCampaign) require(field *big.Int) {
 	d.explicitFields.Or(d.explicitFields, field)
 }
 
+// SetArchiveLive sets the ArchiveLive field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DuplicateCampaignsResponseCampaign) SetArchiveLive(archiveLive *bool) {
+	d.ArchiveLive = archiveLive
+	d.require(duplicateCampaignsResponseCampaignFieldArchiveLive)
+}
+
+// SetArchiveURL sets the ArchiveURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DuplicateCampaignsResponseCampaign) SetArchiveURL(archiveURL *string) {
+	d.ArchiveURL = archiveURL
+	d.require(duplicateCampaignsResponseCampaignFieldArchiveURL)
+}
+
 // SetAttachments sets the Attachments field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (d *DuplicateCampaignsResponseCampaign) SetAttachments(attachments []*StoredCampaignAttachment) {
@@ -9154,6 +9433,13 @@ func (d *DuplicateCampaignsResponseCampaign) SetPreheader(preheader *string) {
 func (d *DuplicateCampaignsResponseCampaign) SetPreheaderText(preheaderText *string) {
 	d.PreheaderText = preheaderText
 	d.require(duplicateCampaignsResponseCampaignFieldPreheaderText)
+}
+
+// SetPublicArchive sets the PublicArchive field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DuplicateCampaignsResponseCampaign) SetPublicArchive(publicArchive *bool) {
+	d.PublicArchive = publicArchive
+	d.require(duplicateCampaignsResponseCampaignFieldPublicArchive)
 }
 
 // SetRejectionComment sets the RejectionComment field and marks it as non-optional;
@@ -11739,6 +12025,174 @@ func (p *PreviewComputedDataCampaignsResponseListsItem) String() string {
 }
 
 var (
+	publishToPublicArchiveCampaignsResponseFieldArchiveLive   = big.NewInt(1 << 0)
+	publishToPublicArchiveCampaignsResponseFieldArchiveSlug   = big.NewInt(1 << 1)
+	publishToPublicArchiveCampaignsResponseFieldArchiveURL    = big.NewInt(1 << 2)
+	publishToPublicArchiveCampaignsResponseFieldCampaignID    = big.NewInt(1 << 3)
+	publishToPublicArchiveCampaignsResponseFieldPublicArchive = big.NewInt(1 << 4)
+	publishToPublicArchiveCampaignsResponseFieldSuccess       = big.NewInt(1 << 5)
+)
+
+type PublishToPublicArchiveCampaignsResponse struct {
+	// True while the archive is enabled and the campaign is published and sent. It does not reflect account standing, which the public page also needs.
+	ArchiveLive *bool `json:"archiveLive,omitempty" url:"archiveLive,omitempty"`
+	// The issue's URL slug, created on first publish and kept when unpublishing. Null if the campaign has never been published.
+	ArchiveSlug *string `json:"archiveSlug,omitempty" url:"archiveSlug,omitempty"`
+	// Where the issue is or will be listed. Null when unpublished.
+	ArchiveURL *string `json:"archiveUrl,omitempty" url:"archiveUrl,omitempty"`
+	CampaignID *string `json:"campaignId,omitempty" url:"campaignId,omitempty"`
+	// Whether the campaign is now flagged for the archive.
+	PublicArchive *bool `json:"publicArchive,omitempty" url:"publicArchive,omitempty"`
+	Success       *bool `json:"success,omitempty" url:"success,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PublishToPublicArchiveCampaignsResponse) GetArchiveLive() *bool {
+	if p == nil {
+		return nil
+	}
+	return p.ArchiveLive
+}
+
+func (p *PublishToPublicArchiveCampaignsResponse) GetArchiveSlug() *string {
+	if p == nil {
+		return nil
+	}
+	return p.ArchiveSlug
+}
+
+func (p *PublishToPublicArchiveCampaignsResponse) GetArchiveURL() *string {
+	if p == nil {
+		return nil
+	}
+	return p.ArchiveURL
+}
+
+func (p *PublishToPublicArchiveCampaignsResponse) GetCampaignID() *string {
+	if p == nil {
+		return nil
+	}
+	return p.CampaignID
+}
+
+func (p *PublishToPublicArchiveCampaignsResponse) GetPublicArchive() *bool {
+	if p == nil {
+		return nil
+	}
+	return p.PublicArchive
+}
+
+func (p *PublishToPublicArchiveCampaignsResponse) GetSuccess() *bool {
+	if p == nil {
+		return nil
+	}
+	return p.Success
+}
+
+func (p *PublishToPublicArchiveCampaignsResponse) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PublishToPublicArchiveCampaignsResponse) require(field *big.Int) {
+	if p.explicitFields == nil {
+		p.explicitFields = big.NewInt(0)
+	}
+	p.explicitFields.Or(p.explicitFields, field)
+}
+
+// SetArchiveLive sets the ArchiveLive field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PublishToPublicArchiveCampaignsResponse) SetArchiveLive(archiveLive *bool) {
+	p.ArchiveLive = archiveLive
+	p.require(publishToPublicArchiveCampaignsResponseFieldArchiveLive)
+}
+
+// SetArchiveSlug sets the ArchiveSlug field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PublishToPublicArchiveCampaignsResponse) SetArchiveSlug(archiveSlug *string) {
+	p.ArchiveSlug = archiveSlug
+	p.require(publishToPublicArchiveCampaignsResponseFieldArchiveSlug)
+}
+
+// SetArchiveURL sets the ArchiveURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PublishToPublicArchiveCampaignsResponse) SetArchiveURL(archiveURL *string) {
+	p.ArchiveURL = archiveURL
+	p.require(publishToPublicArchiveCampaignsResponseFieldArchiveURL)
+}
+
+// SetCampaignID sets the CampaignID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PublishToPublicArchiveCampaignsResponse) SetCampaignID(campaignID *string) {
+	p.CampaignID = campaignID
+	p.require(publishToPublicArchiveCampaignsResponseFieldCampaignID)
+}
+
+// SetPublicArchive sets the PublicArchive field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PublishToPublicArchiveCampaignsResponse) SetPublicArchive(publicArchive *bool) {
+	p.PublicArchive = publicArchive
+	p.require(publishToPublicArchiveCampaignsResponseFieldPublicArchive)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PublishToPublicArchiveCampaignsResponse) SetSuccess(success *bool) {
+	p.Success = success
+	p.require(publishToPublicArchiveCampaignsResponseFieldSuccess)
+}
+
+func (p *PublishToPublicArchiveCampaignsResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler PublishToPublicArchiveCampaignsResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PublishToPublicArchiveCampaignsResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PublishToPublicArchiveCampaignsResponse) MarshalJSON() ([]byte, error) {
+	type embed PublishToPublicArchiveCampaignsResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PublishToPublicArchiveCampaignsResponse) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+var (
 	resendToNonOpenersCampaignsResponseFieldCampaign                = big.NewInt(1 << 0)
 	resendToNonOpenersCampaignsResponseFieldEstimatedNonOpenerCount = big.NewInt(1 << 1)
 	resendToNonOpenersCampaignsResponseFieldSuccess                 = big.NewInt(1 << 2)
@@ -11856,47 +12310,54 @@ func (r *ResendToNonOpenersCampaignsResponse) String() string {
 }
 
 var (
-	resendToNonOpenersCampaignsResponseCampaignFieldAttachments             = big.NewInt(1 << 0)
-	resendToNonOpenersCampaignsResponseCampaignFieldBccEmails               = big.NewInt(1 << 1)
-	resendToNonOpenersCampaignsResponseCampaignFieldBlocks                  = big.NewInt(1 << 2)
-	resendToNonOpenersCampaignsResponseCampaignFieldCampaignData            = big.NewInt(1 << 3)
-	resendToNonOpenersCampaignsResponseCampaignFieldCcEmails                = big.NewInt(1 << 4)
-	resendToNonOpenersCampaignsResponseCampaignFieldComputedLists           = big.NewInt(1 << 5)
-	resendToNonOpenersCampaignsResponseCampaignFieldCreatedAt               = big.NewInt(1 << 6)
-	resendToNonOpenersCampaignsResponseCampaignFieldEmailID                 = big.NewInt(1 << 7)
-	resendToNonOpenersCampaignsResponseCampaignFieldEmailPreset             = big.NewInt(1 << 8)
-	resendToNonOpenersCampaignsResponseCampaignFieldEmailTheme              = big.NewInt(1 << 9)
-	resendToNonOpenersCampaignsResponseCampaignFieldFontFamily              = big.NewInt(1 << 10)
-	resendToNonOpenersCampaignsResponseCampaignFieldFromEmail               = big.NewInt(1 << 11)
-	resendToNonOpenersCampaignsResponseCampaignFieldFromName                = big.NewInt(1 << 12)
-	resendToNonOpenersCampaignsResponseCampaignFieldHasAudience             = big.NewInt(1 << 13)
-	resendToNonOpenersCampaignsResponseCampaignFieldID                      = big.NewInt(1 << 14)
-	resendToNonOpenersCampaignsResponseCampaignFieldLabels                  = big.NewInt(1 << 15)
-	resendToNonOpenersCampaignsResponseCampaignFieldMaxRecipients           = big.NewInt(1 << 16)
-	resendToNonOpenersCampaignsResponseCampaignFieldName                    = big.NewInt(1 << 17)
-	resendToNonOpenersCampaignsResponseCampaignFieldPreheader               = big.NewInt(1 << 18)
-	resendToNonOpenersCampaignsResponseCampaignFieldPreheaderText           = big.NewInt(1 << 19)
-	resendToNonOpenersCampaignsResponseCampaignFieldRejectionComment        = big.NewInt(1 << 20)
-	resendToNonOpenersCampaignsResponseCampaignFieldReplyProfileID          = big.NewInt(1 << 21)
-	resendToNonOpenersCampaignsResponseCampaignFieldReplyToEmail            = big.NewInt(1 << 22)
-	resendToNonOpenersCampaignsResponseCampaignFieldReplyToName             = big.NewInt(1 << 23)
-	resendToNonOpenersCampaignsResponseCampaignFieldScheduledAt             = big.NewInt(1 << 24)
-	resendToNonOpenersCampaignsResponseCampaignFieldScheduledTimezone       = big.NewInt(1 << 25)
-	resendToNonOpenersCampaignsResponseCampaignFieldSenderProfileID         = big.NewInt(1 << 26)
-	resendToNonOpenersCampaignsResponseCampaignFieldSendInRecipientTimezone = big.NewInt(1 << 27)
-	resendToNonOpenersCampaignsResponseCampaignFieldSendTimeOptimization    = big.NewInt(1 << 28)
-	resendToNonOpenersCampaignsResponseCampaignFieldSendTimeWindowHours     = big.NewInt(1 << 29)
-	resendToNonOpenersCampaignsResponseCampaignFieldSentAt                  = big.NewInt(1 << 30)
-	resendToNonOpenersCampaignsResponseCampaignFieldShareURL                = big.NewInt(1 << 31)
-	resendToNonOpenersCampaignsResponseCampaignFieldSpreadOverHours         = big.NewInt(1 << 32)
-	resendToNonOpenersCampaignsResponseCampaignFieldStatus                  = big.NewInt(1 << 33)
-	resendToNonOpenersCampaignsResponseCampaignFieldSubject                 = big.NewInt(1 << 34)
-	resendToNonOpenersCampaignsResponseCampaignFieldTargetLists             = big.NewInt(1 << 35)
-	resendToNonOpenersCampaignsResponseCampaignFieldTrackingCode            = big.NewInt(1 << 36)
-	resendToNonOpenersCampaignsResponseCampaignFieldType                    = big.NewInt(1 << 37)
+	resendToNonOpenersCampaignsResponseCampaignFieldArchiveLive             = big.NewInt(1 << 0)
+	resendToNonOpenersCampaignsResponseCampaignFieldArchiveURL              = big.NewInt(1 << 1)
+	resendToNonOpenersCampaignsResponseCampaignFieldAttachments             = big.NewInt(1 << 2)
+	resendToNonOpenersCampaignsResponseCampaignFieldBccEmails               = big.NewInt(1 << 3)
+	resendToNonOpenersCampaignsResponseCampaignFieldBlocks                  = big.NewInt(1 << 4)
+	resendToNonOpenersCampaignsResponseCampaignFieldCampaignData            = big.NewInt(1 << 5)
+	resendToNonOpenersCampaignsResponseCampaignFieldCcEmails                = big.NewInt(1 << 6)
+	resendToNonOpenersCampaignsResponseCampaignFieldComputedLists           = big.NewInt(1 << 7)
+	resendToNonOpenersCampaignsResponseCampaignFieldCreatedAt               = big.NewInt(1 << 8)
+	resendToNonOpenersCampaignsResponseCampaignFieldEmailID                 = big.NewInt(1 << 9)
+	resendToNonOpenersCampaignsResponseCampaignFieldEmailPreset             = big.NewInt(1 << 10)
+	resendToNonOpenersCampaignsResponseCampaignFieldEmailTheme              = big.NewInt(1 << 11)
+	resendToNonOpenersCampaignsResponseCampaignFieldFontFamily              = big.NewInt(1 << 12)
+	resendToNonOpenersCampaignsResponseCampaignFieldFromEmail               = big.NewInt(1 << 13)
+	resendToNonOpenersCampaignsResponseCampaignFieldFromName                = big.NewInt(1 << 14)
+	resendToNonOpenersCampaignsResponseCampaignFieldHasAudience             = big.NewInt(1 << 15)
+	resendToNonOpenersCampaignsResponseCampaignFieldID                      = big.NewInt(1 << 16)
+	resendToNonOpenersCampaignsResponseCampaignFieldLabels                  = big.NewInt(1 << 17)
+	resendToNonOpenersCampaignsResponseCampaignFieldMaxRecipients           = big.NewInt(1 << 18)
+	resendToNonOpenersCampaignsResponseCampaignFieldName                    = big.NewInt(1 << 19)
+	resendToNonOpenersCampaignsResponseCampaignFieldPreheader               = big.NewInt(1 << 20)
+	resendToNonOpenersCampaignsResponseCampaignFieldPreheaderText           = big.NewInt(1 << 21)
+	resendToNonOpenersCampaignsResponseCampaignFieldPublicArchive           = big.NewInt(1 << 22)
+	resendToNonOpenersCampaignsResponseCampaignFieldRejectionComment        = big.NewInt(1 << 23)
+	resendToNonOpenersCampaignsResponseCampaignFieldReplyProfileID          = big.NewInt(1 << 24)
+	resendToNonOpenersCampaignsResponseCampaignFieldReplyToEmail            = big.NewInt(1 << 25)
+	resendToNonOpenersCampaignsResponseCampaignFieldReplyToName             = big.NewInt(1 << 26)
+	resendToNonOpenersCampaignsResponseCampaignFieldScheduledAt             = big.NewInt(1 << 27)
+	resendToNonOpenersCampaignsResponseCampaignFieldScheduledTimezone       = big.NewInt(1 << 28)
+	resendToNonOpenersCampaignsResponseCampaignFieldSenderProfileID         = big.NewInt(1 << 29)
+	resendToNonOpenersCampaignsResponseCampaignFieldSendInRecipientTimezone = big.NewInt(1 << 30)
+	resendToNonOpenersCampaignsResponseCampaignFieldSendTimeOptimization    = big.NewInt(1 << 31)
+	resendToNonOpenersCampaignsResponseCampaignFieldSendTimeWindowHours     = big.NewInt(1 << 32)
+	resendToNonOpenersCampaignsResponseCampaignFieldSentAt                  = big.NewInt(1 << 33)
+	resendToNonOpenersCampaignsResponseCampaignFieldShareURL                = big.NewInt(1 << 34)
+	resendToNonOpenersCampaignsResponseCampaignFieldSpreadOverHours         = big.NewInt(1 << 35)
+	resendToNonOpenersCampaignsResponseCampaignFieldStatus                  = big.NewInt(1 << 36)
+	resendToNonOpenersCampaignsResponseCampaignFieldSubject                 = big.NewInt(1 << 37)
+	resendToNonOpenersCampaignsResponseCampaignFieldTargetLists             = big.NewInt(1 << 38)
+	resendToNonOpenersCampaignsResponseCampaignFieldTrackingCode            = big.NewInt(1 << 39)
+	resendToNonOpenersCampaignsResponseCampaignFieldType                    = big.NewInt(1 << 40)
 )
 
 type ResendToNonOpenersCampaignsResponseCampaign struct {
+	// True while the company archive is enabled, the campaign is published, and it is a sent email campaign. It does not reflect account standing, which the public page also needs.
+	ArchiveLive *bool `json:"archiveLive,omitempty" url:"archiveLive,omitempty"`
+	// Where the issue is or will be listed in the public archive. Null when the campaign is not published.
+	ArchiveURL *string `json:"archiveUrl,omitempty" url:"archiveUrl,omitempty"`
 	// Files sent with every recipient's email for this campaign, or null when there are none.
 	Attachments []*StoredCampaignAttachment `json:"attachments,omitempty" url:"attachments,omitempty"`
 	// Addresses BCC'd on every recipient's email for this campaign.
@@ -11928,6 +12389,8 @@ type ResendToNonOpenersCampaignsResponseCampaign struct {
 	Preheader     *string `json:"preheader,omitempty" url:"preheader,omitempty"`
 	// Compatibility alias for preheader.
 	PreheaderText *string `json:"preheaderText,omitempty" url:"preheaderText,omitempty"`
+	// Whether the campaign is published to the public newsletter archive. Change it with POST or DELETE /campaigns/{campaignId}/public-archive.
+	PublicArchive *bool `json:"publicArchive,omitempty" url:"publicArchive,omitempty"`
 	// Reviewer feedback when the campaign status is rejected. Stays null while a campaign is still in waiting_approval.
 	RejectionComment *string    `json:"rejectionComment,omitempty" url:"rejectionComment,omitempty"`
 	ReplyProfileID   *string    `json:"replyProfileId,omitempty" url:"replyProfileId,omitempty"`
@@ -11962,6 +12425,20 @@ type ResendToNonOpenersCampaignsResponseCampaign struct {
 
 	extraProperties map[string]interface{}
 	rawJSON         json.RawMessage
+}
+
+func (r *ResendToNonOpenersCampaignsResponseCampaign) GetArchiveLive() *bool {
+	if r == nil {
+		return nil
+	}
+	return r.ArchiveLive
+}
+
+func (r *ResendToNonOpenersCampaignsResponseCampaign) GetArchiveURL() *string {
+	if r == nil {
+		return nil
+	}
+	return r.ArchiveURL
 }
 
 func (r *ResendToNonOpenersCampaignsResponseCampaign) GetAttachments() []*StoredCampaignAttachment {
@@ -12104,6 +12581,13 @@ func (r *ResendToNonOpenersCampaignsResponseCampaign) GetPreheaderText() *string
 	return r.PreheaderText
 }
 
+func (r *ResendToNonOpenersCampaignsResponseCampaign) GetPublicArchive() *bool {
+	if r == nil {
+		return nil
+	}
+	return r.PublicArchive
+}
+
 func (r *ResendToNonOpenersCampaignsResponseCampaign) GetRejectionComment() *string {
 	if r == nil {
 		return nil
@@ -12244,6 +12728,20 @@ func (r *ResendToNonOpenersCampaignsResponseCampaign) require(field *big.Int) {
 	r.explicitFields.Or(r.explicitFields, field)
 }
 
+// SetArchiveLive sets the ArchiveLive field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *ResendToNonOpenersCampaignsResponseCampaign) SetArchiveLive(archiveLive *bool) {
+	r.ArchiveLive = archiveLive
+	r.require(resendToNonOpenersCampaignsResponseCampaignFieldArchiveLive)
+}
+
+// SetArchiveURL sets the ArchiveURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *ResendToNonOpenersCampaignsResponseCampaign) SetArchiveURL(archiveURL *string) {
+	r.ArchiveURL = archiveURL
+	r.require(resendToNonOpenersCampaignsResponseCampaignFieldArchiveURL)
+}
+
 // SetAttachments sets the Attachments field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (r *ResendToNonOpenersCampaignsResponseCampaign) SetAttachments(attachments []*StoredCampaignAttachment) {
@@ -12382,6 +12880,13 @@ func (r *ResendToNonOpenersCampaignsResponseCampaign) SetPreheader(preheader *st
 func (r *ResendToNonOpenersCampaignsResponseCampaign) SetPreheaderText(preheaderText *string) {
 	r.PreheaderText = preheaderText
 	r.require(resendToNonOpenersCampaignsResponseCampaignFieldPreheaderText)
+}
+
+// SetPublicArchive sets the PublicArchive field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *ResendToNonOpenersCampaignsResponseCampaign) SetPublicArchive(publicArchive *bool) {
+	r.PublicArchive = publicArchive
+	r.require(resendToNonOpenersCampaignsResponseCampaignFieldPublicArchive)
 }
 
 // SetRejectionComment sets the RejectionComment field and marks it as non-optional;
@@ -13634,6 +14139,146 @@ func (s ScheduleCampaignsResponseCampaignStatus) Ptr() *ScheduleCampaignsRespons
 }
 
 var (
+	sendCampaignsResponseFieldCampaign    = big.NewInt(1 << 0)
+	sendCampaignsResponseFieldPreviewURL  = big.NewInt(1 << 1)
+	sendCampaignsResponseFieldScheduledAt = big.NewInt(1 << 2)
+	sendCampaignsResponseFieldSuccess     = big.NewInt(1 << 3)
+)
+
+type SendCampaignsResponse struct {
+	Campaign    map[string]any `json:"campaign" url:"campaign"`
+	PreviewURL  string         `json:"previewUrl" url:"previewUrl"`
+	ScheduledAt time.Time      `json:"scheduledAt" url:"scheduledAt"`
+	Success     bool           `json:"success" url:"success"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SendCampaignsResponse) GetCampaign() map[string]any {
+	if s == nil {
+		return nil
+	}
+	return s.Campaign
+}
+
+func (s *SendCampaignsResponse) GetPreviewURL() string {
+	if s == nil {
+		return ""
+	}
+	return s.PreviewURL
+}
+
+func (s *SendCampaignsResponse) GetScheduledAt() time.Time {
+	if s == nil {
+		return time.Time{}
+	}
+	return s.ScheduledAt
+}
+
+func (s *SendCampaignsResponse) GetSuccess() bool {
+	if s == nil {
+		return false
+	}
+	return s.Success
+}
+
+func (s *SendCampaignsResponse) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SendCampaignsResponse) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetCampaign sets the Campaign field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SendCampaignsResponse) SetCampaign(campaign map[string]any) {
+	s.Campaign = campaign
+	s.require(sendCampaignsResponseFieldCampaign)
+}
+
+// SetPreviewURL sets the PreviewURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SendCampaignsResponse) SetPreviewURL(previewURL string) {
+	s.PreviewURL = previewURL
+	s.require(sendCampaignsResponseFieldPreviewURL)
+}
+
+// SetScheduledAt sets the ScheduledAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SendCampaignsResponse) SetScheduledAt(scheduledAt time.Time) {
+	s.ScheduledAt = scheduledAt
+	s.require(sendCampaignsResponseFieldScheduledAt)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SendCampaignsResponse) SetSuccess(success bool) {
+	s.Success = success
+	s.require(sendCampaignsResponseFieldSuccess)
+}
+
+func (s *SendCampaignsResponse) UnmarshalJSON(data []byte) error {
+	type embed SendCampaignsResponse
+	var unmarshaler = struct {
+		embed
+		ScheduledAt *internal.DateTime `json:"scheduledAt"`
+	}{
+		embed: embed(*s),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*s = SendCampaignsResponse(unmarshaler.embed)
+	s.ScheduledAt = unmarshaler.ScheduledAt.Time()
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SendCampaignsResponse) MarshalJSON() ([]byte, error) {
+	type embed SendCampaignsResponse
+	var marshaler = struct {
+		embed
+		ScheduledAt *internal.DateTime `json:"scheduledAt"`
+	}{
+		embed:       embed(*s),
+		ScheduledAt: internal.NewDateTime(s.ScheduledAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SendCampaignsResponse) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
 	sendTestCampaignsResponseFieldCampaignID     = big.NewInt(1 << 0)
 	sendTestCampaignsResponseFieldEmailSendID    = big.NewInt(1 << 1)
 	sendTestCampaignsResponseFieldJobID          = big.NewInt(1 << 2)
@@ -13797,6 +14442,174 @@ func (s *SendTestCampaignsResponse) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	unpublishFromPublicArchiveCampaignsResponseFieldArchiveLive   = big.NewInt(1 << 0)
+	unpublishFromPublicArchiveCampaignsResponseFieldArchiveSlug   = big.NewInt(1 << 1)
+	unpublishFromPublicArchiveCampaignsResponseFieldArchiveURL    = big.NewInt(1 << 2)
+	unpublishFromPublicArchiveCampaignsResponseFieldCampaignID    = big.NewInt(1 << 3)
+	unpublishFromPublicArchiveCampaignsResponseFieldPublicArchive = big.NewInt(1 << 4)
+	unpublishFromPublicArchiveCampaignsResponseFieldSuccess       = big.NewInt(1 << 5)
+)
+
+type UnpublishFromPublicArchiveCampaignsResponse struct {
+	// True while the archive is enabled and the campaign is published and sent. It does not reflect account standing, which the public page also needs.
+	ArchiveLive *bool `json:"archiveLive,omitempty" url:"archiveLive,omitempty"`
+	// The issue's URL slug, created on first publish and kept when unpublishing. Null if the campaign has never been published.
+	ArchiveSlug *string `json:"archiveSlug,omitempty" url:"archiveSlug,omitempty"`
+	// Where the issue is or will be listed. Null when unpublished.
+	ArchiveURL *string `json:"archiveUrl,omitempty" url:"archiveUrl,omitempty"`
+	CampaignID *string `json:"campaignId,omitempty" url:"campaignId,omitempty"`
+	// Whether the campaign is now flagged for the archive.
+	PublicArchive *bool `json:"publicArchive,omitempty" url:"publicArchive,omitempty"`
+	Success       *bool `json:"success,omitempty" url:"success,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UnpublishFromPublicArchiveCampaignsResponse) GetArchiveLive() *bool {
+	if u == nil {
+		return nil
+	}
+	return u.ArchiveLive
+}
+
+func (u *UnpublishFromPublicArchiveCampaignsResponse) GetArchiveSlug() *string {
+	if u == nil {
+		return nil
+	}
+	return u.ArchiveSlug
+}
+
+func (u *UnpublishFromPublicArchiveCampaignsResponse) GetArchiveURL() *string {
+	if u == nil {
+		return nil
+	}
+	return u.ArchiveURL
+}
+
+func (u *UnpublishFromPublicArchiveCampaignsResponse) GetCampaignID() *string {
+	if u == nil {
+		return nil
+	}
+	return u.CampaignID
+}
+
+func (u *UnpublishFromPublicArchiveCampaignsResponse) GetPublicArchive() *bool {
+	if u == nil {
+		return nil
+	}
+	return u.PublicArchive
+}
+
+func (u *UnpublishFromPublicArchiveCampaignsResponse) GetSuccess() *bool {
+	if u == nil {
+		return nil
+	}
+	return u.Success
+}
+
+func (u *UnpublishFromPublicArchiveCampaignsResponse) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UnpublishFromPublicArchiveCampaignsResponse) require(field *big.Int) {
+	if u.explicitFields == nil {
+		u.explicitFields = big.NewInt(0)
+	}
+	u.explicitFields.Or(u.explicitFields, field)
+}
+
+// SetArchiveLive sets the ArchiveLive field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UnpublishFromPublicArchiveCampaignsResponse) SetArchiveLive(archiveLive *bool) {
+	u.ArchiveLive = archiveLive
+	u.require(unpublishFromPublicArchiveCampaignsResponseFieldArchiveLive)
+}
+
+// SetArchiveSlug sets the ArchiveSlug field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UnpublishFromPublicArchiveCampaignsResponse) SetArchiveSlug(archiveSlug *string) {
+	u.ArchiveSlug = archiveSlug
+	u.require(unpublishFromPublicArchiveCampaignsResponseFieldArchiveSlug)
+}
+
+// SetArchiveURL sets the ArchiveURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UnpublishFromPublicArchiveCampaignsResponse) SetArchiveURL(archiveURL *string) {
+	u.ArchiveURL = archiveURL
+	u.require(unpublishFromPublicArchiveCampaignsResponseFieldArchiveURL)
+}
+
+// SetCampaignID sets the CampaignID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UnpublishFromPublicArchiveCampaignsResponse) SetCampaignID(campaignID *string) {
+	u.CampaignID = campaignID
+	u.require(unpublishFromPublicArchiveCampaignsResponseFieldCampaignID)
+}
+
+// SetPublicArchive sets the PublicArchive field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UnpublishFromPublicArchiveCampaignsResponse) SetPublicArchive(publicArchive *bool) {
+	u.PublicArchive = publicArchive
+	u.require(unpublishFromPublicArchiveCampaignsResponseFieldPublicArchive)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UnpublishFromPublicArchiveCampaignsResponse) SetSuccess(success *bool) {
+	u.Success = success
+	u.require(unpublishFromPublicArchiveCampaignsResponseFieldSuccess)
+}
+
+func (u *UnpublishFromPublicArchiveCampaignsResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler UnpublishFromPublicArchiveCampaignsResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UnpublishFromPublicArchiveCampaignsResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UnpublishFromPublicArchiveCampaignsResponse) MarshalJSON() ([]byte, error) {
+	type embed UnpublishFromPublicArchiveCampaignsResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UnpublishFromPublicArchiveCampaignsResponse) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
 }
 
 var (
@@ -14713,6 +15526,32 @@ func (u *UseVariationCampaignsResponse) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", u)
+}
+
+var (
+	unpublishFromPublicArchiveCampaignsRequestFieldCampaignID = big.NewInt(1 << 0)
+)
+
+type UnpublishFromPublicArchiveCampaignsRequest struct {
+	// Campaign ID
+	CampaignID string `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (u *UnpublishFromPublicArchiveCampaignsRequest) require(field *big.Int) {
+	if u.explicitFields == nil {
+		u.explicitFields = big.NewInt(0)
+	}
+	u.explicitFields.Or(u.explicitFields, field)
+}
+
+// SetCampaignID sets the CampaignID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UnpublishFromPublicArchiveCampaignsRequest) SetCampaignID(campaignID string) {
+	u.CampaignID = campaignID
+	u.require(unpublishFromPublicArchiveCampaignsRequestFieldCampaignID)
 }
 
 var (

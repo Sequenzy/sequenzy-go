@@ -42,7 +42,7 @@ type CreateSavedFormRequest struct {
 	ResubscribeBehavior *CreateSavedFormRequestResubscribeBehavior `json:"resubscribeBehavior,omitempty" url:"-"`
 	ShowFirstName       *bool                                      `json:"showFirstName,omitempty" url:"-"`
 	ShowLastName        *bool                                      `json:"showLastName,omitempty" url:"-"`
-	// Which signups this form accepts. `inherit` (the default) follows your workspace. `strict` only accepts signups sent by the hosted JavaScript embed: signups from the plain HTML or fetch snippets, direct posts and mobile app signups get the normal success response but add no contact and send no email, and with `botProtection` on, signups that fail the bot check are dropped the same way instead of confirming by email. `enforce` makes signups without the embed token confirm by email first. A form setting can only tighten your workspace mode.
+	// Which signups this form accepts. `inherit` (the default) uses Sequenzy's standard checks. `strict` only accepts signups sent by the hosted JavaScript embed: signups from legacy plain HTML or fetch snippets, direct posts and mobile app signups get the normal success response but add no contact and send no email, and with `botProtection` on, signups that fail the bot check are dropped the same way instead of confirming by email. `enforce` makes signups without the embed token confirm by email first.
 	SubmitTokenMode *CreateSavedFormRequestSubmitTokenMode `json:"submitTokenMode,omitempty" url:"-"`
 	SuccessMessage  *string                                `json:"successMessage,omitempty" url:"-"`
 	TagIDs          []string                               `json:"tagIds,omitempty" url:"-"`
@@ -234,7 +234,7 @@ type CreateSavedPopupRequest struct {
 	Reward              *SavedPopupReward                           `json:"reward,omitempty" url:"-"`
 	Schedule            *SavedPopupSchedule                         `json:"schedule,omitempty" url:"-"`
 	Status              *CreateSavedPopupRequestStatus              `json:"status,omitempty" url:"-"`
-	// Which signups this popup accepts. `inherit` (the default) follows your workspace. `strict` only accepts signups sent by the hosted popup script: direct posts get the normal success response but add no contact and send no email, and with `botProtection` on, signups that fail the bot check are dropped the same way instead of confirming by email. `enforce` makes signups without the popup token confirm by email first. A popup setting can only tighten your workspace mode.
+	// Which signups this popup accepts. `inherit` (the default) uses Sequenzy's standard checks. `strict` only accepts signups sent by the hosted popup script: direct posts get the normal success response but add no contact and send no email, and with `botProtection` on, signups that fail the bot check are dropped the same way instead of confirming by email. `enforce` makes signups without the popup token confirm by email first.
 	SubmitTokenMode *CreateSavedPopupRequestSubmitTokenMode `json:"submitTokenMode,omitempty" url:"-"`
 	SuccessMessage  *string                                 `json:"successMessage,omitempty" url:"-"`
 	TagIDs          []string                                `json:"tagIds,omitempty" url:"-"`
@@ -4736,7 +4736,7 @@ type FormCaptureSettings struct {
 	RedirectURL       string                               `json:"redirectUrl" url:"redirectUrl"`
 	// What happens when a contact who unsubscribed from all email submits the form or popup again. `reactivate` resubscribes them and restores the target lists. `double_opt_in` sends the workspace confirmation email first. Workspace double opt-in always requires confirmation.
 	ResubscribeBehavior FormCaptureSettingsResubscribeBehavior `json:"resubscribeBehavior" url:"resubscribeBehavior"`
-	// Signed submit-token mode. `inherit` follows the workspace. `strict` ignores signups that were not sent by the hosted script embed or popup script; they get the normal success response but add no contact and send no email. `enforce` makes them confirm by email first.
+	// Signed submit-token mode. `inherit` uses Sequenzy's standard checks. `strict` ignores signups that were not sent by the hosted script embed or popup script; they get the normal success response but add no contact and send no email. `enforce` makes them confirm by email first.
 	SubmitTokenMode *FormCaptureSettingsSubmitTokenMode `json:"submitTokenMode,omitempty" url:"submitTokenMode,omitempty"`
 	TagIDs          []string                            `json:"tagIds" url:"tagIds"`
 
@@ -5024,7 +5024,7 @@ func (f FormCaptureSettingsResubscribeBehavior) Ptr() *FormCaptureSettingsResubs
 	return &f
 }
 
-// Signed submit-token mode. `inherit` follows the workspace. `strict` ignores signups that were not sent by the hosted script embed or popup script; they get the normal success response but add no contact and send no email. `enforce` makes them confirm by email first.
+// Signed submit-token mode. `inherit` uses Sequenzy's standard checks. `strict` ignores signups that were not sent by the hosted script embed or popup script; they get the normal success response but add no contact and send no email. `enforce` makes them confirm by email first.
 type FormCaptureSettingsSubmitTokenMode string
 
 const (
@@ -5954,9 +5954,9 @@ type SavedFormEmbed struct {
 	NativeForm string `json:"nativeForm" url:"nativeForm"`
 	// Optional placeholder for the javascript embed, such as `<div data-sequenzy-form="form_123"></div>`. Put it where the form should appear when the script has to load elsewhere (the page head, a tag manager or a site-wide footer); the script fills it. Each script tag fills one placeholder.
 	Placeholder *string `json:"placeholder,omitempty" url:"placeholder,omitempty"`
-	// The snippet to install unless the page cannot run scripts.
+	// The recommended embed snippet (`javascript`), which carries Sequenzy's spam protection.
 	RecommendedSnippet *SavedFormEmbedRecommendedSnippet `json:"recommendedSnippet,omitempty" url:"recommendedSnippet,omitempty"`
-	// What changes when nativeForm or fetch is used instead of javascript, worded for the form's current bot protection setting. Show it to the person installing the form.
+	// Warning explaining what changes if legacy `nativeForm` or `fetch` snippets are used instead of `javascript`, worded for the form's current spam protection settings. Show it if displaying legacy snippets.
 	ReducedProtectionWarning *string  `json:"reducedProtectionWarning,omitempty" url:"reducedProtectionWarning,omitempty"`
 	ScriptURL                string   `json:"scriptUrl" url:"scriptUrl"`
 	SupportedPlatforms       []string `json:"supportedPlatforms" url:"supportedPlatforms"`
@@ -6150,7 +6150,7 @@ func (s *SavedFormEmbed) String() string {
 	return fmt.Sprintf("%#v", s)
 }
 
-// The snippet to install unless the page cannot run scripts.
+// The recommended embed snippet (`javascript`), which carries Sequenzy's spam protection.
 type SavedFormEmbedRecommendedSnippet string
 
 const (
@@ -6246,7 +6246,7 @@ type SavedFormSettings struct {
 	ResubscribeBehavior SavedFormSettingsResubscribeBehavior `json:"resubscribeBehavior" url:"resubscribeBehavior"`
 	ShowFirstName       bool                                 `json:"showFirstName" url:"showFirstName"`
 	ShowLastName        bool                                 `json:"showLastName" url:"showLastName"`
-	// Signed submit-token mode. `inherit` follows the workspace. `strict` ignores signups that were not sent by the hosted script embed or popup script; they get the normal success response but add no contact and send no email. `enforce` makes them confirm by email first.
+	// Signed submit-token mode. `inherit` uses Sequenzy's standard checks. `strict` ignores signups that were not sent by the hosted script embed or popup script; they get the normal success response but add no contact and send no email. `enforce` makes them confirm by email first.
 	SubmitTokenMode  *SavedFormSettingsSubmitTokenMode `json:"submitTokenMode,omitempty" url:"submitTokenMode,omitempty"`
 	SuccessFontColor *string                           `json:"successFontColor,omitempty" url:"successFontColor,omitempty"`
 	SuccessFontSize  string                            `json:"successFontSize" url:"successFontSize"`
@@ -7130,7 +7130,7 @@ func (s SavedFormSettingsResubscribeBehavior) Ptr() *SavedFormSettingsResubscrib
 	return &s
 }
 
-// Signed submit-token mode. `inherit` follows the workspace. `strict` ignores signups that were not sent by the hosted script embed or popup script; they get the normal success response but add no contact and send no email. `enforce` makes them confirm by email first.
+// Signed submit-token mode. `inherit` uses Sequenzy's standard checks. `strict` ignores signups that were not sent by the hosted script embed or popup script; they get the normal success response but add no contact and send no email. `enforce` makes them confirm by email first.
 type SavedFormSettingsSubmitTokenMode string
 
 const (
@@ -9246,7 +9246,7 @@ func (c CreateSavedFormRequestResubscribeBehavior) Ptr() *CreateSavedFormRequest
 	return &c
 }
 
-// Which signups this form accepts. `inherit` (the default) follows your workspace. `strict` only accepts signups sent by the hosted JavaScript embed: signups from the plain HTML or fetch snippets, direct posts and mobile app signups get the normal success response but add no contact and send no email, and with `botProtection` on, signups that fail the bot check are dropped the same way instead of confirming by email. `enforce` makes signups without the embed token confirm by email first. A form setting can only tighten your workspace mode.
+// Which signups this form accepts. `inherit` (the default) uses Sequenzy's standard checks. `strict` only accepts signups sent by the hosted JavaScript embed: signups from legacy plain HTML or fetch snippets, direct posts and mobile app signups get the normal success response but add no contact and send no email, and with `botProtection` on, signups that fail the bot check are dropped the same way instead of confirming by email. `enforce` makes signups without the embed token confirm by email first.
 type CreateSavedFormRequestSubmitTokenMode string
 
 const (
@@ -9517,7 +9517,7 @@ func (c CreateSavedPopupRequestStatus) Ptr() *CreateSavedPopupRequestStatus {
 	return &c
 }
 
-// Which signups this popup accepts. `inherit` (the default) follows your workspace. `strict` only accepts signups sent by the hosted popup script: direct posts get the normal success response but add no contact and send no email, and with `botProtection` on, signups that fail the bot check are dropped the same way instead of confirming by email. `enforce` makes signups without the popup token confirm by email first. A popup setting can only tighten your workspace mode.
+// Which signups this popup accepts. `inherit` (the default) uses Sequenzy's standard checks. `strict` only accepts signups sent by the hosted popup script: direct posts get the normal success response but add no contact and send no email, and with `botProtection` on, signups that fail the bot check are dropped the same way instead of confirming by email. `enforce` makes signups without the popup token confirm by email first.
 type CreateSavedPopupRequestSubmitTokenMode string
 
 const (
@@ -12968,7 +12968,7 @@ func (u UpdateSavedFormRequestResubscribeBehavior) Ptr() *UpdateSavedFormRequest
 	return &u
 }
 
-// Which signups this form accepts. `inherit` (the default) follows your workspace. `strict` only accepts signups sent by the hosted JavaScript embed: signups from the plain HTML or fetch snippets, direct posts and mobile app signups get the normal success response but add no contact and send no email, and with `botProtection` on, signups that fail the bot check are dropped the same way instead of confirming by email. `enforce` makes signups without the embed token confirm by email first. A form setting can only tighten your workspace mode. Omit to keep the current setting.
+// Which signups this form accepts. `inherit` (the default) uses Sequenzy's standard checks. `strict` only accepts signups sent by the hosted JavaScript embed: signups from legacy plain HTML or fetch snippets, direct posts and mobile app signups get the normal success response but add no contact and send no email, and with `botProtection` on, signups that fail the bot check are dropped the same way instead of confirming by email. `enforce` makes signups without the embed token confirm by email first. Omit to keep the current setting.
 type UpdateSavedFormRequestSubmitTokenMode string
 
 const (
@@ -13256,7 +13256,7 @@ func (u UpdateSavedPopupRequestStatus) Ptr() *UpdateSavedPopupRequestStatus {
 	return &u
 }
 
-// Which signups this popup accepts. `inherit` (the default) follows your workspace. `strict` only accepts signups sent by the hosted popup script: direct posts get the normal success response but add no contact and send no email, and with `botProtection` on, signups that fail the bot check are dropped the same way instead of confirming by email. `enforce` makes signups without the popup token confirm by email first. A popup setting can only tighten your workspace mode. Omit to keep the current setting.
+// Which signups this popup accepts. `inherit` (the default) uses Sequenzy's standard checks. `strict` only accepts signups sent by the hosted popup script: direct posts get the normal success response but add no contact and send no email, and with `botProtection` on, signups that fail the bot check are dropped the same way instead of confirming by email. `enforce` makes signups without the popup token confirm by email first. Omit to keep the current setting.
 type UpdateSavedPopupRequestSubmitTokenMode string
 
 const (
@@ -13449,7 +13449,7 @@ type UpdateSavedFormRequest struct {
 	RedirectURL *string `json:"redirectUrl,omitempty" url:"-"`
 	// What happens when a contact who unsubscribed from all email submits this form again. `reactivate` resubscribes them and restores the form's lists. `double_opt_in` sends the workspace confirmation email first and resubscribes them when they confirm. Turning it on requires a double opt-in confirmation email and a sender profile, otherwise the request returns 400; if either is removed later, returning unsubscribed contacts stay unsubscribed. Workspace double opt-in always requires confirmation. `duplicateStrategy` never changes subscription status.
 	ResubscribeBehavior *UpdateSavedFormRequestResubscribeBehavior `json:"resubscribeBehavior,omitempty" url:"-"`
-	// Which signups this form accepts. `inherit` (the default) follows your workspace. `strict` only accepts signups sent by the hosted JavaScript embed: signups from the plain HTML or fetch snippets, direct posts and mobile app signups get the normal success response but add no contact and send no email, and with `botProtection` on, signups that fail the bot check are dropped the same way instead of confirming by email. `enforce` makes signups without the embed token confirm by email first. A form setting can only tighten your workspace mode. Omit to keep the current setting.
+	// Which signups this form accepts. `inherit` (the default) uses Sequenzy's standard checks. `strict` only accepts signups sent by the hosted JavaScript embed: signups from legacy plain HTML or fetch snippets, direct posts and mobile app signups get the normal success response but add no contact and send no email, and with `botProtection` on, signups that fail the bot check are dropped the same way instead of confirming by email. `enforce` makes signups without the embed token confirm by email first. Omit to keep the current setting.
 	SubmitTokenMode *UpdateSavedFormRequestSubmitTokenMode `json:"submitTokenMode,omitempty" url:"-"`
 	SuccessMessage  *string                                `json:"successMessage,omitempty" url:"-"`
 	// Replacement tag IDs. An empty array clears tags.
@@ -13646,7 +13646,7 @@ type UpdateSavedPopupRequest struct {
 	Reward              *SavedPopupReward                           `json:"reward,omitempty" url:"-"`
 	Schedule            *SavedPopupSchedule                         `json:"schedule,omitempty" url:"-"`
 	Status              *UpdateSavedPopupRequestStatus              `json:"status,omitempty" url:"-"`
-	// Which signups this popup accepts. `inherit` (the default) follows your workspace. `strict` only accepts signups sent by the hosted popup script: direct posts get the normal success response but add no contact and send no email, and with `botProtection` on, signups that fail the bot check are dropped the same way instead of confirming by email. `enforce` makes signups without the popup token confirm by email first. A popup setting can only tighten your workspace mode. Omit to keep the current setting.
+	// Which signups this popup accepts. `inherit` (the default) uses Sequenzy's standard checks. `strict` only accepts signups sent by the hosted popup script: direct posts get the normal success response but add no contact and send no email, and with `botProtection` on, signups that fail the bot check are dropped the same way instead of confirming by email. `enforce` makes signups without the popup token confirm by email first. Omit to keep the current setting.
 	SubmitTokenMode *UpdateSavedPopupRequestSubmitTokenMode `json:"submitTokenMode,omitempty" url:"-"`
 	SuccessMessage  *string                                 `json:"successMessage,omitempty" url:"-"`
 	// Replacement tag IDs. Pass an empty array to clear tags.

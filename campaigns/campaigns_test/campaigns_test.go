@@ -738,6 +738,32 @@ func TestCampaignsPreviewComputedDataWithWireMock(
 	VerifyRequestCount(t, "TestCampaignsPreviewComputedDataWithWireMock", "POST", "/campaigns/campaignId/preview-computed-data", nil, 1)
 }
 
+func TestCampaignsPublishToPublicArchiveWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.PublishToPublicArchiveCampaignsRequest{
+		CampaignID: "campaignId",
+	}
+	_, invocationErr := client.Campaigns.PublishToPublicArchive(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestCampaignsPublishToPublicArchiveWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestCampaignsPublishToPublicArchiveWithWireMock", "POST", "/campaigns/campaignId/public-archive", nil, 1)
+}
+
 func TestCampaignsRenderWithWireMock(
 	t *testing.T,
 ) {
@@ -928,6 +954,32 @@ func TestCampaignsScheduleWithWireMock(
 	VerifyRequestCount(t, "TestCampaignsScheduleWithWireMock", "POST", "/campaigns/campaignId/schedule", nil, 1)
 }
 
+func TestCampaignsSendWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.SendCampaignsRequest{
+		CampaignID: "campaignId",
+	}
+	_, invocationErr := client.Campaigns.Send(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestCampaignsSendWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestCampaignsSendWithWireMock", "POST", "/campaigns/campaignId/send", nil, 1)
+}
+
 func TestCampaignsSendTestWithWireMock(
 	t *testing.T,
 ) {
@@ -953,6 +1005,32 @@ func TestCampaignsSendTestWithWireMock(
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestCampaignsSendTestWithWireMock", "POST", "/campaigns/campaignId/test", nil, 1)
+}
+
+func TestCampaignsUnpublishFromPublicArchiveWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.UnpublishFromPublicArchiveCampaignsRequest{
+		CampaignID: "campaignId",
+	}
+	_, invocationErr := client.Campaigns.UnpublishFromPublicArchive(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestCampaignsUnpublishFromPublicArchiveWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestCampaignsUnpublishFromPublicArchiveWithWireMock", "DELETE", "/campaigns/campaignId/public-archive", nil, 1)
 }
 
 func TestCampaignsUnscheduleWithWireMock(

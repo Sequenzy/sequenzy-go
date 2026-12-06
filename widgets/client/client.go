@@ -228,7 +228,7 @@ func (c *Client) GetPopupWidgetRuntime(
 	return nil
 }
 
-// Returns a published saved form's public action URL, hosted JavaScript, minimal native form, fetch enhancement, and supported static-site platforms.
+// Returns a published saved form's hosted JavaScript embed (recommended), placement placeholder, supported static-site platforms, and legacy raw-form fields for backward compatibility.
 //
 // Example:
 //

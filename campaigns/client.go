@@ -723,6 +723,33 @@ func (c *Client) PreviewComputedData(
 	return response.Body, nil
 }
 
+// Publishes a sent email campaign to the public newsletter archive. Imported historical campaigns (status sent) are listed under their original send date. The issue's URL slug is created from the subject on first publish and reused when you republish. Idempotent. Sent email campaigns with a send date only; drafts, scheduled, recurring or RSS templates, cancelled, rejected and non-email campaigns return 400. Requires the campaigns:write scope.
+//
+// Example:
+//
+//	request := &sequenzygo.PublishToPublicArchiveCampaignsRequest{
+//	    CampaignID: "campaignId",
+//	}
+//	client.Campaigns.PublishToPublicArchive(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) PublishToPublicArchive(
+	ctx context.Context,
+	request *sequenzygo.PublishToPublicArchiveCampaignsRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.PublishToPublicArchiveCampaignsResponse, error) {
+	response, err := c.WithRawResponse.PublishToPublicArchive(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Render a campaign to the exact email-safe HTML that would be sent, for embedding a visual preview. Read-only: this never sends or modifies anything, and uses POST only so personalization input can travel in a request body.
 //
 // Example:
@@ -920,6 +947,33 @@ func (c *Client) Schedule(
 	return response.Body, nil
 }
 
+// Queues a draft campaign (or a campaign scheduled more than 60 seconds in the future) for immediate delivery. Requires campaigns:send and a verified sending domain. Campaigns that require safety review return 200 with campaign.status set to waiting_approval. Returns 409 ALREADY_QUEUED if the campaign is already scheduled within 60 seconds or sending.
+//
+// Example:
+//
+//	request := &sequenzygo.SendCampaignsRequest{
+//	    CampaignID: "campaignId",
+//	}
+//	client.Campaigns.Send(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) Send(
+	ctx context.Context,
+	request *sequenzygo.SendCampaignsRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.SendCampaignsResponse, error) {
+	response, err := c.WithRawResponse.Send(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Queues a test send for a campaign and returns a durable email send ID for delivery-status inspection.
 //
 // Example:
@@ -938,6 +992,33 @@ func (c *Client) SendTest(
 	opts ...option.RequestOption,
 ) (*sequenzygo.SendTestCampaignsResponse, error) {
 	response, err := c.WithRawResponse.SendTest(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Removes the campaign from the public newsletter archive. The page returns 404 once the CDN cache expires, within 60 seconds. The issue's URL slug is kept, so publishing again restores the same URL. Idempotent. Requires the campaigns:write scope.
+//
+// Example:
+//
+//	request := &sequenzygo.UnpublishFromPublicArchiveCampaignsRequest{
+//	    CampaignID: "campaignId",
+//	}
+//	client.Campaigns.UnpublishFromPublicArchive(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) UnpublishFromPublicArchive(
+	ctx context.Context,
+	request *sequenzygo.UnpublishFromPublicArchiveCampaignsRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.UnpublishFromPublicArchiveCampaignsResponse, error) {
+	response, err := c.WithRawResponse.UnpublishFromPublicArchive(
 		ctx,
 		request,
 		opts...,

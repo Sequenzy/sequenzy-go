@@ -41,6 +41,7 @@ import (
 	option "github.com/sequenzy/sequenzy-go/option"
 	orders "github.com/sequenzy/sequenzy-go/orders"
 	products "github.com/sequenzy/sequenzy-go/products"
+	publicarchive "github.com/sequenzy/sequenzy-go/publicarchive"
 	push "github.com/sequenzy/sequenzy-go/push"
 	receivingdomains "github.com/sequenzy/sequenzy-go/receivingdomains"
 	references "github.com/sequenzy/sequenzy-go/references"
@@ -99,6 +100,7 @@ type Client struct {
 	NotificationPreferences *notificationpreferences.Client
 	Orders                  *orders.Client
 	Products                *products.Client
+	PublicArchive           *publicarchive.Client
 	Push                    *push.Client
 	ReceivingDomains        *receivingdomains.Client
 	References              *references.Client
@@ -165,6 +167,7 @@ func NewClient(opts ...option.RequestOption) *Client {
 		NotificationPreferences: notificationpreferences.NewClient(options),
 		Orders:                  orders.NewClient(options),
 		Products:                products.NewClient(options),
+		PublicArchive:           publicarchive.NewClient(options),
 		Push:                    push.NewClient(options),
 		ReceivingDomains:        receivingdomains.NewClient(options),
 		References:              references.NewClient(options),

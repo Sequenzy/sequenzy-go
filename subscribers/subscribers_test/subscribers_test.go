@@ -712,6 +712,30 @@ func TestSubscribersListOperationsWithWireMock(
 	VerifyRequestCount(t, "TestSubscribersListOperationsWithWireMock", "GET", "/subscribers/operations", nil, 1)
 }
 
+func TestSubscribersPreviewSequencesWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.PreviewSequencesSubscribersRequest{}
+	_, invocationErr := client.Subscribers.PreviewSequences(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestSubscribersPreviewSequencesWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestSubscribersPreviewSequencesWithWireMock", "POST", "/subscribers/sequences-preview", nil, 1)
+}
+
 func TestSubscribersStartOperationWithWireMock(
 	t *testing.T,
 ) {

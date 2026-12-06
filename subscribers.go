@@ -136,17 +136,18 @@ var (
 	createSubscribersRequestFieldDuplicateStrategy = big.NewInt(1 << 2)
 	createSubscribersRequestFieldEmail             = big.NewInt(1 << 3)
 	createSubscribersRequestFieldEnrollInSequences = big.NewInt(1 << 4)
-	createSubscribersRequestFieldExternalID        = big.NewInt(1 << 5)
-	createSubscribersRequestFieldFirstName         = big.NewInt(1 << 6)
-	createSubscribersRequestFieldLastName          = big.NewInt(1 << 7)
-	createSubscribersRequestFieldLists             = big.NewInt(1 << 8)
-	createSubscribersRequestFieldOptInMode         = big.NewInt(1 << 9)
-	createSubscribersRequestFieldPhone             = big.NewInt(1 << 10)
-	createSubscribersRequestFieldPhoneCountry      = big.NewInt(1 << 11)
-	createSubscribersRequestFieldSmsConsent        = big.NewInt(1 << 12)
-	createSubscribersRequestFieldStatus            = big.NewInt(1 << 13)
-	createSubscribersRequestFieldTags              = big.NewInt(1 << 14)
-	createSubscribersRequestFieldTimezone          = big.NewInt(1 << 15)
+	createSubscribersRequestFieldEnrollSequenceIDs = big.NewInt(1 << 5)
+	createSubscribersRequestFieldExternalID        = big.NewInt(1 << 6)
+	createSubscribersRequestFieldFirstName         = big.NewInt(1 << 7)
+	createSubscribersRequestFieldLastName          = big.NewInt(1 << 8)
+	createSubscribersRequestFieldLists             = big.NewInt(1 << 9)
+	createSubscribersRequestFieldOptInMode         = big.NewInt(1 << 10)
+	createSubscribersRequestFieldPhone             = big.NewInt(1 << 11)
+	createSubscribersRequestFieldPhoneCountry      = big.NewInt(1 << 12)
+	createSubscribersRequestFieldSmsConsent        = big.NewInt(1 << 13)
+	createSubscribersRequestFieldStatus            = big.NewInt(1 << 14)
+	createSubscribersRequestFieldTags              = big.NewInt(1 << 15)
+	createSubscribersRequestFieldTimezone          = big.NewInt(1 << 16)
 )
 
 type CreateSubscribersRequest struct {
@@ -162,6 +163,8 @@ type CreateSubscribersRequest struct {
 	Email *string `json:"email,omitempty" url:"-"`
 	// Whether to enroll the subscriber in matching sequences. Defaults to true for API calls, or to false when createdAt is supplied. Explicitly passing true requires the automations:trigger scope and returns 403 when that scope is missing.
 	EnrollInSequences *bool `json:"enrollInSequences,omitempty" url:"-"`
+	// Optional allowlist of sequence IDs that may enroll this subscriber (max 100). Non-empty arrays require the automations:trigger scope (403 if missing), validate that every sequence belongs to your workspace (400 otherwise), and cannot be combined with enrollInSequences false. Pass an empty array to skip all sequences (cannot be combined with enrollInSequences true).
+	EnrollSequenceIDs []string `json:"enrollSequenceIds,omitempty" url:"-"`
 	// Customer-owned app/customer/user ID. Unique per company when provided.
 	ExternalID *string `json:"externalId,omitempty" url:"-"`
 	FirstName  *string `json:"firstName,omitempty" url:"-"`
@@ -229,6 +232,13 @@ func (c *CreateSubscribersRequest) SetEmail(email *string) {
 func (c *CreateSubscribersRequest) SetEnrollInSequences(enrollInSequences *bool) {
 	c.EnrollInSequences = enrollInSequences
 	c.require(createSubscribersRequestFieldEnrollInSequences)
+}
+
+// SetEnrollSequenceIDs sets the EnrollSequenceIDs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateSubscribersRequest) SetEnrollSequenceIDs(enrollSequenceIDs []string) {
+	c.EnrollSequenceIDs = enrollSequenceIDs
+	c.require(createSubscribersRequestFieldEnrollSequenceIDs)
 }
 
 // SetExternalID sets the ExternalID field and marks it as non-optional;
@@ -335,19 +345,22 @@ var (
 	createImportSubscribersRequestFieldDefaultPhoneCountry = big.NewInt(1 << 0)
 	createImportSubscribersRequestFieldDuplicateStrategy   = big.NewInt(1 << 1)
 	createImportSubscribersRequestFieldEnrollInSequences   = big.NewInt(1 << 2)
-	createImportSubscribersRequestFieldFileName            = big.NewInt(1 << 3)
-	createImportSubscribersRequestFieldIdempotencyKey      = big.NewInt(1 << 4)
-	createImportSubscribersRequestFieldListIDs             = big.NewInt(1 << 5)
-	createImportSubscribersRequestFieldOptInMode           = big.NewInt(1 << 6)
-	createImportSubscribersRequestFieldSmsConsent          = big.NewInt(1 << 7)
-	createImportSubscribersRequestFieldSubscribers         = big.NewInt(1 << 8)
+	createImportSubscribersRequestFieldEnrollSequenceIDs   = big.NewInt(1 << 3)
+	createImportSubscribersRequestFieldFileName            = big.NewInt(1 << 4)
+	createImportSubscribersRequestFieldIdempotencyKey      = big.NewInt(1 << 5)
+	createImportSubscribersRequestFieldListIDs             = big.NewInt(1 << 6)
+	createImportSubscribersRequestFieldOptInMode           = big.NewInt(1 << 7)
+	createImportSubscribersRequestFieldSmsConsent          = big.NewInt(1 << 8)
+	createImportSubscribersRequestFieldSubscribers         = big.NewInt(1 << 9)
 )
 
 type CreateImportSubscribersRequest struct {
 	DefaultPhoneCountry *string                                          `json:"defaultPhoneCountry,omitempty" url:"-"`
 	DuplicateStrategy   *CreateImportSubscribersRequestDuplicateStrategy `json:"duplicateStrategy,omitempty" url:"-"`
 	EnrollInSequences   *bool                                            `json:"enrollInSequences,omitempty" url:"-"`
-	FileName            *string                                          `json:"fileName,omitempty" url:"-"`
+	// Optional allowlist of sequence IDs that may enroll imported contacts (max 100). Non-empty arrays require automations:trigger, validate company ownership, and cannot be combined with enrollInSequences false. Included in idempotencyKey fingerprinting.
+	EnrollSequenceIDs []string `json:"enrollSequenceIds,omitempty" url:"-"`
+	FileName          *string  `json:"fileName,omitempty" url:"-"`
 	// Caller-owned key (1-255 characters, not blank) that makes retrying this request safe. The key is scoped to the request content - resending the same request returns the already-queued import with deduplicated true, while different content under the same key queues a new import. A blank key is rejected with 400.
 	IdempotencyKey *string                                  `json:"idempotencyKey,omitempty" url:"-"`
 	ListIDs        []string                                 `json:"listIds,omitempty" url:"-"`
@@ -385,6 +398,13 @@ func (c *CreateImportSubscribersRequest) SetDuplicateStrategy(duplicateStrategy 
 func (c *CreateImportSubscribersRequest) SetEnrollInSequences(enrollInSequences *bool) {
 	c.EnrollInSequences = enrollInSequences
 	c.require(createImportSubscribersRequestFieldEnrollInSequences)
+}
+
+// SetEnrollSequenceIDs sets the EnrollSequenceIDs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateImportSubscribersRequest) SetEnrollSequenceIDs(enrollSequenceIDs []string) {
+	c.EnrollSequenceIDs = enrollSequenceIDs
+	c.require(createImportSubscribersRequestFieldEnrollSequenceIDs)
 }
 
 // SetFileName sets the FileName field and marks it as non-optional;
@@ -1126,6 +1146,73 @@ func (l *ListNotesByExternalIDSubscribersRequest) require(field *big.Int) {
 func (l *ListNotesByExternalIDSubscribersRequest) SetExternalID(externalID string) {
 	l.ExternalID = externalID
 	l.require(listNotesByExternalIDSubscribersRequestFieldExternalID)
+}
+
+var (
+	previewSequencesSubscribersRequestFieldListIDs = big.NewInt(1 << 0)
+	previewSequencesSubscribersRequestFieldLists   = big.NewInt(1 << 1)
+	previewSequencesSubscribersRequestFieldTags    = big.NewInt(1 << 2)
+)
+
+type PreviewSequencesSubscribersRequest struct {
+	// List IDs to preview (max 500). Omit to evaluate workspace default lists, or pass an empty array to evaluate adding with no lists. Do not send together with lists.
+	ListIDs []string `json:"listIds,omitempty" url:"-"`
+	// Alias for listIds (max 500), matching POST /api/v1/subscribers. Do not send together with listIds.
+	Lists []string `json:"lists,omitempty" url:"-"`
+	// Tag names to include in the preview (max 100).
+	Tags []string `json:"tags,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (p *PreviewSequencesSubscribersRequest) require(field *big.Int) {
+	if p.explicitFields == nil {
+		p.explicitFields = big.NewInt(0)
+	}
+	p.explicitFields.Or(p.explicitFields, field)
+}
+
+// SetListIDs sets the ListIDs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PreviewSequencesSubscribersRequest) SetListIDs(listIDs []string) {
+	p.ListIDs = listIDs
+	p.require(previewSequencesSubscribersRequestFieldListIDs)
+}
+
+// SetLists sets the Lists field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PreviewSequencesSubscribersRequest) SetLists(lists []string) {
+	p.Lists = lists
+	p.require(previewSequencesSubscribersRequestFieldLists)
+}
+
+// SetTags sets the Tags field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PreviewSequencesSubscribersRequest) SetTags(tags []string) {
+	p.Tags = tags
+	p.require(previewSequencesSubscribersRequestFieldTags)
+}
+
+func (p *PreviewSequencesSubscribersRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler PreviewSequencesSubscribersRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*p = PreviewSequencesSubscribersRequest(body)
+	return nil
+}
+
+func (p *PreviewSequencesSubscribersRequest) MarshalJSON() ([]byte, error) {
+	type embed PreviewSequencesSubscribersRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
 }
 
 var (
@@ -7012,21 +7099,24 @@ func (c CreateSubscribersRequestStatus) Ptr() *CreateSubscribersRequestStatus {
 
 var (
 	createSubscribersResponseFieldOptIn                         = big.NewInt(1 << 0)
-	createSubscribersResponseFieldSequenceTriggersRan           = big.NewInt(1 << 1)
-	createSubscribersResponseFieldSequenceTriggersSkippedReason = big.NewInt(1 << 2)
-	createSubscribersResponseFieldSubscriber                    = big.NewInt(1 << 3)
-	createSubscribersResponseFieldSuccess                       = big.NewInt(1 << 4)
-	createSubscribersResponseFieldWarnings                      = big.NewInt(1 << 5)
+	createSubscribersResponseFieldSequencesStarted              = big.NewInt(1 << 1)
+	createSubscribersResponseFieldSequenceTriggersRan           = big.NewInt(1 << 2)
+	createSubscribersResponseFieldSequenceTriggersSkippedReason = big.NewInt(1 << 3)
+	createSubscribersResponseFieldSubscriber                    = big.NewInt(1 << 4)
+	createSubscribersResponseFieldSuccess                       = big.NewInt(1 << 5)
+	createSubscribersResponseFieldWarnings                      = big.NewInt(1 << 6)
 )
 
 type CreateSubscribersResponse struct {
 	// Present when the subscriber is awaiting double opt-in confirmation.
-	OptIn                         *CreateSubscribersResponseOptIn      `json:"optIn,omitempty" url:"optIn,omitempty"`
-	SequenceTriggersRan           *SequenceTriggersRan                 `json:"sequenceTriggersRan,omitempty" url:"sequenceTriggersRan,omitempty"`
-	SequenceTriggersSkippedReason *SequenceTriggersSkippedReason       `json:"sequenceTriggersSkippedReason,omitempty" url:"sequenceTriggersSkippedReason,omitempty"`
-	Subscriber                    *CreateSubscribersResponseSubscriber `json:"subscriber,omitempty" url:"subscriber,omitempty"`
-	Success                       *bool                                `json:"success,omitempty" url:"success,omitempty"`
-	Warnings                      *SequenceTriggerWarnings             `json:"warnings,omitempty" url:"warnings,omitempty"`
+	OptIn *CreateSubscribersResponseOptIn `json:"optIn,omitempty" url:"optIn,omitempty"`
+	// Sequences that started an enrollment during this request, in start order.
+	SequencesStarted              []*CreateSubscribersResponseSequencesStartedItem `json:"sequencesStarted,omitempty" url:"sequencesStarted,omitempty"`
+	SequenceTriggersRan           *SequenceTriggersRan                             `json:"sequenceTriggersRan,omitempty" url:"sequenceTriggersRan,omitempty"`
+	SequenceTriggersSkippedReason *SequenceTriggersSkippedReason                   `json:"sequenceTriggersSkippedReason,omitempty" url:"sequenceTriggersSkippedReason,omitempty"`
+	Subscriber                    *CreateSubscribersResponseSubscriber             `json:"subscriber,omitempty" url:"subscriber,omitempty"`
+	Success                       *bool                                            `json:"success,omitempty" url:"success,omitempty"`
+	Warnings                      *SequenceTriggerWarnings                         `json:"warnings,omitempty" url:"warnings,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -7040,6 +7130,13 @@ func (c *CreateSubscribersResponse) GetOptIn() *CreateSubscribersResponseOptIn {
 		return nil
 	}
 	return c.OptIn
+}
+
+func (c *CreateSubscribersResponse) GetSequencesStarted() []*CreateSubscribersResponseSequencesStartedItem {
+	if c == nil {
+		return nil
+	}
+	return c.SequencesStarted
 }
 
 func (c *CreateSubscribersResponse) GetSequenceTriggersRan() *SequenceTriggersRan {
@@ -7096,6 +7193,13 @@ func (c *CreateSubscribersResponse) require(field *big.Int) {
 func (c *CreateSubscribersResponse) SetOptIn(optIn *CreateSubscribersResponseOptIn) {
 	c.OptIn = optIn
 	c.require(createSubscribersResponseFieldOptIn)
+}
+
+// SetSequencesStarted sets the SequencesStarted field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateSubscribersResponse) SetSequencesStarted(sequencesStarted []*CreateSubscribersResponseSequencesStartedItem) {
+	c.SequencesStarted = sequencesStarted
+	c.require(createSubscribersResponseFieldSequencesStarted)
 }
 
 // SetSequenceTriggersRan sets the SequenceTriggersRan field and marks it as non-optional;
@@ -7263,6 +7367,106 @@ func (c *CreateSubscribersResponseOptIn) MarshalJSON() ([]byte, error) {
 }
 
 func (c *CreateSubscribersResponseOptIn) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	createSubscribersResponseSequencesStartedItemFieldID   = big.NewInt(1 << 0)
+	createSubscribersResponseSequencesStartedItemFieldName = big.NewInt(1 << 1)
+)
+
+type CreateSubscribersResponseSequencesStartedItem struct {
+	ID   *string `json:"id,omitempty" url:"id,omitempty"`
+	Name *string `json:"name,omitempty" url:"name,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateSubscribersResponseSequencesStartedItem) GetID() *string {
+	if c == nil {
+		return nil
+	}
+	return c.ID
+}
+
+func (c *CreateSubscribersResponseSequencesStartedItem) GetName() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Name
+}
+
+func (c *CreateSubscribersResponseSequencesStartedItem) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateSubscribersResponseSequencesStartedItem) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateSubscribersResponseSequencesStartedItem) SetID(id *string) {
+	c.ID = id
+	c.require(createSubscribersResponseSequencesStartedItemFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateSubscribersResponseSequencesStartedItem) SetName(name *string) {
+	c.Name = name
+	c.require(createSubscribersResponseSequencesStartedItemFieldName)
+}
+
+func (c *CreateSubscribersResponseSequencesStartedItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateSubscribersResponseSequencesStartedItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateSubscribersResponseSequencesStartedItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateSubscribersResponseSequencesStartedItem) MarshalJSON() ([]byte, error) {
+	type embed CreateSubscribersResponseSequencesStartedItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateSubscribersResponseSequencesStartedItem) String() string {
 	if c == nil {
 		return "<nil>"
 	}
@@ -10264,6 +10468,379 @@ func (l *ListSubscribersResponse) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", l)
+}
+
+var (
+	previewSequencesSubscribersResponseFieldSequences = big.NewInt(1 << 0)
+	previewSequencesSubscribersResponseFieldSuccess   = big.NewInt(1 << 1)
+)
+
+type PreviewSequencesSubscribersResponse struct {
+	Sequences []*PreviewSequencesSubscribersResponseSequencesItem `json:"sequences,omitempty" url:"sequences,omitempty"`
+	Success   *bool                                               `json:"success,omitempty" url:"success,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PreviewSequencesSubscribersResponse) GetSequences() []*PreviewSequencesSubscribersResponseSequencesItem {
+	if p == nil {
+		return nil
+	}
+	return p.Sequences
+}
+
+func (p *PreviewSequencesSubscribersResponse) GetSuccess() *bool {
+	if p == nil {
+		return nil
+	}
+	return p.Success
+}
+
+func (p *PreviewSequencesSubscribersResponse) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PreviewSequencesSubscribersResponse) require(field *big.Int) {
+	if p.explicitFields == nil {
+		p.explicitFields = big.NewInt(0)
+	}
+	p.explicitFields.Or(p.explicitFields, field)
+}
+
+// SetSequences sets the Sequences field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PreviewSequencesSubscribersResponse) SetSequences(sequences []*PreviewSequencesSubscribersResponseSequencesItem) {
+	p.Sequences = sequences
+	p.require(previewSequencesSubscribersResponseFieldSequences)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PreviewSequencesSubscribersResponse) SetSuccess(success *bool) {
+	p.Success = success
+	p.require(previewSequencesSubscribersResponseFieldSuccess)
+}
+
+func (p *PreviewSequencesSubscribersResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler PreviewSequencesSubscribersResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PreviewSequencesSubscribersResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PreviewSequencesSubscribersResponse) MarshalJSON() ([]byte, error) {
+	type embed PreviewSequencesSubscribersResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PreviewSequencesSubscribersResponse) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+var (
+	previewSequencesSubscribersResponseSequencesItemFieldID      = big.NewInt(1 << 0)
+	previewSequencesSubscribersResponseSequencesItemFieldName    = big.NewInt(1 << 1)
+	previewSequencesSubscribersResponseSequencesItemFieldTrigger = big.NewInt(1 << 2)
+)
+
+type PreviewSequencesSubscribersResponseSequencesItem struct {
+	ID      *string                                                  `json:"id,omitempty" url:"id,omitempty"`
+	Name    *string                                                  `json:"name,omitempty" url:"name,omitempty"`
+	Trigger *PreviewSequencesSubscribersResponseSequencesItemTrigger `json:"trigger,omitempty" url:"trigger,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PreviewSequencesSubscribersResponseSequencesItem) GetID() *string {
+	if p == nil {
+		return nil
+	}
+	return p.ID
+}
+
+func (p *PreviewSequencesSubscribersResponseSequencesItem) GetName() *string {
+	if p == nil {
+		return nil
+	}
+	return p.Name
+}
+
+func (p *PreviewSequencesSubscribersResponseSequencesItem) GetTrigger() *PreviewSequencesSubscribersResponseSequencesItemTrigger {
+	if p == nil {
+		return nil
+	}
+	return p.Trigger
+}
+
+func (p *PreviewSequencesSubscribersResponseSequencesItem) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PreviewSequencesSubscribersResponseSequencesItem) require(field *big.Int) {
+	if p.explicitFields == nil {
+		p.explicitFields = big.NewInt(0)
+	}
+	p.explicitFields.Or(p.explicitFields, field)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PreviewSequencesSubscribersResponseSequencesItem) SetID(id *string) {
+	p.ID = id
+	p.require(previewSequencesSubscribersResponseSequencesItemFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PreviewSequencesSubscribersResponseSequencesItem) SetName(name *string) {
+	p.Name = name
+	p.require(previewSequencesSubscribersResponseSequencesItemFieldName)
+}
+
+// SetTrigger sets the Trigger field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PreviewSequencesSubscribersResponseSequencesItem) SetTrigger(trigger *PreviewSequencesSubscribersResponseSequencesItemTrigger) {
+	p.Trigger = trigger
+	p.require(previewSequencesSubscribersResponseSequencesItemFieldTrigger)
+}
+
+func (p *PreviewSequencesSubscribersResponseSequencesItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler PreviewSequencesSubscribersResponseSequencesItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PreviewSequencesSubscribersResponseSequencesItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PreviewSequencesSubscribersResponseSequencesItem) MarshalJSON() ([]byte, error) {
+	type embed PreviewSequencesSubscribersResponseSequencesItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PreviewSequencesSubscribersResponseSequencesItem) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+var (
+	previewSequencesSubscribersResponseSequencesItemTriggerFieldListID   = big.NewInt(1 << 0)
+	previewSequencesSubscribersResponseSequencesItemTriggerFieldListName = big.NewInt(1 << 1)
+	previewSequencesSubscribersResponseSequencesItemTriggerFieldTagName  = big.NewInt(1 << 2)
+	previewSequencesSubscribersResponseSequencesItemTriggerFieldType     = big.NewInt(1 << 3)
+)
+
+type PreviewSequencesSubscribersResponseSequencesItemTrigger struct {
+	ListID   *string                                                      `json:"listId,omitempty" url:"listId,omitempty"`
+	ListName *string                                                      `json:"listName,omitempty" url:"listName,omitempty"`
+	TagName  *string                                                      `json:"tagName,omitempty" url:"tagName,omitempty"`
+	Type     *PreviewSequencesSubscribersResponseSequencesItemTriggerType `json:"type,omitempty" url:"type,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (p *PreviewSequencesSubscribersResponseSequencesItemTrigger) GetListID() *string {
+	if p == nil {
+		return nil
+	}
+	return p.ListID
+}
+
+func (p *PreviewSequencesSubscribersResponseSequencesItemTrigger) GetListName() *string {
+	if p == nil {
+		return nil
+	}
+	return p.ListName
+}
+
+func (p *PreviewSequencesSubscribersResponseSequencesItemTrigger) GetTagName() *string {
+	if p == nil {
+		return nil
+	}
+	return p.TagName
+}
+
+func (p *PreviewSequencesSubscribersResponseSequencesItemTrigger) GetType() *PreviewSequencesSubscribersResponseSequencesItemTriggerType {
+	if p == nil {
+		return nil
+	}
+	return p.Type
+}
+
+func (p *PreviewSequencesSubscribersResponseSequencesItemTrigger) GetExtraProperties() map[string]interface{} {
+	if p == nil {
+		return nil
+	}
+	return p.extraProperties
+}
+
+func (p *PreviewSequencesSubscribersResponseSequencesItemTrigger) require(field *big.Int) {
+	if p.explicitFields == nil {
+		p.explicitFields = big.NewInt(0)
+	}
+	p.explicitFields.Or(p.explicitFields, field)
+}
+
+// SetListID sets the ListID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PreviewSequencesSubscribersResponseSequencesItemTrigger) SetListID(listID *string) {
+	p.ListID = listID
+	p.require(previewSequencesSubscribersResponseSequencesItemTriggerFieldListID)
+}
+
+// SetListName sets the ListName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PreviewSequencesSubscribersResponseSequencesItemTrigger) SetListName(listName *string) {
+	p.ListName = listName
+	p.require(previewSequencesSubscribersResponseSequencesItemTriggerFieldListName)
+}
+
+// SetTagName sets the TagName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PreviewSequencesSubscribersResponseSequencesItemTrigger) SetTagName(tagName *string) {
+	p.TagName = tagName
+	p.require(previewSequencesSubscribersResponseSequencesItemTriggerFieldTagName)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (p *PreviewSequencesSubscribersResponseSequencesItemTrigger) SetType(type_ *PreviewSequencesSubscribersResponseSequencesItemTriggerType) {
+	p.Type = type_
+	p.require(previewSequencesSubscribersResponseSequencesItemTriggerFieldType)
+}
+
+func (p *PreviewSequencesSubscribersResponseSequencesItemTrigger) UnmarshalJSON(data []byte) error {
+	type unmarshaler PreviewSequencesSubscribersResponseSequencesItemTrigger
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*p = PreviewSequencesSubscribersResponseSequencesItemTrigger(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *p)
+	if err != nil {
+		return err
+	}
+	p.extraProperties = extraProperties
+	p.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (p *PreviewSequencesSubscribersResponseSequencesItemTrigger) MarshalJSON() ([]byte, error) {
+	type embed PreviewSequencesSubscribersResponseSequencesItemTrigger
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*p),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, p.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (p *PreviewSequencesSubscribersResponseSequencesItemTrigger) String() string {
+	if p == nil {
+		return "<nil>"
+	}
+	if len(p.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(p.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(p); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", p)
+}
+
+type PreviewSequencesSubscribersResponseSequencesItemTriggerType string
+
+const (
+	PreviewSequencesSubscribersResponseSequencesItemTriggerTypeContactAdded      PreviewSequencesSubscribersResponseSequencesItemTriggerType = "contact_added"
+	PreviewSequencesSubscribersResponseSequencesItemTriggerTypeTagAdded          PreviewSequencesSubscribersResponseSequencesItemTriggerType = "tag_added"
+	PreviewSequencesSubscribersResponseSequencesItemTriggerTypeContactSubscribed PreviewSequencesSubscribersResponseSequencesItemTriggerType = "contact_subscribed"
+)
+
+func NewPreviewSequencesSubscribersResponseSequencesItemTriggerTypeFromString(s string) (PreviewSequencesSubscribersResponseSequencesItemTriggerType, error) {
+	switch s {
+	case "contact_added":
+		return PreviewSequencesSubscribersResponseSequencesItemTriggerTypeContactAdded, nil
+	case "tag_added":
+		return PreviewSequencesSubscribersResponseSequencesItemTriggerTypeTagAdded, nil
+	case "contact_subscribed":
+		return PreviewSequencesSubscribersResponseSequencesItemTriggerTypeContactSubscribed, nil
+	}
+	var t PreviewSequencesSubscribersResponseSequencesItemTriggerType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (p PreviewSequencesSubscribersResponseSequencesItemTriggerType) Ptr() *PreviewSequencesSubscribersResponseSequencesItemTriggerType {
+	return &p
 }
 
 // Defaults to all contacts. Selection walks live pages before mutations, excludes contacts created after the request, and is not a point-in-time database snapshot. Provide root or filters, never both.

@@ -708,6 +708,31 @@ func (c *Client) ListOperations(
 	return response.Body, nil
 }
 
+// Returns the active sequences that would start when adding a new contact with the given lists and tags, without creating or modifying any data. Requires the sequences:read scope.
+//
+// Example:
+//
+//	request := &sequenzygo.PreviewSequencesSubscribersRequest{}
+//	client.Subscribers.PreviewSequences(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) PreviewSequences(
+	ctx context.Context,
+	request *sequenzygo.PreviewSequencesSubscribersRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.PreviewSequencesSubscribersResponse, error) {
+	response, err := c.WithRawResponse.PreviewSequences(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Requires subscribers:read. Tagging and cancelling a tagging task also require subscribers:tag; creating tag definitions requires tags:write. Updating custom attributes and cancelling an attribute task require subscribers:write. Triggering automations requires automations:trigger. Personal keys retain current company role restrictions. Company keys retain company-scoped authority. Workers recheck authority on every page. Returns immediately with a durable ID. Retry the same requestKey after an uncertain response. Active tasks have a seven-day processing deadline. Completed/failed/cancelled records are retained seven days. Inspect failures before retrying interrupted work; an uncertain action is never automatically replayed.
 //
 // Example:

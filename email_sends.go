@@ -41,21 +41,22 @@ var (
 	listEmailSendsRequestFieldAutomationNodeID     = big.NewInt(1 << 1)
 	listEmailSendsRequestFieldBounceType           = big.NewInt(1 << 2)
 	listEmailSendsRequestFieldCampaignID           = big.NewInt(1 << 3)
-	listEmailSendsRequestFieldDays                 = big.NewInt(1 << 4)
-	listEmailSendsRequestFieldEmailType            = big.NewInt(1 << 5)
-	listEmailSendsRequestFieldLimit                = big.NewInt(1 << 6)
-	listEmailSendsRequestFieldListID               = big.NewInt(1 << 7)
-	listEmailSendsRequestFieldMailboxProvider      = big.NewInt(1 << 8)
-	listEmailSendsRequestFieldPage                 = big.NewInt(1 << 9)
-	listEmailSendsRequestFieldQ                    = big.NewInt(1 << 10)
-	listEmailSendsRequestFieldRecipient            = big.NewInt(1 << 11)
-	listEmailSendsRequestFieldSearch               = big.NewInt(1 << 12)
-	listEmailSendsRequestFieldSortField            = big.NewInt(1 << 13)
-	listEmailSendsRequestFieldSortOrder            = big.NewInt(1 << 14)
-	listEmailSendsRequestFieldStatus               = big.NewInt(1 << 15)
-	listEmailSendsRequestFieldSubject              = big.NewInt(1 << 16)
-	listEmailSendsRequestFieldTitle                = big.NewInt(1 << 17)
-	listEmailSendsRequestFieldTransactionalEmailID = big.NewInt(1 << 18)
+	listEmailSendsRequestFieldCaptured             = big.NewInt(1 << 4)
+	listEmailSendsRequestFieldDays                 = big.NewInt(1 << 5)
+	listEmailSendsRequestFieldEmailType            = big.NewInt(1 << 6)
+	listEmailSendsRequestFieldLimit                = big.NewInt(1 << 7)
+	listEmailSendsRequestFieldListID               = big.NewInt(1 << 8)
+	listEmailSendsRequestFieldMailboxProvider      = big.NewInt(1 << 9)
+	listEmailSendsRequestFieldPage                 = big.NewInt(1 << 10)
+	listEmailSendsRequestFieldQ                    = big.NewInt(1 << 11)
+	listEmailSendsRequestFieldRecipient            = big.NewInt(1 << 12)
+	listEmailSendsRequestFieldSearch               = big.NewInt(1 << 13)
+	listEmailSendsRequestFieldSortField            = big.NewInt(1 << 14)
+	listEmailSendsRequestFieldSortOrder            = big.NewInt(1 << 15)
+	listEmailSendsRequestFieldStatus               = big.NewInt(1 << 16)
+	listEmailSendsRequestFieldSubject              = big.NewInt(1 << 17)
+	listEmailSendsRequestFieldTitle                = big.NewInt(1 << 18)
+	listEmailSendsRequestFieldTransactionalEmailID = big.NewInt(1 << 19)
 )
 
 type ListEmailSendsRequest struct {
@@ -65,9 +66,11 @@ type ListEmailSendsRequest struct {
 	// Transient is every temporary bounce. Blocked is the part the receiving server refused over content, policy or reputation, and Soft is the rest.
 	BounceType *ListEmailSendsRequestBounceType `json:"-" url:"bounceType,omitempty"`
 	CampaignID *string                          `json:"-" url:"campaignId,omitempty"`
-	Days       *int                             `json:"-" url:"days,omitempty"`
-	EmailType  *ListEmailSendsRequestEmailType  `json:"-" url:"emailType,omitempty"`
-	Limit      *int                             `json:"-" url:"limit,omitempty"`
+	// Filter by captured (non-delivered sink/test) sends. Pass true for captured sends only, or false to exclude them.
+	Captured  *bool                           `json:"-" url:"captured,omitempty"`
+	Days      *int                            `json:"-" url:"days,omitempty"`
+	EmailType *ListEmailSendsRequestEmailType `json:"-" url:"emailType,omitempty"`
+	Limit     *int                            `json:"-" url:"limit,omitempty"`
 	// Only sends to active subscribers currently on this list, the same audience the analytics list filter uses. A list ID from another company matches no rows.
 	ListID *string `json:"-" url:"listId,omitempty"`
 	// Recipient mailbox provider, with the same values and domain classification as the analytics `mailboxProvider` filter (e.g. gmail, microsoft, yahoo, icloud, orange). `other` matches every recipient domain outside the named providers. Case-insensitive; an unknown value returns 400.
@@ -126,6 +129,13 @@ func (l *ListEmailSendsRequest) SetBounceType(bounceType *ListEmailSendsRequestB
 func (l *ListEmailSendsRequest) SetCampaignID(campaignID *string) {
 	l.CampaignID = campaignID
 	l.require(listEmailSendsRequestFieldCampaignID)
+}
+
+// SetCaptured sets the Captured field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListEmailSendsRequest) SetCaptured(captured *bool) {
+	l.Captured = captured
+	l.require(listEmailSendsRequestFieldCaptured)
 }
 
 // SetDays sets the Days field and marks it as non-optional;
@@ -245,42 +255,44 @@ var (
 	emailSendFieldBounceType               = big.NewInt(1 << 8)
 	emailSendFieldCampaign                 = big.NewInt(1 << 9)
 	emailSendFieldCampaignID               = big.NewInt(1 << 10)
-	emailSendFieldClickedAt                = big.NewInt(1 << 11)
-	emailSendFieldCompanyID                = big.NewInt(1 << 12)
-	emailSendFieldComplainedAt             = big.NewInt(1 << 13)
-	emailSendFieldComplaintType            = big.NewInt(1 << 14)
-	emailSendFieldCreatedAt                = big.NewInt(1 << 15)
-	emailSendFieldDeliveredAt              = big.NewInt(1 << 16)
-	emailSendFieldEmailBody                = big.NewInt(1 << 17)
-	emailSendFieldEmailType                = big.NewInt(1 << 18)
-	emailSendFieldErrorMessage             = big.NewInt(1 << 19)
-	emailSendFieldID                       = big.NewInt(1 << 20)
-	emailSendFieldInternalFailureCode      = big.NewInt(1 << 21)
-	emailSendFieldIsCopiedRecipient        = big.NewInt(1 << 22)
-	emailSendFieldIsTestEmail              = big.NewInt(1 << 23)
-	emailSendFieldIsTransactional          = big.NewInt(1 << 24)
-	emailSendFieldObservedSendingIPAddress = big.NewInt(1 << 25)
-	emailSendFieldOpenedAt                 = big.NewInt(1 << 26)
-	emailSendFieldOriginalReplyTo          = big.NewInt(1 << 27)
-	emailSendFieldOutcome                  = big.NewInt(1 << 28)
-	emailSendFieldPrimaryEmailSendID       = big.NewInt(1 << 29)
-	emailSendFieldReason                   = big.NewInt(1 << 30)
-	emailSendFieldRecipientEmail           = big.NewInt(1 << 31)
-	emailSendFieldSenderEmail              = big.NewInt(1 << 32)
-	emailSendFieldSenderName               = big.NewInt(1 << 33)
-	emailSendFieldSendingIPAddress         = big.NewInt(1 << 34)
-	emailSendFieldSentAt                   = big.NewInt(1 << 35)
-	emailSendFieldSesMessageID             = big.NewInt(1 << 36)
-	emailSendFieldStatus                   = big.NewInt(1 << 37)
-	emailSendFieldSubject                  = big.NewInt(1 << 38)
-	emailSendFieldSubscriber               = big.NewInt(1 << 39)
-	emailSendFieldSubscriberExternalID     = big.NewInt(1 << 40)
-	emailSendFieldSubscriberID             = big.NewInt(1 << 41)
-	emailSendFieldSuppressedAt             = big.NewInt(1 << 42)
-	emailSendFieldSuppressionReason        = big.NewInt(1 << 43)
-	emailSendFieldTransactionalEmailID     = big.NewInt(1 << 44)
-	emailSendFieldType                     = big.NewInt(1 << 45)
-	emailSendFieldUnsubscribedAt           = big.NewInt(1 << 46)
+	emailSendFieldCaptured                 = big.NewInt(1 << 11)
+	emailSendFieldClickedAt                = big.NewInt(1 << 12)
+	emailSendFieldCompanyID                = big.NewInt(1 << 13)
+	emailSendFieldComplainedAt             = big.NewInt(1 << 14)
+	emailSendFieldComplaintType            = big.NewInt(1 << 15)
+	emailSendFieldCreatedAt                = big.NewInt(1 << 16)
+	emailSendFieldDeliveredAt              = big.NewInt(1 << 17)
+	emailSendFieldEmailBody                = big.NewInt(1 << 18)
+	emailSendFieldEmailText                = big.NewInt(1 << 19)
+	emailSendFieldEmailType                = big.NewInt(1 << 20)
+	emailSendFieldErrorMessage             = big.NewInt(1 << 21)
+	emailSendFieldID                       = big.NewInt(1 << 22)
+	emailSendFieldInternalFailureCode      = big.NewInt(1 << 23)
+	emailSendFieldIsCopiedRecipient        = big.NewInt(1 << 24)
+	emailSendFieldIsTestEmail              = big.NewInt(1 << 25)
+	emailSendFieldIsTransactional          = big.NewInt(1 << 26)
+	emailSendFieldObservedSendingIPAddress = big.NewInt(1 << 27)
+	emailSendFieldOpenedAt                 = big.NewInt(1 << 28)
+	emailSendFieldOriginalReplyTo          = big.NewInt(1 << 29)
+	emailSendFieldOutcome                  = big.NewInt(1 << 30)
+	emailSendFieldPrimaryEmailSendID       = big.NewInt(1 << 31)
+	emailSendFieldReason                   = big.NewInt(1 << 32)
+	emailSendFieldRecipientEmail           = big.NewInt(1 << 33)
+	emailSendFieldSenderEmail              = big.NewInt(1 << 34)
+	emailSendFieldSenderName               = big.NewInt(1 << 35)
+	emailSendFieldSendingIPAddress         = big.NewInt(1 << 36)
+	emailSendFieldSentAt                   = big.NewInt(1 << 37)
+	emailSendFieldSesMessageID             = big.NewInt(1 << 38)
+	emailSendFieldStatus                   = big.NewInt(1 << 39)
+	emailSendFieldSubject                  = big.NewInt(1 << 40)
+	emailSendFieldSubscriber               = big.NewInt(1 << 41)
+	emailSendFieldSubscriberExternalID     = big.NewInt(1 << 42)
+	emailSendFieldSubscriberID             = big.NewInt(1 << 43)
+	emailSendFieldSuppressedAt             = big.NewInt(1 << 44)
+	emailSendFieldSuppressionReason        = big.NewInt(1 << 45)
+	emailSendFieldTransactionalEmailID     = big.NewInt(1 << 46)
+	emailSendFieldType                     = big.NewInt(1 << 47)
+	emailSendFieldUnsubscribedAt           = big.NewInt(1 << 48)
 )
 
 type EmailSend struct {
@@ -296,14 +308,18 @@ type EmailSend struct {
 	BounceType            *string                        `json:"bounceType,omitempty" url:"bounceType,omitempty"`
 	Campaign              *EmailSendCampaign             `json:"campaign,omitempty" url:"campaign,omitempty"`
 	CampaignID            *string                        `json:"campaignId,omitempty" url:"campaignId,omitempty"`
-	ClickedAt             *time.Time                     `json:"clickedAt,omitempty" url:"clickedAt,omitempty"`
-	CompanyID             *string                        `json:"companyId,omitempty" url:"companyId,omitempty"`
-	ComplainedAt          *time.Time                     `json:"complainedAt,omitempty" url:"complainedAt,omitempty"`
-	ComplaintType         *string                        `json:"complaintType,omitempty" url:"complaintType,omitempty"`
-	CreatedAt             *time.Time                     `json:"createdAt,omitempty" url:"createdAt,omitempty"`
-	DeliveredAt           *time.Time                     `json:"deliveredAt,omitempty" url:"deliveredAt,omitempty"`
+	// Whether this delivery was captured without SMTP delivery (via deliver=false or a *@sink.sequenzy.com recipient).
+	Captured      *bool      `json:"captured,omitempty" url:"captured,omitempty"`
+	ClickedAt     *time.Time `json:"clickedAt,omitempty" url:"clickedAt,omitempty"`
+	CompanyID     *string    `json:"companyId,omitempty" url:"companyId,omitempty"`
+	ComplainedAt  *time.Time `json:"complainedAt,omitempty" url:"complainedAt,omitempty"`
+	ComplaintType *string    `json:"complaintType,omitempty" url:"complaintType,omitempty"`
+	CreatedAt     *time.Time `json:"createdAt,omitempty" url:"createdAt,omitempty"`
+	DeliveredAt   *time.Time `json:"deliveredAt,omitempty" url:"deliveredAt,omitempty"`
 	// Stored HTML body. Null when the email send row has been cleaned up.
 	EmailBody *string `json:"emailBody,omitempty" url:"emailBody,omitempty"`
+	// Plain-text body derived from emailBody, with link URLs preserved. Null when emailBody is unavailable.
+	EmailText *string `json:"emailText,omitempty" url:"emailText,omitempty"`
 	// Delivery policy used for suppression and compliance behavior, or null when retained legacy data cannot prove it.
 	EmailType    *EmailSendEmailType `json:"emailType,omitempty" url:"emailType,omitempty"`
 	ErrorMessage *string             `json:"errorMessage,omitempty" url:"errorMessage,omitempty"`
@@ -431,6 +447,13 @@ func (e *EmailSend) GetCampaignID() *string {
 	return e.CampaignID
 }
 
+func (e *EmailSend) GetCaptured() *bool {
+	if e == nil {
+		return nil
+	}
+	return e.Captured
+}
+
 func (e *EmailSend) GetClickedAt() *time.Time {
 	if e == nil {
 		return nil
@@ -478,6 +501,13 @@ func (e *EmailSend) GetEmailBody() *string {
 		return nil
 	}
 	return e.EmailBody
+}
+
+func (e *EmailSend) GetEmailText() *string {
+	if e == nil {
+		return nil
+	}
+	return e.EmailText
 }
 
 func (e *EmailSend) GetEmailType() *EmailSendEmailType {
@@ -774,6 +804,13 @@ func (e *EmailSend) SetCampaignID(campaignID *string) {
 	e.require(emailSendFieldCampaignID)
 }
 
+// SetCaptured sets the Captured field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailSend) SetCaptured(captured *bool) {
+	e.Captured = captured
+	e.require(emailSendFieldCaptured)
+}
+
 // SetClickedAt sets the ClickedAt field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (e *EmailSend) SetClickedAt(clickedAt *time.Time) {
@@ -821,6 +858,13 @@ func (e *EmailSend) SetDeliveredAt(deliveredAt *time.Time) {
 func (e *EmailSend) SetEmailBody(emailBody *string) {
 	e.EmailBody = emailBody
 	e.require(emailSendFieldEmailBody)
+}
+
+// SetEmailText sets the EmailText field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailSend) SetEmailText(emailText *string) {
+	e.EmailText = emailText
+	e.require(emailSendFieldEmailText)
 }
 
 // SetEmailType sets the EmailType field and marks it as non-optional;
@@ -2675,45 +2719,47 @@ var (
 	listEmailSendsResponseEmailSendsItemFieldBounceType               = big.NewInt(1 << 8)
 	listEmailSendsResponseEmailSendsItemFieldCampaign                 = big.NewInt(1 << 9)
 	listEmailSendsResponseEmailSendsItemFieldCampaignID               = big.NewInt(1 << 10)
-	listEmailSendsResponseEmailSendsItemFieldClickedAt                = big.NewInt(1 << 11)
-	listEmailSendsResponseEmailSendsItemFieldCompanyID                = big.NewInt(1 << 12)
-	listEmailSendsResponseEmailSendsItemFieldComplainedAt             = big.NewInt(1 << 13)
-	listEmailSendsResponseEmailSendsItemFieldComplaintType            = big.NewInt(1 << 14)
-	listEmailSendsResponseEmailSendsItemFieldCreatedAt                = big.NewInt(1 << 15)
-	listEmailSendsResponseEmailSendsItemFieldDeliveredAt              = big.NewInt(1 << 16)
-	listEmailSendsResponseEmailSendsItemFieldEmailBody                = big.NewInt(1 << 17)
-	listEmailSendsResponseEmailSendsItemFieldEmailType                = big.NewInt(1 << 18)
-	listEmailSendsResponseEmailSendsItemFieldErrorMessage             = big.NewInt(1 << 19)
-	listEmailSendsResponseEmailSendsItemFieldID                       = big.NewInt(1 << 20)
-	listEmailSendsResponseEmailSendsItemFieldInternalFailureCode      = big.NewInt(1 << 21)
-	listEmailSendsResponseEmailSendsItemFieldIsCopiedRecipient        = big.NewInt(1 << 22)
-	listEmailSendsResponseEmailSendsItemFieldIsTestEmail              = big.NewInt(1 << 23)
-	listEmailSendsResponseEmailSendsItemFieldIsTransactional          = big.NewInt(1 << 24)
-	listEmailSendsResponseEmailSendsItemFieldObservedSendingIPAddress = big.NewInt(1 << 25)
-	listEmailSendsResponseEmailSendsItemFieldOpenedAt                 = big.NewInt(1 << 26)
-	listEmailSendsResponseEmailSendsItemFieldOriginalReplyTo          = big.NewInt(1 << 27)
-	listEmailSendsResponseEmailSendsItemFieldOutcome                  = big.NewInt(1 << 28)
-	listEmailSendsResponseEmailSendsItemFieldPrimaryEmailSendID       = big.NewInt(1 << 29)
-	listEmailSendsResponseEmailSendsItemFieldReason                   = big.NewInt(1 << 30)
-	listEmailSendsResponseEmailSendsItemFieldRecipientEmail           = big.NewInt(1 << 31)
-	listEmailSendsResponseEmailSendsItemFieldSenderEmail              = big.NewInt(1 << 32)
-	listEmailSendsResponseEmailSendsItemFieldSenderName               = big.NewInt(1 << 33)
-	listEmailSendsResponseEmailSendsItemFieldSendingIPAddress         = big.NewInt(1 << 34)
-	listEmailSendsResponseEmailSendsItemFieldSentAt                   = big.NewInt(1 << 35)
-	listEmailSendsResponseEmailSendsItemFieldSesMessageID             = big.NewInt(1 << 36)
-	listEmailSendsResponseEmailSendsItemFieldStatus                   = big.NewInt(1 << 37)
-	listEmailSendsResponseEmailSendsItemFieldSubject                  = big.NewInt(1 << 38)
-	listEmailSendsResponseEmailSendsItemFieldSubscriber               = big.NewInt(1 << 39)
-	listEmailSendsResponseEmailSendsItemFieldSubscriberExternalID     = big.NewInt(1 << 40)
-	listEmailSendsResponseEmailSendsItemFieldSubscriberID             = big.NewInt(1 << 41)
-	listEmailSendsResponseEmailSendsItemFieldSuppressedAt             = big.NewInt(1 << 42)
-	listEmailSendsResponseEmailSendsItemFieldSuppressionReason        = big.NewInt(1 << 43)
-	listEmailSendsResponseEmailSendsItemFieldTransactionalEmailID     = big.NewInt(1 << 44)
-	listEmailSendsResponseEmailSendsItemFieldType                     = big.NewInt(1 << 45)
-	listEmailSendsResponseEmailSendsItemFieldUnsubscribedAt           = big.NewInt(1 << 46)
-	listEmailSendsResponseEmailSendsItemFieldClicked                  = big.NewInt(1 << 47)
-	listEmailSendsResponseEmailSendsItemFieldEventAt                  = big.NewInt(1 << 48)
-	listEmailSendsResponseEmailSendsItemFieldOpened                   = big.NewInt(1 << 49)
+	listEmailSendsResponseEmailSendsItemFieldCaptured                 = big.NewInt(1 << 11)
+	listEmailSendsResponseEmailSendsItemFieldClickedAt                = big.NewInt(1 << 12)
+	listEmailSendsResponseEmailSendsItemFieldCompanyID                = big.NewInt(1 << 13)
+	listEmailSendsResponseEmailSendsItemFieldComplainedAt             = big.NewInt(1 << 14)
+	listEmailSendsResponseEmailSendsItemFieldComplaintType            = big.NewInt(1 << 15)
+	listEmailSendsResponseEmailSendsItemFieldCreatedAt                = big.NewInt(1 << 16)
+	listEmailSendsResponseEmailSendsItemFieldDeliveredAt              = big.NewInt(1 << 17)
+	listEmailSendsResponseEmailSendsItemFieldEmailBody                = big.NewInt(1 << 18)
+	listEmailSendsResponseEmailSendsItemFieldEmailText                = big.NewInt(1 << 19)
+	listEmailSendsResponseEmailSendsItemFieldEmailType                = big.NewInt(1 << 20)
+	listEmailSendsResponseEmailSendsItemFieldErrorMessage             = big.NewInt(1 << 21)
+	listEmailSendsResponseEmailSendsItemFieldID                       = big.NewInt(1 << 22)
+	listEmailSendsResponseEmailSendsItemFieldInternalFailureCode      = big.NewInt(1 << 23)
+	listEmailSendsResponseEmailSendsItemFieldIsCopiedRecipient        = big.NewInt(1 << 24)
+	listEmailSendsResponseEmailSendsItemFieldIsTestEmail              = big.NewInt(1 << 25)
+	listEmailSendsResponseEmailSendsItemFieldIsTransactional          = big.NewInt(1 << 26)
+	listEmailSendsResponseEmailSendsItemFieldObservedSendingIPAddress = big.NewInt(1 << 27)
+	listEmailSendsResponseEmailSendsItemFieldOpenedAt                 = big.NewInt(1 << 28)
+	listEmailSendsResponseEmailSendsItemFieldOriginalReplyTo          = big.NewInt(1 << 29)
+	listEmailSendsResponseEmailSendsItemFieldOutcome                  = big.NewInt(1 << 30)
+	listEmailSendsResponseEmailSendsItemFieldPrimaryEmailSendID       = big.NewInt(1 << 31)
+	listEmailSendsResponseEmailSendsItemFieldReason                   = big.NewInt(1 << 32)
+	listEmailSendsResponseEmailSendsItemFieldRecipientEmail           = big.NewInt(1 << 33)
+	listEmailSendsResponseEmailSendsItemFieldSenderEmail              = big.NewInt(1 << 34)
+	listEmailSendsResponseEmailSendsItemFieldSenderName               = big.NewInt(1 << 35)
+	listEmailSendsResponseEmailSendsItemFieldSendingIPAddress         = big.NewInt(1 << 36)
+	listEmailSendsResponseEmailSendsItemFieldSentAt                   = big.NewInt(1 << 37)
+	listEmailSendsResponseEmailSendsItemFieldSesMessageID             = big.NewInt(1 << 38)
+	listEmailSendsResponseEmailSendsItemFieldStatus                   = big.NewInt(1 << 39)
+	listEmailSendsResponseEmailSendsItemFieldSubject                  = big.NewInt(1 << 40)
+	listEmailSendsResponseEmailSendsItemFieldSubscriber               = big.NewInt(1 << 41)
+	listEmailSendsResponseEmailSendsItemFieldSubscriberExternalID     = big.NewInt(1 << 42)
+	listEmailSendsResponseEmailSendsItemFieldSubscriberID             = big.NewInt(1 << 43)
+	listEmailSendsResponseEmailSendsItemFieldSuppressedAt             = big.NewInt(1 << 44)
+	listEmailSendsResponseEmailSendsItemFieldSuppressionReason        = big.NewInt(1 << 45)
+	listEmailSendsResponseEmailSendsItemFieldTransactionalEmailID     = big.NewInt(1 << 46)
+	listEmailSendsResponseEmailSendsItemFieldType                     = big.NewInt(1 << 47)
+	listEmailSendsResponseEmailSendsItemFieldUnsubscribedAt           = big.NewInt(1 << 48)
+	listEmailSendsResponseEmailSendsItemFieldClicked                  = big.NewInt(1 << 49)
+	listEmailSendsResponseEmailSendsItemFieldEventAt                  = big.NewInt(1 << 50)
+	listEmailSendsResponseEmailSendsItemFieldOpened                   = big.NewInt(1 << 51)
 )
 
 type ListEmailSendsResponseEmailSendsItem struct {
@@ -2729,14 +2775,18 @@ type ListEmailSendsResponseEmailSendsItem struct {
 	BounceType            *string                        `json:"bounceType,omitempty" url:"bounceType,omitempty"`
 	Campaign              *EmailSendCampaign             `json:"campaign,omitempty" url:"campaign,omitempty"`
 	CampaignID            *string                        `json:"campaignId,omitempty" url:"campaignId,omitempty"`
-	ClickedAt             *time.Time                     `json:"clickedAt,omitempty" url:"clickedAt,omitempty"`
-	CompanyID             *string                        `json:"companyId,omitempty" url:"companyId,omitempty"`
-	ComplainedAt          *time.Time                     `json:"complainedAt,omitempty" url:"complainedAt,omitempty"`
-	ComplaintType         *string                        `json:"complaintType,omitempty" url:"complaintType,omitempty"`
-	CreatedAt             *time.Time                     `json:"createdAt,omitempty" url:"createdAt,omitempty"`
-	DeliveredAt           *time.Time                     `json:"deliveredAt,omitempty" url:"deliveredAt,omitempty"`
+	// Whether this delivery was captured without SMTP delivery (via deliver=false or a *@sink.sequenzy.com recipient).
+	Captured      *bool      `json:"captured,omitempty" url:"captured,omitempty"`
+	ClickedAt     *time.Time `json:"clickedAt,omitempty" url:"clickedAt,omitempty"`
+	CompanyID     *string    `json:"companyId,omitempty" url:"companyId,omitempty"`
+	ComplainedAt  *time.Time `json:"complainedAt,omitempty" url:"complainedAt,omitempty"`
+	ComplaintType *string    `json:"complaintType,omitempty" url:"complaintType,omitempty"`
+	CreatedAt     *time.Time `json:"createdAt,omitempty" url:"createdAt,omitempty"`
+	DeliveredAt   *time.Time `json:"deliveredAt,omitempty" url:"deliveredAt,omitempty"`
 	// Stored HTML body. Null when the email send row has been cleaned up.
 	EmailBody *string `json:"emailBody,omitempty" url:"emailBody,omitempty"`
+	// Plain-text body derived from emailBody, with link URLs preserved. Null when emailBody is unavailable.
+	EmailText *string `json:"emailText,omitempty" url:"emailText,omitempty"`
 	// Delivery policy used for suppression and compliance behavior, or null when retained legacy data cannot prove it.
 	EmailType    *EmailSendEmailType `json:"emailType,omitempty" url:"emailType,omitempty"`
 	ErrorMessage *string             `json:"errorMessage,omitempty" url:"errorMessage,omitempty"`
@@ -2867,6 +2917,13 @@ func (l *ListEmailSendsResponseEmailSendsItem) GetCampaignID() *string {
 	return l.CampaignID
 }
 
+func (l *ListEmailSendsResponseEmailSendsItem) GetCaptured() *bool {
+	if l == nil {
+		return nil
+	}
+	return l.Captured
+}
+
 func (l *ListEmailSendsResponseEmailSendsItem) GetClickedAt() *time.Time {
 	if l == nil {
 		return nil
@@ -2914,6 +2971,13 @@ func (l *ListEmailSendsResponseEmailSendsItem) GetEmailBody() *string {
 		return nil
 	}
 	return l.EmailBody
+}
+
+func (l *ListEmailSendsResponseEmailSendsItem) GetEmailText() *string {
+	if l == nil {
+		return nil
+	}
+	return l.EmailText
 }
 
 func (l *ListEmailSendsResponseEmailSendsItem) GetEmailType() *EmailSendEmailType {
@@ -3231,6 +3295,13 @@ func (l *ListEmailSendsResponseEmailSendsItem) SetCampaignID(campaignID *string)
 	l.require(listEmailSendsResponseEmailSendsItemFieldCampaignID)
 }
 
+// SetCaptured sets the Captured field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListEmailSendsResponseEmailSendsItem) SetCaptured(captured *bool) {
+	l.Captured = captured
+	l.require(listEmailSendsResponseEmailSendsItemFieldCaptured)
+}
+
 // SetClickedAt sets the ClickedAt field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (l *ListEmailSendsResponseEmailSendsItem) SetClickedAt(clickedAt *time.Time) {
@@ -3278,6 +3349,13 @@ func (l *ListEmailSendsResponseEmailSendsItem) SetDeliveredAt(deliveredAt *time.
 func (l *ListEmailSendsResponseEmailSendsItem) SetEmailBody(emailBody *string) {
 	l.EmailBody = emailBody
 	l.require(listEmailSendsResponseEmailSendsItemFieldEmailBody)
+}
+
+// SetEmailText sets the EmailText field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListEmailSendsResponseEmailSendsItem) SetEmailText(emailText *string) {
+	l.EmailText = emailText
+	l.require(listEmailSendsResponseEmailSendsItemFieldEmailText)
 }
 
 // SetEmailType sets the EmailType field and marks it as non-optional;

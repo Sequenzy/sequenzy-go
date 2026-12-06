@@ -88,8 +88,10 @@ func TestTrackingDomainGetTrackingDomainWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 		option.WithAPIKey("test-token"),
 	)
+	request := &sequenzygo.GetTrackingDomainRequest{}
 	_, invocationErr := client.TrackingDomain.GetTrackingDomain(
 		context.TODO(),
+		request,
 		option.WithHTTPHeader(
 			http.Header{"X-Test-Id": []string{"TestTrackingDomainGetTrackingDomainWithWireMock"}},
 		),
@@ -110,8 +112,10 @@ func TestTrackingDomainRemoveTrackingDomainWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 		option.WithAPIKey("test-token"),
 	)
+	request := &sequenzygo.RemoveTrackingDomainRequest{}
 	_, invocationErr := client.TrackingDomain.RemoveTrackingDomain(
 		context.TODO(),
+		request,
 		option.WithHTTPHeader(
 			http.Header{"X-Test-Id": []string{"TestTrackingDomainRemoveTrackingDomainWithWireMock"}},
 		),
@@ -132,9 +136,7 @@ func TestTrackingDomainSetTrackingDomainWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 		option.WithAPIKey("test-token"),
 	)
-	request := &sequenzygo.SetTrackingDomainRequest{
-		Domain: "domain",
-	}
+	request := &sequenzygo.SetTrackingDomainRequest{}
 	_, invocationErr := client.TrackingDomain.SetTrackingDomain(
 		context.TODO(),
 		request,
@@ -158,8 +160,10 @@ func TestTrackingDomainVerifyTrackingDomainWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 		option.WithAPIKey("test-token"),
 	)
+	request := &sequenzygo.VerifyTrackingDomainRequest{}
 	_, invocationErr := client.TrackingDomain.VerifyTrackingDomain(
 		context.TODO(),
+		request,
 		option.WithHTTPHeader(
 			http.Header{"X-Test-Id": []string{"TestTrackingDomainVerifyTrackingDomainWithWireMock"}},
 		),

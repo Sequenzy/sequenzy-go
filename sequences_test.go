@@ -61923,6 +61923,30 @@ func TestSettersSequenceInboundWebhookFieldMapping(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetEmailFallbacks", func(t *testing.T) {
+		obj := &SequenceInboundWebhookFieldMapping{}
+		var fernTestValueEmailFallbacks []string
+		obj.SetEmailFallbacks(fernTestValueEmailFallbacks)
+		assert.Equal(t, fernTestValueEmailFallbacks, obj.EmailFallbacks)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetEventNamePath", func(t *testing.T) {
+		obj := &SequenceInboundWebhookFieldMapping{}
+		var fernTestValueEventNamePath *string
+		obj.SetEventNamePath(fernTestValueEventNamePath)
+		assert.Equal(t, fernTestValueEventNamePath, obj.EventNamePath)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetEventNamePrefix", func(t *testing.T) {
+		obj := &SequenceInboundWebhookFieldMapping{}
+		var fernTestValueEventNamePrefix *string
+		obj.SetEventNamePrefix(fernTestValueEventNamePrefix)
+		assert.Equal(t, fernTestValueEventNamePrefix, obj.EventNamePrefix)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetFirstName", func(t *testing.T) {
 		obj := &SequenceInboundWebhookFieldMapping{}
 		var fernTestValueFirstName *string
@@ -61936,6 +61960,14 @@ func TestSettersSequenceInboundWebhookFieldMapping(t *testing.T) {
 		var fernTestValueLastName *string
 		obj.SetLastName(fernTestValueLastName)
 		assert.Equal(t, fernTestValueLastName, obj.LastName)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetPassthroughPayload", func(t *testing.T) {
+		obj := &SequenceInboundWebhookFieldMapping{}
+		var fernTestValuePassthroughPayload *bool
+		obj.SetPassthroughPayload(fernTestValuePassthroughPayload)
+		assert.Equal(t, fernTestValuePassthroughPayload, obj.PassthroughPayload)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -61971,6 +62003,105 @@ func TestGettersSequenceInboundWebhookFieldMapping(t *testing.T) {
 			}
 		}()
 		_ = obj.GetEmail() // Should return zero value
+	})
+
+	t.Run("GetEmailFallbacks", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceInboundWebhookFieldMapping{}
+		var expected []string
+		obj.EmailFallbacks = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEmailFallbacks(), "getter should return the property value")
+	})
+
+	t.Run("GetEmailFallbacks_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceInboundWebhookFieldMapping{}
+		obj.EmailFallbacks = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetEmailFallbacks(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetEmailFallbacks_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceInboundWebhookFieldMapping
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEmailFallbacks() // Should return zero value
+	})
+
+	t.Run("GetEventNamePath", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceInboundWebhookFieldMapping{}
+		var expected *string
+		obj.EventNamePath = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEventNamePath(), "getter should return the property value")
+	})
+
+	t.Run("GetEventNamePath_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceInboundWebhookFieldMapping{}
+		obj.EventNamePath = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetEventNamePath(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetEventNamePath_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceInboundWebhookFieldMapping
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEventNamePath() // Should return zero value
+	})
+
+	t.Run("GetEventNamePrefix", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceInboundWebhookFieldMapping{}
+		var expected *string
+		obj.EventNamePrefix = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEventNamePrefix(), "getter should return the property value")
+	})
+
+	t.Run("GetEventNamePrefix_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceInboundWebhookFieldMapping{}
+		obj.EventNamePrefix = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetEventNamePrefix(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetEventNamePrefix_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceInboundWebhookFieldMapping
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEventNamePrefix() // Should return zero value
 	})
 
 	t.Run("GetFirstName", func(t *testing.T) {
@@ -62037,6 +62168,39 @@ func TestGettersSequenceInboundWebhookFieldMapping(t *testing.T) {
 			}
 		}()
 		_ = obj.GetLastName() // Should return zero value
+	})
+
+	t.Run("GetPassthroughPayload", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceInboundWebhookFieldMapping{}
+		var expected *bool
+		obj.PassthroughPayload = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPassthroughPayload(), "getter should return the property value")
+	})
+
+	t.Run("GetPassthroughPayload_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceInboundWebhookFieldMapping{}
+		obj.PassthroughPayload = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPassthroughPayload(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPassthroughPayload_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceInboundWebhookFieldMapping
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPassthroughPayload() // Should return zero value
 	})
 
 	t.Run("GetProperties", func(t *testing.T) {
@@ -62106,6 +62270,99 @@ func TestSettersMarkExplicitSequenceInboundWebhookFieldMapping(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetEmailFallbacks_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceInboundWebhookFieldMapping{}
+		var fernTestValueEmailFallbacks []string
+
+		// Act
+		obj.SetEmailFallbacks(fernTestValueEmailFallbacks)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetEventNamePath_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceInboundWebhookFieldMapping{}
+		var fernTestValueEventNamePath *string
+
+		// Act
+		obj.SetEventNamePath(fernTestValueEventNamePath)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetEventNamePrefix_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceInboundWebhookFieldMapping{}
+		var fernTestValueEventNamePrefix *string
+
+		// Act
+		obj.SetEventNamePrefix(fernTestValueEventNamePrefix)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetFirstName_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -62145,6 +62402,37 @@ func TestSettersMarkExplicitSequenceInboundWebhookFieldMapping(t *testing.T) {
 
 		// Act
 		obj.SetLastName(fernTestValueLastName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPassthroughPayload_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceInboundWebhookFieldMapping{}
+		var fernTestValuePassthroughPayload *bool
+
+		// Act
+		obj.SetPassthroughPayload(fernTestValuePassthroughPayload)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -124280,6 +124568,13 @@ func TestEnumSequenceBranchConditionInputConditionType(t *testing.T) {
 		assert.Equal(t, SequenceBranchConditionInputConditionType("field_equals"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_field_not_equals", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceBranchConditionInputConditionTypeFromString("field_not_equals")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceBranchConditionInputConditionType("field_not_equals"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_field_contains", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewSequenceBranchConditionInputConditionTypeFromString("field_contains")
@@ -124299,6 +124594,27 @@ func TestEnumSequenceBranchConditionInputConditionType(t *testing.T) {
 		val, err := NewSequenceBranchConditionInputConditionTypeFromString("field_less_than")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, SequenceBranchConditionInputConditionType("field_less_than"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_field_exists", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceBranchConditionInputConditionTypeFromString("field_exists")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceBranchConditionInputConditionType("field_exists"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_field_not_exists", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceBranchConditionInputConditionTypeFromString("field_not_exists")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceBranchConditionInputConditionType("field_not_exists"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_field_one_of", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceBranchConditionInputConditionTypeFromString("field_one_of")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceBranchConditionInputConditionType("field_one_of"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_has_phone", func(t *testing.T) {
@@ -126675,6 +126991,13 @@ func TestEnumSequencePathStepConfigConditionType(t *testing.T) {
 		assert.Equal(t, SequencePathStepConfigConditionType("field_equals"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_field_not_equals", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequencePathStepConfigConditionTypeFromString("field_not_equals")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequencePathStepConfigConditionType("field_not_equals"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_field_contains", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewSequencePathStepConfigConditionTypeFromString("field_contains")
@@ -126694,6 +127017,27 @@ func TestEnumSequencePathStepConfigConditionType(t *testing.T) {
 		val, err := NewSequencePathStepConfigConditionTypeFromString("field_less_than")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, SequencePathStepConfigConditionType("field_less_than"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_field_exists", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequencePathStepConfigConditionTypeFromString("field_exists")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequencePathStepConfigConditionType("field_exists"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_field_not_exists", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequencePathStepConfigConditionTypeFromString("field_not_exists")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequencePathStepConfigConditionType("field_not_exists"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_field_one_of", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequencePathStepConfigConditionTypeFromString("field_one_of")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequencePathStepConfigConditionType("field_one_of"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_has_phone", func(t *testing.T) {

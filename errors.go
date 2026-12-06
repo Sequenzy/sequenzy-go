@@ -175,7 +175,7 @@ func (s *ServiceUnavailableError) Unwrap() error {
 	return s.APIError
 }
 
-// API key rate limit exceeded
+// API key rate limit exceeded, or the workspace reached its daily captured email limit (`code` is `CAPTURED_DAILY_LIMIT_REACHED`; rate-limit headers are only sent for the API key limit)
 type TooManyRequestsError struct {
 	*core.APIError
 	Body any

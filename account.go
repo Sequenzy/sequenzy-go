@@ -2113,6 +2113,206 @@ func (g *GetIntegrationGuideResponse) String() string {
 }
 
 var (
+	getUsageAccountResponseFieldSuccess = big.NewInt(1 << 0)
+	getUsageAccountResponseFieldUsage   = big.NewInt(1 << 1)
+)
+
+type GetUsageAccountResponse struct {
+	Success bool           `json:"success" url:"success"`
+	Usage   map[string]any `json:"usage" url:"usage"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (g *GetUsageAccountResponse) GetSuccess() bool {
+	if g == nil {
+		return false
+	}
+	return g.Success
+}
+
+func (g *GetUsageAccountResponse) GetUsage() map[string]any {
+	if g == nil {
+		return nil
+	}
+	return g.Usage
+}
+
+func (g *GetUsageAccountResponse) GetExtraProperties() map[string]interface{} {
+	if g == nil {
+		return nil
+	}
+	return g.extraProperties
+}
+
+func (g *GetUsageAccountResponse) require(field *big.Int) {
+	if g.explicitFields == nil {
+		g.explicitFields = big.NewInt(0)
+	}
+	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetUsageAccountResponse) SetSuccess(success bool) {
+	g.Success = success
+	g.require(getUsageAccountResponseFieldSuccess)
+}
+
+// SetUsage sets the Usage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetUsageAccountResponse) SetUsage(usage map[string]any) {
+	g.Usage = usage
+	g.require(getUsageAccountResponseFieldUsage)
+}
+
+func (g *GetUsageAccountResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler GetUsageAccountResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*g = GetUsageAccountResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *g)
+	if err != nil {
+		return err
+	}
+	g.extraProperties = extraProperties
+	g.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (g *GetUsageAccountResponse) MarshalJSON() ([]byte, error) {
+	type embed GetUsageAccountResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*g),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, g.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (g *GetUsageAccountResponse) String() string {
+	if g == nil {
+		return "<nil>"
+	}
+	if len(g.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(g.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(g); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", g)
+}
+
+var (
+	getWorkspaceBriefResponseFieldBrief   = big.NewInt(1 << 0)
+	getWorkspaceBriefResponseFieldSuccess = big.NewInt(1 << 1)
+)
+
+type GetWorkspaceBriefResponse struct {
+	Brief   map[string]any `json:"brief" url:"brief"`
+	Success bool           `json:"success" url:"success"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (g *GetWorkspaceBriefResponse) GetBrief() map[string]any {
+	if g == nil {
+		return nil
+	}
+	return g.Brief
+}
+
+func (g *GetWorkspaceBriefResponse) GetSuccess() bool {
+	if g == nil {
+		return false
+	}
+	return g.Success
+}
+
+func (g *GetWorkspaceBriefResponse) GetExtraProperties() map[string]interface{} {
+	if g == nil {
+		return nil
+	}
+	return g.extraProperties
+}
+
+func (g *GetWorkspaceBriefResponse) require(field *big.Int) {
+	if g.explicitFields == nil {
+		g.explicitFields = big.NewInt(0)
+	}
+	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetBrief sets the Brief field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetWorkspaceBriefResponse) SetBrief(brief map[string]any) {
+	g.Brief = brief
+	g.require(getWorkspaceBriefResponseFieldBrief)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetWorkspaceBriefResponse) SetSuccess(success bool) {
+	g.Success = success
+	g.require(getWorkspaceBriefResponseFieldSuccess)
+}
+
+func (g *GetWorkspaceBriefResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler GetWorkspaceBriefResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*g = GetWorkspaceBriefResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *g)
+	if err != nil {
+		return err
+	}
+	g.extraProperties = extraProperties
+	g.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (g *GetWorkspaceBriefResponse) MarshalJSON() ([]byte, error) {
+	type embed GetWorkspaceBriefResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*g),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, g.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (g *GetWorkspaceBriefResponse) String() string {
+	if g == nil {
+		return "<nil>"
+	}
+	if len(g.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(g.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(g); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", g)
+}
+
+var (
 	listAPIKeysResponseFieldAPIKeys = big.NewInt(1 << 0)
 	listAPIKeysResponseFieldSuccess = big.NewInt(1 << 1)
 )

@@ -10,12 +10,157 @@ import (
 	time "time"
 )
 
+func TestSettersGetTrackingDomainRequest(t *testing.T) {
+	t.Run("SetSendingDomain", func(t *testing.T) {
+		obj := &GetTrackingDomainRequest{}
+		var fernTestValueSendingDomain *string
+		obj.SetSendingDomain(fernTestValueSendingDomain)
+		assert.Equal(t, fernTestValueSendingDomain, obj.SendingDomain)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestSettersMarkExplicitGetTrackingDomainRequest(t *testing.T) {
+	t.Run("SetSendingDomain_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainRequest{}
+		var fernTestValueSendingDomain *string
+
+		// Act
+		obj.SetSendingDomain(fernTestValueSendingDomain)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersRemoveTrackingDomainRequest(t *testing.T) {
+	t.Run("SetDomain", func(t *testing.T) {
+		obj := &RemoveTrackingDomainRequest{}
+		var fernTestValueDomain *string
+		obj.SetDomain(fernTestValueDomain)
+		assert.Equal(t, fernTestValueDomain, obj.Domain)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSendingDomain", func(t *testing.T) {
+		obj := &RemoveTrackingDomainRequest{}
+		var fernTestValueSendingDomain *string
+		obj.SetSendingDomain(fernTestValueSendingDomain)
+		assert.Equal(t, fernTestValueSendingDomain, obj.SendingDomain)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestSettersMarkExplicitRemoveTrackingDomainRequest(t *testing.T) {
+	t.Run("SetDomain_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RemoveTrackingDomainRequest{}
+		var fernTestValueDomain *string
+
+		// Act
+		obj.SetDomain(fernTestValueDomain)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSendingDomain_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RemoveTrackingDomainRequest{}
+		var fernTestValueSendingDomain *string
+
+		// Act
+		obj.SetSendingDomain(fernTestValueSendingDomain)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
 func TestSettersSetTrackingDomainRequest(t *testing.T) {
 	t.Run("SetDomain", func(t *testing.T) {
 		obj := &SetTrackingDomainRequest{}
-		var fernTestValueDomain string
+		var fernTestValueDomain *string
 		obj.SetDomain(fernTestValueDomain)
 		assert.Equal(t, fernTestValueDomain, obj.Domain)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSendingDomain", func(t *testing.T) {
+		obj := &SetTrackingDomainRequest{}
+		var fernTestValueSendingDomain *string
+		obj.SetSendingDomain(fernTestValueSendingDomain)
+		assert.Equal(t, fernTestValueSendingDomain, obj.SendingDomain)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetUseShared", func(t *testing.T) {
+		obj := &SetTrackingDomainRequest{}
+		var fernTestValueUseShared *bool
+		obj.SetUseShared(fernTestValueUseShared)
+		assert.Equal(t, fernTestValueUseShared, obj.UseShared)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -26,10 +171,72 @@ func TestSettersMarkExplicitSetTrackingDomainRequest(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SetTrackingDomainRequest{}
-		var fernTestValueDomain string
+		var fernTestValueDomain *string
 
 		// Act
 		obj.SetDomain(fernTestValueDomain)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSendingDomain_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SetTrackingDomainRequest{}
+		var fernTestValueSendingDomain *string
+
+		// Act
+		obj.SetSendingDomain(fernTestValueSendingDomain)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetUseShared_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SetTrackingDomainRequest{}
+		var fernTestValueUseShared *bool
+
+		// Act
+		obj.SetUseShared(fernTestValueUseShared)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -906,6 +1113,22 @@ func TestSettersGetTrackingDomainResponse(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetSendingDomain", func(t *testing.T) {
+		obj := &GetTrackingDomainResponse{}
+		var fernTestValueSendingDomain *string
+		obj.SetSendingDomain(fernTestValueSendingDomain)
+		assert.Equal(t, fernTestValueSendingDomain, obj.SendingDomain)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSendingDomains", func(t *testing.T) {
+		obj := &GetTrackingDomainResponse{}
+		var fernTestValueSendingDomains []*GetTrackingDomainResponseSendingDomainsItem
+		obj.SetSendingDomains(fernTestValueSendingDomains)
+		assert.Equal(t, fernTestValueSendingDomains, obj.SendingDomains)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetSuccess", func(t *testing.T) {
 		obj := &GetTrackingDomainResponse{}
 		var fernTestValueSuccess *bool
@@ -919,6 +1142,14 @@ func TestSettersGetTrackingDomainResponse(t *testing.T) {
 		var fernTestValueTrackingDomain *TrackingDomain
 		obj.SetTrackingDomain(fernTestValueTrackingDomain)
 		assert.Equal(t, fernTestValueTrackingDomain, obj.TrackingDomain)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetTrackingDomains", func(t *testing.T) {
+		obj := &GetTrackingDomainResponse{}
+		var fernTestValueTrackingDomains []*GetTrackingDomainResponseTrackingDomainsItem
+		obj.SetTrackingDomains(fernTestValueTrackingDomains)
+		assert.Equal(t, fernTestValueTrackingDomains, obj.TrackingDomains)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -956,6 +1187,72 @@ func TestGettersGetTrackingDomainResponse(t *testing.T) {
 			}
 		}()
 		_ = obj.GetRequireCustomTracking() // Should return zero value
+	})
+
+	t.Run("GetSendingDomain", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponse{}
+		var expected *string
+		obj.SendingDomain = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSendingDomain(), "getter should return the property value")
+	})
+
+	t.Run("GetSendingDomain_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponse{}
+		obj.SendingDomain = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSendingDomain(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSendingDomain_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetTrackingDomainResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSendingDomain() // Should return zero value
+	})
+
+	t.Run("GetSendingDomains", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponse{}
+		var expected []*GetTrackingDomainResponseSendingDomainsItem
+		obj.SendingDomains = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSendingDomains(), "getter should return the property value")
+	})
+
+	t.Run("GetSendingDomains_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponse{}
+		obj.SendingDomains = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSendingDomains(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSendingDomains_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetTrackingDomainResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSendingDomains() // Should return zero value
 	})
 
 	t.Run("GetSuccess", func(t *testing.T) {
@@ -1024,6 +1321,39 @@ func TestGettersGetTrackingDomainResponse(t *testing.T) {
 		_ = obj.GetTrackingDomain() // Should return zero value
 	})
 
+	t.Run("GetTrackingDomains", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponse{}
+		var expected []*GetTrackingDomainResponseTrackingDomainsItem
+		obj.TrackingDomains = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTrackingDomains(), "getter should return the property value")
+	})
+
+	t.Run("GetTrackingDomains_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponse{}
+		obj.TrackingDomains = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetTrackingDomains(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetTrackingDomains_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetTrackingDomainResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTrackingDomains() // Should return zero value
+	})
+
 }
 
 func TestSettersMarkExplicitGetTrackingDomainResponse(t *testing.T) {
@@ -1035,6 +1365,68 @@ func TestSettersMarkExplicitGetTrackingDomainResponse(t *testing.T) {
 
 		// Act
 		obj.SetRequireCustomTracking(fernTestValueRequireCustomTracking)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSendingDomain_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponse{}
+		var fernTestValueSendingDomain *string
+
+		// Act
+		obj.SetSendingDomain(fernTestValueSendingDomain)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSendingDomains_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponse{}
+		var fernTestValueSendingDomains []*GetTrackingDomainResponseSendingDomainsItem
+
+		// Act
+		obj.SetSendingDomains(fernTestValueSendingDomains)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -1120,6 +1512,951 @@ func TestSettersMarkExplicitGetTrackingDomainResponse(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetTrackingDomains_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponse{}
+		var fernTestValueTrackingDomains []*GetTrackingDomainResponseTrackingDomainsItem
+
+		// Act
+		obj.SetTrackingDomains(fernTestValueTrackingDomains)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersGetTrackingDomainResponseSendingDomainsItem(t *testing.T) {
+	t.Run("SetDomain", func(t *testing.T) {
+		obj := &GetTrackingDomainResponseSendingDomainsItem{}
+		var fernTestValueDomain *string
+		obj.SetDomain(fernTestValueDomain)
+		assert.Equal(t, fernTestValueDomain, obj.Domain)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetTrackingDomain", func(t *testing.T) {
+		obj := &GetTrackingDomainResponseSendingDomainsItem{}
+		var fernTestValueTrackingDomain *TrackingDomain
+		obj.SetTrackingDomain(fernTestValueTrackingDomain)
+		assert.Equal(t, fernTestValueTrackingDomain, obj.TrackingDomain)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersGetTrackingDomainResponseSendingDomainsItem(t *testing.T) {
+	t.Run("GetDomain", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseSendingDomainsItem{}
+		var expected *string
+		obj.Domain = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDomain(), "getter should return the property value")
+	})
+
+	t.Run("GetDomain_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseSendingDomainsItem{}
+		obj.Domain = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetDomain(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetDomain_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetTrackingDomainResponseSendingDomainsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDomain() // Should return zero value
+	})
+
+	t.Run("GetTrackingDomain", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseSendingDomainsItem{}
+		var expected *TrackingDomain
+		obj.TrackingDomain = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTrackingDomain(), "getter should return the property value")
+	})
+
+	t.Run("GetTrackingDomain_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseSendingDomainsItem{}
+		obj.TrackingDomain = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetTrackingDomain(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetTrackingDomain_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetTrackingDomainResponseSendingDomainsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTrackingDomain() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitGetTrackingDomainResponseSendingDomainsItem(t *testing.T) {
+	t.Run("SetDomain_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseSendingDomainsItem{}
+		var fernTestValueDomain *string
+
+		// Act
+		obj.SetDomain(fernTestValueDomain)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTrackingDomain_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseSendingDomainsItem{}
+		var fernTestValueTrackingDomain *TrackingDomain
+
+		// Act
+		obj.SetTrackingDomain(fernTestValueTrackingDomain)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersGetTrackingDomainResponseTrackingDomainsItem(t *testing.T) {
+	t.Run("SetActive", func(t *testing.T) {
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var fernTestValueActive bool
+		obj.SetActive(fernTestValueActive)
+		assert.Equal(t, fernTestValueActive, obj.Active)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCnameRecord", func(t *testing.T) {
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var fernTestValueCnameRecord *TrackingDomainCnameRecord
+		obj.SetCnameRecord(fernTestValueCnameRecord)
+		assert.Equal(t, fernTestValueCnameRecord, obj.CnameRecord)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetDomain", func(t *testing.T) {
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var fernTestValueDomain string
+		obj.SetDomain(fernTestValueDomain)
+		assert.Equal(t, fernTestValueDomain, obj.Domain)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetError", func(t *testing.T) {
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var fernTestValueError *string
+		obj.SetError(fernTestValueError)
+		assert.Equal(t, fernTestValueError, obj.Error)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetEverVerified", func(t *testing.T) {
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var fernTestValueEverVerified bool
+		obj.SetEverVerified(fernTestValueEverVerified)
+		assert.Equal(t, fernTestValueEverVerified, obj.EverVerified)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetLastCheckedAt", func(t *testing.T) {
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var fernTestValueLastCheckedAt *time.Time
+		obj.SetLastCheckedAt(fernTestValueLastCheckedAt)
+		assert.Equal(t, fernTestValueLastCheckedAt, obj.LastCheckedAt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSslStatus", func(t *testing.T) {
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var fernTestValueSslStatus *string
+		obj.SetSslStatus(fernTestValueSslStatus)
+		assert.Equal(t, fernTestValueSslStatus, obj.SslStatus)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetStatus", func(t *testing.T) {
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var fernTestValueStatus TrackingDomainStatus
+		obj.SetStatus(fernTestValueStatus)
+		assert.Equal(t, fernTestValueStatus, obj.Status)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetVerifiedAt", func(t *testing.T) {
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var fernTestValueVerifiedAt *time.Time
+		obj.SetVerifiedAt(fernTestValueVerifiedAt)
+		assert.Equal(t, fernTestValueVerifiedAt, obj.VerifiedAt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetID", func(t *testing.T) {
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var fernTestValueID *string
+		obj.SetID(fernTestValueID)
+		assert.Equal(t, fernTestValueID, obj.ID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetIsDefault", func(t *testing.T) {
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var fernTestValueIsDefault *bool
+		obj.SetIsDefault(fernTestValueIsDefault)
+		assert.Equal(t, fernTestValueIsDefault, obj.IsDefault)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersGetTrackingDomainResponseTrackingDomainsItem(t *testing.T) {
+	t.Run("GetActive", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var expected bool
+		obj.Active = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetActive(), "getter should return the property value")
+	})
+
+	t.Run("GetActive_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetTrackingDomainResponseTrackingDomainsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetActive() // Should return zero value
+	})
+
+	t.Run("GetCnameRecord", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var expected *TrackingDomainCnameRecord
+		obj.CnameRecord = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCnameRecord(), "getter should return the property value")
+	})
+
+	t.Run("GetCnameRecord_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		obj.CnameRecord = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCnameRecord(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCnameRecord_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetTrackingDomainResponseTrackingDomainsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCnameRecord() // Should return zero value
+	})
+
+	t.Run("GetDomain", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var expected string
+		obj.Domain = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDomain(), "getter should return the property value")
+	})
+
+	t.Run("GetDomain_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetTrackingDomainResponseTrackingDomainsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDomain() // Should return zero value
+	})
+
+	t.Run("GetError", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var expected *string
+		obj.Error = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetError(), "getter should return the property value")
+	})
+
+	t.Run("GetError_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		obj.Error = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetError(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetError_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetTrackingDomainResponseTrackingDomainsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetError() // Should return zero value
+	})
+
+	t.Run("GetEverVerified", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var expected bool
+		obj.EverVerified = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEverVerified(), "getter should return the property value")
+	})
+
+	t.Run("GetEverVerified_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetTrackingDomainResponseTrackingDomainsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEverVerified() // Should return zero value
+	})
+
+	t.Run("GetLastCheckedAt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var expected *time.Time
+		obj.LastCheckedAt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetLastCheckedAt(), "getter should return the property value")
+	})
+
+	t.Run("GetLastCheckedAt_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		obj.LastCheckedAt = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetLastCheckedAt(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetLastCheckedAt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetTrackingDomainResponseTrackingDomainsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetLastCheckedAt() // Should return zero value
+	})
+
+	t.Run("GetSslStatus", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var expected *string
+		obj.SslStatus = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSslStatus(), "getter should return the property value")
+	})
+
+	t.Run("GetSslStatus_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		obj.SslStatus = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSslStatus(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSslStatus_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetTrackingDomainResponseTrackingDomainsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSslStatus() // Should return zero value
+	})
+
+	t.Run("GetStatus", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var expected TrackingDomainStatus
+		obj.Status = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetStatus(), "getter should return the property value")
+	})
+
+	t.Run("GetStatus_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetTrackingDomainResponseTrackingDomainsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetStatus() // Should return zero value
+	})
+
+	t.Run("GetVerifiedAt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var expected *time.Time
+		obj.VerifiedAt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetVerifiedAt(), "getter should return the property value")
+	})
+
+	t.Run("GetVerifiedAt_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		obj.VerifiedAt = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetVerifiedAt(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetVerifiedAt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetTrackingDomainResponseTrackingDomainsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetVerifiedAt() // Should return zero value
+	})
+
+	t.Run("GetID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var expected *string
+		obj.ID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetID(), "getter should return the property value")
+	})
+
+	t.Run("GetID_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		obj.ID = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetID(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetTrackingDomainResponseTrackingDomainsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetID() // Should return zero value
+	})
+
+	t.Run("GetIsDefault", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var expected *bool
+		obj.IsDefault = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetIsDefault(), "getter should return the property value")
+	})
+
+	t.Run("GetIsDefault_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		obj.IsDefault = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetIsDefault(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetIsDefault_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetTrackingDomainResponseTrackingDomainsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetIsDefault() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitGetTrackingDomainResponseTrackingDomainsItem(t *testing.T) {
+	t.Run("SetActive_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var fernTestValueActive bool
+
+		// Act
+		obj.SetActive(fernTestValueActive)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCnameRecord_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var fernTestValueCnameRecord *TrackingDomainCnameRecord
+
+		// Act
+		obj.SetCnameRecord(fernTestValueCnameRecord)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetDomain_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var fernTestValueDomain string
+
+		// Act
+		obj.SetDomain(fernTestValueDomain)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetError_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var fernTestValueError *string
+
+		// Act
+		obj.SetError(fernTestValueError)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetEverVerified_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var fernTestValueEverVerified bool
+
+		// Act
+		obj.SetEverVerified(fernTestValueEverVerified)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetLastCheckedAt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var fernTestValueLastCheckedAt *time.Time
+
+		// Act
+		obj.SetLastCheckedAt(fernTestValueLastCheckedAt)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSslStatus_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var fernTestValueSslStatus *string
+
+		// Act
+		obj.SetSslStatus(fernTestValueSslStatus)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetStatus_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var fernTestValueStatus TrackingDomainStatus
+
+		// Act
+		obj.SetStatus(fernTestValueStatus)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetVerifiedAt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var fernTestValueVerifiedAt *time.Time
+
+		// Act
+		obj.SetVerifiedAt(fernTestValueVerifiedAt)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var fernTestValueID *string
+
+		// Act
+		obj.SetID(fernTestValueID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetIsDefault_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		var fernTestValueIsDefault *bool
+
+		// Act
+		obj.SetIsDefault(fernTestValueIsDefault)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 }
 
 func TestSettersRemoveTrackingDomainResponse(t *testing.T) {
@@ -1128,6 +2465,14 @@ func TestSettersRemoveTrackingDomainResponse(t *testing.T) {
 		var fernTestValueRemoved *bool
 		obj.SetRemoved(fernTestValueRemoved)
 		assert.Equal(t, fernTestValueRemoved, obj.Removed)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSendingDomain", func(t *testing.T) {
+		obj := &RemoveTrackingDomainResponse{}
+		var fernTestValueSendingDomain *string
+		obj.SetSendingDomain(fernTestValueSendingDomain)
+		assert.Equal(t, fernTestValueSendingDomain, obj.SendingDomain)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -1181,6 +2526,39 @@ func TestGettersRemoveTrackingDomainResponse(t *testing.T) {
 			}
 		}()
 		_ = obj.GetRemoved() // Should return zero value
+	})
+
+	t.Run("GetSendingDomain", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RemoveTrackingDomainResponse{}
+		var expected *string
+		obj.SendingDomain = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSendingDomain(), "getter should return the property value")
+	})
+
+	t.Run("GetSendingDomain_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RemoveTrackingDomainResponse{}
+		obj.SendingDomain = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSendingDomain(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSendingDomain_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *RemoveTrackingDomainResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSendingDomain() // Should return zero value
 	})
 
 	t.Run("GetSuccess", func(t *testing.T) {
@@ -1250,6 +2628,37 @@ func TestSettersMarkExplicitRemoveTrackingDomainResponse(t *testing.T) {
 
 		// Act
 		obj.SetRemoved(fernTestValueRemoved)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSendingDomain_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &RemoveTrackingDomainResponse{}
+		var fernTestValueSendingDomain *string
+
+		// Act
+		obj.SetSendingDomain(fernTestValueSendingDomain)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -1346,6 +2755,14 @@ func TestSettersSetTrackingDomainResponse(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetSendingDomain", func(t *testing.T) {
+		obj := &SetTrackingDomainResponse{}
+		var fernTestValueSendingDomain *string
+		obj.SetSendingDomain(fernTestValueSendingDomain)
+		assert.Equal(t, fernTestValueSendingDomain, obj.SendingDomain)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetSuccess", func(t *testing.T) {
 		obj := &SetTrackingDomainResponse{}
 		var fernTestValueSuccess *bool
@@ -1396,6 +2813,39 @@ func TestGettersSetTrackingDomainResponse(t *testing.T) {
 			}
 		}()
 		_ = obj.GetMessage() // Should return zero value
+	})
+
+	t.Run("GetSendingDomain", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SetTrackingDomainResponse{}
+		var expected *string
+		obj.SendingDomain = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSendingDomain(), "getter should return the property value")
+	})
+
+	t.Run("GetSendingDomain_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SetTrackingDomainResponse{}
+		obj.SendingDomain = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSendingDomain(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSendingDomain_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SetTrackingDomainResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSendingDomain() // Should return zero value
 	})
 
 	t.Run("GetSuccess", func(t *testing.T) {
@@ -1475,6 +2925,37 @@ func TestSettersMarkExplicitSetTrackingDomainResponse(t *testing.T) {
 
 		// Act
 		obj.SetMessage(fernTestValueMessage)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSendingDomain_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SetTrackingDomainResponse{}
+		var fernTestValueSendingDomain *string
+
+		// Act
+		obj.SetSendingDomain(fernTestValueSendingDomain)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -1859,6 +3340,168 @@ func TestSettersMarkExplicitVerifyTrackingDomainResponse(t *testing.T) {
 
 }
 
+func TestSettersVerifyTrackingDomainRequest(t *testing.T) {
+	t.Run("SetDomain", func(t *testing.T) {
+		obj := &VerifyTrackingDomainRequest{}
+		var fernTestValueDomain *string
+		obj.SetDomain(fernTestValueDomain)
+		assert.Equal(t, fernTestValueDomain, obj.Domain)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSendingDomain", func(t *testing.T) {
+		obj := &VerifyTrackingDomainRequest{}
+		var fernTestValueSendingDomain *string
+		obj.SetSendingDomain(fernTestValueSendingDomain)
+		assert.Equal(t, fernTestValueSendingDomain, obj.SendingDomain)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetVerifyTrackingDomainRequestDomain", func(t *testing.T) {
+		obj := &VerifyTrackingDomainRequest{}
+		var fernTestValueVerifyTrackingDomainRequestDomain *string
+		obj.SetVerifyTrackingDomainRequestDomain(fernTestValueVerifyTrackingDomainRequestDomain)
+		assert.Equal(t, fernTestValueVerifyTrackingDomainRequestDomain, obj.VerifyTrackingDomainRequestDomain)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetVerifyTrackingDomainRequestSendingDomain", func(t *testing.T) {
+		obj := &VerifyTrackingDomainRequest{}
+		var fernTestValueVerifyTrackingDomainRequestSendingDomain *string
+		obj.SetVerifyTrackingDomainRequestSendingDomain(fernTestValueVerifyTrackingDomainRequestSendingDomain)
+		assert.Equal(t, fernTestValueVerifyTrackingDomainRequestSendingDomain, obj.VerifyTrackingDomainRequestSendingDomain)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestSettersMarkExplicitVerifyTrackingDomainRequest(t *testing.T) {
+	t.Run("SetDomain_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &VerifyTrackingDomainRequest{}
+		var fernTestValueDomain *string
+
+		// Act
+		obj.SetDomain(fernTestValueDomain)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSendingDomain_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &VerifyTrackingDomainRequest{}
+		var fernTestValueSendingDomain *string
+
+		// Act
+		obj.SetSendingDomain(fernTestValueSendingDomain)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetVerifyTrackingDomainRequestDomain_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &VerifyTrackingDomainRequest{}
+		var fernTestValueVerifyTrackingDomainRequestDomain *string
+
+		// Act
+		obj.SetVerifyTrackingDomainRequestDomain(fernTestValueVerifyTrackingDomainRequestDomain)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetVerifyTrackingDomainRequestSendingDomain_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &VerifyTrackingDomainRequest{}
+		var fernTestValueVerifyTrackingDomainRequestSendingDomain *string
+
+		// Act
+		obj.SetVerifyTrackingDomainRequestSendingDomain(fernTestValueVerifyTrackingDomainRequestSendingDomain)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
 func TestJSONMarshalingGetTrackingDomainResponse(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -1887,6 +3530,72 @@ func TestJSONMarshalingGetTrackingDomainResponse(t *testing.T) {
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
 		var obj GetTrackingDomainResponse
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingGetTrackingDomainResponseSendingDomainsItem(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseSendingDomainsItem{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled GetTrackingDomainResponseSendingDomainsItem
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj GetTrackingDomainResponseSendingDomainsItem
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj GetTrackingDomainResponseSendingDomainsItem
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingGetTrackingDomainResponseTrackingDomainsItem(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled GetTrackingDomainResponseTrackingDomainsItem
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj GetTrackingDomainResponseTrackingDomainsItem
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj GetTrackingDomainResponseTrackingDomainsItem
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
@@ -2073,6 +3782,38 @@ func TestStringGetTrackingDomainResponse(t *testing.T) {
 	})
 }
 
+func TestStringGetTrackingDomainResponseSendingDomainsItem(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &GetTrackingDomainResponseSendingDomainsItem{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetTrackingDomainResponseSendingDomainsItem
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringGetTrackingDomainResponseTrackingDomainsItem(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetTrackingDomainResponseTrackingDomainsItem
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringRemoveTrackingDomainResponse(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -2236,6 +3977,52 @@ func TestExtraPropertiesGetTrackingDomainResponse(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *GetTrackingDomainResponse
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesGetTrackingDomainResponseSendingDomainsItem(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &GetTrackingDomainResponseSendingDomainsItem{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetTrackingDomainResponseSendingDomainsItem
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesGetTrackingDomainResponseTrackingDomainsItem(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &GetTrackingDomainResponseTrackingDomainsItem{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetTrackingDomainResponseTrackingDomainsItem
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

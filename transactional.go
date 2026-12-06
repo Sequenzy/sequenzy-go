@@ -449,25 +449,26 @@ var (
 	sendTransactionalRequestFieldBcc                  = big.NewInt(1 << 2)
 	sendTransactionalRequestFieldBody                 = big.NewInt(1 << 3)
 	sendTransactionalRequestFieldCc                   = big.NewInt(1 << 4)
-	sendTransactionalRequestFieldEmailType            = big.NewInt(1 << 5)
-	sendTransactionalRequestFieldFrom                 = big.NewInt(1 << 6)
-	sendTransactionalRequestFieldFromEmail            = big.NewInt(1 << 7)
-	sendTransactionalRequestFieldFromName             = big.NewInt(1 << 8)
-	sendTransactionalRequestFieldHeaders              = big.NewInt(1 << 9)
-	sendTransactionalRequestFieldHTML                 = big.NewInt(1 << 10)
-	sendTransactionalRequestFieldPreview              = big.NewInt(1 << 11)
-	sendTransactionalRequestFieldReplyProfileID       = big.NewInt(1 << 12)
-	sendTransactionalRequestFieldReplyTo              = big.NewInt(1 << 13)
-	sendTransactionalRequestFieldReplyToName          = big.NewInt(1 << 14)
-	sendTransactionalRequestFieldSenderProfileID      = big.NewInt(1 << 15)
-	sendTransactionalRequestFieldSlug                 = big.NewInt(1 << 16)
-	sendTransactionalRequestFieldSubject              = big.NewInt(1 << 17)
-	sendTransactionalRequestFieldSubscriberExternalID = big.NewInt(1 << 18)
-	sendTransactionalRequestFieldTemplateID           = big.NewInt(1 << 19)
-	sendTransactionalRequestFieldTo                   = big.NewInt(1 << 20)
-	sendTransactionalRequestFieldTrackAs              = big.NewInt(1 << 21)
-	sendTransactionalRequestFieldTrackingSettings     = big.NewInt(1 << 22)
-	sendTransactionalRequestFieldVariables            = big.NewInt(1 << 23)
+	sendTransactionalRequestFieldDeliver              = big.NewInt(1 << 5)
+	sendTransactionalRequestFieldEmailType            = big.NewInt(1 << 6)
+	sendTransactionalRequestFieldFrom                 = big.NewInt(1 << 7)
+	sendTransactionalRequestFieldFromEmail            = big.NewInt(1 << 8)
+	sendTransactionalRequestFieldFromName             = big.NewInt(1 << 9)
+	sendTransactionalRequestFieldHeaders              = big.NewInt(1 << 10)
+	sendTransactionalRequestFieldHTML                 = big.NewInt(1 << 11)
+	sendTransactionalRequestFieldPreview              = big.NewInt(1 << 12)
+	sendTransactionalRequestFieldReplyProfileID       = big.NewInt(1 << 13)
+	sendTransactionalRequestFieldReplyTo              = big.NewInt(1 << 14)
+	sendTransactionalRequestFieldReplyToName          = big.NewInt(1 << 15)
+	sendTransactionalRequestFieldSenderProfileID      = big.NewInt(1 << 16)
+	sendTransactionalRequestFieldSlug                 = big.NewInt(1 << 17)
+	sendTransactionalRequestFieldSubject              = big.NewInt(1 << 18)
+	sendTransactionalRequestFieldSubscriberExternalID = big.NewInt(1 << 19)
+	sendTransactionalRequestFieldTemplateID           = big.NewInt(1 << 20)
+	sendTransactionalRequestFieldTo                   = big.NewInt(1 << 21)
+	sendTransactionalRequestFieldTrackAs              = big.NewInt(1 << 22)
+	sendTransactionalRequestFieldTrackingSettings     = big.NewInt(1 << 23)
+	sendTransactionalRequestFieldVariables            = big.NewInt(1 << 24)
 )
 
 type SendTransactionalRequest struct {
@@ -487,6 +488,8 @@ type SendTransactionalRequest struct {
 	Body *string `json:"body,omitempty" url:"-"`
 	// Visible carbon-copy recipient email address(es). Duplicates already present in `to` are removed.
 	Cc *SendTransactionalRequestCc `json:"cc,omitempty" url:"-"`
+	// Set to `false` to render, store, and emit events and webhooks without handing the message to SES or KumoMTA. Emails sent solely to `*@sink.sequenzy.com` are captured automatically. Free up to 500 captured sends per workspace per day (429 when exceeded).
+	Deliver *bool `json:"deliver,omitempty" url:"-"`
 	// Delivery policy. Marketing mode requires one recipient, creates or links a minimal subscriber, honors unsubscribe suppression, adds the standard footer, and emits RFC 8058 List-Unsubscribe and List-Unsubscribe-Post headers.
 	EmailType *SendTransactionalRequestEmailType `json:"emailType,omitempty" url:"-"`
 	// Custom from address. Format: "Name <email>" or just "email".
@@ -577,6 +580,13 @@ func (s *SendTransactionalRequest) SetBody(body *string) {
 func (s *SendTransactionalRequest) SetCc(cc *SendTransactionalRequestCc) {
 	s.Cc = cc
 	s.require(sendTransactionalRequestFieldCc)
+}
+
+// SetDeliver sets the Deliver field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SendTransactionalRequest) SetDeliver(deliver *bool) {
+	s.Deliver = deliver
+	s.require(sendTransactionalRequestFieldDeliver)
 }
 
 // SetEmailType sets the EmailType field and marks it as non-optional;
@@ -4395,21 +4405,24 @@ func (s *SendTransactionalResponse) Accept(visitor SendTransactionalResponseVisi
 
 var (
 	sendTransactionalResponseOneFieldBcc              = big.NewInt(1 << 0)
-	sendTransactionalResponseOneFieldCc               = big.NewInt(1 << 1)
-	sendTransactionalResponseOneFieldDiagnostics      = big.NewInt(1 << 2)
-	sendTransactionalResponseOneFieldEmailSendID      = big.NewInt(1 << 3)
-	sendTransactionalResponseOneFieldEmailType        = big.NewInt(1 << 4)
-	sendTransactionalResponseOneFieldIdempotentReplay = big.NewInt(1 << 5)
-	sendTransactionalResponseOneFieldIgnoredHeaders   = big.NewInt(1 << 6)
-	sendTransactionalResponseOneFieldJobID            = big.NewInt(1 << 7)
-	sendTransactionalResponseOneFieldSuccess          = big.NewInt(1 << 8)
-	sendTransactionalResponseOneFieldTo               = big.NewInt(1 << 9)
-	sendTransactionalResponseOneFieldTransactional    = big.NewInt(1 << 10)
+	sendTransactionalResponseOneFieldCaptured         = big.NewInt(1 << 1)
+	sendTransactionalResponseOneFieldCc               = big.NewInt(1 << 2)
+	sendTransactionalResponseOneFieldDiagnostics      = big.NewInt(1 << 3)
+	sendTransactionalResponseOneFieldEmailSendID      = big.NewInt(1 << 4)
+	sendTransactionalResponseOneFieldEmailType        = big.NewInt(1 << 5)
+	sendTransactionalResponseOneFieldIdempotentReplay = big.NewInt(1 << 6)
+	sendTransactionalResponseOneFieldIgnoredHeaders   = big.NewInt(1 << 7)
+	sendTransactionalResponseOneFieldJobID            = big.NewInt(1 << 8)
+	sendTransactionalResponseOneFieldSuccess          = big.NewInt(1 << 9)
+	sendTransactionalResponseOneFieldTo               = big.NewInt(1 << 10)
+	sendTransactionalResponseOneFieldTransactional    = big.NewInt(1 << 11)
 )
 
 type SendTransactionalResponseOne struct {
 	// Deduplicated BCC recipients; omitted when empty.
 	Bcc []string `json:"bcc,omitempty" url:"bcc,omitempty"`
+	// True when the email was captured instead of delivered (deliver false or every recipient at sink.sequenzy.com). Omitted for delivered sends.
+	Captured *bool `json:"captured,omitempty" url:"captured,omitempty"`
 	// Deduplicated CC recipients; omitted when empty.
 	Cc          []string                      `json:"cc,omitempty" url:"cc,omitempty"`
 	Diagnostics *TransactionalSendDiagnostics `json:"diagnostics,omitempty" url:"diagnostics,omitempty"`
@@ -4439,6 +4452,13 @@ func (s *SendTransactionalResponseOne) GetBcc() []string {
 		return nil
 	}
 	return s.Bcc
+}
+
+func (s *SendTransactionalResponseOne) GetCaptured() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.Captured
 }
 
 func (s *SendTransactionalResponseOne) GetCc() []string {
@@ -4530,6 +4550,13 @@ func (s *SendTransactionalResponseOne) require(field *big.Int) {
 func (s *SendTransactionalResponseOne) SetBcc(bcc []string) {
 	s.Bcc = bcc
 	s.require(sendTransactionalResponseOneFieldBcc)
+}
+
+// SetCaptured sets the Captured field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SendTransactionalResponseOne) SetCaptured(captured *bool) {
+	s.Captured = captured
+	s.require(sendTransactionalResponseOneFieldCaptured)
 }
 
 // SetCc sets the Cc field and marks it as non-optional;
@@ -4848,21 +4875,24 @@ func (s *SendTransactionalResponseOneTransactional) String() string {
 
 var (
 	sendTransactionalResponseZeroFieldBcc              = big.NewInt(1 << 0)
-	sendTransactionalResponseZeroFieldCc               = big.NewInt(1 << 1)
-	sendTransactionalResponseZeroFieldDiagnostics      = big.NewInt(1 << 2)
-	sendTransactionalResponseZeroFieldEmailSendID      = big.NewInt(1 << 3)
-	sendTransactionalResponseZeroFieldEmailType        = big.NewInt(1 << 4)
-	sendTransactionalResponseZeroFieldIdempotentReplay = big.NewInt(1 << 5)
-	sendTransactionalResponseZeroFieldIgnoredHeaders   = big.NewInt(1 << 6)
-	sendTransactionalResponseZeroFieldJobID            = big.NewInt(1 << 7)
-	sendTransactionalResponseZeroFieldSuccess          = big.NewInt(1 << 8)
-	sendTransactionalResponseZeroFieldTo               = big.NewInt(1 << 9)
-	sendTransactionalResponseZeroFieldTransactional    = big.NewInt(1 << 10)
+	sendTransactionalResponseZeroFieldCaptured         = big.NewInt(1 << 1)
+	sendTransactionalResponseZeroFieldCc               = big.NewInt(1 << 2)
+	sendTransactionalResponseZeroFieldDiagnostics      = big.NewInt(1 << 3)
+	sendTransactionalResponseZeroFieldEmailSendID      = big.NewInt(1 << 4)
+	sendTransactionalResponseZeroFieldEmailType        = big.NewInt(1 << 5)
+	sendTransactionalResponseZeroFieldIdempotentReplay = big.NewInt(1 << 6)
+	sendTransactionalResponseZeroFieldIgnoredHeaders   = big.NewInt(1 << 7)
+	sendTransactionalResponseZeroFieldJobID            = big.NewInt(1 << 8)
+	sendTransactionalResponseZeroFieldSuccess          = big.NewInt(1 << 9)
+	sendTransactionalResponseZeroFieldTo               = big.NewInt(1 << 10)
+	sendTransactionalResponseZeroFieldTransactional    = big.NewInt(1 << 11)
 )
 
 type SendTransactionalResponseZero struct {
 	// Deduplicated BCC recipients; omitted when empty.
 	Bcc []string `json:"bcc,omitempty" url:"bcc,omitempty"`
+	// True when the email was captured instead of delivered (deliver false or every recipient at sink.sequenzy.com). Omitted for delivered sends.
+	Captured *bool `json:"captured,omitempty" url:"captured,omitempty"`
 	// Deduplicated CC recipients; omitted when empty.
 	Cc          []string                      `json:"cc,omitempty" url:"cc,omitempty"`
 	Diagnostics *TransactionalSendDiagnostics `json:"diagnostics,omitempty" url:"diagnostics,omitempty"`
@@ -4891,6 +4921,13 @@ func (s *SendTransactionalResponseZero) GetBcc() []string {
 		return nil
 	}
 	return s.Bcc
+}
+
+func (s *SendTransactionalResponseZero) GetCaptured() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.Captured
 }
 
 func (s *SendTransactionalResponseZero) GetCc() []string {
@@ -4982,6 +5019,13 @@ func (s *SendTransactionalResponseZero) require(field *big.Int) {
 func (s *SendTransactionalResponseZero) SetBcc(bcc []string) {
 	s.Bcc = bcc
 	s.require(sendTransactionalResponseZeroFieldBcc)
+}
+
+// SetCaptured sets the Captured field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SendTransactionalResponseZero) SetCaptured(captured *bool) {
+	s.Captured = captured
+	s.require(sendTransactionalResponseZeroFieldCaptured)
 }
 
 // SetCc sets the Cc field and marks it as non-optional;

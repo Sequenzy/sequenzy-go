@@ -34,6 +34,7 @@ func NewRawClient(options *core.RequestOptions) *RawClient {
 
 func (r *RawClient) GetTrackingDomain(
 	ctx context.Context,
+	request *sequenzygo.GetTrackingDomainRequest,
 	opts ...option.RequestOption,
 ) (*core.Response[*sequenzygo.GetTrackingDomainResponse], error) {
 	options := core.NewRequestOptions(opts...)
@@ -43,6 +44,13 @@ func (r *RawClient) GetTrackingDomain(
 		"https://api.sequenzy.com/api/v1",
 	)
 	endpointURL := baseURL + "/tracking-domain"
+	queryParams, err := internal.QueryValues(request)
+	if err != nil {
+		return nil, err
+	}
+	if len(queryParams) > 0 {
+		endpointURL += "?" + queryParams.Encode()
+	}
 	headers := internal.MergeHeaders(
 		r.options.ToHeader(),
 		options.ToHeader(),
@@ -75,6 +83,7 @@ func (r *RawClient) GetTrackingDomain(
 
 func (r *RawClient) RemoveTrackingDomain(
 	ctx context.Context,
+	request *sequenzygo.RemoveTrackingDomainRequest,
 	opts ...option.RequestOption,
 ) (*core.Response[*sequenzygo.RemoveTrackingDomainResponse], error) {
 	options := core.NewRequestOptions(opts...)
@@ -84,6 +93,13 @@ func (r *RawClient) RemoveTrackingDomain(
 		"https://api.sequenzy.com/api/v1",
 	)
 	endpointURL := baseURL + "/tracking-domain"
+	queryParams, err := internal.QueryValues(request)
+	if err != nil {
+		return nil, err
+	}
+	if len(queryParams) > 0 {
+		endpointURL += "?" + queryParams.Encode()
+	}
 	headers := internal.MergeHeaders(
 		r.options.ToHeader(),
 		options.ToHeader(),
@@ -160,6 +176,7 @@ func (r *RawClient) SetTrackingDomain(
 
 func (r *RawClient) VerifyTrackingDomain(
 	ctx context.Context,
+	request *sequenzygo.VerifyTrackingDomainRequest,
 	opts ...option.RequestOption,
 ) (*core.Response[*sequenzygo.VerifyTrackingDomainResponse], error) {
 	options := core.NewRequestOptions(opts...)
@@ -169,10 +186,18 @@ func (r *RawClient) VerifyTrackingDomain(
 		"https://api.sequenzy.com/api/v1",
 	)
 	endpointURL := baseURL + "/tracking-domain/verify"
+	queryParams, err := internal.QueryValues(request)
+	if err != nil {
+		return nil, err
+	}
+	if len(queryParams) > 0 {
+		endpointURL += "?" + queryParams.Encode()
+	}
 	headers := internal.MergeHeaders(
 		r.options.ToHeader(),
 		options.ToHeader(),
 	)
+	headers.Add("Content-Type", "application/json")
 	var response *sequenzygo.VerifyTrackingDomainResponse
 	raw, err := r.caller.Call(
 		ctx,
@@ -185,6 +210,7 @@ func (r *RawClient) VerifyTrackingDomain(
 			BodyProperties:  options.BodyProperties,
 			QueryParameters: options.QueryParameters,
 			Client:          options.HTTPClient,
+			Request:         request,
 			Response:        &response,
 			ErrorDecoder:    internal.NewErrorDecoder(sequenzygo.ErrorCodes),
 		},

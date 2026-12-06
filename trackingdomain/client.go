@@ -38,19 +38,23 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
-// Returns the company tracking domain every sending domain uses for tracked links and opens, or null when links use the shared Sequenzy tracking domain. Requires the account:read scope.
+// Returns the workspace default tracking domain (or the tracking domain resolved for a specific sendingDomain), plus all active workspace tracking domains and per-sending-domain mappings. Requires the account:read scope.
 //
 // Example:
 //
+//	request := &sequenzygo.GetTrackingDomainRequest{}
 //	client.TrackingDomain.GetTrackingDomain(
 //	    context.TODO(),
+//	    request,
 //	)
 func (c *Client) GetTrackingDomain(
 	ctx context.Context,
+	request *sequenzygo.GetTrackingDomainRequest,
 	opts ...option.RequestOption,
 ) (*sequenzygo.GetTrackingDomainResponse, error) {
 	response, err := c.WithRawResponse.GetTrackingDomain(
 		ctx,
+		request,
 		opts...,
 	)
 	if err != nil {
@@ -59,19 +63,23 @@ func (c *Client) GetTrackingDomain(
 	return response.Body, nil
 }
 
-// Removes the company tracking domain. New emails use the shared Sequenzy tracking domain, and links and images in emails already sent through the removed domain stop working. Removing when none is set succeeds with removed false. Requires the companies:manage scope plus owner or admin access.
+// Removes the workspace default tracking domain, or the tracking domain matching sendingDomain or domain query parameters. New emails for affected sending domains use the shared Sequenzy tracking domain, and links and images in emails already sent through the removed domain stop working. Removing when none is set succeeds with removed false. Requires the companies:manage scope plus owner or admin access.
 //
 // Example:
 //
+//	request := &sequenzygo.RemoveTrackingDomainRequest{}
 //	client.TrackingDomain.RemoveTrackingDomain(
 //	    context.TODO(),
+//	    request,
 //	)
 func (c *Client) RemoveTrackingDomain(
 	ctx context.Context,
+	request *sequenzygo.RemoveTrackingDomainRequest,
 	opts ...option.RequestOption,
 ) (*sequenzygo.RemoveTrackingDomainResponse, error) {
 	response, err := c.WithRawResponse.RemoveTrackingDomain(
 		ctx,
+		request,
 		opts...,
 	)
 	if err != nil {
@@ -80,13 +88,11 @@ func (c *Client) RemoveTrackingDomain(
 	return response.Body, nil
 }
 
-// Sets or changes the company tracking domain. Any subdomain the caller controls works, including one on a root other than the sending domains; a bare registrable domain is rejected because it cannot hold a CNAME. Publish the returned cnameRecord. Sending never waits for it; new emails use the shared Sequenzy tracking domain until it verifies. Saving the current hostname again only rechecks it. Changing the hostname keeps the previous one serving links in emails already sent while its old CNAME stays. Requires the companies:manage scope plus owner or admin access.
+// Sets or changes the workspace default tracking domain, or configures a specific sendingDomain override (including switching that sending domain to Sequenzy's shared tracking domain with useShared). Any subdomain the caller controls works; a bare registrable domain is rejected because it cannot hold a CNAME. Publish the returned cnameRecord. Sending never waits for it; new emails use the shared Sequenzy tracking domain until it verifies. Saving the current hostname again only rechecks it. Changing the hostname keeps the previous one serving links in emails already sent while its old CNAME stays. Requires the companies:manage scope plus owner or admin access.
 //
 // Example:
 //
-//	request := &sequenzygo.SetTrackingDomainRequest{
-//	    Domain: "domain",
-//	}
+//	request := &sequenzygo.SetTrackingDomainRequest{}
 //	client.TrackingDomain.SetTrackingDomain(
 //	    context.TODO(),
 //	    request,
@@ -107,19 +113,23 @@ func (c *Client) SetTrackingDomain(
 	return response.Body, nil
 }
 
-// Checks the company tracking domain's CNAME and HTTPS certificate now instead of waiting for the automatic checks. Requires the companies:manage scope plus owner or admin access.
+// Checks a tracking domain's CNAME and HTTPS certificate now instead of waiting for automatic checks. Defaults to the workspace default tracking domain unless sendingDomain or domain is provided. Requires the companies:manage scope plus owner or admin access.
 //
 // Example:
 //
+//	request := &sequenzygo.VerifyTrackingDomainRequest{}
 //	client.TrackingDomain.VerifyTrackingDomain(
 //	    context.TODO(),
+//	    request,
 //	)
 func (c *Client) VerifyTrackingDomain(
 	ctx context.Context,
+	request *sequenzygo.VerifyTrackingDomainRequest,
 	opts ...option.RequestOption,
 ) (*sequenzygo.VerifyTrackingDomainResponse, error) {
 	response, err := c.WithRawResponse.VerifyTrackingDomain(
 		ctx,
+		request,
 		opts...,
 	)
 	if err != nil {

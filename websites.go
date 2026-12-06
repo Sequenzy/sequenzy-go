@@ -11,17 +11,26 @@ import (
 )
 
 var (
-	addWebsitesRequestFieldDomain         = big.NewInt(1 << 0)
-	addWebsitesRequestFieldMailFromPrefix = big.NewInt(1 << 1)
-	addWebsitesRequestFieldTrackingPrefix = big.NewInt(1 << 2)
+	addWebsitesRequestFieldDomain           = big.NewInt(1 << 0)
+	addWebsitesRequestFieldFromLocalPart    = big.NewInt(1 << 1)
+	addWebsitesRequestFieldFromName         = big.NewInt(1 << 2)
+	addWebsitesRequestFieldMailFromPrefix   = big.NewInt(1 << 3)
+	addWebsitesRequestFieldSeparateTracking = big.NewInt(1 << 4)
+	addWebsitesRequestFieldTrackingPrefix   = big.NewInt(1 << 5)
 )
 
 type AddWebsitesRequest struct {
 	// Domain to add.
 	Domain string `json:"domain" url:"-"`
+	// Part before the @ of the sender created with the domain, such as nic for nic@mail.example.com. Letters, numbers, dots, dashes, underscores or plus signs; other values return 400. Defaults to the part before the @ of your default sender. Applies only when the domain is created.
+	FromLocalPart *string `json:"fromLocalPart,omitempty" url:"-"`
+	// Display name of the sender created with the domain. Defaults to the name of your default sender. Applies only when the domain is created.
+	FromName *string `json:"fromName,omitempty" url:"-"`
 	// Return-path (MAIL FROM) subdomain label. Defaults to rp. New domains also get a second return path, usually <label>2 (rp2 by default); publish the returned names. One DNS label of 1 to 63 letters, numbers or hyphens; inbound is reserved. Applies only when the domain is created; re-adding an existing domain returns its stored records.
 	MailFromPrefix *string `json:"mailFromPrefix,omitempty" url:"-"`
-	// Label of the company tracking domain created under the domain (<label>.<domain>, or <label>.<root> when it equals mailFromPrefix) when the company has none yet; ignored otherwise. Defaults to links. When the hostname is taken, the label followed by 2 to 5 is tried (for example links2); when none is free, the domain is added without a tracking domain. A label that would land on the bounce hostname returns 400. Change the tracking domain later with PUT /tracking-domain.
+	// When true, creates a dedicated tracking domain for this sending domain even if another sending domain on the same root already has one.
+	SeparateTracking *bool `json:"separateTracking,omitempty" url:"-"`
+	// Label of the tracking domain created under the sending domain (<label>.<domain>, or <label>.<root> when it equals mailFromPrefix). Defaults to links. Domains on the same root reuse an existing same-root tracking domain unless separateTracking is true; domains on a new root get their own tracking domain automatically (unless the workspace requires custom tracking and already has a verified default). When the hostname is taken, the label followed by 2 to 5 is tried (for example links2); when none is free, the domain is added without a tracking domain. A label that would land on the bounce hostname returns 400. Change tracking domains later with PUT /tracking-domain.
 	TrackingPrefix *string `json:"trackingPrefix,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -42,11 +51,32 @@ func (a *AddWebsitesRequest) SetDomain(domain string) {
 	a.require(addWebsitesRequestFieldDomain)
 }
 
+// SetFromLocalPart sets the FromLocalPart field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AddWebsitesRequest) SetFromLocalPart(fromLocalPart *string) {
+	a.FromLocalPart = fromLocalPart
+	a.require(addWebsitesRequestFieldFromLocalPart)
+}
+
+// SetFromName sets the FromName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AddWebsitesRequest) SetFromName(fromName *string) {
+	a.FromName = fromName
+	a.require(addWebsitesRequestFieldFromName)
+}
+
 // SetMailFromPrefix sets the MailFromPrefix field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (a *AddWebsitesRequest) SetMailFromPrefix(mailFromPrefix *string) {
 	a.MailFromPrefix = mailFromPrefix
 	a.require(addWebsitesRequestFieldMailFromPrefix)
+}
+
+// SetSeparateTracking sets the SeparateTracking field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AddWebsitesRequest) SetSeparateTracking(separateTracking *bool) {
+	a.SeparateTracking = separateTracking
+	a.require(addWebsitesRequestFieldSeparateTracking)
 }
 
 // SetTrackingPrefix sets the TrackingPrefix field and marks it as non-optional;

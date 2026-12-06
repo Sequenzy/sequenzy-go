@@ -4054,6 +4054,51 @@ func TestSettersMarkExplicitPreviewComputedDataCampaignsRequest(t *testing.T) {
 
 }
 
+func TestSettersPublishToPublicArchiveCampaignsRequest(t *testing.T) {
+	t.Run("SetCampaignID", func(t *testing.T) {
+		obj := &PublishToPublicArchiveCampaignsRequest{}
+		var fernTestValueCampaignID string
+		obj.SetCampaignID(fernTestValueCampaignID)
+		assert.Equal(t, fernTestValueCampaignID, obj.CampaignID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestSettersMarkExplicitPublishToPublicArchiveCampaignsRequest(t *testing.T) {
+	t.Run("SetCampaignID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PublishToPublicArchiveCampaignsRequest{}
+		var fernTestValueCampaignID string
+
+		// Act
+		obj.SetCampaignID(fernTestValueCampaignID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
 func TestSettersRenderCampaignsRequest(t *testing.T) {
 	t.Run("SetCampaignID", func(t *testing.T) {
 		obj := &RenderCampaignsRequest{}
@@ -4915,6 +4960,285 @@ func TestSettersMarkExplicitScheduleCampaignsRequest(t *testing.T) {
 
 }
 
+func TestSettersSendCampaignsRequest(t *testing.T) {
+	t.Run("SetCampaignID", func(t *testing.T) {
+		obj := &SendCampaignsRequest{}
+		var fernTestValueCampaignID string
+		obj.SetCampaignID(fernTestValueCampaignID)
+		assert.Equal(t, fernTestValueCampaignID, obj.CampaignID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetListIDs", func(t *testing.T) {
+		obj := &SendCampaignsRequest{}
+		var fernTestValueListIDs []string
+		obj.SetListIDs(fernTestValueListIDs)
+		assert.Equal(t, fernTestValueListIDs, obj.ListIDs)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetMaxRecipients", func(t *testing.T) {
+		obj := &SendCampaignsRequest{}
+		var fernTestValueMaxRecipients *int
+		obj.SetMaxRecipients(fernTestValueMaxRecipients)
+		assert.Equal(t, fernTestValueMaxRecipients, obj.MaxRecipients)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSendTimeOptimization", func(t *testing.T) {
+		obj := &SendCampaignsRequest{}
+		var fernTestValueSendTimeOptimization *bool
+		obj.SetSendTimeOptimization(fernTestValueSendTimeOptimization)
+		assert.Equal(t, fernTestValueSendTimeOptimization, obj.SendTimeOptimization)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSendTimeWindowHours", func(t *testing.T) {
+		obj := &SendCampaignsRequest{}
+		var fernTestValueSendTimeWindowHours *int
+		obj.SetSendTimeWindowHours(fernTestValueSendTimeWindowHours)
+		assert.Equal(t, fernTestValueSendTimeWindowHours, obj.SendTimeWindowHours)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSpreadOverHours", func(t *testing.T) {
+		obj := &SendCampaignsRequest{}
+		var fernTestValueSpreadOverHours *float64
+		obj.SetSpreadOverHours(fernTestValueSpreadOverHours)
+		assert.Equal(t, fernTestValueSpreadOverHours, obj.SpreadOverHours)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetTargetLists", func(t *testing.T) {
+		obj := &SendCampaignsRequest{}
+		var fernTestValueTargetLists map[string]any
+		obj.SetTargetLists(fernTestValueTargetLists)
+		assert.Equal(t, fernTestValueTargetLists, obj.TargetLists)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestSettersMarkExplicitSendCampaignsRequest(t *testing.T) {
+	t.Run("SetCampaignID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SendCampaignsRequest{}
+		var fernTestValueCampaignID string
+
+		// Act
+		obj.SetCampaignID(fernTestValueCampaignID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetListIDs_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SendCampaignsRequest{}
+		var fernTestValueListIDs []string
+
+		// Act
+		obj.SetListIDs(fernTestValueListIDs)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetMaxRecipients_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SendCampaignsRequest{}
+		var fernTestValueMaxRecipients *int
+
+		// Act
+		obj.SetMaxRecipients(fernTestValueMaxRecipients)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSendTimeOptimization_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SendCampaignsRequest{}
+		var fernTestValueSendTimeOptimization *bool
+
+		// Act
+		obj.SetSendTimeOptimization(fernTestValueSendTimeOptimization)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSendTimeWindowHours_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SendCampaignsRequest{}
+		var fernTestValueSendTimeWindowHours *int
+
+		// Act
+		obj.SetSendTimeWindowHours(fernTestValueSendTimeWindowHours)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSpreadOverHours_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SendCampaignsRequest{}
+		var fernTestValueSpreadOverHours *float64
+
+		// Act
+		obj.SetSpreadOverHours(fernTestValueSpreadOverHours)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTargetLists_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SendCampaignsRequest{}
+		var fernTestValueTargetLists map[string]any
+
+		// Act
+		obj.SetTargetLists(fernTestValueTargetLists)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
 func TestSettersSendTestCampaignsRequest(t *testing.T) {
 	t.Run("SetCampaignID", func(t *testing.T) {
 		obj := &SendTestCampaignsRequest{}
@@ -5287,6 +5611,22 @@ func TestSettersMarkExplicitCampaignAttachmentInput(t *testing.T) {
 }
 
 func TestSettersCampaignDetail(t *testing.T) {
+	t.Run("SetArchiveLive", func(t *testing.T) {
+		obj := &CampaignDetail{}
+		var fernTestValueArchiveLive *bool
+		obj.SetArchiveLive(fernTestValueArchiveLive)
+		assert.Equal(t, fernTestValueArchiveLive, obj.ArchiveLive)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetArchiveURL", func(t *testing.T) {
+		obj := &CampaignDetail{}
+		var fernTestValueArchiveURL *string
+		obj.SetArchiveURL(fernTestValueArchiveURL)
+		assert.Equal(t, fernTestValueArchiveURL, obj.ArchiveURL)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetCreatedAt", func(t *testing.T) {
 		obj := &CampaignDetail{}
 		var fernTestValueCreatedAt *time.Time
@@ -5348,6 +5688,14 @@ func TestSettersCampaignDetail(t *testing.T) {
 		var fernTestValueName *string
 		obj.SetName(fernTestValueName)
 		assert.Equal(t, fernTestValueName, obj.Name)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetPublicArchive", func(t *testing.T) {
+		obj := &CampaignDetail{}
+		var fernTestValuePublicArchive *bool
+		obj.SetPublicArchive(fernTestValuePublicArchive)
+		assert.Equal(t, fernTestValuePublicArchive, obj.PublicArchive)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -5594,6 +5942,72 @@ func TestSettersCampaignDetail(t *testing.T) {
 }
 
 func TestGettersCampaignDetail(t *testing.T) {
+	t.Run("GetArchiveLive", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CampaignDetail{}
+		var expected *bool
+		obj.ArchiveLive = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetArchiveLive(), "getter should return the property value")
+	})
+
+	t.Run("GetArchiveLive_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CampaignDetail{}
+		obj.ArchiveLive = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetArchiveLive(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetArchiveLive_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CampaignDetail
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetArchiveLive() // Should return zero value
+	})
+
+	t.Run("GetArchiveURL", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CampaignDetail{}
+		var expected *string
+		obj.ArchiveURL = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetArchiveURL(), "getter should return the property value")
+	})
+
+	t.Run("GetArchiveURL_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CampaignDetail{}
+		obj.ArchiveURL = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetArchiveURL(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetArchiveURL_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CampaignDetail
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetArchiveURL() // Should return zero value
+	})
+
 	t.Run("GetCreatedAt", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -5856,6 +6270,39 @@ func TestGettersCampaignDetail(t *testing.T) {
 			}
 		}()
 		_ = obj.GetName() // Should return zero value
+	})
+
+	t.Run("GetPublicArchive", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CampaignDetail{}
+		var expected *bool
+		obj.PublicArchive = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPublicArchive(), "getter should return the property value")
+	})
+
+	t.Run("GetPublicArchive_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CampaignDetail{}
+		obj.PublicArchive = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPublicArchive(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPublicArchive_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CampaignDetail
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPublicArchive() // Should return zero value
 	})
 
 	t.Run("GetRejectionComment", func(t *testing.T) {
@@ -6851,6 +7298,68 @@ func TestGettersCampaignDetail(t *testing.T) {
 }
 
 func TestSettersMarkExplicitCampaignDetail(t *testing.T) {
+	t.Run("SetArchiveLive_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CampaignDetail{}
+		var fernTestValueArchiveLive *bool
+
+		// Act
+		obj.SetArchiveLive(fernTestValueArchiveLive)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetArchiveURL_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CampaignDetail{}
+		var fernTestValueArchiveURL *string
+
+		// Act
+		obj.SetArchiveURL(fernTestValueArchiveURL)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetCreatedAt_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -7076,6 +7585,37 @@ func TestSettersMarkExplicitCampaignDetail(t *testing.T) {
 
 		// Act
 		obj.SetName(fernTestValueName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPublicArchive_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CampaignDetail{}
+		var fernTestValuePublicArchive *bool
+
+		// Act
+		obj.SetPublicArchive(fernTestValuePublicArchive)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -10138,6 +10678,22 @@ func TestSettersMarkExplicitCampaignGoalInput(t *testing.T) {
 }
 
 func TestSettersCampaignSummary(t *testing.T) {
+	t.Run("SetArchiveLive", func(t *testing.T) {
+		obj := &CampaignSummary{}
+		var fernTestValueArchiveLive *bool
+		obj.SetArchiveLive(fernTestValueArchiveLive)
+		assert.Equal(t, fernTestValueArchiveLive, obj.ArchiveLive)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetArchiveURL", func(t *testing.T) {
+		obj := &CampaignSummary{}
+		var fernTestValueArchiveURL *string
+		obj.SetArchiveURL(fernTestValueArchiveURL)
+		assert.Equal(t, fernTestValueArchiveURL, obj.ArchiveURL)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetCreatedAt", func(t *testing.T) {
 		obj := &CampaignSummary{}
 		var fernTestValueCreatedAt *time.Time
@@ -10199,6 +10755,14 @@ func TestSettersCampaignSummary(t *testing.T) {
 		var fernTestValueName *string
 		obj.SetName(fernTestValueName)
 		assert.Equal(t, fernTestValueName, obj.Name)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetPublicArchive", func(t *testing.T) {
+		obj := &CampaignSummary{}
+		var fernTestValuePublicArchive *bool
+		obj.SetPublicArchive(fernTestValuePublicArchive)
+		assert.Equal(t, fernTestValuePublicArchive, obj.PublicArchive)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -10301,6 +10865,72 @@ func TestSettersCampaignSummary(t *testing.T) {
 }
 
 func TestGettersCampaignSummary(t *testing.T) {
+	t.Run("GetArchiveLive", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CampaignSummary{}
+		var expected *bool
+		obj.ArchiveLive = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetArchiveLive(), "getter should return the property value")
+	})
+
+	t.Run("GetArchiveLive_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CampaignSummary{}
+		obj.ArchiveLive = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetArchiveLive(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetArchiveLive_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CampaignSummary
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetArchiveLive() // Should return zero value
+	})
+
+	t.Run("GetArchiveURL", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CampaignSummary{}
+		var expected *string
+		obj.ArchiveURL = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetArchiveURL(), "getter should return the property value")
+	})
+
+	t.Run("GetArchiveURL_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CampaignSummary{}
+		obj.ArchiveURL = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetArchiveURL(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetArchiveURL_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CampaignSummary
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetArchiveURL() // Should return zero value
+	})
+
 	t.Run("GetCreatedAt", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -10563,6 +11193,39 @@ func TestGettersCampaignSummary(t *testing.T) {
 			}
 		}()
 		_ = obj.GetName() // Should return zero value
+	})
+
+	t.Run("GetPublicArchive", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CampaignSummary{}
+		var expected *bool
+		obj.PublicArchive = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPublicArchive(), "getter should return the property value")
+	})
+
+	t.Run("GetPublicArchive_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CampaignSummary{}
+		obj.PublicArchive = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPublicArchive(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPublicArchive_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CampaignSummary
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPublicArchive() // Should return zero value
 	})
 
 	t.Run("GetRejectionComment", func(t *testing.T) {
@@ -10964,6 +11627,68 @@ func TestGettersCampaignSummary(t *testing.T) {
 }
 
 func TestSettersMarkExplicitCampaignSummary(t *testing.T) {
+	t.Run("SetArchiveLive_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CampaignSummary{}
+		var fernTestValueArchiveLive *bool
+
+		// Act
+		obj.SetArchiveLive(fernTestValueArchiveLive)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetArchiveURL_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CampaignSummary{}
+		var fernTestValueArchiveURL *string
+
+		// Act
+		obj.SetArchiveURL(fernTestValueArchiveURL)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetCreatedAt_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -11189,6 +11914,37 @@ func TestSettersMarkExplicitCampaignSummary(t *testing.T) {
 
 		// Act
 		obj.SetName(fernTestValueName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPublicArchive_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CampaignSummary{}
+		var fernTestValuePublicArchive *bool
+
+		// Act
+		obj.SetPublicArchive(fernTestValuePublicArchive)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -21146,6 +21902,22 @@ func TestSettersMarkExplicitDuplicateCampaignsResponse(t *testing.T) {
 }
 
 func TestSettersDuplicateCampaignsResponseCampaign(t *testing.T) {
+	t.Run("SetArchiveLive", func(t *testing.T) {
+		obj := &DuplicateCampaignsResponseCampaign{}
+		var fernTestValueArchiveLive *bool
+		obj.SetArchiveLive(fernTestValueArchiveLive)
+		assert.Equal(t, fernTestValueArchiveLive, obj.ArchiveLive)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetArchiveURL", func(t *testing.T) {
+		obj := &DuplicateCampaignsResponseCampaign{}
+		var fernTestValueArchiveURL *string
+		obj.SetArchiveURL(fernTestValueArchiveURL)
+		assert.Equal(t, fernTestValueArchiveURL, obj.ArchiveURL)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetAttachments", func(t *testing.T) {
 		obj := &DuplicateCampaignsResponseCampaign{}
 		var fernTestValueAttachments []*StoredCampaignAttachment
@@ -21306,6 +22078,14 @@ func TestSettersDuplicateCampaignsResponseCampaign(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetPublicArchive", func(t *testing.T) {
+		obj := &DuplicateCampaignsResponseCampaign{}
+		var fernTestValuePublicArchive *bool
+		obj.SetPublicArchive(fernTestValuePublicArchive)
+		assert.Equal(t, fernTestValuePublicArchive, obj.PublicArchive)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetRejectionComment", func(t *testing.T) {
 		obj := &DuplicateCampaignsResponseCampaign{}
 		var fernTestValueRejectionComment *string
@@ -21453,6 +22233,72 @@ func TestSettersDuplicateCampaignsResponseCampaign(t *testing.T) {
 }
 
 func TestGettersDuplicateCampaignsResponseCampaign(t *testing.T) {
+	t.Run("GetArchiveLive", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DuplicateCampaignsResponseCampaign{}
+		var expected *bool
+		obj.ArchiveLive = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetArchiveLive(), "getter should return the property value")
+	})
+
+	t.Run("GetArchiveLive_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DuplicateCampaignsResponseCampaign{}
+		obj.ArchiveLive = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetArchiveLive(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetArchiveLive_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DuplicateCampaignsResponseCampaign
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetArchiveLive() // Should return zero value
+	})
+
+	t.Run("GetArchiveURL", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DuplicateCampaignsResponseCampaign{}
+		var expected *string
+		obj.ArchiveURL = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetArchiveURL(), "getter should return the property value")
+	})
+
+	t.Run("GetArchiveURL_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DuplicateCampaignsResponseCampaign{}
+		obj.ArchiveURL = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetArchiveURL(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetArchiveURL_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DuplicateCampaignsResponseCampaign
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetArchiveURL() // Should return zero value
+	})
+
 	t.Run("GetAttachments", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -22113,6 +22959,39 @@ func TestGettersDuplicateCampaignsResponseCampaign(t *testing.T) {
 		_ = obj.GetPreheaderText() // Should return zero value
 	})
 
+	t.Run("GetPublicArchive", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DuplicateCampaignsResponseCampaign{}
+		var expected *bool
+		obj.PublicArchive = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPublicArchive(), "getter should return the property value")
+	})
+
+	t.Run("GetPublicArchive_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DuplicateCampaignsResponseCampaign{}
+		obj.PublicArchive = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPublicArchive(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPublicArchive_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DuplicateCampaignsResponseCampaign
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPublicArchive() // Should return zero value
+	})
+
 	t.Run("GetRejectionComment", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -22710,6 +23589,68 @@ func TestGettersDuplicateCampaignsResponseCampaign(t *testing.T) {
 }
 
 func TestSettersMarkExplicitDuplicateCampaignsResponseCampaign(t *testing.T) {
+	t.Run("SetArchiveLive_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DuplicateCampaignsResponseCampaign{}
+		var fernTestValueArchiveLive *bool
+
+		// Act
+		obj.SetArchiveLive(fernTestValueArchiveLive)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetArchiveURL_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DuplicateCampaignsResponseCampaign{}
+		var fernTestValueArchiveURL *string
+
+		// Act
+		obj.SetArchiveURL(fernTestValueArchiveURL)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetAttachments_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -23307,6 +24248,37 @@ func TestSettersMarkExplicitDuplicateCampaignsResponseCampaign(t *testing.T) {
 
 		// Act
 		obj.SetPreheaderText(fernTestValuePreheaderText)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPublicArchive_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DuplicateCampaignsResponseCampaign{}
+		var fernTestValuePublicArchive *bool
+
+		// Act
+		obj.SetPublicArchive(fernTestValuePublicArchive)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -29117,6 +30089,447 @@ func TestSettersMarkExplicitPreviewComputedDataCampaignsResponseListsItem(t *tes
 
 }
 
+func TestSettersPublishToPublicArchiveCampaignsResponse(t *testing.T) {
+	t.Run("SetArchiveLive", func(t *testing.T) {
+		obj := &PublishToPublicArchiveCampaignsResponse{}
+		var fernTestValueArchiveLive *bool
+		obj.SetArchiveLive(fernTestValueArchiveLive)
+		assert.Equal(t, fernTestValueArchiveLive, obj.ArchiveLive)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetArchiveSlug", func(t *testing.T) {
+		obj := &PublishToPublicArchiveCampaignsResponse{}
+		var fernTestValueArchiveSlug *string
+		obj.SetArchiveSlug(fernTestValueArchiveSlug)
+		assert.Equal(t, fernTestValueArchiveSlug, obj.ArchiveSlug)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetArchiveURL", func(t *testing.T) {
+		obj := &PublishToPublicArchiveCampaignsResponse{}
+		var fernTestValueArchiveURL *string
+		obj.SetArchiveURL(fernTestValueArchiveURL)
+		assert.Equal(t, fernTestValueArchiveURL, obj.ArchiveURL)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCampaignID", func(t *testing.T) {
+		obj := &PublishToPublicArchiveCampaignsResponse{}
+		var fernTestValueCampaignID *string
+		obj.SetCampaignID(fernTestValueCampaignID)
+		assert.Equal(t, fernTestValueCampaignID, obj.CampaignID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetPublicArchive", func(t *testing.T) {
+		obj := &PublishToPublicArchiveCampaignsResponse{}
+		var fernTestValuePublicArchive *bool
+		obj.SetPublicArchive(fernTestValuePublicArchive)
+		assert.Equal(t, fernTestValuePublicArchive, obj.PublicArchive)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSuccess", func(t *testing.T) {
+		obj := &PublishToPublicArchiveCampaignsResponse{}
+		var fernTestValueSuccess *bool
+		obj.SetSuccess(fernTestValueSuccess)
+		assert.Equal(t, fernTestValueSuccess, obj.Success)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersPublishToPublicArchiveCampaignsResponse(t *testing.T) {
+	t.Run("GetArchiveLive", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PublishToPublicArchiveCampaignsResponse{}
+		var expected *bool
+		obj.ArchiveLive = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetArchiveLive(), "getter should return the property value")
+	})
+
+	t.Run("GetArchiveLive_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PublishToPublicArchiveCampaignsResponse{}
+		obj.ArchiveLive = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetArchiveLive(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetArchiveLive_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PublishToPublicArchiveCampaignsResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetArchiveLive() // Should return zero value
+	})
+
+	t.Run("GetArchiveSlug", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PublishToPublicArchiveCampaignsResponse{}
+		var expected *string
+		obj.ArchiveSlug = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetArchiveSlug(), "getter should return the property value")
+	})
+
+	t.Run("GetArchiveSlug_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PublishToPublicArchiveCampaignsResponse{}
+		obj.ArchiveSlug = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetArchiveSlug(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetArchiveSlug_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PublishToPublicArchiveCampaignsResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetArchiveSlug() // Should return zero value
+	})
+
+	t.Run("GetArchiveURL", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PublishToPublicArchiveCampaignsResponse{}
+		var expected *string
+		obj.ArchiveURL = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetArchiveURL(), "getter should return the property value")
+	})
+
+	t.Run("GetArchiveURL_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PublishToPublicArchiveCampaignsResponse{}
+		obj.ArchiveURL = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetArchiveURL(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetArchiveURL_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PublishToPublicArchiveCampaignsResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetArchiveURL() // Should return zero value
+	})
+
+	t.Run("GetCampaignID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PublishToPublicArchiveCampaignsResponse{}
+		var expected *string
+		obj.CampaignID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCampaignID(), "getter should return the property value")
+	})
+
+	t.Run("GetCampaignID_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PublishToPublicArchiveCampaignsResponse{}
+		obj.CampaignID = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCampaignID(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCampaignID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PublishToPublicArchiveCampaignsResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCampaignID() // Should return zero value
+	})
+
+	t.Run("GetPublicArchive", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PublishToPublicArchiveCampaignsResponse{}
+		var expected *bool
+		obj.PublicArchive = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPublicArchive(), "getter should return the property value")
+	})
+
+	t.Run("GetPublicArchive_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PublishToPublicArchiveCampaignsResponse{}
+		obj.PublicArchive = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPublicArchive(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPublicArchive_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PublishToPublicArchiveCampaignsResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPublicArchive() // Should return zero value
+	})
+
+	t.Run("GetSuccess", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PublishToPublicArchiveCampaignsResponse{}
+		var expected *bool
+		obj.Success = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSuccess(), "getter should return the property value")
+	})
+
+	t.Run("GetSuccess_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PublishToPublicArchiveCampaignsResponse{}
+		obj.Success = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSuccess(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSuccess_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PublishToPublicArchiveCampaignsResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSuccess() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitPublishToPublicArchiveCampaignsResponse(t *testing.T) {
+	t.Run("SetArchiveLive_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PublishToPublicArchiveCampaignsResponse{}
+		var fernTestValueArchiveLive *bool
+
+		// Act
+		obj.SetArchiveLive(fernTestValueArchiveLive)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetArchiveSlug_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PublishToPublicArchiveCampaignsResponse{}
+		var fernTestValueArchiveSlug *string
+
+		// Act
+		obj.SetArchiveSlug(fernTestValueArchiveSlug)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetArchiveURL_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PublishToPublicArchiveCampaignsResponse{}
+		var fernTestValueArchiveURL *string
+
+		// Act
+		obj.SetArchiveURL(fernTestValueArchiveURL)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCampaignID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PublishToPublicArchiveCampaignsResponse{}
+		var fernTestValueCampaignID *string
+
+		// Act
+		obj.SetCampaignID(fernTestValueCampaignID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPublicArchive_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PublishToPublicArchiveCampaignsResponse{}
+		var fernTestValuePublicArchive *bool
+
+		// Act
+		obj.SetPublicArchive(fernTestValuePublicArchive)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSuccess_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PublishToPublicArchiveCampaignsResponse{}
+		var fernTestValueSuccess *bool
+
+		// Act
+		obj.SetSuccess(fernTestValueSuccess)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
 func TestSettersResendToNonOpenersCampaignsResponse(t *testing.T) {
 	t.Run("SetCampaign", func(t *testing.T) {
 		obj := &ResendToNonOpenersCampaignsResponse{}
@@ -29343,6 +30756,22 @@ func TestSettersMarkExplicitResendToNonOpenersCampaignsResponse(t *testing.T) {
 }
 
 func TestSettersResendToNonOpenersCampaignsResponseCampaign(t *testing.T) {
+	t.Run("SetArchiveLive", func(t *testing.T) {
+		obj := &ResendToNonOpenersCampaignsResponseCampaign{}
+		var fernTestValueArchiveLive *bool
+		obj.SetArchiveLive(fernTestValueArchiveLive)
+		assert.Equal(t, fernTestValueArchiveLive, obj.ArchiveLive)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetArchiveURL", func(t *testing.T) {
+		obj := &ResendToNonOpenersCampaignsResponseCampaign{}
+		var fernTestValueArchiveURL *string
+		obj.SetArchiveURL(fernTestValueArchiveURL)
+		assert.Equal(t, fernTestValueArchiveURL, obj.ArchiveURL)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetAttachments", func(t *testing.T) {
 		obj := &ResendToNonOpenersCampaignsResponseCampaign{}
 		var fernTestValueAttachments []*StoredCampaignAttachment
@@ -29503,6 +30932,14 @@ func TestSettersResendToNonOpenersCampaignsResponseCampaign(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetPublicArchive", func(t *testing.T) {
+		obj := &ResendToNonOpenersCampaignsResponseCampaign{}
+		var fernTestValuePublicArchive *bool
+		obj.SetPublicArchive(fernTestValuePublicArchive)
+		assert.Equal(t, fernTestValuePublicArchive, obj.PublicArchive)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetRejectionComment", func(t *testing.T) {
 		obj := &ResendToNonOpenersCampaignsResponseCampaign{}
 		var fernTestValueRejectionComment *string
@@ -29650,6 +31087,72 @@ func TestSettersResendToNonOpenersCampaignsResponseCampaign(t *testing.T) {
 }
 
 func TestGettersResendToNonOpenersCampaignsResponseCampaign(t *testing.T) {
+	t.Run("GetArchiveLive", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ResendToNonOpenersCampaignsResponseCampaign{}
+		var expected *bool
+		obj.ArchiveLive = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetArchiveLive(), "getter should return the property value")
+	})
+
+	t.Run("GetArchiveLive_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ResendToNonOpenersCampaignsResponseCampaign{}
+		obj.ArchiveLive = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetArchiveLive(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetArchiveLive_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ResendToNonOpenersCampaignsResponseCampaign
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetArchiveLive() // Should return zero value
+	})
+
+	t.Run("GetArchiveURL", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ResendToNonOpenersCampaignsResponseCampaign{}
+		var expected *string
+		obj.ArchiveURL = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetArchiveURL(), "getter should return the property value")
+	})
+
+	t.Run("GetArchiveURL_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ResendToNonOpenersCampaignsResponseCampaign{}
+		obj.ArchiveURL = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetArchiveURL(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetArchiveURL_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ResendToNonOpenersCampaignsResponseCampaign
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetArchiveURL() // Should return zero value
+	})
+
 	t.Run("GetAttachments", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -30310,6 +31813,39 @@ func TestGettersResendToNonOpenersCampaignsResponseCampaign(t *testing.T) {
 		_ = obj.GetPreheaderText() // Should return zero value
 	})
 
+	t.Run("GetPublicArchive", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ResendToNonOpenersCampaignsResponseCampaign{}
+		var expected *bool
+		obj.PublicArchive = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPublicArchive(), "getter should return the property value")
+	})
+
+	t.Run("GetPublicArchive_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ResendToNonOpenersCampaignsResponseCampaign{}
+		obj.PublicArchive = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPublicArchive(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPublicArchive_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ResendToNonOpenersCampaignsResponseCampaign
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPublicArchive() // Should return zero value
+	})
+
 	t.Run("GetRejectionComment", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -30907,6 +32443,68 @@ func TestGettersResendToNonOpenersCampaignsResponseCampaign(t *testing.T) {
 }
 
 func TestSettersMarkExplicitResendToNonOpenersCampaignsResponseCampaign(t *testing.T) {
+	t.Run("SetArchiveLive_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ResendToNonOpenersCampaignsResponseCampaign{}
+		var fernTestValueArchiveLive *bool
+
+		// Act
+		obj.SetArchiveLive(fernTestValueArchiveLive)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetArchiveURL_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ResendToNonOpenersCampaignsResponseCampaign{}
+		var fernTestValueArchiveURL *string
+
+		// Act
+		obj.SetArchiveURL(fernTestValueArchiveURL)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetAttachments_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -31504,6 +33102,37 @@ func TestSettersMarkExplicitResendToNonOpenersCampaignsResponseCampaign(t *testi
 
 		// Act
 		obj.SetPreheaderText(fernTestValuePreheaderText)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPublicArchive_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ResendToNonOpenersCampaignsResponseCampaign{}
+		var fernTestValuePublicArchive *bool
+
+		// Act
+		obj.SetPublicArchive(fernTestValuePublicArchive)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -34559,6 +36188,273 @@ func TestSettersMarkExplicitScheduleCampaignsResponseCampaign(t *testing.T) {
 
 }
 
+func TestSettersSendCampaignsResponse(t *testing.T) {
+	t.Run("SetCampaign", func(t *testing.T) {
+		obj := &SendCampaignsResponse{}
+		var fernTestValueCampaign map[string]any
+		obj.SetCampaign(fernTestValueCampaign)
+		assert.Equal(t, fernTestValueCampaign, obj.Campaign)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetPreviewURL", func(t *testing.T) {
+		obj := &SendCampaignsResponse{}
+		var fernTestValuePreviewURL string
+		obj.SetPreviewURL(fernTestValuePreviewURL)
+		assert.Equal(t, fernTestValuePreviewURL, obj.PreviewURL)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetScheduledAt", func(t *testing.T) {
+		obj := &SendCampaignsResponse{}
+		var fernTestValueScheduledAt time.Time
+		obj.SetScheduledAt(fernTestValueScheduledAt)
+		assert.Equal(t, fernTestValueScheduledAt, obj.ScheduledAt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSuccess", func(t *testing.T) {
+		obj := &SendCampaignsResponse{}
+		var fernTestValueSuccess bool
+		obj.SetSuccess(fernTestValueSuccess)
+		assert.Equal(t, fernTestValueSuccess, obj.Success)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersSendCampaignsResponse(t *testing.T) {
+	t.Run("GetCampaign", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SendCampaignsResponse{}
+		var expected map[string]any
+		obj.Campaign = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCampaign(), "getter should return the property value")
+	})
+
+	t.Run("GetCampaign_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SendCampaignsResponse{}
+		obj.Campaign = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCampaign(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCampaign_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SendCampaignsResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCampaign() // Should return zero value
+	})
+
+	t.Run("GetPreviewURL", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SendCampaignsResponse{}
+		var expected string
+		obj.PreviewURL = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPreviewURL(), "getter should return the property value")
+	})
+
+	t.Run("GetPreviewURL_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SendCampaignsResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPreviewURL() // Should return zero value
+	})
+
+	t.Run("GetScheduledAt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SendCampaignsResponse{}
+		var expected time.Time
+		obj.ScheduledAt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetScheduledAt(), "getter should return the property value")
+	})
+
+	t.Run("GetScheduledAt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SendCampaignsResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetScheduledAt() // Should return zero value
+	})
+
+	t.Run("GetSuccess", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SendCampaignsResponse{}
+		var expected bool
+		obj.Success = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSuccess(), "getter should return the property value")
+	})
+
+	t.Run("GetSuccess_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SendCampaignsResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSuccess() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitSendCampaignsResponse(t *testing.T) {
+	t.Run("SetCampaign_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SendCampaignsResponse{}
+		var fernTestValueCampaign map[string]any
+
+		// Act
+		obj.SetCampaign(fernTestValueCampaign)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPreviewURL_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SendCampaignsResponse{}
+		var fernTestValuePreviewURL string
+
+		// Act
+		obj.SetPreviewURL(fernTestValuePreviewURL)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetScheduledAt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SendCampaignsResponse{}
+		var fernTestValueScheduledAt time.Time
+
+		// Act
+		obj.SetScheduledAt(fernTestValueScheduledAt)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSuccess_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SendCampaignsResponse{}
+		var fernTestValueSuccess bool
+
+		// Act
+		obj.SetSuccess(fernTestValueSuccess)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
 func TestSettersSendTestCampaignsResponse(t *testing.T) {
 	t.Run("SetCampaignID", func(t *testing.T) {
 		obj := &SendTestCampaignsResponse{}
@@ -34971,6 +36867,447 @@ func TestSettersMarkExplicitSendTestCampaignsResponse(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SendTestCampaignsResponse{}
+		var fernTestValueSuccess *bool
+
+		// Act
+		obj.SetSuccess(fernTestValueSuccess)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersUnpublishFromPublicArchiveCampaignsResponse(t *testing.T) {
+	t.Run("SetArchiveLive", func(t *testing.T) {
+		obj := &UnpublishFromPublicArchiveCampaignsResponse{}
+		var fernTestValueArchiveLive *bool
+		obj.SetArchiveLive(fernTestValueArchiveLive)
+		assert.Equal(t, fernTestValueArchiveLive, obj.ArchiveLive)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetArchiveSlug", func(t *testing.T) {
+		obj := &UnpublishFromPublicArchiveCampaignsResponse{}
+		var fernTestValueArchiveSlug *string
+		obj.SetArchiveSlug(fernTestValueArchiveSlug)
+		assert.Equal(t, fernTestValueArchiveSlug, obj.ArchiveSlug)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetArchiveURL", func(t *testing.T) {
+		obj := &UnpublishFromPublicArchiveCampaignsResponse{}
+		var fernTestValueArchiveURL *string
+		obj.SetArchiveURL(fernTestValueArchiveURL)
+		assert.Equal(t, fernTestValueArchiveURL, obj.ArchiveURL)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCampaignID", func(t *testing.T) {
+		obj := &UnpublishFromPublicArchiveCampaignsResponse{}
+		var fernTestValueCampaignID *string
+		obj.SetCampaignID(fernTestValueCampaignID)
+		assert.Equal(t, fernTestValueCampaignID, obj.CampaignID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetPublicArchive", func(t *testing.T) {
+		obj := &UnpublishFromPublicArchiveCampaignsResponse{}
+		var fernTestValuePublicArchive *bool
+		obj.SetPublicArchive(fernTestValuePublicArchive)
+		assert.Equal(t, fernTestValuePublicArchive, obj.PublicArchive)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSuccess", func(t *testing.T) {
+		obj := &UnpublishFromPublicArchiveCampaignsResponse{}
+		var fernTestValueSuccess *bool
+		obj.SetSuccess(fernTestValueSuccess)
+		assert.Equal(t, fernTestValueSuccess, obj.Success)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersUnpublishFromPublicArchiveCampaignsResponse(t *testing.T) {
+	t.Run("GetArchiveLive", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UnpublishFromPublicArchiveCampaignsResponse{}
+		var expected *bool
+		obj.ArchiveLive = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetArchiveLive(), "getter should return the property value")
+	})
+
+	t.Run("GetArchiveLive_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UnpublishFromPublicArchiveCampaignsResponse{}
+		obj.ArchiveLive = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetArchiveLive(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetArchiveLive_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UnpublishFromPublicArchiveCampaignsResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetArchiveLive() // Should return zero value
+	})
+
+	t.Run("GetArchiveSlug", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UnpublishFromPublicArchiveCampaignsResponse{}
+		var expected *string
+		obj.ArchiveSlug = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetArchiveSlug(), "getter should return the property value")
+	})
+
+	t.Run("GetArchiveSlug_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UnpublishFromPublicArchiveCampaignsResponse{}
+		obj.ArchiveSlug = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetArchiveSlug(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetArchiveSlug_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UnpublishFromPublicArchiveCampaignsResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetArchiveSlug() // Should return zero value
+	})
+
+	t.Run("GetArchiveURL", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UnpublishFromPublicArchiveCampaignsResponse{}
+		var expected *string
+		obj.ArchiveURL = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetArchiveURL(), "getter should return the property value")
+	})
+
+	t.Run("GetArchiveURL_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UnpublishFromPublicArchiveCampaignsResponse{}
+		obj.ArchiveURL = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetArchiveURL(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetArchiveURL_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UnpublishFromPublicArchiveCampaignsResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetArchiveURL() // Should return zero value
+	})
+
+	t.Run("GetCampaignID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UnpublishFromPublicArchiveCampaignsResponse{}
+		var expected *string
+		obj.CampaignID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCampaignID(), "getter should return the property value")
+	})
+
+	t.Run("GetCampaignID_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UnpublishFromPublicArchiveCampaignsResponse{}
+		obj.CampaignID = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCampaignID(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCampaignID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UnpublishFromPublicArchiveCampaignsResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCampaignID() // Should return zero value
+	})
+
+	t.Run("GetPublicArchive", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UnpublishFromPublicArchiveCampaignsResponse{}
+		var expected *bool
+		obj.PublicArchive = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPublicArchive(), "getter should return the property value")
+	})
+
+	t.Run("GetPublicArchive_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UnpublishFromPublicArchiveCampaignsResponse{}
+		obj.PublicArchive = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPublicArchive(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPublicArchive_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UnpublishFromPublicArchiveCampaignsResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPublicArchive() // Should return zero value
+	})
+
+	t.Run("GetSuccess", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UnpublishFromPublicArchiveCampaignsResponse{}
+		var expected *bool
+		obj.Success = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSuccess(), "getter should return the property value")
+	})
+
+	t.Run("GetSuccess_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UnpublishFromPublicArchiveCampaignsResponse{}
+		obj.Success = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSuccess(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSuccess_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UnpublishFromPublicArchiveCampaignsResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSuccess() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitUnpublishFromPublicArchiveCampaignsResponse(t *testing.T) {
+	t.Run("SetArchiveLive_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UnpublishFromPublicArchiveCampaignsResponse{}
+		var fernTestValueArchiveLive *bool
+
+		// Act
+		obj.SetArchiveLive(fernTestValueArchiveLive)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetArchiveSlug_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UnpublishFromPublicArchiveCampaignsResponse{}
+		var fernTestValueArchiveSlug *string
+
+		// Act
+		obj.SetArchiveSlug(fernTestValueArchiveSlug)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetArchiveURL_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UnpublishFromPublicArchiveCampaignsResponse{}
+		var fernTestValueArchiveURL *string
+
+		// Act
+		obj.SetArchiveURL(fernTestValueArchiveURL)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCampaignID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UnpublishFromPublicArchiveCampaignsResponse{}
+		var fernTestValueCampaignID *string
+
+		// Act
+		obj.SetCampaignID(fernTestValueCampaignID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPublicArchive_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UnpublishFromPublicArchiveCampaignsResponse{}
+		var fernTestValuePublicArchive *bool
+
+		// Act
+		obj.SetPublicArchive(fernTestValuePublicArchive)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSuccess_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UnpublishFromPublicArchiveCampaignsResponse{}
 		var fernTestValueSuccess *bool
 
 		// Act
@@ -37179,6 +39516,51 @@ func TestSettersMarkExplicitUseVariationCampaignsResponse(t *testing.T) {
 
 		// Act
 		obj.SetVariation(fernTestValueVariation)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersUnpublishFromPublicArchiveCampaignsRequest(t *testing.T) {
+	t.Run("SetCampaignID", func(t *testing.T) {
+		obj := &UnpublishFromPublicArchiveCampaignsRequest{}
+		var fernTestValueCampaignID string
+		obj.SetCampaignID(fernTestValueCampaignID)
+		assert.Equal(t, fernTestValueCampaignID, obj.CampaignID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestSettersMarkExplicitUnpublishFromPublicArchiveCampaignsRequest(t *testing.T) {
+	t.Run("SetCampaignID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UnpublishFromPublicArchiveCampaignsRequest{}
+		var fernTestValueCampaignID string
+
+		// Act
+		obj.SetCampaignID(fernTestValueCampaignID)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -40402,6 +42784,39 @@ func TestJSONMarshalingPreviewComputedDataCampaignsResponseListsItem(t *testing.
 	})
 }
 
+func TestJSONMarshalingPublishToPublicArchiveCampaignsResponse(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &PublishToPublicArchiveCampaignsResponse{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled PublishToPublicArchiveCampaignsResponse
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj PublishToPublicArchiveCampaignsResponse
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj PublishToPublicArchiveCampaignsResponse
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingResendToNonOpenersCampaignsResponse(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -40765,6 +43180,39 @@ func TestJSONMarshalingScheduleCampaignsResponseCampaign(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingSendCampaignsResponse(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SendCampaignsResponse{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled SendCampaignsResponse
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj SendCampaignsResponse
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj SendCampaignsResponse
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingSendTestCampaignsResponse(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -40826,6 +43274,39 @@ func TestJSONMarshalingStoredCampaignAttachment(t *testing.T) {
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
 		var obj StoredCampaignAttachment
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingUnpublishFromPublicArchiveCampaignsResponse(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UnpublishFromPublicArchiveCampaignsResponse{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled UnpublishFromPublicArchiveCampaignsResponse
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj UnpublishFromPublicArchiveCampaignsResponse
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj UnpublishFromPublicArchiveCampaignsResponse
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
@@ -41733,6 +44214,22 @@ func TestStringPreviewComputedDataCampaignsResponseListsItem(t *testing.T) {
 	})
 }
 
+func TestStringPublishToPublicArchiveCampaignsResponse(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &PublishToPublicArchiveCampaignsResponse{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PublishToPublicArchiveCampaignsResponse
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringResendToNonOpenersCampaignsResponse(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -41909,6 +44406,22 @@ func TestStringScheduleCampaignsResponseCampaign(t *testing.T) {
 	})
 }
 
+func TestStringSendCampaignsResponse(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &SendCampaignsResponse{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SendCampaignsResponse
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringSendTestCampaignsResponse(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -41936,6 +44449,22 @@ func TestStringStoredCampaignAttachment(t *testing.T) {
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *StoredCampaignAttachment
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringUnpublishFromPublicArchiveCampaignsResponse(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &UnpublishFromPublicArchiveCampaignsResponse{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UnpublishFromPublicArchiveCampaignsResponse
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -44531,6 +47060,29 @@ func TestExtraPropertiesPreviewComputedDataCampaignsResponseListsItem(t *testing
 	})
 }
 
+func TestExtraPropertiesPublishToPublicArchiveCampaignsResponse(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &PublishToPublicArchiveCampaignsResponse{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *PublishToPublicArchiveCampaignsResponse
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
 func TestExtraPropertiesResendToNonOpenersCampaignsResponse(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
@@ -44784,6 +47336,29 @@ func TestExtraPropertiesScheduleCampaignsResponseCampaign(t *testing.T) {
 	})
 }
 
+func TestExtraPropertiesSendCampaignsResponse(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &SendCampaignsResponse{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SendCampaignsResponse
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
 func TestExtraPropertiesSendTestCampaignsResponse(t *testing.T) {
 	t.Run("GetExtraProperties", func(t *testing.T) {
 		t.Parallel()
@@ -44825,6 +47400,29 @@ func TestExtraPropertiesStoredCampaignAttachment(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *StoredCampaignAttachment
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesUnpublishFromPublicArchiveCampaignsResponse(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &UnpublishFromPublicArchiveCampaignsResponse{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UnpublishFromPublicArchiveCampaignsResponse
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

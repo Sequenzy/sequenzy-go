@@ -1374,6 +1374,14 @@ func TestSettersSendTransactionalRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetDeliver", func(t *testing.T) {
+		obj := &SendTransactionalRequest{}
+		var fernTestValueDeliver *bool
+		obj.SetDeliver(fernTestValueDeliver)
+		assert.Equal(t, fernTestValueDeliver, obj.Deliver)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetEmailType", func(t *testing.T) {
 		obj := &SendTransactionalRequest{}
 		var fernTestValueEmailType *SendTransactionalRequestEmailType
@@ -1661,6 +1669,37 @@ func TestSettersMarkExplicitSendTransactionalRequest(t *testing.T) {
 
 		// Act
 		obj.SetCc(fernTestValueCc)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetDeliver_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SendTransactionalRequest{}
+		var fernTestValueDeliver *bool
+
+		// Act
+		obj.SetDeliver(fernTestValueDeliver)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -10634,6 +10673,14 @@ func TestSettersSendTransactionalResponseOne(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetCaptured", func(t *testing.T) {
+		obj := &SendTransactionalResponseOne{}
+		var fernTestValueCaptured *bool
+		obj.SetCaptured(fernTestValueCaptured)
+		assert.Equal(t, fernTestValueCaptured, obj.Captured)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetCc", func(t *testing.T) {
 		obj := &SendTransactionalResponseOne{}
 		var fernTestValueCc []string
@@ -10748,6 +10795,39 @@ func TestGettersSendTransactionalResponseOne(t *testing.T) {
 			}
 		}()
 		_ = obj.GetBcc() // Should return zero value
+	})
+
+	t.Run("GetCaptured", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SendTransactionalResponseOne{}
+		var expected *bool
+		obj.Captured = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCaptured(), "getter should return the property value")
+	})
+
+	t.Run("GetCaptured_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SendTransactionalResponseOne{}
+		obj.Captured = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCaptured(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCaptured_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SendTransactionalResponseOne
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCaptured() // Should return zero value
 	})
 
 	t.Run("GetCc", func(t *testing.T) {
@@ -11091,6 +11171,37 @@ func TestSettersMarkExplicitSendTransactionalResponseOne(t *testing.T) {
 
 		// Act
 		obj.SetBcc(fernTestValueBcc)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCaptured_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SendTransactionalResponseOne{}
+		var fernTestValueCaptured *bool
+
+		// Act
+		obj.SetCaptured(fernTestValueCaptured)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -11719,6 +11830,14 @@ func TestSettersSendTransactionalResponseZero(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetCaptured", func(t *testing.T) {
+		obj := &SendTransactionalResponseZero{}
+		var fernTestValueCaptured *bool
+		obj.SetCaptured(fernTestValueCaptured)
+		assert.Equal(t, fernTestValueCaptured, obj.Captured)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetCc", func(t *testing.T) {
 		obj := &SendTransactionalResponseZero{}
 		var fernTestValueCc []string
@@ -11833,6 +11952,39 @@ func TestGettersSendTransactionalResponseZero(t *testing.T) {
 			}
 		}()
 		_ = obj.GetBcc() // Should return zero value
+	})
+
+	t.Run("GetCaptured", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SendTransactionalResponseZero{}
+		var expected *bool
+		obj.Captured = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCaptured(), "getter should return the property value")
+	})
+
+	t.Run("GetCaptured_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SendTransactionalResponseZero{}
+		obj.Captured = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCaptured(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCaptured_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SendTransactionalResponseZero
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCaptured() // Should return zero value
 	})
 
 	t.Run("GetCc", func(t *testing.T) {
@@ -12176,6 +12328,37 @@ func TestSettersMarkExplicitSendTransactionalResponseZero(t *testing.T) {
 
 		// Act
 		obj.SetBcc(fernTestValueBcc)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCaptured_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SendTransactionalResponseZero{}
+		var fernTestValueCaptured *bool
+
+		// Act
+		obj.SetCaptured(fernTestValueCaptured)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)

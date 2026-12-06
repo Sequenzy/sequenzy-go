@@ -7076,9 +7076,13 @@ const (
 	SequenceBranchConditionInputConditionTypeEventReceived        SequenceBranchConditionInputConditionType = "event_received"
 	SequenceBranchConditionInputConditionTypeLinkClicked          SequenceBranchConditionInputConditionType = "link_clicked"
 	SequenceBranchConditionInputConditionTypeFieldEquals          SequenceBranchConditionInputConditionType = "field_equals"
+	SequenceBranchConditionInputConditionTypeFieldNotEquals       SequenceBranchConditionInputConditionType = "field_not_equals"
 	SequenceBranchConditionInputConditionTypeFieldContains        SequenceBranchConditionInputConditionType = "field_contains"
 	SequenceBranchConditionInputConditionTypeFieldGreaterThan     SequenceBranchConditionInputConditionType = "field_greater_than"
 	SequenceBranchConditionInputConditionTypeFieldLessThan        SequenceBranchConditionInputConditionType = "field_less_than"
+	SequenceBranchConditionInputConditionTypeFieldExists          SequenceBranchConditionInputConditionType = "field_exists"
+	SequenceBranchConditionInputConditionTypeFieldNotExists       SequenceBranchConditionInputConditionType = "field_not_exists"
+	SequenceBranchConditionInputConditionTypeFieldOneOf           SequenceBranchConditionInputConditionType = "field_one_of"
 	SequenceBranchConditionInputConditionTypeHasPhone             SequenceBranchConditionInputConditionType = "has_phone"
 	SequenceBranchConditionInputConditionTypeSmsSubscribed        SequenceBranchConditionInputConditionType = "sms_subscribed"
 	SequenceBranchConditionInputConditionTypeHasPushDevice        SequenceBranchConditionInputConditionType = "has_push_device"
@@ -7108,12 +7112,20 @@ func NewSequenceBranchConditionInputConditionTypeFromString(s string) (SequenceB
 		return SequenceBranchConditionInputConditionTypeLinkClicked, nil
 	case "field_equals":
 		return SequenceBranchConditionInputConditionTypeFieldEquals, nil
+	case "field_not_equals":
+		return SequenceBranchConditionInputConditionTypeFieldNotEquals, nil
 	case "field_contains":
 		return SequenceBranchConditionInputConditionTypeFieldContains, nil
 	case "field_greater_than":
 		return SequenceBranchConditionInputConditionTypeFieldGreaterThan, nil
 	case "field_less_than":
 		return SequenceBranchConditionInputConditionTypeFieldLessThan, nil
+	case "field_exists":
+		return SequenceBranchConditionInputConditionTypeFieldExists, nil
+	case "field_not_exists":
+		return SequenceBranchConditionInputConditionTypeFieldNotExists, nil
+	case "field_one_of":
+		return SequenceBranchConditionInputConditionTypeFieldOneOf, nil
 	case "has_phone":
 		return SequenceBranchConditionInputConditionTypeHasPhone, nil
 	case "sms_subscribed":
@@ -22498,18 +22510,30 @@ func (s *SequenceInboundWebhook) String() string {
 }
 
 var (
-	sequenceInboundWebhookFieldMappingFieldEmail      = big.NewInt(1 << 0)
-	sequenceInboundWebhookFieldMappingFieldFirstName  = big.NewInt(1 << 1)
-	sequenceInboundWebhookFieldMappingFieldLastName   = big.NewInt(1 << 2)
-	sequenceInboundWebhookFieldMappingFieldProperties = big.NewInt(1 << 3)
+	sequenceInboundWebhookFieldMappingFieldEmail              = big.NewInt(1 << 0)
+	sequenceInboundWebhookFieldMappingFieldEmailFallbacks     = big.NewInt(1 << 1)
+	sequenceInboundWebhookFieldMappingFieldEventNamePath      = big.NewInt(1 << 2)
+	sequenceInboundWebhookFieldMappingFieldEventNamePrefix    = big.NewInt(1 << 3)
+	sequenceInboundWebhookFieldMappingFieldFirstName          = big.NewInt(1 << 4)
+	sequenceInboundWebhookFieldMappingFieldLastName           = big.NewInt(1 << 5)
+	sequenceInboundWebhookFieldMappingFieldPassthroughPayload = big.NewInt(1 << 6)
+	sequenceInboundWebhookFieldMappingFieldProperties         = big.NewInt(1 << 7)
 )
 
 type SequenceInboundWebhookFieldMapping struct {
 	// Dot path to the subscriber email in the webhook payload. A key that itself contains dots, such as `data.user_email`, is matched as one key, so `properties.data.user_email` reads `{"properties": {"data.user_email": "..."}}`.
-	Email      string            `json:"email" url:"email"`
-	FirstName  *string           `json:"firstName,omitempty" url:"firstName,omitempty"`
-	LastName   *string           `json:"lastName,omitempty" url:"lastName,omitempty"`
-	Properties map[string]string `json:"properties,omitempty" url:"properties,omitempty"`
+	Email string `json:"email" url:"email"`
+	// Optional fallback dot paths tried in order when the primary email path is missing or does not hold a valid address.
+	EmailFallbacks []string `json:"emailFallbacks,omitempty" url:"emailFallbacks,omitempty"`
+	// Optional payload dot path whose scalar value derives the emitted event name (`<prefix>.<value>`). Falls back to the webhook base eventName when missing, non-scalar, or over the 50-event-per-prefix cap.
+	EventNamePath *string `json:"eventNamePath,omitempty" url:"eventNamePath,omitempty"`
+	// Optional prefix prepended to derived event names. Defaults to the webhook base eventName.
+	EventNamePrefix *string `json:"eventNamePrefix,omitempty" url:"eventNamePrefix,omitempty"`
+	FirstName       *string `json:"firstName,omitempty" url:"firstName,omitempty"`
+	LastName        *string `json:"lastName,omitempty" url:"lastName,omitempty"`
+	// When true (default when omitted), sanitized payload fields up to 4 segments deep and 16 KiB are passed through as trigger data alongside any explicit `properties` aliases. Set false to forward only explicitly mapped `properties`.
+	PassthroughPayload *bool             `json:"passthroughPayload,omitempty" url:"passthroughPayload,omitempty"`
+	Properties         map[string]string `json:"properties,omitempty" url:"properties,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -22525,6 +22549,27 @@ func (s *SequenceInboundWebhookFieldMapping) GetEmail() string {
 	return s.Email
 }
 
+func (s *SequenceInboundWebhookFieldMapping) GetEmailFallbacks() []string {
+	if s == nil {
+		return nil
+	}
+	return s.EmailFallbacks
+}
+
+func (s *SequenceInboundWebhookFieldMapping) GetEventNamePath() *string {
+	if s == nil {
+		return nil
+	}
+	return s.EventNamePath
+}
+
+func (s *SequenceInboundWebhookFieldMapping) GetEventNamePrefix() *string {
+	if s == nil {
+		return nil
+	}
+	return s.EventNamePrefix
+}
+
 func (s *SequenceInboundWebhookFieldMapping) GetFirstName() *string {
 	if s == nil {
 		return nil
@@ -22537,6 +22582,13 @@ func (s *SequenceInboundWebhookFieldMapping) GetLastName() *string {
 		return nil
 	}
 	return s.LastName
+}
+
+func (s *SequenceInboundWebhookFieldMapping) GetPassthroughPayload() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.PassthroughPayload
 }
 
 func (s *SequenceInboundWebhookFieldMapping) GetProperties() map[string]string {
@@ -22567,6 +22619,27 @@ func (s *SequenceInboundWebhookFieldMapping) SetEmail(email string) {
 	s.require(sequenceInboundWebhookFieldMappingFieldEmail)
 }
 
+// SetEmailFallbacks sets the EmailFallbacks field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceInboundWebhookFieldMapping) SetEmailFallbacks(emailFallbacks []string) {
+	s.EmailFallbacks = emailFallbacks
+	s.require(sequenceInboundWebhookFieldMappingFieldEmailFallbacks)
+}
+
+// SetEventNamePath sets the EventNamePath field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceInboundWebhookFieldMapping) SetEventNamePath(eventNamePath *string) {
+	s.EventNamePath = eventNamePath
+	s.require(sequenceInboundWebhookFieldMappingFieldEventNamePath)
+}
+
+// SetEventNamePrefix sets the EventNamePrefix field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceInboundWebhookFieldMapping) SetEventNamePrefix(eventNamePrefix *string) {
+	s.EventNamePrefix = eventNamePrefix
+	s.require(sequenceInboundWebhookFieldMappingFieldEventNamePrefix)
+}
+
 // SetFirstName sets the FirstName field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (s *SequenceInboundWebhookFieldMapping) SetFirstName(firstName *string) {
@@ -22579,6 +22652,13 @@ func (s *SequenceInboundWebhookFieldMapping) SetFirstName(firstName *string) {
 func (s *SequenceInboundWebhookFieldMapping) SetLastName(lastName *string) {
 	s.LastName = lastName
 	s.require(sequenceInboundWebhookFieldMappingFieldLastName)
+}
+
+// SetPassthroughPayload sets the PassthroughPayload field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceInboundWebhookFieldMapping) SetPassthroughPayload(passthroughPayload *bool) {
+	s.PassthroughPayload = passthroughPayload
+	s.require(sequenceInboundWebhookFieldMappingFieldPassthroughPayload)
 }
 
 // SetProperties sets the Properties field and marks it as non-optional;
@@ -25456,9 +25536,13 @@ const (
 	SequencePathStepConfigConditionTypeEventReceived        SequencePathStepConfigConditionType = "event_received"
 	SequencePathStepConfigConditionTypeLinkClicked          SequencePathStepConfigConditionType = "link_clicked"
 	SequencePathStepConfigConditionTypeFieldEquals          SequencePathStepConfigConditionType = "field_equals"
+	SequencePathStepConfigConditionTypeFieldNotEquals       SequencePathStepConfigConditionType = "field_not_equals"
 	SequencePathStepConfigConditionTypeFieldContains        SequencePathStepConfigConditionType = "field_contains"
 	SequencePathStepConfigConditionTypeFieldGreaterThan     SequencePathStepConfigConditionType = "field_greater_than"
 	SequencePathStepConfigConditionTypeFieldLessThan        SequencePathStepConfigConditionType = "field_less_than"
+	SequencePathStepConfigConditionTypeFieldExists          SequencePathStepConfigConditionType = "field_exists"
+	SequencePathStepConfigConditionTypeFieldNotExists       SequencePathStepConfigConditionType = "field_not_exists"
+	SequencePathStepConfigConditionTypeFieldOneOf           SequencePathStepConfigConditionType = "field_one_of"
 	SequencePathStepConfigConditionTypeHasPhone             SequencePathStepConfigConditionType = "has_phone"
 	SequencePathStepConfigConditionTypeSmsSubscribed        SequencePathStepConfigConditionType = "sms_subscribed"
 	SequencePathStepConfigConditionTypeHasPushDevice        SequencePathStepConfigConditionType = "has_push_device"
@@ -25488,12 +25572,20 @@ func NewSequencePathStepConfigConditionTypeFromString(s string) (SequencePathSte
 		return SequencePathStepConfigConditionTypeLinkClicked, nil
 	case "field_equals":
 		return SequencePathStepConfigConditionTypeFieldEquals, nil
+	case "field_not_equals":
+		return SequencePathStepConfigConditionTypeFieldNotEquals, nil
 	case "field_contains":
 		return SequencePathStepConfigConditionTypeFieldContains, nil
 	case "field_greater_than":
 		return SequencePathStepConfigConditionTypeFieldGreaterThan, nil
 	case "field_less_than":
 		return SequencePathStepConfigConditionTypeFieldLessThan, nil
+	case "field_exists":
+		return SequencePathStepConfigConditionTypeFieldExists, nil
+	case "field_not_exists":
+		return SequencePathStepConfigConditionTypeFieldNotExists, nil
+	case "field_one_of":
+		return SequencePathStepConfigConditionTypeFieldOneOf, nil
 	case "has_phone":
 		return SequencePathStepConfigConditionTypeHasPhone, nil
 	case "sms_subscribed":

@@ -109,6 +109,48 @@ func (c *Client) GetIntegrationGuide(
 	return response.Body, nil
 }
 
+// Returns read-only plan tier, monthly email allowance and usage, remaining email credits, subscriber limit, SMS credit balance, and email-limit pause state for the workspace owner. Requires account:read. Never returns payment-card details or billing-provider identifiers.
+//
+// Example:
+//
+//	client.Account.GetUsage(
+//	    context.TODO(),
+//	)
+func (c *Client) GetUsage(
+	ctx context.Context,
+	opts ...option.RequestOption,
+) (*sequenzygo.GetUsageAccountResponse, error) {
+	response, err := c.WithRawResponse.GetUsage(
+		ctx,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Returns a single-call summary of company profile, verified sending domains and pause state, plan usage, API key permissions, accessible workspaces, active vs. hidden niche MCP toolsets, audience counts, recent campaigns, and active sequences. Requires account:read; optional sections whose read scope is missing are omitted and reported in unavailable.
+//
+// Example:
+//
+//	client.Account.GetWorkspaceBrief(
+//	    context.TODO(),
+//	)
+func (c *Client) GetWorkspaceBrief(
+	ctx context.Context,
+	opts ...option.RequestOption,
+) (*sequenzygo.GetWorkspaceBriefResponse, error) {
+	response, err := c.WithRawResponse.GetWorkspaceBrief(
+		ctx,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Lists company-scoped API keys as non-secret metadata. The caller must have the `api_keys:manage` permission. Account-scoped keys select the company with the x-company-id header. Plain key values and stored hashes are never returned.
 //
 // Example:
