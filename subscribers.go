@@ -106,6 +106,83 @@ func (a *AddTagsBulkRequest) MarshalJSON() ([]byte, error) {
 }
 
 var (
+	bulkSubscriberUpdateRequestFieldCustomAttributesStrategy = big.NewInt(1 << 0)
+	bulkSubscriberUpdateRequestFieldOnlyIfStatus             = big.NewInt(1 << 1)
+	bulkSubscriberUpdateRequestFieldSubscribers              = big.NewInt(1 << 2)
+	bulkSubscriberUpdateRequestFieldTriggerAutomations       = big.NewInt(1 << 3)
+)
+
+type BulkSubscriberUpdateRequest struct {
+	// Default strategy for applying customAttributes across the batch. Defaults to merge so setting one attribute preserves existing attributes.
+	CustomAttributesStrategy *BulkSubscriberUpdateRequestCustomAttributesStrategy `json:"customAttributesStrategy,omitempty" url:"-"`
+	// Optional current-status guard applied atomically to every item in the batch unless overridden per item. Contacts whose current status is not in this list are skipped with outcome skipped and reason status_mismatch.
+	OnlyIfStatus []BulkSubscriberUpdateRequestOnlyIfStatusItem `json:"onlyIfStatus,omitempty" url:"-"`
+	// Subscriber updates to apply (1 to 500 items). Duplicate references to the same contact in one request are applied sequentially in input order.
+	Subscribers []*BulkSubscriberUpdateItem `json:"subscribers" url:"-"`
+	// Whether field-changed or tag-added automations may run for these updates. Defaults to false and requires the automations:trigger scope when true.
+	TriggerAutomations *bool `json:"triggerAutomations,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (b *BulkSubscriberUpdateRequest) require(field *big.Int) {
+	if b.explicitFields == nil {
+		b.explicitFields = big.NewInt(0)
+	}
+	b.explicitFields.Or(b.explicitFields, field)
+}
+
+// SetCustomAttributesStrategy sets the CustomAttributesStrategy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateRequest) SetCustomAttributesStrategy(customAttributesStrategy *BulkSubscriberUpdateRequestCustomAttributesStrategy) {
+	b.CustomAttributesStrategy = customAttributesStrategy
+	b.require(bulkSubscriberUpdateRequestFieldCustomAttributesStrategy)
+}
+
+// SetOnlyIfStatus sets the OnlyIfStatus field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateRequest) SetOnlyIfStatus(onlyIfStatus []BulkSubscriberUpdateRequestOnlyIfStatusItem) {
+	b.OnlyIfStatus = onlyIfStatus
+	b.require(bulkSubscriberUpdateRequestFieldOnlyIfStatus)
+}
+
+// SetSubscribers sets the Subscribers field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateRequest) SetSubscribers(subscribers []*BulkSubscriberUpdateItem) {
+	b.Subscribers = subscribers
+	b.require(bulkSubscriberUpdateRequestFieldSubscribers)
+}
+
+// SetTriggerAutomations sets the TriggerAutomations field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateRequest) SetTriggerAutomations(triggerAutomations *bool) {
+	b.TriggerAutomations = triggerAutomations
+	b.require(bulkSubscriberUpdateRequestFieldTriggerAutomations)
+}
+
+func (b *BulkSubscriberUpdateRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler BulkSubscriberUpdateRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*b = BulkSubscriberUpdateRequest(body)
+	return nil
+}
+
+func (b *BulkSubscriberUpdateRequest) MarshalJSON() ([]byte, error) {
+	type embed BulkSubscriberUpdateRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*b),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, b.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	cancelOperationSubscribersRequestFieldID = big.NewInt(1 << 0)
 )
 
@@ -1958,6 +2035,964 @@ func (b *BulkSubscriberTagResponseNotFound) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", b)
+}
+
+// Provide exactly one identifier (email, externalId, or subscriberId) plus the fields to update on that existing subscriber. Identifiers select the contact and never rename it.
+var (
+	bulkSubscriberUpdateItemFieldCustomAttributes         = big.NewInt(1 << 0)
+	bulkSubscriberUpdateItemFieldCustomAttributesStrategy = big.NewInt(1 << 1)
+	bulkSubscriberUpdateItemFieldEmail                    = big.NewInt(1 << 2)
+	bulkSubscriberUpdateItemFieldExternalID               = big.NewInt(1 << 3)
+	bulkSubscriberUpdateItemFieldFirstName                = big.NewInt(1 << 4)
+	bulkSubscriberUpdateItemFieldLastName                 = big.NewInt(1 << 5)
+	bulkSubscriberUpdateItemFieldOnlyIfStatus             = big.NewInt(1 << 6)
+	bulkSubscriberUpdateItemFieldPhone                    = big.NewInt(1 << 7)
+	bulkSubscriberUpdateItemFieldPhoneCountry             = big.NewInt(1 << 8)
+	bulkSubscriberUpdateItemFieldSmsConsent               = big.NewInt(1 << 9)
+	bulkSubscriberUpdateItemFieldStatus                   = big.NewInt(1 << 10)
+	bulkSubscriberUpdateItemFieldSubscriberID             = big.NewInt(1 << 11)
+	bulkSubscriberUpdateItemFieldTags                     = big.NewInt(1 << 12)
+	bulkSubscriberUpdateItemFieldTimezone                 = big.NewInt(1 << 13)
+)
+
+type BulkSubscriberUpdateItem struct {
+	// Custom attributes to apply using customAttributesStrategy (defaults to merge on bulk updates).
+	CustomAttributes map[string]any `json:"customAttributes,omitempty" url:"customAttributes,omitempty"`
+	// Overrides the batch-level customAttributesStrategy for this item.
+	CustomAttributesStrategy *BulkSubscriberUpdateItemCustomAttributesStrategy `json:"customAttributesStrategy,omitempty" url:"customAttributesStrategy,omitempty"`
+	// Existing subscriber email address (case-insensitive, trimmed).
+	Email *string `json:"email,omitempty" url:"email,omitempty"`
+	// Existing customer-owned external ID.
+	ExternalID *string `json:"externalId,omitempty" url:"externalId,omitempty"`
+	// Maximum 255 Unicode characters. Excess trailing ASCII spaces are accepted as by PostgreSQL. Longer names fail that item without aborting the batch. Omit to keep unchanged, or send an empty string to clear; null is not accepted.
+	FirstName *string `json:"firstName,omitempty" url:"firstName,omitempty"`
+	// Maximum 255 Unicode characters. Excess trailing ASCII spaces are accepted as by PostgreSQL. Longer names fail that item without aborting the batch. Omit to keep unchanged, or send an empty string to clear; null is not accepted.
+	LastName *string `json:"lastName,omitempty" url:"lastName,omitempty"`
+	// Overrides the batch-level onlyIfStatus guard for this item. When the contact's current status is not in this list, the item is skipped with outcome skipped and reason status_mismatch.
+	OnlyIfStatus []BulkSubscriberUpdateItemOnlyIfStatusItem `json:"onlyIfStatus,omitempty" url:"onlyIfStatus,omitempty"`
+	// Phone number in E.164 or national format. Stored normalized to E.164. null or "" clears the phone except on phone-only contacts.
+	Phone *string `json:"phone,omitempty" url:"phone,omitempty"`
+	// ISO 3166-1 alpha-2 parsing hint for national-format phone numbers, defaulting to US.
+	PhoneCountry *string `json:"phoneCountry,omitempty" url:"phoneCountry,omitempty"`
+	// SMS marketing consent. true sets smsStatus to subscribed, false sets unsubscribed, omitted leaves SMS status unchanged.
+	SmsConsent *bool `json:"smsConsent,omitempty" url:"smsConsent,omitempty"`
+	// Target email status. Setting active on a not_subscribed contact activates it and rejoins its live list audiences. Setting unsubscribed or complained runs the full unsubscribe/suppression workflow. A contact who is unsubscribed or bounced cannot be set to not_subscribed.
+	Status *BulkSubscriberUpdateItemStatus `json:"status,omitempty" url:"status,omitempty"`
+	// Existing Sequenzy subscriber ID.
+	SubscriberID *string `json:"subscriberId,omitempty" url:"subscriberId,omitempty"`
+	// Replaces the contact's tag list when provided.
+	Tags []string `json:"tags,omitempty" url:"tags,omitempty"`
+	// IANA timezone identifier such as America/New_York. Omit to keep unchanged, or send null to clear.
+	Timezone *string `json:"timezone,omitempty" url:"timezone,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (b *BulkSubscriberUpdateItem) GetCustomAttributes() map[string]any {
+	if b == nil {
+		return nil
+	}
+	return b.CustomAttributes
+}
+
+func (b *BulkSubscriberUpdateItem) GetCustomAttributesStrategy() *BulkSubscriberUpdateItemCustomAttributesStrategy {
+	if b == nil {
+		return nil
+	}
+	return b.CustomAttributesStrategy
+}
+
+func (b *BulkSubscriberUpdateItem) GetEmail() *string {
+	if b == nil {
+		return nil
+	}
+	return b.Email
+}
+
+func (b *BulkSubscriberUpdateItem) GetExternalID() *string {
+	if b == nil {
+		return nil
+	}
+	return b.ExternalID
+}
+
+func (b *BulkSubscriberUpdateItem) GetFirstName() *string {
+	if b == nil {
+		return nil
+	}
+	return b.FirstName
+}
+
+func (b *BulkSubscriberUpdateItem) GetLastName() *string {
+	if b == nil {
+		return nil
+	}
+	return b.LastName
+}
+
+func (b *BulkSubscriberUpdateItem) GetOnlyIfStatus() []BulkSubscriberUpdateItemOnlyIfStatusItem {
+	if b == nil {
+		return nil
+	}
+	return b.OnlyIfStatus
+}
+
+func (b *BulkSubscriberUpdateItem) GetPhone() *string {
+	if b == nil {
+		return nil
+	}
+	return b.Phone
+}
+
+func (b *BulkSubscriberUpdateItem) GetPhoneCountry() *string {
+	if b == nil {
+		return nil
+	}
+	return b.PhoneCountry
+}
+
+func (b *BulkSubscriberUpdateItem) GetSmsConsent() *bool {
+	if b == nil {
+		return nil
+	}
+	return b.SmsConsent
+}
+
+func (b *BulkSubscriberUpdateItem) GetStatus() *BulkSubscriberUpdateItemStatus {
+	if b == nil {
+		return nil
+	}
+	return b.Status
+}
+
+func (b *BulkSubscriberUpdateItem) GetSubscriberID() *string {
+	if b == nil {
+		return nil
+	}
+	return b.SubscriberID
+}
+
+func (b *BulkSubscriberUpdateItem) GetTags() []string {
+	if b == nil {
+		return nil
+	}
+	return b.Tags
+}
+
+func (b *BulkSubscriberUpdateItem) GetTimezone() *string {
+	if b == nil {
+		return nil
+	}
+	return b.Timezone
+}
+
+func (b *BulkSubscriberUpdateItem) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
+	return b.extraProperties
+}
+
+func (b *BulkSubscriberUpdateItem) require(field *big.Int) {
+	if b.explicitFields == nil {
+		b.explicitFields = big.NewInt(0)
+	}
+	b.explicitFields.Or(b.explicitFields, field)
+}
+
+// SetCustomAttributes sets the CustomAttributes field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateItem) SetCustomAttributes(customAttributes map[string]any) {
+	b.CustomAttributes = customAttributes
+	b.require(bulkSubscriberUpdateItemFieldCustomAttributes)
+}
+
+// SetCustomAttributesStrategy sets the CustomAttributesStrategy field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateItem) SetCustomAttributesStrategy(customAttributesStrategy *BulkSubscriberUpdateItemCustomAttributesStrategy) {
+	b.CustomAttributesStrategy = customAttributesStrategy
+	b.require(bulkSubscriberUpdateItemFieldCustomAttributesStrategy)
+}
+
+// SetEmail sets the Email field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateItem) SetEmail(email *string) {
+	b.Email = email
+	b.require(bulkSubscriberUpdateItemFieldEmail)
+}
+
+// SetExternalID sets the ExternalID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateItem) SetExternalID(externalID *string) {
+	b.ExternalID = externalID
+	b.require(bulkSubscriberUpdateItemFieldExternalID)
+}
+
+// SetFirstName sets the FirstName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateItem) SetFirstName(firstName *string) {
+	b.FirstName = firstName
+	b.require(bulkSubscriberUpdateItemFieldFirstName)
+}
+
+// SetLastName sets the LastName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateItem) SetLastName(lastName *string) {
+	b.LastName = lastName
+	b.require(bulkSubscriberUpdateItemFieldLastName)
+}
+
+// SetOnlyIfStatus sets the OnlyIfStatus field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateItem) SetOnlyIfStatus(onlyIfStatus []BulkSubscriberUpdateItemOnlyIfStatusItem) {
+	b.OnlyIfStatus = onlyIfStatus
+	b.require(bulkSubscriberUpdateItemFieldOnlyIfStatus)
+}
+
+// SetPhone sets the Phone field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateItem) SetPhone(phone *string) {
+	b.Phone = phone
+	b.require(bulkSubscriberUpdateItemFieldPhone)
+}
+
+// SetPhoneCountry sets the PhoneCountry field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateItem) SetPhoneCountry(phoneCountry *string) {
+	b.PhoneCountry = phoneCountry
+	b.require(bulkSubscriberUpdateItemFieldPhoneCountry)
+}
+
+// SetSmsConsent sets the SmsConsent field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateItem) SetSmsConsent(smsConsent *bool) {
+	b.SmsConsent = smsConsent
+	b.require(bulkSubscriberUpdateItemFieldSmsConsent)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateItem) SetStatus(status *BulkSubscriberUpdateItemStatus) {
+	b.Status = status
+	b.require(bulkSubscriberUpdateItemFieldStatus)
+}
+
+// SetSubscriberID sets the SubscriberID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateItem) SetSubscriberID(subscriberID *string) {
+	b.SubscriberID = subscriberID
+	b.require(bulkSubscriberUpdateItemFieldSubscriberID)
+}
+
+// SetTags sets the Tags field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateItem) SetTags(tags []string) {
+	b.Tags = tags
+	b.require(bulkSubscriberUpdateItemFieldTags)
+}
+
+// SetTimezone sets the Timezone field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateItem) SetTimezone(timezone *string) {
+	b.Timezone = timezone
+	b.require(bulkSubscriberUpdateItemFieldTimezone)
+}
+
+func (b *BulkSubscriberUpdateItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler BulkSubscriberUpdateItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*b = BulkSubscriberUpdateItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *b)
+	if err != nil {
+		return err
+	}
+	b.extraProperties = extraProperties
+	b.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (b *BulkSubscriberUpdateItem) MarshalJSON() ([]byte, error) {
+	type embed BulkSubscriberUpdateItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*b),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, b.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (b *BulkSubscriberUpdateItem) String() string {
+	if b == nil {
+		return "<nil>"
+	}
+	if len(b.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(b); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", b)
+}
+
+// Overrides the batch-level customAttributesStrategy for this item.
+type BulkSubscriberUpdateItemCustomAttributesStrategy string
+
+const (
+	BulkSubscriberUpdateItemCustomAttributesStrategyMerge   BulkSubscriberUpdateItemCustomAttributesStrategy = "merge"
+	BulkSubscriberUpdateItemCustomAttributesStrategyReplace BulkSubscriberUpdateItemCustomAttributesStrategy = "replace"
+)
+
+func NewBulkSubscriberUpdateItemCustomAttributesStrategyFromString(s string) (BulkSubscriberUpdateItemCustomAttributesStrategy, error) {
+	switch s {
+	case "merge":
+		return BulkSubscriberUpdateItemCustomAttributesStrategyMerge, nil
+	case "replace":
+		return BulkSubscriberUpdateItemCustomAttributesStrategyReplace, nil
+	}
+	var t BulkSubscriberUpdateItemCustomAttributesStrategy
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (b BulkSubscriberUpdateItemCustomAttributesStrategy) Ptr() *BulkSubscriberUpdateItemCustomAttributesStrategy {
+	return &b
+}
+
+type BulkSubscriberUpdateItemOnlyIfStatusItem string
+
+const (
+	BulkSubscriberUpdateItemOnlyIfStatusItemActive        BulkSubscriberUpdateItemOnlyIfStatusItem = "active"
+	BulkSubscriberUpdateItemOnlyIfStatusItemNotSubscribed BulkSubscriberUpdateItemOnlyIfStatusItem = "not_subscribed"
+	BulkSubscriberUpdateItemOnlyIfStatusItemUnsubscribed  BulkSubscriberUpdateItemOnlyIfStatusItem = "unsubscribed"
+	BulkSubscriberUpdateItemOnlyIfStatusItemBounced       BulkSubscriberUpdateItemOnlyIfStatusItem = "bounced"
+)
+
+func NewBulkSubscriberUpdateItemOnlyIfStatusItemFromString(s string) (BulkSubscriberUpdateItemOnlyIfStatusItem, error) {
+	switch s {
+	case "active":
+		return BulkSubscriberUpdateItemOnlyIfStatusItemActive, nil
+	case "not_subscribed":
+		return BulkSubscriberUpdateItemOnlyIfStatusItemNotSubscribed, nil
+	case "unsubscribed":
+		return BulkSubscriberUpdateItemOnlyIfStatusItemUnsubscribed, nil
+	case "bounced":
+		return BulkSubscriberUpdateItemOnlyIfStatusItemBounced, nil
+	}
+	var t BulkSubscriberUpdateItemOnlyIfStatusItem
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (b BulkSubscriberUpdateItemOnlyIfStatusItem) Ptr() *BulkSubscriberUpdateItemOnlyIfStatusItem {
+	return &b
+}
+
+// Target email status. Setting active on a not_subscribed contact activates it and rejoins its live list audiences. Setting unsubscribed or complained runs the full unsubscribe/suppression workflow. A contact who is unsubscribed or bounced cannot be set to not_subscribed.
+type BulkSubscriberUpdateItemStatus string
+
+const (
+	BulkSubscriberUpdateItemStatusActive        BulkSubscriberUpdateItemStatus = "active"
+	BulkSubscriberUpdateItemStatusNotSubscribed BulkSubscriberUpdateItemStatus = "not_subscribed"
+	BulkSubscriberUpdateItemStatusUnsubscribed  BulkSubscriberUpdateItemStatus = "unsubscribed"
+	BulkSubscriberUpdateItemStatusBounced       BulkSubscriberUpdateItemStatus = "bounced"
+	BulkSubscriberUpdateItemStatusComplained    BulkSubscriberUpdateItemStatus = "complained"
+)
+
+func NewBulkSubscriberUpdateItemStatusFromString(s string) (BulkSubscriberUpdateItemStatus, error) {
+	switch s {
+	case "active":
+		return BulkSubscriberUpdateItemStatusActive, nil
+	case "not_subscribed":
+		return BulkSubscriberUpdateItemStatusNotSubscribed, nil
+	case "unsubscribed":
+		return BulkSubscriberUpdateItemStatusUnsubscribed, nil
+	case "bounced":
+		return BulkSubscriberUpdateItemStatusBounced, nil
+	case "complained":
+		return BulkSubscriberUpdateItemStatusComplained, nil
+	}
+	var t BulkSubscriberUpdateItemStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (b BulkSubscriberUpdateItemStatus) Ptr() *BulkSubscriberUpdateItemStatus {
+	return &b
+}
+
+var (
+	bulkSubscriberUpdateResponseFieldFailed               = big.NewInt(1 << 0)
+	bulkSubscriberUpdateResponseFieldNotFound             = big.NewInt(1 << 1)
+	bulkSubscriberUpdateResponseFieldResults              = big.NewInt(1 << 2)
+	bulkSubscriberUpdateResponseFieldSkipped              = big.NewInt(1 << 3)
+	bulkSubscriberUpdateResponseFieldSuccess              = big.NewInt(1 << 4)
+	bulkSubscriberUpdateResponseFieldTotal                = big.NewInt(1 << 5)
+	bulkSubscriberUpdateResponseFieldTriggeredAutomations = big.NewInt(1 << 6)
+	bulkSubscriberUpdateResponseFieldUnchanged            = big.NewInt(1 << 7)
+	bulkSubscriberUpdateResponseFieldUpdated              = big.NewInt(1 << 8)
+)
+
+type BulkSubscriberUpdateResponse struct {
+	// Items that failed validation or processing.
+	Failed int `json:"failed" url:"failed"`
+	// Items whose identifier did not match any existing contact in the workspace.
+	NotFound int `json:"notFound" url:"notFound"`
+	// One entry per submitted item in exact input order.
+	Results []*BulkSubscriberUpdateResult `json:"results" url:"results"`
+	// Matched contacts skipped by onlyIfStatus.
+	Skipped int  `json:"skipped" url:"skipped"`
+	Success bool `json:"success" url:"success"`
+	// Total items submitted (equals results.length and updated + unchanged + skipped + notFound + failed).
+	Total int `json:"total" url:"total"`
+	// Whether automations were allowed to run for this batch.
+	TriggeredAutomations bool `json:"triggeredAutomations" url:"triggeredAutomations"`
+	// Matched contacts already in the requested state.
+	Unchanged int `json:"unchanged" url:"unchanged"`
+	// Contacts that were modified.
+	Updated int `json:"updated" url:"updated"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (b *BulkSubscriberUpdateResponse) GetFailed() int {
+	if b == nil {
+		return 0
+	}
+	return b.Failed
+}
+
+func (b *BulkSubscriberUpdateResponse) GetNotFound() int {
+	if b == nil {
+		return 0
+	}
+	return b.NotFound
+}
+
+func (b *BulkSubscriberUpdateResponse) GetResults() []*BulkSubscriberUpdateResult {
+	if b == nil {
+		return nil
+	}
+	return b.Results
+}
+
+func (b *BulkSubscriberUpdateResponse) GetSkipped() int {
+	if b == nil {
+		return 0
+	}
+	return b.Skipped
+}
+
+func (b *BulkSubscriberUpdateResponse) GetSuccess() bool {
+	if b == nil {
+		return false
+	}
+	return b.Success
+}
+
+func (b *BulkSubscriberUpdateResponse) GetTotal() int {
+	if b == nil {
+		return 0
+	}
+	return b.Total
+}
+
+func (b *BulkSubscriberUpdateResponse) GetTriggeredAutomations() bool {
+	if b == nil {
+		return false
+	}
+	return b.TriggeredAutomations
+}
+
+func (b *BulkSubscriberUpdateResponse) GetUnchanged() int {
+	if b == nil {
+		return 0
+	}
+	return b.Unchanged
+}
+
+func (b *BulkSubscriberUpdateResponse) GetUpdated() int {
+	if b == nil {
+		return 0
+	}
+	return b.Updated
+}
+
+func (b *BulkSubscriberUpdateResponse) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
+	return b.extraProperties
+}
+
+func (b *BulkSubscriberUpdateResponse) require(field *big.Int) {
+	if b.explicitFields == nil {
+		b.explicitFields = big.NewInt(0)
+	}
+	b.explicitFields.Or(b.explicitFields, field)
+}
+
+// SetFailed sets the Failed field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateResponse) SetFailed(failed int) {
+	b.Failed = failed
+	b.require(bulkSubscriberUpdateResponseFieldFailed)
+}
+
+// SetNotFound sets the NotFound field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateResponse) SetNotFound(notFound int) {
+	b.NotFound = notFound
+	b.require(bulkSubscriberUpdateResponseFieldNotFound)
+}
+
+// SetResults sets the Results field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateResponse) SetResults(results []*BulkSubscriberUpdateResult) {
+	b.Results = results
+	b.require(bulkSubscriberUpdateResponseFieldResults)
+}
+
+// SetSkipped sets the Skipped field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateResponse) SetSkipped(skipped int) {
+	b.Skipped = skipped
+	b.require(bulkSubscriberUpdateResponseFieldSkipped)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateResponse) SetSuccess(success bool) {
+	b.Success = success
+	b.require(bulkSubscriberUpdateResponseFieldSuccess)
+}
+
+// SetTotal sets the Total field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateResponse) SetTotal(total int) {
+	b.Total = total
+	b.require(bulkSubscriberUpdateResponseFieldTotal)
+}
+
+// SetTriggeredAutomations sets the TriggeredAutomations field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateResponse) SetTriggeredAutomations(triggeredAutomations bool) {
+	b.TriggeredAutomations = triggeredAutomations
+	b.require(bulkSubscriberUpdateResponseFieldTriggeredAutomations)
+}
+
+// SetUnchanged sets the Unchanged field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateResponse) SetUnchanged(unchanged int) {
+	b.Unchanged = unchanged
+	b.require(bulkSubscriberUpdateResponseFieldUnchanged)
+}
+
+// SetUpdated sets the Updated field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateResponse) SetUpdated(updated int) {
+	b.Updated = updated
+	b.require(bulkSubscriberUpdateResponseFieldUpdated)
+}
+
+func (b *BulkSubscriberUpdateResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler BulkSubscriberUpdateResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*b = BulkSubscriberUpdateResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *b)
+	if err != nil {
+		return err
+	}
+	b.extraProperties = extraProperties
+	b.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (b *BulkSubscriberUpdateResponse) MarshalJSON() ([]byte, error) {
+	type embed BulkSubscriberUpdateResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*b),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, b.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (b *BulkSubscriberUpdateResponse) String() string {
+	if b == nil {
+		return "<nil>"
+	}
+	if len(b.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(b); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", b)
+}
+
+var (
+	bulkSubscriberUpdateResultFieldEmail          = big.NewInt(1 << 0)
+	bulkSubscriberUpdateResultFieldError          = big.NewInt(1 << 1)
+	bulkSubscriberUpdateResultFieldExternalID     = big.NewInt(1 << 2)
+	bulkSubscriberUpdateResultFieldIndex          = big.NewInt(1 << 3)
+	bulkSubscriberUpdateResultFieldOutcome        = big.NewInt(1 << 4)
+	bulkSubscriberUpdateResultFieldPreviousStatus = big.NewInt(1 << 5)
+	bulkSubscriberUpdateResultFieldReason         = big.NewInt(1 << 6)
+	bulkSubscriberUpdateResultFieldStatus         = big.NewInt(1 << 7)
+	bulkSubscriberUpdateResultFieldSubscriberID   = big.NewInt(1 << 8)
+	bulkSubscriberUpdateResultFieldSuccess        = big.NewInt(1 << 9)
+)
+
+type BulkSubscriberUpdateResult struct {
+	// Normalized email address of the contact, when supplied or resolved.
+	Email *string `json:"email,omitempty" url:"email,omitempty"`
+	// Present when outcome is not_found or failed.
+	Error *string `json:"error,omitempty" url:"error,omitempty"`
+	// External ID of the contact, when supplied or resolved.
+	ExternalID *string `json:"externalId,omitempty" url:"externalId,omitempty"`
+	// Zero-based index matching the caller's subscribers array.
+	Index int `json:"index" url:"index"`
+	// Exact per-item outcome.
+	Outcome BulkSubscriberUpdateResultOutcome `json:"outcome" url:"outcome"`
+	// Contact status before this update (or current status when skipped or failed after matching).
+	PreviousStatus *BulkSubscriberUpdateResultPreviousStatus `json:"previousStatus,omitempty" url:"previousStatus,omitempty"`
+	// Present when outcome is skipped because the contact's current status did not match onlyIfStatus.
+	Reason *BulkSubscriberUpdateResultReason `json:"reason,omitempty" url:"reason,omitempty"`
+	// Contact status after this update.
+	Status *BulkSubscriberUpdateResultStatus `json:"status,omitempty" url:"status,omitempty"`
+	// Sequenzy subscriber ID, when supplied or resolved.
+	SubscriberID *string `json:"subscriberId,omitempty" url:"subscriberId,omitempty"`
+	// True for updated, unchanged, and skipped; false for not_found and failed.
+	Success bool `json:"success" url:"success"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (b *BulkSubscriberUpdateResult) GetEmail() *string {
+	if b == nil {
+		return nil
+	}
+	return b.Email
+}
+
+func (b *BulkSubscriberUpdateResult) GetError() *string {
+	if b == nil {
+		return nil
+	}
+	return b.Error
+}
+
+func (b *BulkSubscriberUpdateResult) GetExternalID() *string {
+	if b == nil {
+		return nil
+	}
+	return b.ExternalID
+}
+
+func (b *BulkSubscriberUpdateResult) GetIndex() int {
+	if b == nil {
+		return 0
+	}
+	return b.Index
+}
+
+func (b *BulkSubscriberUpdateResult) GetOutcome() BulkSubscriberUpdateResultOutcome {
+	if b == nil {
+		return ""
+	}
+	return b.Outcome
+}
+
+func (b *BulkSubscriberUpdateResult) GetPreviousStatus() *BulkSubscriberUpdateResultPreviousStatus {
+	if b == nil {
+		return nil
+	}
+	return b.PreviousStatus
+}
+
+func (b *BulkSubscriberUpdateResult) GetReason() *BulkSubscriberUpdateResultReason {
+	if b == nil {
+		return nil
+	}
+	return b.Reason
+}
+
+func (b *BulkSubscriberUpdateResult) GetStatus() *BulkSubscriberUpdateResultStatus {
+	if b == nil {
+		return nil
+	}
+	return b.Status
+}
+
+func (b *BulkSubscriberUpdateResult) GetSubscriberID() *string {
+	if b == nil {
+		return nil
+	}
+	return b.SubscriberID
+}
+
+func (b *BulkSubscriberUpdateResult) GetSuccess() bool {
+	if b == nil {
+		return false
+	}
+	return b.Success
+}
+
+func (b *BulkSubscriberUpdateResult) GetExtraProperties() map[string]interface{} {
+	if b == nil {
+		return nil
+	}
+	return b.extraProperties
+}
+
+func (b *BulkSubscriberUpdateResult) require(field *big.Int) {
+	if b.explicitFields == nil {
+		b.explicitFields = big.NewInt(0)
+	}
+	b.explicitFields.Or(b.explicitFields, field)
+}
+
+// SetEmail sets the Email field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateResult) SetEmail(email *string) {
+	b.Email = email
+	b.require(bulkSubscriberUpdateResultFieldEmail)
+}
+
+// SetError sets the Error field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateResult) SetError(error_ *string) {
+	b.Error = error_
+	b.require(bulkSubscriberUpdateResultFieldError)
+}
+
+// SetExternalID sets the ExternalID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateResult) SetExternalID(externalID *string) {
+	b.ExternalID = externalID
+	b.require(bulkSubscriberUpdateResultFieldExternalID)
+}
+
+// SetIndex sets the Index field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateResult) SetIndex(index int) {
+	b.Index = index
+	b.require(bulkSubscriberUpdateResultFieldIndex)
+}
+
+// SetOutcome sets the Outcome field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateResult) SetOutcome(outcome BulkSubscriberUpdateResultOutcome) {
+	b.Outcome = outcome
+	b.require(bulkSubscriberUpdateResultFieldOutcome)
+}
+
+// SetPreviousStatus sets the PreviousStatus field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateResult) SetPreviousStatus(previousStatus *BulkSubscriberUpdateResultPreviousStatus) {
+	b.PreviousStatus = previousStatus
+	b.require(bulkSubscriberUpdateResultFieldPreviousStatus)
+}
+
+// SetReason sets the Reason field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateResult) SetReason(reason *BulkSubscriberUpdateResultReason) {
+	b.Reason = reason
+	b.require(bulkSubscriberUpdateResultFieldReason)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateResult) SetStatus(status *BulkSubscriberUpdateResultStatus) {
+	b.Status = status
+	b.require(bulkSubscriberUpdateResultFieldStatus)
+}
+
+// SetSubscriberID sets the SubscriberID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateResult) SetSubscriberID(subscriberID *string) {
+	b.SubscriberID = subscriberID
+	b.require(bulkSubscriberUpdateResultFieldSubscriberID)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (b *BulkSubscriberUpdateResult) SetSuccess(success bool) {
+	b.Success = success
+	b.require(bulkSubscriberUpdateResultFieldSuccess)
+}
+
+func (b *BulkSubscriberUpdateResult) UnmarshalJSON(data []byte) error {
+	type unmarshaler BulkSubscriberUpdateResult
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*b = BulkSubscriberUpdateResult(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *b)
+	if err != nil {
+		return err
+	}
+	b.extraProperties = extraProperties
+	b.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (b *BulkSubscriberUpdateResult) MarshalJSON() ([]byte, error) {
+	type embed BulkSubscriberUpdateResult
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*b),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, b.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (b *BulkSubscriberUpdateResult) String() string {
+	if b == nil {
+		return "<nil>"
+	}
+	if len(b.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(b.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(b); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", b)
+}
+
+// Exact per-item outcome.
+type BulkSubscriberUpdateResultOutcome string
+
+const (
+	BulkSubscriberUpdateResultOutcomeUpdated   BulkSubscriberUpdateResultOutcome = "updated"
+	BulkSubscriberUpdateResultOutcomeUnchanged BulkSubscriberUpdateResultOutcome = "unchanged"
+	BulkSubscriberUpdateResultOutcomeSkipped   BulkSubscriberUpdateResultOutcome = "skipped"
+	BulkSubscriberUpdateResultOutcomeNotFound  BulkSubscriberUpdateResultOutcome = "not_found"
+	BulkSubscriberUpdateResultOutcomeFailed    BulkSubscriberUpdateResultOutcome = "failed"
+)
+
+func NewBulkSubscriberUpdateResultOutcomeFromString(s string) (BulkSubscriberUpdateResultOutcome, error) {
+	switch s {
+	case "updated":
+		return BulkSubscriberUpdateResultOutcomeUpdated, nil
+	case "unchanged":
+		return BulkSubscriberUpdateResultOutcomeUnchanged, nil
+	case "skipped":
+		return BulkSubscriberUpdateResultOutcomeSkipped, nil
+	case "not_found":
+		return BulkSubscriberUpdateResultOutcomeNotFound, nil
+	case "failed":
+		return BulkSubscriberUpdateResultOutcomeFailed, nil
+	}
+	var t BulkSubscriberUpdateResultOutcome
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (b BulkSubscriberUpdateResultOutcome) Ptr() *BulkSubscriberUpdateResultOutcome {
+	return &b
+}
+
+// Contact status before this update (or current status when skipped or failed after matching).
+type BulkSubscriberUpdateResultPreviousStatus string
+
+const (
+	BulkSubscriberUpdateResultPreviousStatusActive        BulkSubscriberUpdateResultPreviousStatus = "active"
+	BulkSubscriberUpdateResultPreviousStatusNotSubscribed BulkSubscriberUpdateResultPreviousStatus = "not_subscribed"
+	BulkSubscriberUpdateResultPreviousStatusUnsubscribed  BulkSubscriberUpdateResultPreviousStatus = "unsubscribed"
+	BulkSubscriberUpdateResultPreviousStatusBounced       BulkSubscriberUpdateResultPreviousStatus = "bounced"
+)
+
+func NewBulkSubscriberUpdateResultPreviousStatusFromString(s string) (BulkSubscriberUpdateResultPreviousStatus, error) {
+	switch s {
+	case "active":
+		return BulkSubscriberUpdateResultPreviousStatusActive, nil
+	case "not_subscribed":
+		return BulkSubscriberUpdateResultPreviousStatusNotSubscribed, nil
+	case "unsubscribed":
+		return BulkSubscriberUpdateResultPreviousStatusUnsubscribed, nil
+	case "bounced":
+		return BulkSubscriberUpdateResultPreviousStatusBounced, nil
+	}
+	var t BulkSubscriberUpdateResultPreviousStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (b BulkSubscriberUpdateResultPreviousStatus) Ptr() *BulkSubscriberUpdateResultPreviousStatus {
+	return &b
+}
+
+// Present when outcome is skipped because the contact's current status did not match onlyIfStatus.
+type BulkSubscriberUpdateResultReason string
+
+const (
+	BulkSubscriberUpdateResultReasonStatusMismatch BulkSubscriberUpdateResultReason = "status_mismatch"
+)
+
+func NewBulkSubscriberUpdateResultReasonFromString(s string) (BulkSubscriberUpdateResultReason, error) {
+	switch s {
+	case "status_mismatch":
+		return BulkSubscriberUpdateResultReasonStatusMismatch, nil
+	}
+	var t BulkSubscriberUpdateResultReason
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (b BulkSubscriberUpdateResultReason) Ptr() *BulkSubscriberUpdateResultReason {
+	return &b
+}
+
+// Contact status after this update.
+type BulkSubscriberUpdateResultStatus string
+
+const (
+	BulkSubscriberUpdateResultStatusActive        BulkSubscriberUpdateResultStatus = "active"
+	BulkSubscriberUpdateResultStatusNotSubscribed BulkSubscriberUpdateResultStatus = "not_subscribed"
+	BulkSubscriberUpdateResultStatusUnsubscribed  BulkSubscriberUpdateResultStatus = "unsubscribed"
+	BulkSubscriberUpdateResultStatusBounced       BulkSubscriberUpdateResultStatus = "bounced"
+)
+
+func NewBulkSubscriberUpdateResultStatusFromString(s string) (BulkSubscriberUpdateResultStatus, error) {
+	switch s {
+	case "active":
+		return BulkSubscriberUpdateResultStatusActive, nil
+	case "not_subscribed":
+		return BulkSubscriberUpdateResultStatusNotSubscribed, nil
+	case "unsubscribed":
+		return BulkSubscriberUpdateResultStatusUnsubscribed, nil
+	case "bounced":
+		return BulkSubscriberUpdateResultStatusBounced, nil
+	}
+	var t BulkSubscriberUpdateResultStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (b BulkSubscriberUpdateResultStatus) Ptr() *BulkSubscriberUpdateResultStatus {
+	return &b
 }
 
 var (
@@ -6626,6 +7661,57 @@ func (a *AddTagsBulkResponseTags) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", a)
+}
+
+// Default strategy for applying customAttributes across the batch. Defaults to merge so setting one attribute preserves existing attributes.
+type BulkSubscriberUpdateRequestCustomAttributesStrategy string
+
+const (
+	BulkSubscriberUpdateRequestCustomAttributesStrategyMerge   BulkSubscriberUpdateRequestCustomAttributesStrategy = "merge"
+	BulkSubscriberUpdateRequestCustomAttributesStrategyReplace BulkSubscriberUpdateRequestCustomAttributesStrategy = "replace"
+)
+
+func NewBulkSubscriberUpdateRequestCustomAttributesStrategyFromString(s string) (BulkSubscriberUpdateRequestCustomAttributesStrategy, error) {
+	switch s {
+	case "merge":
+		return BulkSubscriberUpdateRequestCustomAttributesStrategyMerge, nil
+	case "replace":
+		return BulkSubscriberUpdateRequestCustomAttributesStrategyReplace, nil
+	}
+	var t BulkSubscriberUpdateRequestCustomAttributesStrategy
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (b BulkSubscriberUpdateRequestCustomAttributesStrategy) Ptr() *BulkSubscriberUpdateRequestCustomAttributesStrategy {
+	return &b
+}
+
+type BulkSubscriberUpdateRequestOnlyIfStatusItem string
+
+const (
+	BulkSubscriberUpdateRequestOnlyIfStatusItemActive        BulkSubscriberUpdateRequestOnlyIfStatusItem = "active"
+	BulkSubscriberUpdateRequestOnlyIfStatusItemNotSubscribed BulkSubscriberUpdateRequestOnlyIfStatusItem = "not_subscribed"
+	BulkSubscriberUpdateRequestOnlyIfStatusItemUnsubscribed  BulkSubscriberUpdateRequestOnlyIfStatusItem = "unsubscribed"
+	BulkSubscriberUpdateRequestOnlyIfStatusItemBounced       BulkSubscriberUpdateRequestOnlyIfStatusItem = "bounced"
+)
+
+func NewBulkSubscriberUpdateRequestOnlyIfStatusItemFromString(s string) (BulkSubscriberUpdateRequestOnlyIfStatusItem, error) {
+	switch s {
+	case "active":
+		return BulkSubscriberUpdateRequestOnlyIfStatusItemActive, nil
+	case "not_subscribed":
+		return BulkSubscriberUpdateRequestOnlyIfStatusItemNotSubscribed, nil
+	case "unsubscribed":
+		return BulkSubscriberUpdateRequestOnlyIfStatusItemUnsubscribed, nil
+	case "bounced":
+		return BulkSubscriberUpdateRequestOnlyIfStatusItemBounced, nil
+	}
+	var t BulkSubscriberUpdateRequestOnlyIfStatusItem
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (b BulkSubscriberUpdateRequestOnlyIfStatusItem) Ptr() *BulkSubscriberUpdateRequestOnlyIfStatusItem {
+	return &b
 }
 
 type CreateImportSubscribersRequestDuplicateStrategy string

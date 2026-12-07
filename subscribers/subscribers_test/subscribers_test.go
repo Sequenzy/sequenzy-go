@@ -171,6 +171,55 @@ func TestSubscribersBulkRemoveTagsWithWireMock(
 	VerifyRequestCount(t, "TestSubscribersBulkRemoveTagsWithWireMock", "POST", "/subscribers/bulk/tags/remove", nil, 1)
 }
 
+func TestSubscribersBulkUpdateWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.BulkSubscriberUpdateRequest{
+		CustomAttributesStrategy: sequenzygo.BulkSubscriberUpdateRequestCustomAttributesStrategyMerge.Ptr(),
+		OnlyIfStatus: []sequenzygo.BulkSubscriberUpdateRequestOnlyIfStatusItem{
+			sequenzygo.BulkSubscriberUpdateRequestOnlyIfStatusItemNotSubscribed,
+		},
+		Subscribers: []*sequenzygo.BulkSubscriberUpdateItem{
+			&sequenzygo.BulkSubscriberUpdateItem{
+				CustomAttributes: map[string]any{
+					"consentMigrated": true,
+				},
+				Email: sequenzygo.String(
+					"info@merchant-one.com",
+				),
+				Status: sequenzygo.BulkSubscriberUpdateItemStatusActive.Ptr(),
+			},
+			&sequenzygo.BulkSubscriberUpdateItem{
+				CustomAttributes: map[string]any{
+					"consentMigrated": true,
+				},
+				Email: sequenzygo.String(
+					"owner@merchant-two.com",
+				),
+				Status: sequenzygo.BulkSubscriberUpdateItemStatusActive.Ptr(),
+			},
+		},
+	}
+	_, invocationErr := client.Subscribers.BulkUpdate(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestSubscribersBulkUpdateWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestSubscribersBulkUpdateWithWireMock", "PATCH", "/subscribers/bulk", nil, 1)
+}
+
 func TestSubscribersCancelOperationWithWireMock(
 	t *testing.T,
 ) {

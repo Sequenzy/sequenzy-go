@@ -141,6 +141,56 @@ func (c *Client) BulkRemoveTags(
 	return response.Body, nil
 }
 
+// Updates up to 500 existing subscribers in one synchronous request and returns a per-item result in exact input order. Never creates missing contacts (reported as outcome not_found). customAttributesStrategy defaults to merge so setting one custom attribute preserves existing attributes. Pass onlyIfStatus (for example ["not_subscribed"]) to atomically guard status transitions against concurrent opt-outs or bounces; mismatched contacts are skipped with outcome skipped and reason status_mismatch. Automations are skipped unless triggerAutomations is true, which requires the automations:trigger scope. Requires the subscribers:write scope.
+//
+// Example:
+//
+//	request := &sequenzygo.BulkSubscriberUpdateRequest{
+//	    CustomAttributesStrategy: sequenzygo.BulkSubscriberUpdateRequestCustomAttributesStrategyMerge.Ptr(),
+//	    OnlyIfStatus: []sequenzygo.BulkSubscriberUpdateRequestOnlyIfStatusItem{
+//	        sequenzygo.BulkSubscriberUpdateRequestOnlyIfStatusItemNotSubscribed,
+//	    },
+//	    Subscribers: []*sequenzygo.BulkSubscriberUpdateItem{
+//	        &sequenzygo.BulkSubscriberUpdateItem{
+//	            CustomAttributes: map[string]any{
+//	                "consentMigrated": true,
+//	            },
+//	            Email: sequenzygo.String(
+//	                "info@merchant-one.com",
+//	            ),
+//	            Status: sequenzygo.BulkSubscriberUpdateItemStatusActive.Ptr(),
+//	        },
+//	        &sequenzygo.BulkSubscriberUpdateItem{
+//	            CustomAttributes: map[string]any{
+//	                "consentMigrated": true,
+//	            },
+//	            Email: sequenzygo.String(
+//	                "owner@merchant-two.com",
+//	            ),
+//	            Status: sequenzygo.BulkSubscriberUpdateItemStatusActive.Ptr(),
+//	        },
+//	    },
+//	}
+//	client.Subscribers.BulkUpdate(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) BulkUpdate(
+	ctx context.Context,
+	request *sequenzygo.BulkSubscriberUpdateRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.BulkSubscriberUpdateResponse, error) {
+	response, err := c.WithRawResponse.BulkUpdate(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Requires subscribers:read. Tagging and cancelling a tagging task also require subscribers:tag; creating tag definitions requires tags:write; triggering automations requires automations:trigger. Personal keys retain current company role restrictions. Company keys retain company-scoped authority. Workers recheck authority on every page. Cancellation stops future pages and keeps applied tags. An action already in flight may finish; its contact is reported as uncertain. Terminal cancellation is idempotent.
 //
 // Example:

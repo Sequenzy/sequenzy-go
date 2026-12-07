@@ -13758,6 +13758,37 @@
       }
     },
     {
+      "id": "5273319e-94be-4b10-9d5b-4f8f46a72dea",
+      "name": "Bulk update existing subscribers - Activate existing not_subscribed contacts and set a custom attribute",
+      "request": {
+        "urlPathTemplate": "/subscribers/bulk",
+        "method": "PATCH",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"failed\": 0,\n  \"notFound\": 1,\n  \"results\": [\n    {\n      \"email\": \"info@merchant-one.com\",\n      \"error\": \"error\",\n      \"externalId\": \"externalId\",\n      \"index\": 0,\n      \"outcome\": \"updated\",\n      \"previousStatus\": \"active\",\n      \"reason\": \"status_mismatch\",\n      \"status\": \"active\",\n      \"subscriberId\": \"subscriberId\",\n      \"success\": true\n    }\n  ],\n  \"skipped\": 0,\n  \"success\": true,\n  \"total\": 3,\n  \"triggeredAutomations\": false,\n  \"unchanged\": 1,\n  \"updated\": 1\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "5273319e-94be-4b10-9d5b-4f8f46a72dea",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "62278a80-c538-4437-8289-d91b11f50d16",
       "name": "Cancel a subscriber operation - default",
       "request": {
@@ -18205,6 +18236,6 @@
     }
   ],
   "meta": {
-    "total": 526
+    "total": 527
   }
 }
