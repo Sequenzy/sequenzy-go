@@ -133,6 +133,27 @@ func (r *Retrier) run(
 
 	response, err := fn(request)
 	if err != nil {
+		if (isIdempotentMethod(request.Method) || hasIdempotencyKey(request)) && request.Context().Err() == nil && retryAttempt+1 < maxRetryAttempts {
+			delay, delayErr := r.exponentialBackoff(retryAttempt)
+			if delayErr != nil {
+				return nil, err
+			}
+			timer := time.NewTimer(delay)
+			select {
+			case <-request.Context().Done():
+				timer.Stop()
+				return nil, request.Context().Err()
+			case <-timer.C:
+			}
+			return r.run(
+				fn,
+				request,
+				errorDecoder,
+				maxRetryAttempts,
+				retryAttempt+1,
+				err,
+			)
+		}
 		return nil, err
 	}
 

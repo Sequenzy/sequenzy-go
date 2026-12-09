@@ -8,6 +8,7 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 	"time"
 
@@ -347,6 +348,68 @@ func TestPostWithoutIdempotencyKeyRetryPolicy(t *testing.T) {
 		assert.Equal(t, 2, requestCount)
 		assert.Equal(t, &InternalTestResponse{Id: "ok"}, response)
 	})
+
+	t.Run("retries transport error on POST with Idempotency-Key and skips without one", func(t *testing.T) {
+		var attemptsWithKey int
+		var seenBodies []string
+		withKeyClient := &http.Client{
+			Transport: roundTripFunc(func(req *http.Request) (*http.Response, error) {
+				bodyBytes, err := io.ReadAll(req.Body)
+				require.NoError(t, err)
+				seenBodies = append(seenBodies, string(bodyBytes))
+				attemptsWithKey++
+				if attemptsWithKey == 1 {
+					return nil, io.ErrUnexpectedEOF
+				}
+				return &http.Response{
+					StatusCode: http.StatusOK,
+					Header:     http.Header{"Content-Type": []string{"application/json"}},
+					Body:       io.NopCloser(strings.NewReader(`{"id":"ok"}`)),
+				}, nil
+			}),
+		}
+
+		caller := NewCaller(&CallerParams{Client: withKeyClient})
+		var response *InternalTestResponse
+		_, err := caller.Call(context.Background(), &CallParams{
+			URL:                "http://example.invalid/transactional/send",
+			Method:             http.MethodPost,
+			Headers:            http.Header{"Idempotency-Key": []string{"seq-sdk-test-1"}},
+			Request:            &InternalTestRequest{Id: "with-key"},
+			Response:           &response,
+			MaxAttempts:        2,
+			ResponseIsOptional: true,
+		})
+		require.NoError(t, err)
+		assert.Equal(t, 2, attemptsWithKey)
+		assert.Equal(t, &InternalTestResponse{Id: "ok"}, response)
+		assert.Equal(t, []string{`{"id":"with-key"}`, `{"id":"with-key"}`}, seenBodies)
+
+		var attemptsWithoutKey int
+		withoutKeyClient := &http.Client{
+			Transport: roundTripFunc(func(req *http.Request) (*http.Response, error) {
+				attemptsWithoutKey++
+				return nil, io.ErrUnexpectedEOF
+			}),
+		}
+		noKeyCaller := NewCaller(&CallerParams{Client: withoutKeyClient})
+		_, err = noKeyCaller.Call(context.Background(), &CallParams{
+			URL:                "http://example.invalid/transactional",
+			Method:             http.MethodPost,
+			Request:            &InternalTestRequest{Id: "no-key"},
+			Response:           &response,
+			MaxAttempts:        2,
+			ResponseIsOptional: true,
+		})
+		require.Error(t, err)
+		assert.Equal(t, 1, attemptsWithoutKey)
+	})
+}
+
+type roundTripFunc func(*http.Request) (*http.Response, error)
+
+func (f roundTripFunc) RoundTrip(req *http.Request) (*http.Response, error) {
+	return f(req)
 }
 
 func TestRetryDelayTiming(t *testing.T) {

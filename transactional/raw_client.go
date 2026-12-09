@@ -4,13 +4,26 @@ package transactional
 
 import (
 	context "context"
+	rand "crypto/rand"
+	fmt "fmt"
 	http "net/http"
+	strings "strings"
 
 	sequenzygo "github.com/sequenzy/sequenzy-go"
 	core "github.com/sequenzy/sequenzy-go/core"
 	internal "github.com/sequenzy/sequenzy-go/internal"
 	option "github.com/sequenzy/sequenzy-go/option"
 )
+
+func generateAutoIdempotencyKey() string {
+	var b [16]byte
+	if _, err := rand.Read(b[:]); err != nil {
+		return ""
+	}
+	b[6] = (b[6] & 0x0f) | 0x40
+	b[8] = (b[8] & 0x3f) | 0x80
+	return fmt.Sprintf("seq-sdk-%x-%x-%x-%x-%x", b[0:4], b[4:6], b[6:8], b[8:10], b[10:16])
+}
 
 type RawClient struct {
 	baseURL string
@@ -336,8 +349,16 @@ func (r *RawClient) Send(
 		r.options.ToHeader(),
 		options.ToHeader(),
 	)
-	if request.IdempotencyKey != nil {
-		headers.Add("Idempotency-Key", *request.IdempotencyKey)
+	if request != nil && request.IdempotencyKey != nil && strings.TrimSpace(*request.IdempotencyKey) != "" {
+		headers.Set("Idempotency-Key", *request.IdempotencyKey)
+	} else if strings.TrimSpace(headers.Get("Idempotency-Key")) == "" {
+		retriesDisabled := options.DisableRetries || options.MaxAttempts == 1 ||
+			(options.MaxAttempts == 0 && (r.options.DisableRetries || r.options.MaxAttempts == 1))
+		if !retriesDisabled {
+			if autoKey := generateAutoIdempotencyKey(); autoKey != "" {
+				headers.Set("Idempotency-Key", autoKey)
+			}
+		}
 	}
 	headers.Add("Content-Type", "application/json")
 	var response *sequenzygo.SendTransactionalResponse
