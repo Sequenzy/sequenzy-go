@@ -38,6 +38,34 @@ func NewClient(options *core.RequestOptions) *Client {
 	}
 }
 
+// Applies an open sequence draft to the live sequence and records a new sealed version. Pass dryRun: true to preview live-contact impact, three-way auto-merges, and conflicts without mutating live. Active sequences require confirmLiveChange: true. Conflicting live edits require overwriteConflicts: true (or rebasing the draft first).
+//
+// Example:
+//
+//	request := &sequenzygo.ApplyDraftSequencesRequest{
+//	    SequenceID: "sequenceId",
+//	    DraftID: "draftId",
+//	}
+//	client.Sequences.ApplyDraft(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) ApplyDraft(
+	ctx context.Context,
+	request *sequenzygo.ApplyDraftSequencesRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.ApplyDraftSequencesResponse, error) {
+	response, err := c.WithRawResponse.ApplyDraft(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Archives a sequence and stops new enrollments.
 //
 // Example:
@@ -202,6 +230,33 @@ func (c *Client) Create(
 	opts ...option.RequestOption,
 ) (*sequenzygo.SequenceCreateResponse, error) {
 	response, err := c.WithRawResponse.Create(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Stages proposed changes on a dashboard-managed sequence without mutating the live sequence or affecting enrolled contacts. Returns a reviewUrl (?draft=<draftId>) for visual review and comparison in the dashboard. Pass either definition (readable or raw format, preserving step IDs) or fromLive: true.
+//
+// Example:
+//
+//	request := &sequenzygo.CreateDraftSequencesRequest{
+//	    SequenceID: "sequenceId",
+//	}
+//	client.Sequences.CreateDraft(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) CreateDraft(
+	ctx context.Context,
+	request *sequenzygo.CreateDraftSequencesRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.CreateDraftSequencesResponse, error) {
+	response, err := c.WithRawResponse.CreateDraft(
 		ctx,
 		request,
 		opts...,
@@ -390,6 +445,34 @@ func (c *Client) Disable(
 	opts ...option.RequestOption,
 ) (*sequenzygo.SequenceActionResponse, error) {
 	response, err := c.WithRawResponse.Disable(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Discards an open draft without mutating the live sequence. Repeating on an already discarded draft returns the discarded draft.
+//
+// Example:
+//
+//	request := &sequenzygo.DiscardDraftSequencesRequest{
+//	    SequenceID: "sequenceId",
+//	    DraftID: "draftId",
+//	}
+//	client.Sequences.DiscardDraft(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) DiscardDraft(
+	ctx context.Context,
+	request *sequenzygo.DiscardDraftSequencesRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.DiscardDraftSequencesResponse, error) {
+	response, err := c.WithRawResponse.DiscardDraft(
 		ctx,
 		request,
 		opts...,
@@ -790,6 +873,34 @@ func (c *Client) GetDefinitionByID(
 	return response.Body, nil
 }
 
+// Returns one sequence draft with its reviewUrl, editable definition (with step IDs), contributors, origin provenance, diff vs. live, and stale/conflict state.
+//
+// Example:
+//
+//	request := &sequenzygo.GetDraftSequencesRequest{
+//	    SequenceID: "sequenceId",
+//	    DraftID: "draftId",
+//	}
+//	client.Sequences.GetDraft(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) GetDraft(
+	ctx context.Context,
+	request *sequenzygo.GetDraftSequencesRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.GetDraftSequencesResponse, error) {
+	response, err := c.WithRawResponse.GetDraft(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Reads one enrollment token, including how it entered, which branches it already took, and the bounded recorded graph walk from ClickHouse. Use this when list enrollments shows a completed token with enteredVia unknown or sitting on the completion node and you need to know why the first branch took its else path. Compared values are summaries (missing, empty, nonempty, equals_expected), never the raw field or event-property value. Legacy node-completion metadata that stored an unredacted evaluation reason is redacted on read. Check nodeHistoryTruncated and branchDecisionsTruncated before treating either history as complete.
 //
 // Example:
@@ -1010,6 +1121,34 @@ func (c *Client) GetTestRun(
 	return response.Body, nil
 }
 
+// Returns a historical sequence version with its definition, versionUrl, contributors, origin provenance, parent baseline snapshot/emails, diff vs. its parent version, and diff vs. the current live sequence.
+//
+// Example:
+//
+//	request := &sequenzygo.GetVersionSequencesRequest{
+//	    SequenceID: "sequenceId",
+//	    VersionID: "versionId",
+//	}
+//	client.Sequences.GetVersion(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) GetVersion(
+	ctx context.Context,
+	request *sequenzygo.GetVersionSequencesRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.GetVersionSequencesResponse, error) {
+	response, err := c.WithRawResponse.GetVersion(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Returns matching automation sequences, newest first. Omit limit and offset to return all matches; either parameter enables pagination (default page size 50, capped at 100).
 //
 // Example:
@@ -1052,6 +1191,33 @@ func (c *Client) ListAudienceEnrollments(
 	opts ...option.RequestOption,
 ) (*sequenzygo.ListAudienceEnrollmentsSequencesResponse, error) {
 	response, err := c.WithRawResponse.ListAudienceEnrollments(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Lists proposed-changes drafts on a sequence (open drafts by default), including attribution, change summary, stale status, and dashboard reviewUrl.
+//
+// Example:
+//
+//	request := &sequenzygo.ListDraftsSequencesRequest{
+//	    SequenceID: "sequenceId",
+//	}
+//	client.Sequences.ListDrafts(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) ListDrafts(
+	ctx context.Context,
+	request *sequenzygo.ListDraftsSequencesRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.ListDraftsSequencesResponse, error) {
+	response, err := c.WithRawResponse.ListDrafts(
 		ctx,
 		request,
 		opts...,
@@ -1229,6 +1395,33 @@ func (c *Client) ListTemplates(
 	opts ...option.RequestOption,
 ) (*sequenzygo.ListTemplatesSequencesResponse, error) {
 	response, err := c.WithRawResponse.ListTemplates(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Lists recorded versions for a sequence newest first, including version numbers, authors, sources, timestamps, change summaries, and versionUrl (?version=<versionId>).
+//
+// Example:
+//
+//	request := &sequenzygo.ListVersionsSequencesRequest{
+//	    SequenceID: "sequenceId",
+//	}
+//	client.Sequences.ListVersions(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) ListVersions(
+	ctx context.Context,
+	request *sequenzygo.ListVersionsSequencesRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.ListVersionsSequencesResponse, error) {
+	response, err := c.WithRawResponse.ListVersions(
 		ctx,
 		request,
 		opts...,
@@ -1436,6 +1629,34 @@ func (c *Client) RenderStep(
 	opts ...option.RequestOption,
 ) (*sequenzygo.RenderEmailResponse, error) {
 	response, err := c.WithRawResponse.RenderStep(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Restores a sequence to a previous version. Defaults to asDraft: true, creating a reviewable proposed-changes draft and returning reviewUrl. Pass asDraft: false (plus confirmLiveChange: true for active sequences) to apply immediately and record a new version.
+//
+// Example:
+//
+//	request := &sequenzygo.RestoreVersionSequencesRequest{
+//	    SequenceID: "sequenceId",
+//	    VersionID: "versionId",
+//	}
+//	client.Sequences.RestoreVersion(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) RestoreVersion(
+	ctx context.Context,
+	request *sequenzygo.RestoreVersionSequencesRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.RestoreVersionSequencesResponse, error) {
+	response, err := c.WithRawResponse.RestoreVersion(
 		ctx,
 		request,
 		opts...,
@@ -1678,6 +1899,34 @@ func (c *Client) Unarchive(
 	return response.Body, nil
 }
 
+// Reopens a previously discarded sequence draft so it appears in active proposals again.
+//
+// Example:
+//
+//	request := &sequenzygo.UndiscardDraftSequencesRequest{
+//	    SequenceID: "sequenceId",
+//	    DraftID: "draftId",
+//	}
+//	client.Sequences.UndiscardDraft(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) UndiscardDraft(
+	ctx context.Context,
+	request *sequenzygo.UndiscardDraftSequencesRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.UndiscardDraftSequencesResponse, error) {
+	response, err := c.WithRawResponse.UndiscardDraft(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Updates sequence settings and content, inserts linear or branching steps, or performs revision-guarded graph edits. Marketer account keys must choose existing sender and Reply-To profiles; requests requiring new profiles return 400 before creating profiles, labels, or campaign/sequence changes, including nested steps and branches.
 //
 // Example:
@@ -1698,6 +1947,34 @@ func (c *Client) Update(
 	opts ...option.RequestOption,
 ) (*sequenzygo.UpdateSequencesResponse, error) {
 	response, err := c.WithRawResponse.Update(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Updates an open sequence draft in place (preserving the same reviewUrl). Supports optimistic locking via expectedDraftVersion and three-way rebasing onto the latest live version via rebase: true.
+//
+// Example:
+//
+//	request := &sequenzygo.UpdateDraftSequencesRequest{
+//	    SequenceID: "sequenceId",
+//	    DraftID: "draftId",
+//	}
+//	client.Sequences.UpdateDraft(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) UpdateDraft(
+	ctx context.Context,
+	request *sequenzygo.UpdateDraftSequencesRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.UpdateDraftSequencesResponse, error) {
+	response, err := c.WithRawResponse.UpdateDraft(
 		ctx,
 		request,
 		opts...,

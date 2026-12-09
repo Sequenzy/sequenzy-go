@@ -10902,6 +10902,207 @@ func (s SequenceEnrollmentRealignQueuedResponseStatus) Ptr() *SequenceEnrollment
 	return &s
 }
 
+var (
+	sequenceInboundWebhookFieldMappingFieldEmail              = big.NewInt(1 << 0)
+	sequenceInboundWebhookFieldMappingFieldEmailFallbacks     = big.NewInt(1 << 1)
+	sequenceInboundWebhookFieldMappingFieldEventNamePath      = big.NewInt(1 << 2)
+	sequenceInboundWebhookFieldMappingFieldEventNamePrefix    = big.NewInt(1 << 3)
+	sequenceInboundWebhookFieldMappingFieldFirstName          = big.NewInt(1 << 4)
+	sequenceInboundWebhookFieldMappingFieldLastName           = big.NewInt(1 << 5)
+	sequenceInboundWebhookFieldMappingFieldPassthroughPayload = big.NewInt(1 << 6)
+	sequenceInboundWebhookFieldMappingFieldProperties         = big.NewInt(1 << 7)
+)
+
+type SequenceInboundWebhookFieldMapping struct {
+	// Dot path to the subscriber email in the webhook payload. A key that itself contains dots, such as `data.user_email`, is matched as one key, so `properties.data.user_email` reads `{"properties": {"data.user_email": "..."}}`.
+	Email string `json:"email" url:"email"`
+	// Optional fallback dot paths tried in order when the primary email path is missing or does not hold a valid address.
+	EmailFallbacks []string `json:"emailFallbacks,omitempty" url:"emailFallbacks,omitempty"`
+	// Optional payload dot path whose scalar value derives the emitted event name (`<prefix>.<value>`). Falls back to the webhook base eventName when missing, non-scalar, or over the 50-event-per-prefix cap.
+	EventNamePath *string `json:"eventNamePath,omitempty" url:"eventNamePath,omitempty"`
+	// Optional prefix prepended to derived event names. Defaults to the webhook base eventName.
+	EventNamePrefix *string `json:"eventNamePrefix,omitempty" url:"eventNamePrefix,omitempty"`
+	FirstName       *string `json:"firstName,omitempty" url:"firstName,omitempty"`
+	LastName        *string `json:"lastName,omitempty" url:"lastName,omitempty"`
+	// When true (default when omitted), sanitized payload fields up to 4 segments deep and 16 KiB are passed through as trigger data alongside any explicit `properties` aliases. Set false to forward only explicitly mapped `properties`.
+	PassthroughPayload *bool             `json:"passthroughPayload,omitempty" url:"passthroughPayload,omitempty"`
+	Properties         map[string]string `json:"properties,omitempty" url:"properties,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SequenceInboundWebhookFieldMapping) GetEmail() string {
+	if s == nil {
+		return ""
+	}
+	return s.Email
+}
+
+func (s *SequenceInboundWebhookFieldMapping) GetEmailFallbacks() []string {
+	if s == nil {
+		return nil
+	}
+	return s.EmailFallbacks
+}
+
+func (s *SequenceInboundWebhookFieldMapping) GetEventNamePath() *string {
+	if s == nil {
+		return nil
+	}
+	return s.EventNamePath
+}
+
+func (s *SequenceInboundWebhookFieldMapping) GetEventNamePrefix() *string {
+	if s == nil {
+		return nil
+	}
+	return s.EventNamePrefix
+}
+
+func (s *SequenceInboundWebhookFieldMapping) GetFirstName() *string {
+	if s == nil {
+		return nil
+	}
+	return s.FirstName
+}
+
+func (s *SequenceInboundWebhookFieldMapping) GetLastName() *string {
+	if s == nil {
+		return nil
+	}
+	return s.LastName
+}
+
+func (s *SequenceInboundWebhookFieldMapping) GetPassthroughPayload() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.PassthroughPayload
+}
+
+func (s *SequenceInboundWebhookFieldMapping) GetProperties() map[string]string {
+	if s == nil {
+		return nil
+	}
+	return s.Properties
+}
+
+func (s *SequenceInboundWebhookFieldMapping) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SequenceInboundWebhookFieldMapping) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetEmail sets the Email field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceInboundWebhookFieldMapping) SetEmail(email string) {
+	s.Email = email
+	s.require(sequenceInboundWebhookFieldMappingFieldEmail)
+}
+
+// SetEmailFallbacks sets the EmailFallbacks field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceInboundWebhookFieldMapping) SetEmailFallbacks(emailFallbacks []string) {
+	s.EmailFallbacks = emailFallbacks
+	s.require(sequenceInboundWebhookFieldMappingFieldEmailFallbacks)
+}
+
+// SetEventNamePath sets the EventNamePath field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceInboundWebhookFieldMapping) SetEventNamePath(eventNamePath *string) {
+	s.EventNamePath = eventNamePath
+	s.require(sequenceInboundWebhookFieldMappingFieldEventNamePath)
+}
+
+// SetEventNamePrefix sets the EventNamePrefix field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceInboundWebhookFieldMapping) SetEventNamePrefix(eventNamePrefix *string) {
+	s.EventNamePrefix = eventNamePrefix
+	s.require(sequenceInboundWebhookFieldMappingFieldEventNamePrefix)
+}
+
+// SetFirstName sets the FirstName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceInboundWebhookFieldMapping) SetFirstName(firstName *string) {
+	s.FirstName = firstName
+	s.require(sequenceInboundWebhookFieldMappingFieldFirstName)
+}
+
+// SetLastName sets the LastName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceInboundWebhookFieldMapping) SetLastName(lastName *string) {
+	s.LastName = lastName
+	s.require(sequenceInboundWebhookFieldMappingFieldLastName)
+}
+
+// SetPassthroughPayload sets the PassthroughPayload field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceInboundWebhookFieldMapping) SetPassthroughPayload(passthroughPayload *bool) {
+	s.PassthroughPayload = passthroughPayload
+	s.require(sequenceInboundWebhookFieldMappingFieldPassthroughPayload)
+}
+
+// SetProperties sets the Properties field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceInboundWebhookFieldMapping) SetProperties(properties map[string]string) {
+	s.Properties = properties
+	s.require(sequenceInboundWebhookFieldMappingFieldProperties)
+}
+
+func (s *SequenceInboundWebhookFieldMapping) UnmarshalJSON(data []byte) error {
+	type unmarshaler SequenceInboundWebhookFieldMapping
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SequenceInboundWebhookFieldMapping(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SequenceInboundWebhookFieldMapping) MarshalJSON() ([]byte, error) {
+	type embed SequenceInboundWebhookFieldMapping
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SequenceInboundWebhookFieldMapping) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
 // Live count of enrollments held by a per-subscriber pause (POST /sequences/{sequenceId}/enrollments/pause). Reported separately because enrollmentCounts covers only active and waiting enrollments.
 var (
 	sequencePausedEnrollmentCountsFieldByCurrentNode = big.NewInt(1 << 0)

@@ -77,6 +77,33 @@ func VerifyRequestCount(
 	require.Equal(t, expected, len(result.Requests))
 }
 
+func TestSequencesApplyDraftWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.ApplyDraftSequencesRequest{
+		SequenceID: "sequenceId",
+		DraftID:    "draftId",
+	}
+	_, invocationErr := client.Sequences.ApplyDraft(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestSequencesApplyDraftWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestSequencesApplyDraftWithWireMock", "POST", "/sequences/sequenceId/drafts/draftId/apply", nil, 1)
+}
+
 func TestSequencesArchiveWithWireMock(
 	t *testing.T,
 ) {
@@ -243,6 +270,32 @@ func TestSequencesCreateWithWireMock(
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestSequencesCreateWithWireMock", "POST", "/sequences", nil, 1)
+}
+
+func TestSequencesCreateDraftWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.CreateDraftSequencesRequest{
+		SequenceID: "sequenceId",
+	}
+	_, invocationErr := client.Sequences.CreateDraft(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestSequencesCreateDraftWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestSequencesCreateDraftWithWireMock", "POST", "/sequences/sequenceId/drafts", nil, 1)
 }
 
 func TestSequencesCreateFromExampleWithWireMock(
@@ -424,6 +477,33 @@ func TestSequencesDisableWithWireMock(
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestSequencesDisableWithWireMock", "POST", "/sequences/sequenceId/disable", nil, 1)
+}
+
+func TestSequencesDiscardDraftWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.DiscardDraftSequencesRequest{
+		SequenceID: "sequenceId",
+		DraftID:    "draftId",
+	}
+	_, invocationErr := client.Sequences.DiscardDraft(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestSequencesDiscardDraftWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestSequencesDiscardDraftWithWireMock", "POST", "/sequences/sequenceId/drafts/draftId/discard", nil, 1)
 }
 
 func TestSequencesDiscardEmailVariationWithWireMock(
@@ -802,6 +882,33 @@ func TestSequencesGetDefinitionByIDWithWireMock(
 	VerifyRequestCount(t, "TestSequencesGetDefinitionByIDWithWireMock", "GET", "/sequences/sequenceId/definition", nil, 1)
 }
 
+func TestSequencesGetDraftWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.GetDraftSequencesRequest{
+		SequenceID: "sequenceId",
+		DraftID:    "draftId",
+	}
+	_, invocationErr := client.Sequences.GetDraft(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestSequencesGetDraftWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestSequencesGetDraftWithWireMock", "GET", "/sequences/sequenceId/drafts/draftId", nil, 1)
+}
+
 func TestSequencesGetEnrollmentWithWireMock(
 	t *testing.T,
 ) {
@@ -1014,6 +1121,33 @@ func TestSequencesGetTestRunWithWireMock(
 	VerifyRequestCount(t, "TestSequencesGetTestRunWithWireMock", "GET", "/sequences/sequenceId/test-runs/runId", nil, 1)
 }
 
+func TestSequencesGetVersionWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.GetVersionSequencesRequest{
+		SequenceID: "sequenceId",
+		VersionID:  "versionId",
+	}
+	_, invocationErr := client.Sequences.GetVersion(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestSequencesGetVersionWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestSequencesGetVersionWithWireMock", "GET", "/sequences/sequenceId/versions/versionId", nil, 1)
+}
+
 func TestSequencesListWithWireMock(
 	t *testing.T,
 ) {
@@ -1062,6 +1196,32 @@ func TestSequencesListAudienceEnrollmentsWithWireMock(
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestSequencesListAudienceEnrollmentsWithWireMock", "GET", "/sequences/sequenceId/audience-enrollments", nil, 1)
+}
+
+func TestSequencesListDraftsWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.ListDraftsSequencesRequest{
+		SequenceID: "sequenceId",
+	}
+	_, invocationErr := client.Sequences.ListDrafts(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestSequencesListDraftsWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestSequencesListDraftsWithWireMock", "GET", "/sequences/sequenceId/drafts", nil, 1)
 }
 
 func TestSequencesListEmailVariationsWithWireMock(
@@ -1233,6 +1393,32 @@ func TestSequencesListTemplatesWithWireMock(
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestSequencesListTemplatesWithWireMock", "GET", "/sequences/templates", nil, 1)
+}
+
+func TestSequencesListVersionsWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.ListVersionsSequencesRequest{
+		SequenceID: "sequenceId",
+	}
+	_, invocationErr := client.Sequences.ListVersions(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestSequencesListVersionsWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestSequencesListVersionsWithWireMock", "GET", "/sequences/sequenceId/versions", nil, 1)
 }
 
 func TestSequencesMoveEnrollmentsWithWireMock(
@@ -1433,6 +1619,33 @@ func TestSequencesRenderStepWithWireMock(
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestSequencesRenderStepWithWireMock", "POST", "/sequences/sequenceId/nodes/nodeId/render", nil, 1)
+}
+
+func TestSequencesRestoreVersionWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.RestoreVersionSequencesRequest{
+		SequenceID: "sequenceId",
+		VersionID:  "versionId",
+	}
+	_, invocationErr := client.Sequences.RestoreVersion(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestSequencesRestoreVersionWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestSequencesRestoreVersionWithWireMock", "POST", "/sequences/sequenceId/versions/versionId/restore", nil, 1)
 }
 
 func TestSequencesResumeEnrollmentsWithWireMock(
@@ -1659,6 +1872,33 @@ func TestSequencesUnarchiveWithWireMock(
 	VerifyRequestCount(t, "TestSequencesUnarchiveWithWireMock", "POST", "/sequences/sequenceId/unarchive", nil, 1)
 }
 
+func TestSequencesUndiscardDraftWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.UndiscardDraftSequencesRequest{
+		SequenceID: "sequenceId",
+		DraftID:    "draftId",
+	}
+	_, invocationErr := client.Sequences.UndiscardDraft(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestSequencesUndiscardDraftWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestSequencesUndiscardDraftWithWireMock", "POST", "/sequences/sequenceId/drafts/draftId/undiscard", nil, 1)
+}
+
 func TestSequencesUpdateWithWireMock(
 	t *testing.T,
 ) {
@@ -1686,6 +1926,33 @@ func TestSequencesUpdateWithWireMock(
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestSequencesUpdateWithWireMock", "PUT", "/sequences/sequenceId", nil, 1)
+}
+
+func TestSequencesUpdateDraftWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.UpdateDraftSequencesRequest{
+		SequenceID: "sequenceId",
+		DraftID:    "draftId",
+	}
+	_, invocationErr := client.Sequences.UpdateDraft(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestSequencesUpdateDraftWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestSequencesUpdateDraftWithWireMock", "PUT", "/sequences/sequenceId/drafts/draftId", nil, 1)
 }
 
 func TestSequencesUpdateGoalWithWireMock(

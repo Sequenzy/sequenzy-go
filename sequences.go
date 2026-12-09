@@ -11,6 +11,88 @@ import (
 )
 
 var (
+	applyDraftSequencesRequestFieldSequenceID         = big.NewInt(1 << 0)
+	applyDraftSequencesRequestFieldDraftID            = big.NewInt(1 << 1)
+	applyDraftSequencesRequestFieldConfirmLiveChange  = big.NewInt(1 << 2)
+	applyDraftSequencesRequestFieldDryRun             = big.NewInt(1 << 3)
+	applyDraftSequencesRequestFieldOverwriteConflicts = big.NewInt(1 << 4)
+)
+
+type ApplyDraftSequencesRequest struct {
+	SequenceID         string `json:"-" url:"-"`
+	DraftID            string `json:"-" url:"-"`
+	ConfirmLiveChange  *bool  `json:"confirmLiveChange,omitempty" url:"-"`
+	DryRun             *bool  `json:"dryRun,omitempty" url:"-"`
+	OverwriteConflicts *bool  `json:"overwriteConflicts,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (a *ApplyDraftSequencesRequest) require(field *big.Int) {
+	if a.explicitFields == nil {
+		a.explicitFields = big.NewInt(0)
+	}
+	a.explicitFields.Or(a.explicitFields, field)
+}
+
+// SetSequenceID sets the SequenceID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *ApplyDraftSequencesRequest) SetSequenceID(sequenceID string) {
+	a.SequenceID = sequenceID
+	a.require(applyDraftSequencesRequestFieldSequenceID)
+}
+
+// SetDraftID sets the DraftID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *ApplyDraftSequencesRequest) SetDraftID(draftID string) {
+	a.DraftID = draftID
+	a.require(applyDraftSequencesRequestFieldDraftID)
+}
+
+// SetConfirmLiveChange sets the ConfirmLiveChange field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *ApplyDraftSequencesRequest) SetConfirmLiveChange(confirmLiveChange *bool) {
+	a.ConfirmLiveChange = confirmLiveChange
+	a.require(applyDraftSequencesRequestFieldConfirmLiveChange)
+}
+
+// SetDryRun sets the DryRun field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *ApplyDraftSequencesRequest) SetDryRun(dryRun *bool) {
+	a.DryRun = dryRun
+	a.require(applyDraftSequencesRequestFieldDryRun)
+}
+
+// SetOverwriteConflicts sets the OverwriteConflicts field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *ApplyDraftSequencesRequest) SetOverwriteConflicts(overwriteConflicts *bool) {
+	a.OverwriteConflicts = overwriteConflicts
+	a.require(applyDraftSequencesRequestFieldOverwriteConflicts)
+}
+
+func (a *ApplyDraftSequencesRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler ApplyDraftSequencesRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*a = ApplyDraftSequencesRequest(body)
+	return nil
+}
+
+func (a *ApplyDraftSequencesRequest) MarshalJSON() ([]byte, error) {
+	type embed ApplyDraftSequencesRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	archiveSequencesRequestFieldSequenceID = big.NewInt(1 << 0)
 )
 
@@ -796,6 +878,97 @@ func (s *SequenceCreateRequest) MarshalJSON() ([]byte, error) {
 }
 
 var (
+	createDraftSequencesRequestFieldSequenceID = big.NewInt(1 << 0)
+	createDraftSequencesRequestFieldDefinition = big.NewInt(1 << 1)
+	createDraftSequencesRequestFieldFormat     = big.NewInt(1 << 2)
+	createDraftSequencesRequestFieldFromLive   = big.NewInt(1 << 3)
+	createDraftSequencesRequestFieldSummary    = big.NewInt(1 << 4)
+	createDraftSequencesRequestFieldTitle      = big.NewInt(1 << 5)
+)
+
+type CreateDraftSequencesRequest struct {
+	SequenceID string                             `json:"-" url:"-"`
+	Definition map[string]any                     `json:"definition,omitempty" url:"-"`
+	Format     *CreateDraftSequencesRequestFormat `json:"format,omitempty" url:"-"`
+	FromLive   *bool                              `json:"fromLive,omitempty" url:"-"`
+	Summary    *string                            `json:"summary,omitempty" url:"-"`
+	Title      *string                            `json:"title,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CreateDraftSequencesRequest) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetSequenceID sets the SequenceID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateDraftSequencesRequest) SetSequenceID(sequenceID string) {
+	c.SequenceID = sequenceID
+	c.require(createDraftSequencesRequestFieldSequenceID)
+}
+
+// SetDefinition sets the Definition field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateDraftSequencesRequest) SetDefinition(definition map[string]any) {
+	c.Definition = definition
+	c.require(createDraftSequencesRequestFieldDefinition)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateDraftSequencesRequest) SetFormat(format *CreateDraftSequencesRequestFormat) {
+	c.Format = format
+	c.require(createDraftSequencesRequestFieldFormat)
+}
+
+// SetFromLive sets the FromLive field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateDraftSequencesRequest) SetFromLive(fromLive *bool) {
+	c.FromLive = fromLive
+	c.require(createDraftSequencesRequestFieldFromLive)
+}
+
+// SetSummary sets the Summary field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateDraftSequencesRequest) SetSummary(summary *string) {
+	c.Summary = summary
+	c.require(createDraftSequencesRequestFieldSummary)
+}
+
+// SetTitle sets the Title field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateDraftSequencesRequest) SetTitle(title *string) {
+	c.Title = title
+	c.require(createDraftSequencesRequestFieldTitle)
+}
+
+func (c *CreateDraftSequencesRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateDraftSequencesRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*c = CreateDraftSequencesRequest(body)
+	return nil
+}
+
+func (c *CreateDraftSequencesRequest) MarshalJSON() ([]byte, error) {
+	type embed CreateDraftSequencesRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	createFromExampleSequencesRequestFieldBrand       = big.NewInt(1 << 0)
 	createFromExampleSequencesRequestFieldBrief       = big.NewInt(1 << 1)
 	createFromExampleSequencesRequestFieldEmailStyle  = big.NewInt(1 << 2)
@@ -1131,6 +1304,40 @@ func (d *DisableSequencesRequest) SetSequenceID(sequenceID string) {
 }
 
 var (
+	discardDraftSequencesRequestFieldSequenceID = big.NewInt(1 << 0)
+	discardDraftSequencesRequestFieldDraftID    = big.NewInt(1 << 1)
+)
+
+type DiscardDraftSequencesRequest struct {
+	SequenceID string `json:"-" url:"-"`
+	DraftID    string `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (d *DiscardDraftSequencesRequest) require(field *big.Int) {
+	if d.explicitFields == nil {
+		d.explicitFields = big.NewInt(0)
+	}
+	d.explicitFields.Or(d.explicitFields, field)
+}
+
+// SetSequenceID sets the SequenceID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DiscardDraftSequencesRequest) SetSequenceID(sequenceID string) {
+	d.SequenceID = sequenceID
+	d.require(discardDraftSequencesRequestFieldSequenceID)
+}
+
+// SetDraftID sets the DraftID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DiscardDraftSequencesRequest) SetDraftID(draftID string) {
+	d.DraftID = draftID
+	d.require(discardDraftSequencesRequestFieldDraftID)
+}
+
+var (
 	discardEmailVariationSequencesRequestFieldSequenceID  = big.NewInt(1 << 0)
 	discardEmailVariationSequencesRequestFieldEmailID     = big.NewInt(1 << 1)
 	discardEmailVariationSequencesRequestFieldVariationID = big.NewInt(1 << 2)
@@ -1346,11 +1553,12 @@ func (e *EnableSequencesRequest) SetSequenceID(sequenceID string) {
 }
 
 var (
-	enrollAudienceSequencesRequestFieldSequenceID   = big.NewInt(1 << 0)
-	enrollAudienceSequencesRequestFieldAudience     = big.NewInt(1 << 1)
-	enrollAudienceSequencesRequestFieldData         = big.NewInt(1 << 2)
-	enrollAudienceSequencesRequestFieldScheduledFor = big.NewInt(1 << 3)
-	enrollAudienceSequencesRequestFieldTargetNodeID = big.NewInt(1 << 4)
+	enrollAudienceSequencesRequestFieldSequenceID      = big.NewInt(1 << 0)
+	enrollAudienceSequencesRequestFieldAudience        = big.NewInt(1 << 1)
+	enrollAudienceSequencesRequestFieldData            = big.NewInt(1 << 2)
+	enrollAudienceSequencesRequestFieldScheduledFor    = big.NewInt(1 << 3)
+	enrollAudienceSequencesRequestFieldSpreadOverHours = big.NewInt(1 << 4)
+	enrollAudienceSequencesRequestFieldTargetNodeID    = big.NewInt(1 << 5)
 )
 
 type EnrollAudienceSequencesRequest struct {
@@ -1361,6 +1569,8 @@ type EnrollAudienceSequencesRequest struct {
 	Data map[string]any `json:"data,omitempty" url:"-"`
 	// Start the run at this moment instead of now (up to one year ahead). The run is created queued with a delayed job and can be cancelled before it starts. A past value starts now.
 	ScheduledFor *time.Time `json:"scheduledFor,omitempty" url:"-"`
+	// Optional rollout window in whole hours (1 to 168, up to 7 days) to enroll contacts in evenly spaced batches. Relative delays downstream stay staggered automatically. Omit or pass null to enroll all at once.
+	SpreadOverHours *int `json:"spreadOverHours,omitempty" url:"-"`
 	// Step to start contacts at. Defaults to the first step after the trigger. Cannot be a trigger node.
 	TargetNodeID *string `json:"targetNodeId,omitempty" url:"-"`
 
@@ -1401,6 +1611,13 @@ func (e *EnrollAudienceSequencesRequest) SetData(data map[string]any) {
 func (e *EnrollAudienceSequencesRequest) SetScheduledFor(scheduledFor *time.Time) {
 	e.ScheduledFor = scheduledFor
 	e.require(enrollAudienceSequencesRequestFieldScheduledFor)
+}
+
+// SetSpreadOverHours sets the SpreadOverHours field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EnrollAudienceSequencesRequest) SetSpreadOverHours(spreadOverHours *int) {
+	e.SpreadOverHours = spreadOverHours
+	e.require(enrollAudienceSequencesRequestFieldSpreadOverHours)
 }
 
 // SetTargetNodeID sets the TargetNodeID field and marks it as non-optional;
@@ -1894,13 +2111,19 @@ func (g *GetDefinitionSequencesRequest) SetFormat(format *GetDefinitionSequences
 
 var (
 	getDefinitionByIDSequencesRequestFieldSequenceID = big.NewInt(1 << 0)
-	getDefinitionByIDSequencesRequestFieldFormat     = big.NewInt(1 << 1)
+	getDefinitionByIDSequencesRequestFieldDraftID    = big.NewInt(1 << 1)
+	getDefinitionByIDSequencesRequestFieldFormat     = big.NewInt(1 << 2)
+	getDefinitionByIDSequencesRequestFieldIncludeIDs = big.NewInt(1 << 3)
 )
 
 type GetDefinitionByIDSequencesRequest struct {
 	SequenceID string `json:"-" url:"-"`
+	// Return an open sequence draft snapshot instead of the live sequence.
+	DraftID *string `json:"-" url:"draftId,omitempty"`
 	// raw returns the explicit format. A sequence that nesting cannot describe is returned in the explicit format either way.
 	Format *GetDefinitionByIDSequencesRequestFormat `json:"-" url:"format,omitempty"`
+	// When true, includes each step's stable node ID on the returned definition so edits submitted to sequence drafts preserve step identities without writing generated keys.
+	IncludeIDs *bool `json:"-" url:"includeIds,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -1920,11 +2143,68 @@ func (g *GetDefinitionByIDSequencesRequest) SetSequenceID(sequenceID string) {
 	g.require(getDefinitionByIDSequencesRequestFieldSequenceID)
 }
 
+// SetDraftID sets the DraftID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetDefinitionByIDSequencesRequest) SetDraftID(draftID *string) {
+	g.DraftID = draftID
+	g.require(getDefinitionByIDSequencesRequestFieldDraftID)
+}
+
 // SetFormat sets the Format field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (g *GetDefinitionByIDSequencesRequest) SetFormat(format *GetDefinitionByIDSequencesRequestFormat) {
 	g.Format = format
 	g.require(getDefinitionByIDSequencesRequestFieldFormat)
+}
+
+// SetIncludeIDs sets the IncludeIDs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetDefinitionByIDSequencesRequest) SetIncludeIDs(includeIDs *bool) {
+	g.IncludeIDs = includeIDs
+	g.require(getDefinitionByIDSequencesRequestFieldIncludeIDs)
+}
+
+var (
+	getDraftSequencesRequestFieldSequenceID = big.NewInt(1 << 0)
+	getDraftSequencesRequestFieldDraftID    = big.NewInt(1 << 1)
+	getDraftSequencesRequestFieldFormat     = big.NewInt(1 << 2)
+)
+
+type GetDraftSequencesRequest struct {
+	SequenceID string                          `json:"-" url:"-"`
+	DraftID    string                          `json:"-" url:"-"`
+	Format     *GetDraftSequencesRequestFormat `json:"-" url:"format,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (g *GetDraftSequencesRequest) require(field *big.Int) {
+	if g.explicitFields == nil {
+		g.explicitFields = big.NewInt(0)
+	}
+	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetSequenceID sets the SequenceID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetDraftSequencesRequest) SetSequenceID(sequenceID string) {
+	g.SequenceID = sequenceID
+	g.require(getDraftSequencesRequestFieldSequenceID)
+}
+
+// SetDraftID sets the DraftID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetDraftSequencesRequest) SetDraftID(draftID string) {
+	g.DraftID = draftID
+	g.require(getDraftSequencesRequestFieldDraftID)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetDraftSequencesRequest) SetFormat(format *GetDraftSequencesRequestFormat) {
+	g.Format = format
+	g.require(getDraftSequencesRequestFieldFormat)
 }
 
 var (
@@ -2333,6 +2613,49 @@ func (g *GetTestRunSequencesRequest) SetRunID(runID string) {
 }
 
 var (
+	getVersionSequencesRequestFieldSequenceID = big.NewInt(1 << 0)
+	getVersionSequencesRequestFieldVersionID  = big.NewInt(1 << 1)
+	getVersionSequencesRequestFieldFormat     = big.NewInt(1 << 2)
+)
+
+type GetVersionSequencesRequest struct {
+	SequenceID string                            `json:"-" url:"-"`
+	VersionID  string                            `json:"-" url:"-"`
+	Format     *GetVersionSequencesRequestFormat `json:"-" url:"format,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (g *GetVersionSequencesRequest) require(field *big.Int) {
+	if g.explicitFields == nil {
+		g.explicitFields = big.NewInt(0)
+	}
+	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetSequenceID sets the SequenceID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetVersionSequencesRequest) SetSequenceID(sequenceID string) {
+	g.SequenceID = sequenceID
+	g.require(getVersionSequencesRequestFieldSequenceID)
+}
+
+// SetVersionID sets the VersionID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetVersionSequencesRequest) SetVersionID(versionID string) {
+	g.VersionID = versionID
+	g.require(getVersionSequencesRequestFieldVersionID)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetVersionSequencesRequest) SetFormat(format *GetVersionSequencesRequestFormat) {
+	g.Format = format
+	g.require(getVersionSequencesRequestFieldFormat)
+}
+
+var (
 	listSequencesRequestFieldLabel  = big.NewInt(1 << 0)
 	listSequencesRequestFieldLabels = big.NewInt(1 << 1)
 	listSequencesRequestFieldLimit  = big.NewInt(1 << 2)
@@ -2450,6 +2773,58 @@ func (l *ListAudienceEnrollmentsSequencesRequest) SetSequenceID(sequenceID strin
 func (l *ListAudienceEnrollmentsSequencesRequest) SetLimit(limit *int) {
 	l.Limit = limit
 	l.require(listAudienceEnrollmentsSequencesRequestFieldLimit)
+}
+
+var (
+	listDraftsSequencesRequestFieldSequenceID       = big.NewInt(1 << 0)
+	listDraftsSequencesRequestFieldIncludeDiscarded = big.NewInt(1 << 1)
+	listDraftsSequencesRequestFieldLimit            = big.NewInt(1 << 2)
+	listDraftsSequencesRequestFieldStatus           = big.NewInt(1 << 3)
+)
+
+type ListDraftsSequencesRequest struct {
+	SequenceID       string                            `json:"-" url:"-"`
+	IncludeDiscarded *bool                             `json:"-" url:"includeDiscarded,omitempty"`
+	Limit            *int                              `json:"-" url:"limit,omitempty"`
+	Status           *ListDraftsSequencesRequestStatus `json:"-" url:"status,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (l *ListDraftsSequencesRequest) require(field *big.Int) {
+	if l.explicitFields == nil {
+		l.explicitFields = big.NewInt(0)
+	}
+	l.explicitFields.Or(l.explicitFields, field)
+}
+
+// SetSequenceID sets the SequenceID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListDraftsSequencesRequest) SetSequenceID(sequenceID string) {
+	l.SequenceID = sequenceID
+	l.require(listDraftsSequencesRequestFieldSequenceID)
+}
+
+// SetIncludeDiscarded sets the IncludeDiscarded field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListDraftsSequencesRequest) SetIncludeDiscarded(includeDiscarded *bool) {
+	l.IncludeDiscarded = includeDiscarded
+	l.require(listDraftsSequencesRequestFieldIncludeDiscarded)
+}
+
+// SetLimit sets the Limit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListDraftsSequencesRequest) SetLimit(limit *int) {
+	l.Limit = limit
+	l.require(listDraftsSequencesRequestFieldLimit)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListDraftsSequencesRequest) SetStatus(status *ListDraftsSequencesRequestStatus) {
+	l.Status = status
+	l.require(listDraftsSequencesRequestFieldStatus)
 }
 
 var (
@@ -2898,6 +3273,40 @@ func (l *ListTemplatesSequencesRequest) require(field *big.Int) {
 func (l *ListTemplatesSequencesRequest) SetWebsiteType(websiteType *ListTemplatesSequencesRequestWebsiteType) {
 	l.WebsiteType = websiteType
 	l.require(listTemplatesSequencesRequestFieldWebsiteType)
+}
+
+var (
+	listVersionsSequencesRequestFieldSequenceID = big.NewInt(1 << 0)
+	listVersionsSequencesRequestFieldLimit      = big.NewInt(1 << 1)
+)
+
+type ListVersionsSequencesRequest struct {
+	SequenceID string `json:"-" url:"-"`
+	Limit      *int   `json:"-" url:"limit,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (l *ListVersionsSequencesRequest) require(field *big.Int) {
+	if l.explicitFields == nil {
+		l.explicitFields = big.NewInt(0)
+	}
+	l.explicitFields.Or(l.explicitFields, field)
+}
+
+// SetSequenceID sets the SequenceID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListVersionsSequencesRequest) SetSequenceID(sequenceID string) {
+	l.SequenceID = sequenceID
+	l.require(listVersionsSequencesRequestFieldSequenceID)
+}
+
+// SetLimit sets the Limit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListVersionsSequencesRequest) SetLimit(limit *int) {
+	l.Limit = limit
+	l.require(listVersionsSequencesRequestFieldLimit)
 }
 
 var (
@@ -3421,6 +3830,79 @@ func (r *RenderStepSequencesRequest) UnmarshalJSON(data []byte) error {
 
 func (r *RenderStepSequencesRequest) MarshalJSON() ([]byte, error) {
 	return json.Marshal(r.Body)
+}
+
+var (
+	restoreVersionSequencesRequestFieldSequenceID        = big.NewInt(1 << 0)
+	restoreVersionSequencesRequestFieldVersionID         = big.NewInt(1 << 1)
+	restoreVersionSequencesRequestFieldAsDraft           = big.NewInt(1 << 2)
+	restoreVersionSequencesRequestFieldConfirmLiveChange = big.NewInt(1 << 3)
+)
+
+type RestoreVersionSequencesRequest struct {
+	SequenceID        string `json:"-" url:"-"`
+	VersionID         string `json:"-" url:"-"`
+	AsDraft           *bool  `json:"asDraft,omitempty" url:"-"`
+	ConfirmLiveChange *bool  `json:"confirmLiveChange,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (r *RestoreVersionSequencesRequest) require(field *big.Int) {
+	if r.explicitFields == nil {
+		r.explicitFields = big.NewInt(0)
+	}
+	r.explicitFields.Or(r.explicitFields, field)
+}
+
+// SetSequenceID sets the SequenceID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RestoreVersionSequencesRequest) SetSequenceID(sequenceID string) {
+	r.SequenceID = sequenceID
+	r.require(restoreVersionSequencesRequestFieldSequenceID)
+}
+
+// SetVersionID sets the VersionID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RestoreVersionSequencesRequest) SetVersionID(versionID string) {
+	r.VersionID = versionID
+	r.require(restoreVersionSequencesRequestFieldVersionID)
+}
+
+// SetAsDraft sets the AsDraft field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RestoreVersionSequencesRequest) SetAsDraft(asDraft *bool) {
+	r.AsDraft = asDraft
+	r.require(restoreVersionSequencesRequestFieldAsDraft)
+}
+
+// SetConfirmLiveChange sets the ConfirmLiveChange field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RestoreVersionSequencesRequest) SetConfirmLiveChange(confirmLiveChange *bool) {
+	r.ConfirmLiveChange = confirmLiveChange
+	r.require(restoreVersionSequencesRequestFieldConfirmLiveChange)
+}
+
+func (r *RestoreVersionSequencesRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler RestoreVersionSequencesRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*r = RestoreVersionSequencesRequest(body)
+	return nil
+}
+
+func (r *RestoreVersionSequencesRequest) MarshalJSON() ([]byte, error) {
+	type embed RestoreVersionSequencesRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*r),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
+	return json.Marshal(explicitMarshaler)
 }
 
 var (
@@ -6219,14 +6701,16 @@ var (
 	sequenceAudienceEnrollmentFieldEstimatedCount          = big.NewInt(1 << 7)
 	sequenceAudienceEnrollmentFieldID                      = big.NewInt(1 << 8)
 	sequenceAudienceEnrollmentFieldIncludedSubscriberCount = big.NewInt(1 << 9)
-	sequenceAudienceEnrollmentFieldProcessedCount          = big.NewInt(1 << 10)
-	sequenceAudienceEnrollmentFieldScheduledFor            = big.NewInt(1 << 11)
-	sequenceAudienceEnrollmentFieldSequenceID              = big.NewInt(1 << 12)
-	sequenceAudienceEnrollmentFieldSkippedCount            = big.NewInt(1 << 13)
-	sequenceAudienceEnrollmentFieldSource                  = big.NewInt(1 << 14)
-	sequenceAudienceEnrollmentFieldStartedAt               = big.NewInt(1 << 15)
-	sequenceAudienceEnrollmentFieldStatus                  = big.NewInt(1 << 16)
-	sequenceAudienceEnrollmentFieldTargetNodeID            = big.NewInt(1 << 17)
+	sequenceAudienceEnrollmentFieldNextBatchAt             = big.NewInt(1 << 10)
+	sequenceAudienceEnrollmentFieldProcessedCount          = big.NewInt(1 << 11)
+	sequenceAudienceEnrollmentFieldScheduledFor            = big.NewInt(1 << 12)
+	sequenceAudienceEnrollmentFieldSequenceID              = big.NewInt(1 << 13)
+	sequenceAudienceEnrollmentFieldSkippedCount            = big.NewInt(1 << 14)
+	sequenceAudienceEnrollmentFieldSource                  = big.NewInt(1 << 15)
+	sequenceAudienceEnrollmentFieldSpreadOverHours         = big.NewInt(1 << 16)
+	sequenceAudienceEnrollmentFieldStartedAt               = big.NewInt(1 << 17)
+	sequenceAudienceEnrollmentFieldStatus                  = big.NewInt(1 << 18)
+	sequenceAudienceEnrollmentFieldTargetNodeID            = big.NewInt(1 << 19)
 )
 
 type SequenceAudienceEnrollment struct {
@@ -6243,16 +6727,20 @@ type SequenceAudienceEnrollment struct {
 	ID             *string `json:"id,omitempty" url:"id,omitempty"`
 	// Number of hand-picked contacts in `audience.includedSubscriberIds`, 0 when none.
 	IncludedSubscriberCount *int `json:"includedSubscriberCount,omitempty" url:"includedSubscriberCount,omitempty"`
+	// Timestamp when the next paced batch is scheduled to run while spreading; null otherwise.
+	NextBatchAt *time.Time `json:"nextBatchAt,omitempty" url:"nextBatchAt,omitempty"`
 	// Subscribers scanned so far.
 	ProcessedCount *int `json:"processedCount,omitempty" url:"processedCount,omitempty"`
 	// Delayed start. While set and in the future the run stays queued; cancel it before then to prevent the enrollment.
 	ScheduledFor *time.Time `json:"scheduledFor,omitempty" url:"scheduledFor,omitempty"`
 	SequenceID   *string    `json:"sequenceId,omitempty" url:"sequenceId,omitempty"`
 	// Matching contacts skipped because they were already in the sequence (or, for one_time sequences, finished it before).
-	SkippedCount *int                              `json:"skippedCount,omitempty" url:"skippedCount,omitempty"`
-	Source       *string                           `json:"source,omitempty" url:"source,omitempty"`
-	StartedAt    *time.Time                        `json:"startedAt,omitempty" url:"startedAt,omitempty"`
-	Status       *SequenceAudienceEnrollmentStatus `json:"status,omitempty" url:"status,omitempty"`
+	SkippedCount *int    `json:"skippedCount,omitempty" url:"skippedCount,omitempty"`
+	Source       *string `json:"source,omitempty" url:"source,omitempty"`
+	// Optional rollout window in hours (1 to 168). Null enrolls all at once.
+	SpreadOverHours *int                              `json:"spreadOverHours,omitempty" url:"spreadOverHours,omitempty"`
+	StartedAt       *time.Time                        `json:"startedAt,omitempty" url:"startedAt,omitempty"`
+	Status          *SequenceAudienceEnrollmentStatus `json:"status,omitempty" url:"status,omitempty"`
 	// Step contacts start at.
 	TargetNodeID *string `json:"targetNodeId,omitempty" url:"targetNodeId,omitempty"`
 
@@ -6333,6 +6821,13 @@ func (s *SequenceAudienceEnrollment) GetIncludedSubscriberCount() *int {
 	return s.IncludedSubscriberCount
 }
 
+func (s *SequenceAudienceEnrollment) GetNextBatchAt() *time.Time {
+	if s == nil {
+		return nil
+	}
+	return s.NextBatchAt
+}
+
 func (s *SequenceAudienceEnrollment) GetProcessedCount() *int {
 	if s == nil {
 		return nil
@@ -6366,6 +6861,13 @@ func (s *SequenceAudienceEnrollment) GetSource() *string {
 		return nil
 	}
 	return s.Source
+}
+
+func (s *SequenceAudienceEnrollment) GetSpreadOverHours() *int {
+	if s == nil {
+		return nil
+	}
+	return s.SpreadOverHours
 }
 
 func (s *SequenceAudienceEnrollment) GetStartedAt() *time.Time {
@@ -6473,6 +6975,13 @@ func (s *SequenceAudienceEnrollment) SetIncludedSubscriberCount(includedSubscrib
 	s.require(sequenceAudienceEnrollmentFieldIncludedSubscriberCount)
 }
 
+// SetNextBatchAt sets the NextBatchAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAudienceEnrollment) SetNextBatchAt(nextBatchAt *time.Time) {
+	s.NextBatchAt = nextBatchAt
+	s.require(sequenceAudienceEnrollmentFieldNextBatchAt)
+}
+
 // SetProcessedCount sets the ProcessedCount field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (s *SequenceAudienceEnrollment) SetProcessedCount(processedCount *int) {
@@ -6508,6 +7017,13 @@ func (s *SequenceAudienceEnrollment) SetSource(source *string) {
 	s.require(sequenceAudienceEnrollmentFieldSource)
 }
 
+// SetSpreadOverHours sets the SpreadOverHours field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAudienceEnrollment) SetSpreadOverHours(spreadOverHours *int) {
+	s.SpreadOverHours = spreadOverHours
+	s.require(sequenceAudienceEnrollmentFieldSpreadOverHours)
+}
+
 // SetStartedAt sets the StartedAt field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (s *SequenceAudienceEnrollment) SetStartedAt(startedAt *time.Time) {
@@ -6536,6 +7052,7 @@ func (s *SequenceAudienceEnrollment) UnmarshalJSON(data []byte) error {
 		CancelRequestedAt *internal.DateTime `json:"cancelRequestedAt,omitempty"`
 		CompletedAt       *internal.DateTime `json:"completedAt,omitempty"`
 		CreatedAt         *internal.DateTime `json:"createdAt,omitempty"`
+		NextBatchAt       *internal.DateTime `json:"nextBatchAt,omitempty"`
 		ScheduledFor      *internal.DateTime `json:"scheduledFor,omitempty"`
 		StartedAt         *internal.DateTime `json:"startedAt,omitempty"`
 	}{
@@ -6548,6 +7065,7 @@ func (s *SequenceAudienceEnrollment) UnmarshalJSON(data []byte) error {
 	s.CancelRequestedAt = unmarshaler.CancelRequestedAt.TimePtr()
 	s.CompletedAt = unmarshaler.CompletedAt.TimePtr()
 	s.CreatedAt = unmarshaler.CreatedAt.TimePtr()
+	s.NextBatchAt = unmarshaler.NextBatchAt.TimePtr()
 	s.ScheduledFor = unmarshaler.ScheduledFor.TimePtr()
 	s.StartedAt = unmarshaler.StartedAt.TimePtr()
 	extraProperties, err := internal.ExtractExtraProperties(data, *s)
@@ -6566,6 +7084,7 @@ func (s *SequenceAudienceEnrollment) MarshalJSON() ([]byte, error) {
 		CancelRequestedAt *internal.DateTime `json:"cancelRequestedAt,omitempty"`
 		CompletedAt       *internal.DateTime `json:"completedAt,omitempty"`
 		CreatedAt         *internal.DateTime `json:"createdAt,omitempty"`
+		NextBatchAt       *internal.DateTime `json:"nextBatchAt,omitempty"`
 		ScheduledFor      *internal.DateTime `json:"scheduledFor,omitempty"`
 		StartedAt         *internal.DateTime `json:"startedAt,omitempty"`
 	}{
@@ -6573,6 +7092,7 @@ func (s *SequenceAudienceEnrollment) MarshalJSON() ([]byte, error) {
 		CancelRequestedAt: internal.NewOptionalDateTime(s.CancelRequestedAt),
 		CompletedAt:       internal.NewOptionalDateTime(s.CompletedAt),
 		CreatedAt:         internal.NewOptionalDateTime(s.CreatedAt),
+		NextBatchAt:       internal.NewOptionalDateTime(s.NextBatchAt),
 		ScheduledFor:      internal.NewOptionalDateTime(s.ScheduledFor),
 		StartedAt:         internal.NewOptionalDateTime(s.StartedAt),
 	}
@@ -22268,31 +22788,43 @@ func (s SequenceGraphEditInputAction) Ptr() *SequenceGraphEditInputAction {
 }
 
 var (
-	sequenceInboundWebhookFieldCreatedAt        = big.NewInt(1 << 0)
-	sequenceInboundWebhookFieldEventName        = big.NewInt(1 << 1)
-	sequenceInboundWebhookFieldFieldMapping     = big.NewInt(1 << 2)
-	sequenceInboundWebhookFieldID               = big.NewInt(1 << 3)
-	sequenceInboundWebhookFieldMappingCheck     = big.NewInt(1 << 4)
-	sequenceInboundWebhookFieldSampleCapturedAt = big.NewInt(1 << 5)
-	sequenceInboundWebhookFieldSamplePayload    = big.NewInt(1 << 6)
-	sequenceInboundWebhookFieldSecret           = big.NewInt(1 << 7)
-	sequenceInboundWebhookFieldStatus           = big.NewInt(1 << 8)
-	sequenceInboundWebhookFieldURL              = big.NewInt(1 << 9)
+	sequenceInboundWebhookFieldCreatedAt           = big.NewInt(1 << 0)
+	sequenceInboundWebhookFieldEventName           = big.NewInt(1 << 1)
+	sequenceInboundWebhookFieldFieldMapping        = big.NewInt(1 << 2)
+	sequenceInboundWebhookFieldID                  = big.NewInt(1 << 3)
+	sequenceInboundWebhookFieldIntegrationEventKey = big.NewInt(1 << 4)
+	sequenceInboundWebhookFieldIntegrationSlug     = big.NewInt(1 << 5)
+	sequenceInboundWebhookFieldIsEnabled           = big.NewInt(1 << 6)
+	sequenceInboundWebhookFieldLastReceivedAt      = big.NewInt(1 << 7)
+	sequenceInboundWebhookFieldMappingCheck        = big.NewInt(1 << 8)
+	sequenceInboundWebhookFieldName                = big.NewInt(1 << 9)
+	sequenceInboundWebhookFieldSampleCapturedAt    = big.NewInt(1 << 10)
+	sequenceInboundWebhookFieldSamplePayload       = big.NewInt(1 << 11)
+	sequenceInboundWebhookFieldSecret              = big.NewInt(1 << 12)
+	sequenceInboundWebhookFieldStatus              = big.NewInt(1 << 13)
+	sequenceInboundWebhookFieldUpdatedAt           = big.NewInt(1 << 14)
+	sequenceInboundWebhookFieldURL                 = big.NewInt(1 << 15)
 )
 
 type SequenceInboundWebhook struct {
-	CreatedAt    *time.Time                          `json:"createdAt,omitempty" url:"createdAt,omitempty"`
-	EventName    *string                             `json:"eventName,omitempty" url:"eventName,omitempty"`
-	FieldMapping *SequenceInboundWebhookFieldMapping `json:"fieldMapping,omitempty" url:"fieldMapping,omitempty"`
-	ID           *string                             `json:"id,omitempty" url:"id,omitempty"`
+	CreatedAt           *time.Time                          `json:"createdAt,omitempty" url:"createdAt,omitempty"`
+	EventName           *string                             `json:"eventName,omitempty" url:"eventName,omitempty"`
+	FieldMapping        *SequenceInboundWebhookFieldMapping `json:"fieldMapping,omitempty" url:"fieldMapping,omitempty"`
+	ID                  *string                             `json:"id,omitempty" url:"id,omitempty"`
+	IntegrationEventKey *string                             `json:"integrationEventKey,omitempty" url:"integrationEventKey,omitempty"`
+	IntegrationSlug     *string                             `json:"integrationSlug,omitempty" url:"integrationSlug,omitempty"`
+	IsEnabled           *bool                               `json:"isEnabled,omitempty" url:"isEnabled,omitempty"`
+	LastReceivedAt      *time.Time                          `json:"lastReceivedAt,omitempty" url:"lastReceivedAt,omitempty"`
 	// Whether the field mapping finds an email in the last payload received, or in a sample saved through this endpoint. An example sample applied from the integration catalog on first setup is not checked. The endpoint answers 200 to every payload it can parse, but skips one without a valid email and creates no subscriber, so a mapping with status email_not_found means received webhooks are being skipped. Null when no mapping is saved.
 	MappingCheck     *SequenceInboundWebhookMappingCheck `json:"mappingCheck,omitempty" url:"mappingCheck,omitempty"`
+	Name             *string                             `json:"name,omitempty" url:"name,omitempty"`
 	SampleCapturedAt *time.Time                          `json:"sampleCapturedAt,omitempty" url:"sampleCapturedAt,omitempty"`
 	SamplePayload    map[string]any                      `json:"samplePayload,omitempty" url:"samplePayload,omitempty"`
 	// Secret URL token. Treat it as a credential.
-	Secret *string                       `json:"secret,omitempty" url:"secret,omitempty"`
-	Status *SequenceInboundWebhookStatus `json:"status,omitempty" url:"status,omitempty"`
-	URL    *string                       `json:"url,omitempty" url:"url,omitempty"`
+	Secret    *string                       `json:"secret,omitempty" url:"secret,omitempty"`
+	Status    *SequenceInboundWebhookStatus `json:"status,omitempty" url:"status,omitempty"`
+	UpdatedAt *time.Time                    `json:"updatedAt,omitempty" url:"updatedAt,omitempty"`
+	URL       *string                       `json:"url,omitempty" url:"url,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -22329,11 +22861,46 @@ func (s *SequenceInboundWebhook) GetID() *string {
 	return s.ID
 }
 
+func (s *SequenceInboundWebhook) GetIntegrationEventKey() *string {
+	if s == nil {
+		return nil
+	}
+	return s.IntegrationEventKey
+}
+
+func (s *SequenceInboundWebhook) GetIntegrationSlug() *string {
+	if s == nil {
+		return nil
+	}
+	return s.IntegrationSlug
+}
+
+func (s *SequenceInboundWebhook) GetIsEnabled() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.IsEnabled
+}
+
+func (s *SequenceInboundWebhook) GetLastReceivedAt() *time.Time {
+	if s == nil {
+		return nil
+	}
+	return s.LastReceivedAt
+}
+
 func (s *SequenceInboundWebhook) GetMappingCheck() *SequenceInboundWebhookMappingCheck {
 	if s == nil {
 		return nil
 	}
 	return s.MappingCheck
+}
+
+func (s *SequenceInboundWebhook) GetName() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Name
 }
 
 func (s *SequenceInboundWebhook) GetSampleCapturedAt() *time.Time {
@@ -22362,6 +22929,13 @@ func (s *SequenceInboundWebhook) GetStatus() *SequenceInboundWebhookStatus {
 		return nil
 	}
 	return s.Status
+}
+
+func (s *SequenceInboundWebhook) GetUpdatedAt() *time.Time {
+	if s == nil {
+		return nil
+	}
+	return s.UpdatedAt
 }
 
 func (s *SequenceInboundWebhook) GetURL() *string {
@@ -22413,11 +22987,46 @@ func (s *SequenceInboundWebhook) SetID(id *string) {
 	s.require(sequenceInboundWebhookFieldID)
 }
 
+// SetIntegrationEventKey sets the IntegrationEventKey field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceInboundWebhook) SetIntegrationEventKey(integrationEventKey *string) {
+	s.IntegrationEventKey = integrationEventKey
+	s.require(sequenceInboundWebhookFieldIntegrationEventKey)
+}
+
+// SetIntegrationSlug sets the IntegrationSlug field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceInboundWebhook) SetIntegrationSlug(integrationSlug *string) {
+	s.IntegrationSlug = integrationSlug
+	s.require(sequenceInboundWebhookFieldIntegrationSlug)
+}
+
+// SetIsEnabled sets the IsEnabled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceInboundWebhook) SetIsEnabled(isEnabled *bool) {
+	s.IsEnabled = isEnabled
+	s.require(sequenceInboundWebhookFieldIsEnabled)
+}
+
+// SetLastReceivedAt sets the LastReceivedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceInboundWebhook) SetLastReceivedAt(lastReceivedAt *time.Time) {
+	s.LastReceivedAt = lastReceivedAt
+	s.require(sequenceInboundWebhookFieldLastReceivedAt)
+}
+
 // SetMappingCheck sets the MappingCheck field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (s *SequenceInboundWebhook) SetMappingCheck(mappingCheck *SequenceInboundWebhookMappingCheck) {
 	s.MappingCheck = mappingCheck
 	s.require(sequenceInboundWebhookFieldMappingCheck)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceInboundWebhook) SetName(name *string) {
+	s.Name = name
+	s.require(sequenceInboundWebhookFieldName)
 }
 
 // SetSampleCapturedAt sets the SampleCapturedAt field and marks it as non-optional;
@@ -22448,6 +23057,13 @@ func (s *SequenceInboundWebhook) SetStatus(status *SequenceInboundWebhookStatus)
 	s.require(sequenceInboundWebhookFieldStatus)
 }
 
+// SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceInboundWebhook) SetUpdatedAt(updatedAt *time.Time) {
+	s.UpdatedAt = updatedAt
+	s.require(sequenceInboundWebhookFieldUpdatedAt)
+}
+
 // SetURL sets the URL field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (s *SequenceInboundWebhook) SetURL(url *string) {
@@ -22460,7 +23076,9 @@ func (s *SequenceInboundWebhook) UnmarshalJSON(data []byte) error {
 	var unmarshaler = struct {
 		embed
 		CreatedAt        *internal.DateTime `json:"createdAt,omitempty"`
+		LastReceivedAt   *internal.DateTime `json:"lastReceivedAt,omitempty"`
 		SampleCapturedAt *internal.DateTime `json:"sampleCapturedAt,omitempty"`
+		UpdatedAt        *internal.DateTime `json:"updatedAt,omitempty"`
 	}{
 		embed: embed(*s),
 	}
@@ -22469,7 +23087,9 @@ func (s *SequenceInboundWebhook) UnmarshalJSON(data []byte) error {
 	}
 	*s = SequenceInboundWebhook(unmarshaler.embed)
 	s.CreatedAt = unmarshaler.CreatedAt.TimePtr()
+	s.LastReceivedAt = unmarshaler.LastReceivedAt.TimePtr()
 	s.SampleCapturedAt = unmarshaler.SampleCapturedAt.TimePtr()
+	s.UpdatedAt = unmarshaler.UpdatedAt.TimePtr()
 	extraProperties, err := internal.ExtractExtraProperties(data, *s)
 	if err != nil {
 		return err
@@ -22484,218 +23104,21 @@ func (s *SequenceInboundWebhook) MarshalJSON() ([]byte, error) {
 	var marshaler = struct {
 		embed
 		CreatedAt        *internal.DateTime `json:"createdAt,omitempty"`
+		LastReceivedAt   *internal.DateTime `json:"lastReceivedAt,omitempty"`
 		SampleCapturedAt *internal.DateTime `json:"sampleCapturedAt,omitempty"`
+		UpdatedAt        *internal.DateTime `json:"updatedAt,omitempty"`
 	}{
 		embed:            embed(*s),
 		CreatedAt:        internal.NewOptionalDateTime(s.CreatedAt),
+		LastReceivedAt:   internal.NewOptionalDateTime(s.LastReceivedAt),
 		SampleCapturedAt: internal.NewOptionalDateTime(s.SampleCapturedAt),
+		UpdatedAt:        internal.NewOptionalDateTime(s.UpdatedAt),
 	}
 	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
 	return json.Marshal(explicitMarshaler)
 }
 
 func (s *SequenceInboundWebhook) String() string {
-	if s == nil {
-		return "<nil>"
-	}
-	if len(s.rawJSON) > 0 {
-		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
-			return value
-		}
-	}
-	if value, err := internal.StringifyJSON(s); err == nil {
-		return value
-	}
-	return fmt.Sprintf("%#v", s)
-}
-
-var (
-	sequenceInboundWebhookFieldMappingFieldEmail              = big.NewInt(1 << 0)
-	sequenceInboundWebhookFieldMappingFieldEmailFallbacks     = big.NewInt(1 << 1)
-	sequenceInboundWebhookFieldMappingFieldEventNamePath      = big.NewInt(1 << 2)
-	sequenceInboundWebhookFieldMappingFieldEventNamePrefix    = big.NewInt(1 << 3)
-	sequenceInboundWebhookFieldMappingFieldFirstName          = big.NewInt(1 << 4)
-	sequenceInboundWebhookFieldMappingFieldLastName           = big.NewInt(1 << 5)
-	sequenceInboundWebhookFieldMappingFieldPassthroughPayload = big.NewInt(1 << 6)
-	sequenceInboundWebhookFieldMappingFieldProperties         = big.NewInt(1 << 7)
-)
-
-type SequenceInboundWebhookFieldMapping struct {
-	// Dot path to the subscriber email in the webhook payload. A key that itself contains dots, such as `data.user_email`, is matched as one key, so `properties.data.user_email` reads `{"properties": {"data.user_email": "..."}}`.
-	Email string `json:"email" url:"email"`
-	// Optional fallback dot paths tried in order when the primary email path is missing or does not hold a valid address.
-	EmailFallbacks []string `json:"emailFallbacks,omitempty" url:"emailFallbacks,omitempty"`
-	// Optional payload dot path whose scalar value derives the emitted event name (`<prefix>.<value>`). Falls back to the webhook base eventName when missing, non-scalar, or over the 50-event-per-prefix cap.
-	EventNamePath *string `json:"eventNamePath,omitempty" url:"eventNamePath,omitempty"`
-	// Optional prefix prepended to derived event names. Defaults to the webhook base eventName.
-	EventNamePrefix *string `json:"eventNamePrefix,omitempty" url:"eventNamePrefix,omitempty"`
-	FirstName       *string `json:"firstName,omitempty" url:"firstName,omitempty"`
-	LastName        *string `json:"lastName,omitempty" url:"lastName,omitempty"`
-	// When true (default when omitted), sanitized payload fields up to 4 segments deep and 16 KiB are passed through as trigger data alongside any explicit `properties` aliases. Set false to forward only explicitly mapped `properties`.
-	PassthroughPayload *bool             `json:"passthroughPayload,omitempty" url:"passthroughPayload,omitempty"`
-	Properties         map[string]string `json:"properties,omitempty" url:"properties,omitempty"`
-
-	// Private bitmask of fields set to an explicit value and therefore not to be omitted
-	explicitFields *big.Int `json:"-" url:"-"`
-
-	extraProperties map[string]interface{}
-	rawJSON         json.RawMessage
-}
-
-func (s *SequenceInboundWebhookFieldMapping) GetEmail() string {
-	if s == nil {
-		return ""
-	}
-	return s.Email
-}
-
-func (s *SequenceInboundWebhookFieldMapping) GetEmailFallbacks() []string {
-	if s == nil {
-		return nil
-	}
-	return s.EmailFallbacks
-}
-
-func (s *SequenceInboundWebhookFieldMapping) GetEventNamePath() *string {
-	if s == nil {
-		return nil
-	}
-	return s.EventNamePath
-}
-
-func (s *SequenceInboundWebhookFieldMapping) GetEventNamePrefix() *string {
-	if s == nil {
-		return nil
-	}
-	return s.EventNamePrefix
-}
-
-func (s *SequenceInboundWebhookFieldMapping) GetFirstName() *string {
-	if s == nil {
-		return nil
-	}
-	return s.FirstName
-}
-
-func (s *SequenceInboundWebhookFieldMapping) GetLastName() *string {
-	if s == nil {
-		return nil
-	}
-	return s.LastName
-}
-
-func (s *SequenceInboundWebhookFieldMapping) GetPassthroughPayload() *bool {
-	if s == nil {
-		return nil
-	}
-	return s.PassthroughPayload
-}
-
-func (s *SequenceInboundWebhookFieldMapping) GetProperties() map[string]string {
-	if s == nil {
-		return nil
-	}
-	return s.Properties
-}
-
-func (s *SequenceInboundWebhookFieldMapping) GetExtraProperties() map[string]interface{} {
-	if s == nil {
-		return nil
-	}
-	return s.extraProperties
-}
-
-func (s *SequenceInboundWebhookFieldMapping) require(field *big.Int) {
-	if s.explicitFields == nil {
-		s.explicitFields = big.NewInt(0)
-	}
-	s.explicitFields.Or(s.explicitFields, field)
-}
-
-// SetEmail sets the Email field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SequenceInboundWebhookFieldMapping) SetEmail(email string) {
-	s.Email = email
-	s.require(sequenceInboundWebhookFieldMappingFieldEmail)
-}
-
-// SetEmailFallbacks sets the EmailFallbacks field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SequenceInboundWebhookFieldMapping) SetEmailFallbacks(emailFallbacks []string) {
-	s.EmailFallbacks = emailFallbacks
-	s.require(sequenceInboundWebhookFieldMappingFieldEmailFallbacks)
-}
-
-// SetEventNamePath sets the EventNamePath field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SequenceInboundWebhookFieldMapping) SetEventNamePath(eventNamePath *string) {
-	s.EventNamePath = eventNamePath
-	s.require(sequenceInboundWebhookFieldMappingFieldEventNamePath)
-}
-
-// SetEventNamePrefix sets the EventNamePrefix field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SequenceInboundWebhookFieldMapping) SetEventNamePrefix(eventNamePrefix *string) {
-	s.EventNamePrefix = eventNamePrefix
-	s.require(sequenceInboundWebhookFieldMappingFieldEventNamePrefix)
-}
-
-// SetFirstName sets the FirstName field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SequenceInboundWebhookFieldMapping) SetFirstName(firstName *string) {
-	s.FirstName = firstName
-	s.require(sequenceInboundWebhookFieldMappingFieldFirstName)
-}
-
-// SetLastName sets the LastName field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SequenceInboundWebhookFieldMapping) SetLastName(lastName *string) {
-	s.LastName = lastName
-	s.require(sequenceInboundWebhookFieldMappingFieldLastName)
-}
-
-// SetPassthroughPayload sets the PassthroughPayload field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SequenceInboundWebhookFieldMapping) SetPassthroughPayload(passthroughPayload *bool) {
-	s.PassthroughPayload = passthroughPayload
-	s.require(sequenceInboundWebhookFieldMappingFieldPassthroughPayload)
-}
-
-// SetProperties sets the Properties field and marks it as non-optional;
-// this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SequenceInboundWebhookFieldMapping) SetProperties(properties map[string]string) {
-	s.Properties = properties
-	s.require(sequenceInboundWebhookFieldMappingFieldProperties)
-}
-
-func (s *SequenceInboundWebhookFieldMapping) UnmarshalJSON(data []byte) error {
-	type unmarshaler SequenceInboundWebhookFieldMapping
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
-		return err
-	}
-	*s = SequenceInboundWebhookFieldMapping(value)
-	extraProperties, err := internal.ExtractExtraProperties(data, *s)
-	if err != nil {
-		return err
-	}
-	s.extraProperties = extraProperties
-	s.rawJSON = json.RawMessage(data)
-	return nil
-}
-
-func (s *SequenceInboundWebhookFieldMapping) MarshalJSON() ([]byte, error) {
-	type embed SequenceInboundWebhookFieldMapping
-	var marshaler = struct {
-		embed
-	}{
-		embed: embed(*s),
-	}
-	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
-	return json.Marshal(explicitMarshaler)
-}
-
-func (s *SequenceInboundWebhookFieldMapping) String() string {
 	if s == nil {
 		return "<nil>"
 	}
@@ -34112,6 +34535,186 @@ func (u *URLAttachment) String() string {
 }
 
 var (
+	applyDraftSequencesResponseFieldAutoMerged = big.NewInt(1 << 0)
+	applyDraftSequencesResponseFieldConflicts  = big.NewInt(1 << 1)
+	applyDraftSequencesResponseFieldDryRun     = big.NewInt(1 << 2)
+	applyDraftSequencesResponseFieldImpact     = big.NewInt(1 << 3)
+	applyDraftSequencesResponseFieldStale      = big.NewInt(1 << 4)
+	applyDraftSequencesResponseFieldSuccess    = big.NewInt(1 << 5)
+	applyDraftSequencesResponseFieldVersion    = big.NewInt(1 << 6)
+)
+
+type ApplyDraftSequencesResponse struct {
+	AutoMerged *bool            `json:"autoMerged,omitempty" url:"autoMerged,omitempty"`
+	Conflicts  []map[string]any `json:"conflicts,omitempty" url:"conflicts,omitempty"`
+	DryRun     *bool            `json:"dryRun,omitempty" url:"dryRun,omitempty"`
+	Impact     map[string]any   `json:"impact,omitempty" url:"impact,omitempty"`
+	Stale      *bool            `json:"stale,omitempty" url:"stale,omitempty"`
+	Success    *bool            `json:"success,omitempty" url:"success,omitempty"`
+	Version    map[string]any   `json:"version,omitempty" url:"version,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (a *ApplyDraftSequencesResponse) GetAutoMerged() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.AutoMerged
+}
+
+func (a *ApplyDraftSequencesResponse) GetConflicts() []map[string]any {
+	if a == nil {
+		return nil
+	}
+	return a.Conflicts
+}
+
+func (a *ApplyDraftSequencesResponse) GetDryRun() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.DryRun
+}
+
+func (a *ApplyDraftSequencesResponse) GetImpact() map[string]any {
+	if a == nil {
+		return nil
+	}
+	return a.Impact
+}
+
+func (a *ApplyDraftSequencesResponse) GetStale() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.Stale
+}
+
+func (a *ApplyDraftSequencesResponse) GetSuccess() *bool {
+	if a == nil {
+		return nil
+	}
+	return a.Success
+}
+
+func (a *ApplyDraftSequencesResponse) GetVersion() map[string]any {
+	if a == nil {
+		return nil
+	}
+	return a.Version
+}
+
+func (a *ApplyDraftSequencesResponse) GetExtraProperties() map[string]interface{} {
+	if a == nil {
+		return nil
+	}
+	return a.extraProperties
+}
+
+func (a *ApplyDraftSequencesResponse) require(field *big.Int) {
+	if a.explicitFields == nil {
+		a.explicitFields = big.NewInt(0)
+	}
+	a.explicitFields.Or(a.explicitFields, field)
+}
+
+// SetAutoMerged sets the AutoMerged field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *ApplyDraftSequencesResponse) SetAutoMerged(autoMerged *bool) {
+	a.AutoMerged = autoMerged
+	a.require(applyDraftSequencesResponseFieldAutoMerged)
+}
+
+// SetConflicts sets the Conflicts field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *ApplyDraftSequencesResponse) SetConflicts(conflicts []map[string]any) {
+	a.Conflicts = conflicts
+	a.require(applyDraftSequencesResponseFieldConflicts)
+}
+
+// SetDryRun sets the DryRun field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *ApplyDraftSequencesResponse) SetDryRun(dryRun *bool) {
+	a.DryRun = dryRun
+	a.require(applyDraftSequencesResponseFieldDryRun)
+}
+
+// SetImpact sets the Impact field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *ApplyDraftSequencesResponse) SetImpact(impact map[string]any) {
+	a.Impact = impact
+	a.require(applyDraftSequencesResponseFieldImpact)
+}
+
+// SetStale sets the Stale field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *ApplyDraftSequencesResponse) SetStale(stale *bool) {
+	a.Stale = stale
+	a.require(applyDraftSequencesResponseFieldStale)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *ApplyDraftSequencesResponse) SetSuccess(success *bool) {
+	a.Success = success
+	a.require(applyDraftSequencesResponseFieldSuccess)
+}
+
+// SetVersion sets the Version field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *ApplyDraftSequencesResponse) SetVersion(version map[string]any) {
+	a.Version = version
+	a.require(applyDraftSequencesResponseFieldVersion)
+}
+
+func (a *ApplyDraftSequencesResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler ApplyDraftSequencesResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*a = ApplyDraftSequencesResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *a)
+	if err != nil {
+		return err
+	}
+	a.extraProperties = extraProperties
+	a.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (a *ApplyDraftSequencesResponse) MarshalJSON() ([]byte, error) {
+	type embed ApplyDraftSequencesResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*a),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (a *ApplyDraftSequencesResponse) String() string {
+	if a == nil {
+		return "<nil>"
+	}
+	if len(a.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(a.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(a); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", a)
+}
+
+var (
 	archiveSequencesResponseFieldSequence = big.NewInt(1 << 0)
 	archiveSequencesResponseFieldSuccess  = big.NewInt(1 << 1)
 )
@@ -34413,6 +35016,128 @@ func (c *ConfigureInboundWebhookSequencesResponse) MarshalJSON() ([]byte, error)
 }
 
 func (c *ConfigureInboundWebhookSequencesResponse) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+type CreateDraftSequencesRequestFormat string
+
+const (
+	CreateDraftSequencesRequestFormatReadable CreateDraftSequencesRequestFormat = "readable"
+	CreateDraftSequencesRequestFormatRaw      CreateDraftSequencesRequestFormat = "raw"
+)
+
+func NewCreateDraftSequencesRequestFormatFromString(s string) (CreateDraftSequencesRequestFormat, error) {
+	switch s {
+	case "readable":
+		return CreateDraftSequencesRequestFormatReadable, nil
+	case "raw":
+		return CreateDraftSequencesRequestFormatRaw, nil
+	}
+	var t CreateDraftSequencesRequestFormat
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreateDraftSequencesRequestFormat) Ptr() *CreateDraftSequencesRequestFormat {
+	return &c
+}
+
+var (
+	createDraftSequencesResponseFieldDraft   = big.NewInt(1 << 0)
+	createDraftSequencesResponseFieldSuccess = big.NewInt(1 << 1)
+)
+
+type CreateDraftSequencesResponse struct {
+	Draft   map[string]any `json:"draft,omitempty" url:"draft,omitempty"`
+	Success *bool          `json:"success,omitempty" url:"success,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateDraftSequencesResponse) GetDraft() map[string]any {
+	if c == nil {
+		return nil
+	}
+	return c.Draft
+}
+
+func (c *CreateDraftSequencesResponse) GetSuccess() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.Success
+}
+
+func (c *CreateDraftSequencesResponse) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateDraftSequencesResponse) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetDraft sets the Draft field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateDraftSequencesResponse) SetDraft(draft map[string]any) {
+	c.Draft = draft
+	c.require(createDraftSequencesResponseFieldDraft)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateDraftSequencesResponse) SetSuccess(success *bool) {
+	c.Success = success
+	c.require(createDraftSequencesResponseFieldSuccess)
+}
+
+func (c *CreateDraftSequencesResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateDraftSequencesResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateDraftSequencesResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateDraftSequencesResponse) MarshalJSON() ([]byte, error) {
+	type embed CreateDraftSequencesResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateDraftSequencesResponse) String() string {
 	if c == nil {
 		return "<nil>"
 	}
@@ -36168,6 +36893,106 @@ func (d *DeleteSequencesResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (d *DeleteSequencesResponse) String() string {
+	if d == nil {
+		return "<nil>"
+	}
+	if len(d.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(d); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", d)
+}
+
+var (
+	discardDraftSequencesResponseFieldDraft   = big.NewInt(1 << 0)
+	discardDraftSequencesResponseFieldSuccess = big.NewInt(1 << 1)
+)
+
+type DiscardDraftSequencesResponse struct {
+	Draft   map[string]any `json:"draft,omitempty" url:"draft,omitempty"`
+	Success *bool          `json:"success,omitempty" url:"success,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (d *DiscardDraftSequencesResponse) GetDraft() map[string]any {
+	if d == nil {
+		return nil
+	}
+	return d.Draft
+}
+
+func (d *DiscardDraftSequencesResponse) GetSuccess() *bool {
+	if d == nil {
+		return nil
+	}
+	return d.Success
+}
+
+func (d *DiscardDraftSequencesResponse) GetExtraProperties() map[string]interface{} {
+	if d == nil {
+		return nil
+	}
+	return d.extraProperties
+}
+
+func (d *DiscardDraftSequencesResponse) require(field *big.Int) {
+	if d.explicitFields == nil {
+		d.explicitFields = big.NewInt(0)
+	}
+	d.explicitFields.Or(d.explicitFields, field)
+}
+
+// SetDraft sets the Draft field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DiscardDraftSequencesResponse) SetDraft(draft map[string]any) {
+	d.Draft = draft
+	d.require(discardDraftSequencesResponseFieldDraft)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DiscardDraftSequencesResponse) SetSuccess(success *bool) {
+	d.Success = success
+	d.require(discardDraftSequencesResponseFieldSuccess)
+}
+
+func (d *DiscardDraftSequencesResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler DiscardDraftSequencesResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*d = DiscardDraftSequencesResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *d)
+	if err != nil {
+		return err
+	}
+	d.extraProperties = extraProperties
+	d.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (d *DiscardDraftSequencesResponse) MarshalJSON() ([]byte, error) {
+	type embed DiscardDraftSequencesResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*d),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, d.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (d *DiscardDraftSequencesResponse) String() string {
 	if d == nil {
 		return "<nil>"
 	}
@@ -38552,6 +39377,128 @@ func (g GetDefinitionSequencesResponseFormat) Ptr() *GetDefinitionSequencesRespo
 	return &g
 }
 
+type GetDraftSequencesRequestFormat string
+
+const (
+	GetDraftSequencesRequestFormatReadable GetDraftSequencesRequestFormat = "readable"
+	GetDraftSequencesRequestFormatRaw      GetDraftSequencesRequestFormat = "raw"
+)
+
+func NewGetDraftSequencesRequestFormatFromString(s string) (GetDraftSequencesRequestFormat, error) {
+	switch s {
+	case "readable":
+		return GetDraftSequencesRequestFormatReadable, nil
+	case "raw":
+		return GetDraftSequencesRequestFormatRaw, nil
+	}
+	var t GetDraftSequencesRequestFormat
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (g GetDraftSequencesRequestFormat) Ptr() *GetDraftSequencesRequestFormat {
+	return &g
+}
+
+var (
+	getDraftSequencesResponseFieldDraft   = big.NewInt(1 << 0)
+	getDraftSequencesResponseFieldSuccess = big.NewInt(1 << 1)
+)
+
+type GetDraftSequencesResponse struct {
+	Draft   map[string]any `json:"draft,omitempty" url:"draft,omitempty"`
+	Success *bool          `json:"success,omitempty" url:"success,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (g *GetDraftSequencesResponse) GetDraft() map[string]any {
+	if g == nil {
+		return nil
+	}
+	return g.Draft
+}
+
+func (g *GetDraftSequencesResponse) GetSuccess() *bool {
+	if g == nil {
+		return nil
+	}
+	return g.Success
+}
+
+func (g *GetDraftSequencesResponse) GetExtraProperties() map[string]interface{} {
+	if g == nil {
+		return nil
+	}
+	return g.extraProperties
+}
+
+func (g *GetDraftSequencesResponse) require(field *big.Int) {
+	if g.explicitFields == nil {
+		g.explicitFields = big.NewInt(0)
+	}
+	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetDraft sets the Draft field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetDraftSequencesResponse) SetDraft(draft map[string]any) {
+	g.Draft = draft
+	g.require(getDraftSequencesResponseFieldDraft)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetDraftSequencesResponse) SetSuccess(success *bool) {
+	g.Success = success
+	g.require(getDraftSequencesResponseFieldSuccess)
+}
+
+func (g *GetDraftSequencesResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler GetDraftSequencesResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*g = GetDraftSequencesResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *g)
+	if err != nil {
+		return err
+	}
+	g.extraProperties = extraProperties
+	g.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (g *GetDraftSequencesResponse) MarshalJSON() ([]byte, error) {
+	type embed GetDraftSequencesResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*g),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, g.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (g *GetDraftSequencesResponse) String() string {
+	if g == nil {
+		return "<nil>"
+	}
+	if len(g.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(g.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(g); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", g)
+}
+
 var (
 	getInboundWebhookSequencesResponseFieldSuccess = big.NewInt(1 << 0)
 	getInboundWebhookSequencesResponseFieldWebhook = big.NewInt(1 << 1)
@@ -40080,6 +41027,128 @@ func (g GetStepConditionalBlockStatsAliasSequencesResponseSourceType) Ptr() *Get
 	return &g
 }
 
+type GetVersionSequencesRequestFormat string
+
+const (
+	GetVersionSequencesRequestFormatReadable GetVersionSequencesRequestFormat = "readable"
+	GetVersionSequencesRequestFormatRaw      GetVersionSequencesRequestFormat = "raw"
+)
+
+func NewGetVersionSequencesRequestFormatFromString(s string) (GetVersionSequencesRequestFormat, error) {
+	switch s {
+	case "readable":
+		return GetVersionSequencesRequestFormatReadable, nil
+	case "raw":
+		return GetVersionSequencesRequestFormatRaw, nil
+	}
+	var t GetVersionSequencesRequestFormat
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (g GetVersionSequencesRequestFormat) Ptr() *GetVersionSequencesRequestFormat {
+	return &g
+}
+
+var (
+	getVersionSequencesResponseFieldSuccess = big.NewInt(1 << 0)
+	getVersionSequencesResponseFieldVersion = big.NewInt(1 << 1)
+)
+
+type GetVersionSequencesResponse struct {
+	Success *bool          `json:"success,omitempty" url:"success,omitempty"`
+	Version map[string]any `json:"version,omitempty" url:"version,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (g *GetVersionSequencesResponse) GetSuccess() *bool {
+	if g == nil {
+		return nil
+	}
+	return g.Success
+}
+
+func (g *GetVersionSequencesResponse) GetVersion() map[string]any {
+	if g == nil {
+		return nil
+	}
+	return g.Version
+}
+
+func (g *GetVersionSequencesResponse) GetExtraProperties() map[string]interface{} {
+	if g == nil {
+		return nil
+	}
+	return g.extraProperties
+}
+
+func (g *GetVersionSequencesResponse) require(field *big.Int) {
+	if g.explicitFields == nil {
+		g.explicitFields = big.NewInt(0)
+	}
+	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetVersionSequencesResponse) SetSuccess(success *bool) {
+	g.Success = success
+	g.require(getVersionSequencesResponseFieldSuccess)
+}
+
+// SetVersion sets the Version field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetVersionSequencesResponse) SetVersion(version map[string]any) {
+	g.Version = version
+	g.require(getVersionSequencesResponseFieldVersion)
+}
+
+func (g *GetVersionSequencesResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler GetVersionSequencesResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*g = GetVersionSequencesResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *g)
+	if err != nil {
+		return err
+	}
+	g.extraProperties = extraProperties
+	g.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (g *GetVersionSequencesResponse) MarshalJSON() ([]byte, error) {
+	type embed GetVersionSequencesResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*g),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, g.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (g *GetVersionSequencesResponse) String() string {
+	if g == nil {
+		return "<nil>"
+	}
+	if len(g.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(g.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(g); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", g)
+}
+
 var (
 	listAudienceEnrollmentsSequencesResponseFieldAudienceEnrollments = big.NewInt(1 << 0)
 	listAudienceEnrollmentsSequencesResponseFieldSuccess             = big.NewInt(1 << 1)
@@ -40166,6 +41235,147 @@ func (l *ListAudienceEnrollmentsSequencesResponse) MarshalJSON() ([]byte, error)
 }
 
 func (l *ListAudienceEnrollmentsSequencesResponse) String() string {
+	if l == nil {
+		return "<nil>"
+	}
+	if len(l.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(l); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", l)
+}
+
+type ListDraftsSequencesRequestStatus string
+
+const (
+	ListDraftsSequencesRequestStatusOpen      ListDraftsSequencesRequestStatus = "open"
+	ListDraftsSequencesRequestStatusApplied   ListDraftsSequencesRequestStatus = "applied"
+	ListDraftsSequencesRequestStatusDiscarded ListDraftsSequencesRequestStatus = "discarded"
+)
+
+func NewListDraftsSequencesRequestStatusFromString(s string) (ListDraftsSequencesRequestStatus, error) {
+	switch s {
+	case "open":
+		return ListDraftsSequencesRequestStatusOpen, nil
+	case "applied":
+		return ListDraftsSequencesRequestStatusApplied, nil
+	case "discarded":
+		return ListDraftsSequencesRequestStatusDiscarded, nil
+	}
+	var t ListDraftsSequencesRequestStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (l ListDraftsSequencesRequestStatus) Ptr() *ListDraftsSequencesRequestStatus {
+	return &l
+}
+
+var (
+	listDraftsSequencesResponseFieldDrafts         = big.NewInt(1 << 0)
+	listDraftsSequencesResponseFieldOpenDraftCount = big.NewInt(1 << 1)
+	listDraftsSequencesResponseFieldSuccess        = big.NewInt(1 << 2)
+)
+
+type ListDraftsSequencesResponse struct {
+	Drafts         []map[string]any `json:"drafts,omitempty" url:"drafts,omitempty"`
+	OpenDraftCount *int             `json:"openDraftCount,omitempty" url:"openDraftCount,omitempty"`
+	Success        *bool            `json:"success,omitempty" url:"success,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (l *ListDraftsSequencesResponse) GetDrafts() []map[string]any {
+	if l == nil {
+		return nil
+	}
+	return l.Drafts
+}
+
+func (l *ListDraftsSequencesResponse) GetOpenDraftCount() *int {
+	if l == nil {
+		return nil
+	}
+	return l.OpenDraftCount
+}
+
+func (l *ListDraftsSequencesResponse) GetSuccess() *bool {
+	if l == nil {
+		return nil
+	}
+	return l.Success
+}
+
+func (l *ListDraftsSequencesResponse) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
+	return l.extraProperties
+}
+
+func (l *ListDraftsSequencesResponse) require(field *big.Int) {
+	if l.explicitFields == nil {
+		l.explicitFields = big.NewInt(0)
+	}
+	l.explicitFields.Or(l.explicitFields, field)
+}
+
+// SetDrafts sets the Drafts field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListDraftsSequencesResponse) SetDrafts(drafts []map[string]any) {
+	l.Drafts = drafts
+	l.require(listDraftsSequencesResponseFieldDrafts)
+}
+
+// SetOpenDraftCount sets the OpenDraftCount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListDraftsSequencesResponse) SetOpenDraftCount(openDraftCount *int) {
+	l.OpenDraftCount = openDraftCount
+	l.require(listDraftsSequencesResponseFieldOpenDraftCount)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListDraftsSequencesResponse) SetSuccess(success *bool) {
+	l.Success = success
+	l.require(listDraftsSequencesResponseFieldSuccess)
+}
+
+func (l *ListDraftsSequencesResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler ListDraftsSequencesResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*l = ListDraftsSequencesResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *l)
+	if err != nil {
+		return err
+	}
+	l.extraProperties = extraProperties
+	l.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (l *ListDraftsSequencesResponse) MarshalJSON() ([]byte, error) {
+	type embed ListDraftsSequencesResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*l),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (l *ListDraftsSequencesResponse) String() string {
 	if l == nil {
 		return "<nil>"
 	}
@@ -41574,6 +42784,122 @@ func (l *ListTemplatesSequencesResponse) String() string {
 }
 
 var (
+	listVersionsSequencesResponseFieldCurrentVersionNumber = big.NewInt(1 << 0)
+	listVersionsSequencesResponseFieldSuccess              = big.NewInt(1 << 1)
+	listVersionsSequencesResponseFieldVersions             = big.NewInt(1 << 2)
+)
+
+type ListVersionsSequencesResponse struct {
+	CurrentVersionNumber *int             `json:"currentVersionNumber,omitempty" url:"currentVersionNumber,omitempty"`
+	Success              *bool            `json:"success,omitempty" url:"success,omitempty"`
+	Versions             []map[string]any `json:"versions,omitempty" url:"versions,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (l *ListVersionsSequencesResponse) GetCurrentVersionNumber() *int {
+	if l == nil {
+		return nil
+	}
+	return l.CurrentVersionNumber
+}
+
+func (l *ListVersionsSequencesResponse) GetSuccess() *bool {
+	if l == nil {
+		return nil
+	}
+	return l.Success
+}
+
+func (l *ListVersionsSequencesResponse) GetVersions() []map[string]any {
+	if l == nil {
+		return nil
+	}
+	return l.Versions
+}
+
+func (l *ListVersionsSequencesResponse) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
+	return l.extraProperties
+}
+
+func (l *ListVersionsSequencesResponse) require(field *big.Int) {
+	if l.explicitFields == nil {
+		l.explicitFields = big.NewInt(0)
+	}
+	l.explicitFields.Or(l.explicitFields, field)
+}
+
+// SetCurrentVersionNumber sets the CurrentVersionNumber field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListVersionsSequencesResponse) SetCurrentVersionNumber(currentVersionNumber *int) {
+	l.CurrentVersionNumber = currentVersionNumber
+	l.require(listVersionsSequencesResponseFieldCurrentVersionNumber)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListVersionsSequencesResponse) SetSuccess(success *bool) {
+	l.Success = success
+	l.require(listVersionsSequencesResponseFieldSuccess)
+}
+
+// SetVersions sets the Versions field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListVersionsSequencesResponse) SetVersions(versions []map[string]any) {
+	l.Versions = versions
+	l.require(listVersionsSequencesResponseFieldVersions)
+}
+
+func (l *ListVersionsSequencesResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler ListVersionsSequencesResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*l = ListVersionsSequencesResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *l)
+	if err != nil {
+		return err
+	}
+	l.extraProperties = extraProperties
+	l.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (l *ListVersionsSequencesResponse) MarshalJSON() ([]byte, error) {
+	type embed ListVersionsSequencesResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*l),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (l *ListVersionsSequencesResponse) String() string {
+	if l == nil {
+		return "<nil>"
+	}
+	if len(l.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(l); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", l)
+}
+
+var (
 	previewFromExampleSequencesResponseFieldExample = big.NewInt(1 << 0)
 	previewFromExampleSequencesResponseFieldMessage = big.NewInt(1 << 1)
 	previewFromExampleSequencesResponseFieldPreview = big.NewInt(1 << 2)
@@ -42152,6 +43478,144 @@ func (p *PreviewFromExampleSequencesResponsePreviewEmailsItem) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", p)
+}
+
+var (
+	restoreVersionSequencesResponseFieldMode    = big.NewInt(1 << 0)
+	restoreVersionSequencesResponseFieldSuccess = big.NewInt(1 << 1)
+	restoreVersionSequencesResponseFieldVersion = big.NewInt(1 << 2)
+)
+
+type RestoreVersionSequencesResponse struct {
+	Mode    *RestoreVersionSequencesResponseMode `json:"mode,omitempty" url:"mode,omitempty"`
+	Success *bool                                `json:"success,omitempty" url:"success,omitempty"`
+	Version map[string]any                       `json:"version,omitempty" url:"version,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (r *RestoreVersionSequencesResponse) GetMode() *RestoreVersionSequencesResponseMode {
+	if r == nil {
+		return nil
+	}
+	return r.Mode
+}
+
+func (r *RestoreVersionSequencesResponse) GetSuccess() *bool {
+	if r == nil {
+		return nil
+	}
+	return r.Success
+}
+
+func (r *RestoreVersionSequencesResponse) GetVersion() map[string]any {
+	if r == nil {
+		return nil
+	}
+	return r.Version
+}
+
+func (r *RestoreVersionSequencesResponse) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
+	return r.extraProperties
+}
+
+func (r *RestoreVersionSequencesResponse) require(field *big.Int) {
+	if r.explicitFields == nil {
+		r.explicitFields = big.NewInt(0)
+	}
+	r.explicitFields.Or(r.explicitFields, field)
+}
+
+// SetMode sets the Mode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RestoreVersionSequencesResponse) SetMode(mode *RestoreVersionSequencesResponseMode) {
+	r.Mode = mode
+	r.require(restoreVersionSequencesResponseFieldMode)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RestoreVersionSequencesResponse) SetSuccess(success *bool) {
+	r.Success = success
+	r.require(restoreVersionSequencesResponseFieldSuccess)
+}
+
+// SetVersion sets the Version field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RestoreVersionSequencesResponse) SetVersion(version map[string]any) {
+	r.Version = version
+	r.require(restoreVersionSequencesResponseFieldVersion)
+}
+
+func (r *RestoreVersionSequencesResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler RestoreVersionSequencesResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*r = RestoreVersionSequencesResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *r)
+	if err != nil {
+		return err
+	}
+	r.extraProperties = extraProperties
+	r.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (r *RestoreVersionSequencesResponse) MarshalJSON() ([]byte, error) {
+	type embed RestoreVersionSequencesResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*r),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (r *RestoreVersionSequencesResponse) String() string {
+	if r == nil {
+		return "<nil>"
+	}
+	if len(r.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(r); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", r)
+}
+
+type RestoreVersionSequencesResponseMode string
+
+const (
+	RestoreVersionSequencesResponseModeDraft   RestoreVersionSequencesResponseMode = "draft"
+	RestoreVersionSequencesResponseModeApplied RestoreVersionSequencesResponseMode = "applied"
+)
+
+func NewRestoreVersionSequencesResponseModeFromString(s string) (RestoreVersionSequencesResponseMode, error) {
+	switch s {
+	case "draft":
+		return RestoreVersionSequencesResponseModeDraft, nil
+	case "applied":
+		return RestoreVersionSequencesResponseModeApplied, nil
+	}
+	var t RestoreVersionSequencesResponseMode
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (r RestoreVersionSequencesResponseMode) Ptr() *RestoreVersionSequencesResponseMode {
+	return &r
 }
 
 var (
@@ -43175,6 +44639,228 @@ func (u *UnarchiveSequencesResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (u *UnarchiveSequencesResponse) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+var (
+	undiscardDraftSequencesResponseFieldDraft   = big.NewInt(1 << 0)
+	undiscardDraftSequencesResponseFieldSuccess = big.NewInt(1 << 1)
+)
+
+type UndiscardDraftSequencesResponse struct {
+	Draft   map[string]any `json:"draft,omitempty" url:"draft,omitempty"`
+	Success *bool          `json:"success,omitempty" url:"success,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UndiscardDraftSequencesResponse) GetDraft() map[string]any {
+	if u == nil {
+		return nil
+	}
+	return u.Draft
+}
+
+func (u *UndiscardDraftSequencesResponse) GetSuccess() *bool {
+	if u == nil {
+		return nil
+	}
+	return u.Success
+}
+
+func (u *UndiscardDraftSequencesResponse) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UndiscardDraftSequencesResponse) require(field *big.Int) {
+	if u.explicitFields == nil {
+		u.explicitFields = big.NewInt(0)
+	}
+	u.explicitFields.Or(u.explicitFields, field)
+}
+
+// SetDraft sets the Draft field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UndiscardDraftSequencesResponse) SetDraft(draft map[string]any) {
+	u.Draft = draft
+	u.require(undiscardDraftSequencesResponseFieldDraft)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UndiscardDraftSequencesResponse) SetSuccess(success *bool) {
+	u.Success = success
+	u.require(undiscardDraftSequencesResponseFieldSuccess)
+}
+
+func (u *UndiscardDraftSequencesResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler UndiscardDraftSequencesResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UndiscardDraftSequencesResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UndiscardDraftSequencesResponse) MarshalJSON() ([]byte, error) {
+	type embed UndiscardDraftSequencesResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UndiscardDraftSequencesResponse) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
+type UpdateDraftSequencesRequestFormat string
+
+const (
+	UpdateDraftSequencesRequestFormatReadable UpdateDraftSequencesRequestFormat = "readable"
+	UpdateDraftSequencesRequestFormatRaw      UpdateDraftSequencesRequestFormat = "raw"
+)
+
+func NewUpdateDraftSequencesRequestFormatFromString(s string) (UpdateDraftSequencesRequestFormat, error) {
+	switch s {
+	case "readable":
+		return UpdateDraftSequencesRequestFormatReadable, nil
+	case "raw":
+		return UpdateDraftSequencesRequestFormatRaw, nil
+	}
+	var t UpdateDraftSequencesRequestFormat
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UpdateDraftSequencesRequestFormat) Ptr() *UpdateDraftSequencesRequestFormat {
+	return &u
+}
+
+var (
+	updateDraftSequencesResponseFieldDraft   = big.NewInt(1 << 0)
+	updateDraftSequencesResponseFieldSuccess = big.NewInt(1 << 1)
+)
+
+type UpdateDraftSequencesResponse struct {
+	Draft   map[string]any `json:"draft,omitempty" url:"draft,omitempty"`
+	Success *bool          `json:"success,omitempty" url:"success,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdateDraftSequencesResponse) GetDraft() map[string]any {
+	if u == nil {
+		return nil
+	}
+	return u.Draft
+}
+
+func (u *UpdateDraftSequencesResponse) GetSuccess() *bool {
+	if u == nil {
+		return nil
+	}
+	return u.Success
+}
+
+func (u *UpdateDraftSequencesResponse) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdateDraftSequencesResponse) require(field *big.Int) {
+	if u.explicitFields == nil {
+		u.explicitFields = big.NewInt(0)
+	}
+	u.explicitFields.Or(u.explicitFields, field)
+}
+
+// SetDraft sets the Draft field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateDraftSequencesResponse) SetDraft(draft map[string]any) {
+	u.Draft = draft
+	u.require(updateDraftSequencesResponseFieldDraft)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateDraftSequencesResponse) SetSuccess(success *bool) {
+	u.Success = success
+	u.require(updateDraftSequencesResponseFieldSuccess)
+}
+
+func (u *UpdateDraftSequencesResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateDraftSequencesResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdateDraftSequencesResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdateDraftSequencesResponse) MarshalJSON() ([]byte, error) {
+	type embed UpdateDraftSequencesResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdateDraftSequencesResponse) String() string {
 	if u == nil {
 		return "<nil>"
 	}
@@ -44301,6 +45987,40 @@ func (u *UnarchiveSequencesRequest) SetSequenceID(sequenceID string) {
 }
 
 var (
+	undiscardDraftSequencesRequestFieldSequenceID = big.NewInt(1 << 0)
+	undiscardDraftSequencesRequestFieldDraftID    = big.NewInt(1 << 1)
+)
+
+type UndiscardDraftSequencesRequest struct {
+	SequenceID string `json:"-" url:"-"`
+	DraftID    string `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (u *UndiscardDraftSequencesRequest) require(field *big.Int) {
+	if u.explicitFields == nil {
+		u.explicitFields = big.NewInt(0)
+	}
+	u.explicitFields.Or(u.explicitFields, field)
+}
+
+// SetSequenceID sets the SequenceID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UndiscardDraftSequencesRequest) SetSequenceID(sequenceID string) {
+	u.SequenceID = sequenceID
+	u.require(undiscardDraftSequencesRequestFieldSequenceID)
+}
+
+// SetDraftID sets the DraftID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UndiscardDraftSequencesRequest) SetDraftID(draftID string) {
+	u.DraftID = draftID
+	u.require(undiscardDraftSequencesRequestFieldDraftID)
+}
+
+var (
 	sequenceUpdateRequestFieldSequenceID              = big.NewInt(1 << 0)
 	sequenceUpdateRequestFieldActiveSubscribersOnly   = big.NewInt(1 << 1)
 	sequenceUpdateRequestFieldAudienceAutoEnroll      = big.NewInt(1 << 2)
@@ -44863,6 +46583,115 @@ func (s *SequenceUpdateRequest) MarshalJSON() ([]byte, error) {
 		embed: embed(*s),
 	}
 	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	updateDraftSequencesRequestFieldSequenceID           = big.NewInt(1 << 0)
+	updateDraftSequencesRequestFieldDraftID              = big.NewInt(1 << 1)
+	updateDraftSequencesRequestFieldDefinition           = big.NewInt(1 << 2)
+	updateDraftSequencesRequestFieldExpectedDraftVersion = big.NewInt(1 << 3)
+	updateDraftSequencesRequestFieldFormat               = big.NewInt(1 << 4)
+	updateDraftSequencesRequestFieldRebase               = big.NewInt(1 << 5)
+	updateDraftSequencesRequestFieldSummary              = big.NewInt(1 << 6)
+	updateDraftSequencesRequestFieldTitle                = big.NewInt(1 << 7)
+)
+
+type UpdateDraftSequencesRequest struct {
+	SequenceID           string                             `json:"-" url:"-"`
+	DraftID              string                             `json:"-" url:"-"`
+	Definition           map[string]any                     `json:"definition,omitempty" url:"-"`
+	ExpectedDraftVersion *int                               `json:"expectedDraftVersion,omitempty" url:"-"`
+	Format               *UpdateDraftSequencesRequestFormat `json:"format,omitempty" url:"-"`
+	Rebase               *bool                              `json:"rebase,omitempty" url:"-"`
+	Summary              *string                            `json:"summary,omitempty" url:"-"`
+	Title                *string                            `json:"title,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (u *UpdateDraftSequencesRequest) require(field *big.Int) {
+	if u.explicitFields == nil {
+		u.explicitFields = big.NewInt(0)
+	}
+	u.explicitFields.Or(u.explicitFields, field)
+}
+
+// SetSequenceID sets the SequenceID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateDraftSequencesRequest) SetSequenceID(sequenceID string) {
+	u.SequenceID = sequenceID
+	u.require(updateDraftSequencesRequestFieldSequenceID)
+}
+
+// SetDraftID sets the DraftID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateDraftSequencesRequest) SetDraftID(draftID string) {
+	u.DraftID = draftID
+	u.require(updateDraftSequencesRequestFieldDraftID)
+}
+
+// SetDefinition sets the Definition field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateDraftSequencesRequest) SetDefinition(definition map[string]any) {
+	u.Definition = definition
+	u.require(updateDraftSequencesRequestFieldDefinition)
+}
+
+// SetExpectedDraftVersion sets the ExpectedDraftVersion field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateDraftSequencesRequest) SetExpectedDraftVersion(expectedDraftVersion *int) {
+	u.ExpectedDraftVersion = expectedDraftVersion
+	u.require(updateDraftSequencesRequestFieldExpectedDraftVersion)
+}
+
+// SetFormat sets the Format field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateDraftSequencesRequest) SetFormat(format *UpdateDraftSequencesRequestFormat) {
+	u.Format = format
+	u.require(updateDraftSequencesRequestFieldFormat)
+}
+
+// SetRebase sets the Rebase field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateDraftSequencesRequest) SetRebase(rebase *bool) {
+	u.Rebase = rebase
+	u.require(updateDraftSequencesRequestFieldRebase)
+}
+
+// SetSummary sets the Summary field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateDraftSequencesRequest) SetSummary(summary *string) {
+	u.Summary = summary
+	u.require(updateDraftSequencesRequestFieldSummary)
+}
+
+// SetTitle sets the Title field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateDraftSequencesRequest) SetTitle(title *string) {
+	u.Title = title
+	u.require(updateDraftSequencesRequestFieldTitle)
+}
+
+func (u *UpdateDraftSequencesRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateDraftSequencesRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*u = UpdateDraftSequencesRequest(body)
+	return nil
+}
+
+func (u *UpdateDraftSequencesRequest) MarshalJSON() ([]byte, error) {
+	type embed UpdateDraftSequencesRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
 	return json.Marshal(explicitMarshaler)
 }
 

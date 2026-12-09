@@ -93,6 +93,33 @@ func (c *Client) Create(
 	return response.Body, nil
 }
 
+// Creates a standalone workspace inbound webhook URL and returns the live secret ingest URL. Requires webhooks:write.
+//
+// Example:
+//
+//	request := &sequenzygo.CreateInboundWebhooksRequest{
+//	    Name: "name",
+//	}
+//	client.Webhooks.CreateInbound(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) CreateInbound(
+	ctx context.Context,
+	request *sequenzygo.CreateInboundWebhooksRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.CreateInboundWebhooksResponse, error) {
+	response, err := c.WithRawResponse.CreateInbound(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Permanently deletes an outbound webhook endpoint along with its delivery history. To keep the endpoint but stop deliveries, use PATCH with status "disabled" instead.
 //
 // Example:
@@ -110,6 +137,87 @@ func (c *Client) Delete(
 	opts ...option.RequestOption,
 ) (*sequenzygo.DeleteWebhooksResponse, error) {
 	response, err := c.WithRawResponse.Delete(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Permanently deletes a detached inbound webhook. Returns 409 while still attached to a sequence trigger. Requires webhooks:delete.
+//
+// Example:
+//
+//	request := &sequenzygo.DeleteInboundWebhooksRequest{
+//	    WebhookID: "webhookId",
+//	}
+//	client.Webhooks.DeleteInbound(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) DeleteInbound(
+	ctx context.Context,
+	request *sequenzygo.DeleteInboundWebhooksRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.DeleteInboundWebhooksResponse, error) {
+	response, err := c.WithRawResponse.DeleteInbound(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Detaches a sequence-attached inbound webhook so it becomes a standalone workspace webhook with the same live URL, and converts the host sequence trigger node to event_received. Requires webhooks:write and sequences:write. Idempotent if already standalone.
+//
+// Example:
+//
+//	request := &sequenzygo.DetachInboundWebhooksRequest{
+//	    WebhookID: "webhookId",
+//	}
+//	client.Webhooks.DetachInbound(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) DetachInbound(
+	ctx context.Context,
+	request *sequenzygo.DetachInboundWebhooksRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.DetachInboundWebhooksResponse, error) {
+	response, err := c.WithRawResponse.DetachInbound(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Returns full details for one inbound webhook, including its live ingest URL. Requires webhooks:write.
+//
+// Example:
+//
+//	request := &sequenzygo.GetInboundWebhooksRequest{
+//	    WebhookID: "webhookId",
+//	}
+//	client.Webhooks.GetInbound(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) GetInbound(
+	ctx context.Context,
+	request *sequenzygo.GetInboundWebhooksRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.GetInboundWebhooksResponse, error) {
+	response, err := c.WithRawResponse.GetInbound(
 		ctx,
 		request,
 		opts...,
@@ -196,6 +304,54 @@ func (c *Client) ListDeliveryAttempts(
 	return response.Body, nil
 }
 
+// Lists workspace inbound webhooks (standalone and sequence-attached) with masked secret prefixes. Requires webhooks:read.
+//
+// Example:
+//
+//	client.Webhooks.ListInbound(
+//	    context.TODO(),
+//	)
+func (c *Client) ListInbound(
+	ctx context.Context,
+	opts ...option.RequestOption,
+) (*sequenzygo.ListInboundWebhooksResponse, error) {
+	response, err := c.WithRawResponse.ListInbound(
+		ctx,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Lists recent diagnostic delivery logs (last 14 days; sampled under high volume with failures prioritized) for an inbound webhook without exposing the secret URL. Requires webhooks:read.
+//
+// Example:
+//
+//	request := &sequenzygo.ListInboundDeliveriesWebhooksRequest{
+//	    WebhookID: "webhookId",
+//	}
+//	client.Webhooks.ListInboundDeliveries(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) ListInboundDeliveries(
+	ctx context.Context,
+	request *sequenzygo.ListInboundDeliveriesWebhooksRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.ListInboundDeliveriesWebhooksResponse, error) {
+	response, err := c.WithRawResponse.ListInboundDeliveries(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Removes an active signing secret. A webhook must keep at least one signing secret.
 //
 // Example:
@@ -252,6 +408,33 @@ func (c *Client) ReplayDelivery(
 	return response.Body, nil
 }
 
+// Replaces the secret token on an inbound webhook and returns its new ingest URL. The old URL stops working immediately. Requires webhooks:write.
+//
+// Example:
+//
+//	request := &sequenzygo.RotateInboundSecretWebhooksRequest{
+//	    WebhookID: "webhookId",
+//	}
+//	client.Webhooks.RotateInboundSecret(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) RotateInboundSecret(
+	ctx context.Context,
+	request *sequenzygo.RotateInboundSecretWebhooksRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.RotateInboundSecretWebhooksResponse, error) {
+	response, err := c.WithRawResponse.RotateInboundSecret(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Queues a test delivery for a webhook endpoint and resets stored endpoint failure state. The test is delivered to this endpoint even when the endpoint subscribes to no event types, and the queued delivery is returned so you can poll its status without waiting for it to appear in the delivery list.
 //
 // Example:
@@ -296,6 +479,33 @@ func (c *Client) Update(
 	opts ...option.RequestOption,
 ) (*sequenzygo.UpdateWebhooksResponse, error) {
 	response, err := c.WithRawResponse.Update(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Updates an inbound webhook's name, standalone base eventName, pause/resume toggle (isEnabled), fieldMapping, or samplePayload. Returns 409 when changing eventName on a webhook attached to a sequence trigger. Requires webhooks:write.
+//
+// Example:
+//
+//	request := &sequenzygo.UpdateInboundWebhooksRequest{
+//	    WebhookID: "webhookId",
+//	}
+//	client.Webhooks.UpdateInbound(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) UpdateInbound(
+	ctx context.Context,
+	request *sequenzygo.UpdateInboundWebhooksRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.UpdateInboundWebhooksResponse, error) {
+	response, err := c.WithRawResponse.UpdateInbound(
 		ctx,
 		request,
 		opts...,

@@ -11193,6 +11193,45 @@
       }
     },
     {
+      "id": "dbbf62c5-9b0c-4f55-bc7e-8bbdb1fabd3a",
+      "name": "Preview or apply sequence draft - default",
+      "request": {
+        "urlPathTemplate": "/sequences/{sequenceId}/drafts/{draftId}/apply",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "draftId": {
+            "equalTo": "draftId"
+          },
+          "sequenceId": {
+            "equalTo": "sequenceId"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"autoMerged\": true,\n  \"conflicts\": [\n    {\n      \"key\": \"value\"\n    }\n  ],\n  \"dryRun\": true,\n  \"impact\": {\n    \"key\": \"value\"\n  },\n  \"stale\": true,\n  \"success\": true,\n  \"version\": {\n    \"key\": \"value\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "dbbf62c5-9b0c-4f55-bc7e-8bbdb1fabd3a",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "08a0a16c-700c-46cb-9b68-68ff4bf15b86",
       "name": "Archive sequence - default",
       "request": {
@@ -11250,7 +11289,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"audienceEnrollment\": {\n    \"audience\": {\n      \"exclude\": [\n        {\n          \"key\": \"value\"\n        }\n      ],\n      \"excludedSubscriberIds\": [\n        \"excludedSubscriberIds\"\n      ],\n      \"filterJoinOperator\": \"and\",\n      \"filters\": [\n        {\n          \"key\": \"value\"\n        }\n      ],\n      \"include\": [\n        {\n          \"key\": \"value\"\n        }\n      ],\n      \"includedSubscriberIds\": [\n        \"sub_abc123\",\n        \"sub_def456\"\n      ],\n      \"listIds\": [\n        \"list_abc123\"\n      ],\n      \"segmentId\": \"seg_abc123\",\n      \"type\": \"all\"\n    },\n    \"cancelRequestedAt\": \"2024-01-15T09:30:00Z\",\n    \"completedAt\": \"2024-01-15T09:30:00Z\",\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"data\": {\n      \"discount_percent\": 20,\n      \"sale_ends_at\": {}\n    },\n    \"enrolledCount\": 3800,\n    \"error\": \"error\",\n    \"estimatedCount\": 12000,\n    \"id\": \"aer_abc123\",\n    \"includedSubscriberCount\": 0,\n    \"processedCount\": 4000,\n    \"scheduledFor\": \"2024-01-15T09:30:00Z\",\n    \"sequenceId\": \"seq_abc123\",\n    \"skippedCount\": 200,\n    \"source\": \"api\",\n    \"startedAt\": \"2024-01-15T09:30:00Z\",\n    \"status\": \"queued\",\n    \"targetNodeId\": \"node_delay_1\"\n  },\n  \"message\": \"message\",\n  \"success\": true\n}",
+        "body": "{\n  \"audienceEnrollment\": {\n    \"audience\": {\n      \"exclude\": [\n        {\n          \"key\": \"value\"\n        }\n      ],\n      \"excludedSubscriberIds\": [\n        \"excludedSubscriberIds\"\n      ],\n      \"filterJoinOperator\": \"and\",\n      \"filters\": [\n        {\n          \"key\": \"value\"\n        }\n      ],\n      \"include\": [\n        {\n          \"key\": \"value\"\n        }\n      ],\n      \"includedSubscriberIds\": [\n        \"sub_abc123\",\n        \"sub_def456\"\n      ],\n      \"listIds\": [\n        \"list_abc123\"\n      ],\n      \"segmentId\": \"seg_abc123\",\n      \"type\": \"all\"\n    },\n    \"cancelRequestedAt\": \"2024-01-15T09:30:00Z\",\n    \"completedAt\": \"2024-01-15T09:30:00Z\",\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"data\": {\n      \"discount_percent\": 20,\n      \"sale_ends_at\": {}\n    },\n    \"enrolledCount\": 3800,\n    \"error\": \"error\",\n    \"estimatedCount\": 12000,\n    \"id\": \"aer_abc123\",\n    \"includedSubscriberCount\": 0,\n    \"nextBatchAt\": \"2024-01-15T09:30:00Z\",\n    \"processedCount\": 4000,\n    \"scheduledFor\": \"2024-01-15T09:30:00Z\",\n    \"sequenceId\": \"seq_abc123\",\n    \"skippedCount\": 200,\n    \"source\": \"api\",\n    \"spreadOverHours\": 12,\n    \"startedAt\": \"2024-01-15T09:30:00Z\",\n    \"status\": \"queued\",\n    \"targetNodeId\": \"node_delay_1\"\n  },\n  \"message\": \"message\",\n  \"success\": true\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -11361,7 +11400,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"success\": true,\n  \"webhook\": {\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"eventName\": \"eventName\",\n    \"fieldMapping\": {\n      \"email\": \"email\",\n      \"emailFallbacks\": [\n        \"emailFallbacks\"\n      ],\n      \"eventNamePath\": \"eventNamePath\",\n      \"eventNamePrefix\": \"eventNamePrefix\",\n      \"firstName\": \"firstName\",\n      \"lastName\": \"lastName\",\n      \"passthroughPayload\": true,\n      \"properties\": {\n        \"key\": \"value\"\n      }\n    },\n    \"id\": \"id\",\n    \"mappingCheck\": {\n      \"missingFields\": [\n        {\n          \"field\": \"field\",\n          \"path\": \"path\"\n        }\n      ],\n      \"status\": \"ok\"\n    },\n    \"sampleCapturedAt\": \"2024-01-15T09:30:00Z\",\n    \"samplePayload\": {\n      \"key\": \"value\"\n    },\n    \"secret\": \"secret\",\n    \"status\": \"pending_setup\",\n    \"url\": \"url\"\n  }\n}",
+        "body": "{\n  \"success\": true,\n  \"webhook\": {\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"eventName\": \"eventName\",\n    \"fieldMapping\": {\n      \"email\": \"email\",\n      \"emailFallbacks\": [\n        \"emailFallbacks\"\n      ],\n      \"eventNamePath\": \"eventNamePath\",\n      \"eventNamePrefix\": \"eventNamePrefix\",\n      \"firstName\": \"firstName\",\n      \"lastName\": \"lastName\",\n      \"passthroughPayload\": true,\n      \"properties\": {\n        \"key\": \"value\"\n      }\n    },\n    \"id\": \"id\",\n    \"integrationEventKey\": \"integrationEventKey\",\n    \"integrationSlug\": \"integrationSlug\",\n    \"isEnabled\": true,\n    \"lastReceivedAt\": \"2024-01-15T09:30:00Z\",\n    \"mappingCheck\": {\n      \"missingFields\": [\n        {\n          \"field\": \"field\",\n          \"path\": \"path\"\n        }\n      ],\n      \"status\": \"ok\"\n    },\n    \"name\": \"name\",\n    \"sampleCapturedAt\": \"2024-01-15T09:30:00Z\",\n    \"samplePayload\": {\n      \"key\": \"value\"\n    },\n    \"secret\": \"secret\",\n    \"status\": \"pending_setup\",\n    \"updatedAt\": \"2024-01-15T09:30:00Z\",\n    \"url\": \"url\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -11398,6 +11437,42 @@
         }
       },
       "uuid": "c88c447b-b4ce-4900-bac5-41914178f993",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "b9258ddf-4d0d-4906-bd17-1e7c46189a2a",
+      "name": "Create sequence draft - default",
+      "request": {
+        "urlPathTemplate": "/sequences/{sequenceId}/drafts",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "sequenceId": {
+            "equalTo": "sequenceId"
+          }
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": "{\n  \"draft\": {\n    \"key\": \"value\"\n  },\n  \"success\": true\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "b9258ddf-4d0d-4906-bd17-1e7c46189a2a",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -11655,6 +11730,45 @@
       }
     },
     {
+      "id": "46537749-3d14-4787-8af6-c324b261468e",
+      "name": "Discard sequence draft - default",
+      "request": {
+        "urlPathTemplate": "/sequences/{sequenceId}/drafts/{draftId}/discard",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "draftId": {
+            "equalTo": "draftId"
+          },
+          "sequenceId": {
+            "equalTo": "sequenceId"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"draft\": {\n    \"key\": \"value\"\n  },\n  \"success\": true\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "46537749-3d14-4787-8af6-c324b261468e",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "575d4a09-b6c2-4e82-9b00-002dee99dcaf",
       "name": "Discard sequence email variation - default",
       "request": {
@@ -11823,7 +11937,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"audienceEnrollment\": {\n    \"audience\": {\n      \"exclude\": [\n        {\n          \"key\": \"value\"\n        }\n      ],\n      \"excludedSubscriberIds\": [\n        \"excludedSubscriberIds\"\n      ],\n      \"filterJoinOperator\": \"and\",\n      \"filters\": [\n        {\n          \"key\": \"value\"\n        }\n      ],\n      \"include\": [\n        {\n          \"key\": \"value\"\n        }\n      ],\n      \"includedSubscriberIds\": [\n        \"sub_abc123\",\n        \"sub_def456\"\n      ],\n      \"listIds\": [\n        \"list_abc123\"\n      ],\n      \"segmentId\": \"seg_abc123\",\n      \"type\": \"all\"\n    },\n    \"cancelRequestedAt\": \"2024-01-15T09:30:00Z\",\n    \"completedAt\": \"2024-01-15T09:30:00Z\",\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"data\": {\n      \"discount_percent\": 20,\n      \"sale_ends_at\": {}\n    },\n    \"enrolledCount\": 3800,\n    \"error\": \"error\",\n    \"estimatedCount\": 12000,\n    \"id\": \"aer_abc123\",\n    \"includedSubscriberCount\": 0,\n    \"processedCount\": 4000,\n    \"scheduledFor\": \"2024-01-15T09:30:00Z\",\n    \"sequenceId\": \"seq_abc123\",\n    \"skippedCount\": 200,\n    \"source\": \"api\",\n    \"startedAt\": \"2024-01-15T09:30:00Z\",\n    \"status\": \"queued\",\n    \"targetNodeId\": \"node_delay_1\"\n  },\n  \"message\": \"message\",\n  \"success\": true\n}",
+        "body": "{\n  \"audienceEnrollment\": {\n    \"audience\": {\n      \"exclude\": [\n        {\n          \"key\": \"value\"\n        }\n      ],\n      \"excludedSubscriberIds\": [\n        \"excludedSubscriberIds\"\n      ],\n      \"filterJoinOperator\": \"and\",\n      \"filters\": [\n        {\n          \"key\": \"value\"\n        }\n      ],\n      \"include\": [\n        {\n          \"key\": \"value\"\n        }\n      ],\n      \"includedSubscriberIds\": [\n        \"sub_abc123\",\n        \"sub_def456\"\n      ],\n      \"listIds\": [\n        \"list_abc123\"\n      ],\n      \"segmentId\": \"seg_abc123\",\n      \"type\": \"all\"\n    },\n    \"cancelRequestedAt\": \"2024-01-15T09:30:00Z\",\n    \"completedAt\": \"2024-01-15T09:30:00Z\",\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"data\": {\n      \"discount_percent\": 20,\n      \"sale_ends_at\": {}\n    },\n    \"enrolledCount\": 3800,\n    \"error\": \"error\",\n    \"estimatedCount\": 12000,\n    \"id\": \"aer_abc123\",\n    \"includedSubscriberCount\": 0,\n    \"nextBatchAt\": \"2024-01-15T09:30:00Z\",\n    \"processedCount\": 4000,\n    \"scheduledFor\": \"2024-01-15T09:30:00Z\",\n    \"sequenceId\": \"seq_abc123\",\n    \"skippedCount\": 200,\n    \"source\": \"api\",\n    \"spreadOverHours\": 12,\n    \"startedAt\": \"2024-01-15T09:30:00Z\",\n    \"status\": \"queued\",\n    \"targetNodeId\": \"node_delay_1\"\n  },\n  \"message\": \"message\",\n  \"success\": true\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -12040,7 +12154,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"audienceEnrollment\": {\n    \"audience\": {\n      \"exclude\": [\n        {\n          \"key\": \"value\"\n        }\n      ],\n      \"excludedSubscriberIds\": [\n        \"excludedSubscriberIds\"\n      ],\n      \"filterJoinOperator\": \"and\",\n      \"filters\": [\n        {\n          \"key\": \"value\"\n        }\n      ],\n      \"include\": [\n        {\n          \"key\": \"value\"\n        }\n      ],\n      \"includedSubscriberIds\": [\n        \"sub_abc123\",\n        \"sub_def456\"\n      ],\n      \"listIds\": [\n        \"list_abc123\"\n      ],\n      \"segmentId\": \"seg_abc123\",\n      \"type\": \"all\"\n    },\n    \"cancelRequestedAt\": \"2024-01-15T09:30:00Z\",\n    \"completedAt\": \"2024-01-15T09:30:00Z\",\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"data\": {\n      \"discount_percent\": 20,\n      \"sale_ends_at\": {}\n    },\n    \"enrolledCount\": 3800,\n    \"error\": \"error\",\n    \"estimatedCount\": 12000,\n    \"id\": \"aer_abc123\",\n    \"includedSubscriberCount\": 0,\n    \"processedCount\": 4000,\n    \"scheduledFor\": \"2024-01-15T09:30:00Z\",\n    \"sequenceId\": \"seq_abc123\",\n    \"skippedCount\": 200,\n    \"source\": \"api\",\n    \"startedAt\": \"2024-01-15T09:30:00Z\",\n    \"status\": \"queued\",\n    \"targetNodeId\": \"node_delay_1\"\n  },\n  \"success\": true\n}",
+        "body": "{\n  \"audienceEnrollment\": {\n    \"audience\": {\n      \"exclude\": [\n        {\n          \"key\": \"value\"\n        }\n      ],\n      \"excludedSubscriberIds\": [\n        \"excludedSubscriberIds\"\n      ],\n      \"filterJoinOperator\": \"and\",\n      \"filters\": [\n        {\n          \"key\": \"value\"\n        }\n      ],\n      \"include\": [\n        {\n          \"key\": \"value\"\n        }\n      ],\n      \"includedSubscriberIds\": [\n        \"sub_abc123\",\n        \"sub_def456\"\n      ],\n      \"listIds\": [\n        \"list_abc123\"\n      ],\n      \"segmentId\": \"seg_abc123\",\n      \"type\": \"all\"\n    },\n    \"cancelRequestedAt\": \"2024-01-15T09:30:00Z\",\n    \"completedAt\": \"2024-01-15T09:30:00Z\",\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"data\": {\n      \"discount_percent\": 20,\n      \"sale_ends_at\": {}\n    },\n    \"enrolledCount\": 3800,\n    \"error\": \"error\",\n    \"estimatedCount\": 12000,\n    \"id\": \"aer_abc123\",\n    \"includedSubscriberCount\": 0,\n    \"nextBatchAt\": \"2024-01-15T09:30:00Z\",\n    \"processedCount\": 4000,\n    \"scheduledFor\": \"2024-01-15T09:30:00Z\",\n    \"sequenceId\": \"seq_abc123\",\n    \"skippedCount\": 200,\n    \"source\": \"api\",\n    \"spreadOverHours\": 12,\n    \"startedAt\": \"2024-01-15T09:30:00Z\",\n    \"status\": \"queued\",\n    \"targetNodeId\": \"node_delay_1\"\n  },\n  \"success\": true\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -12166,6 +12280,45 @@
       }
     },
     {
+      "id": "de4ac6e2-56ec-4779-b235-27bbfd4fac2d",
+      "name": "Get sequence draft - default",
+      "request": {
+        "urlPathTemplate": "/sequences/{sequenceId}/drafts/{draftId}",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "draftId": {
+            "equalTo": "draftId"
+          },
+          "sequenceId": {
+            "equalTo": "sequenceId"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"draft\": {\n    \"key\": \"value\"\n  },\n  \"success\": true\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "de4ac6e2-56ec-4779-b235-27bbfd4fac2d",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "a86d5c0d-a5ad-47bb-ba20-74e0ec357126",
       "name": "Get sequence enrollment - default",
       "request": {
@@ -12262,7 +12415,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"success\": true,\n  \"webhook\": {\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"eventName\": \"eventName\",\n    \"fieldMapping\": {\n      \"email\": \"email\",\n      \"emailFallbacks\": [\n        \"emailFallbacks\"\n      ],\n      \"eventNamePath\": \"eventNamePath\",\n      \"eventNamePrefix\": \"eventNamePrefix\",\n      \"firstName\": \"firstName\",\n      \"lastName\": \"lastName\",\n      \"passthroughPayload\": true,\n      \"properties\": {\n        \"key\": \"value\"\n      }\n    },\n    \"id\": \"id\",\n    \"mappingCheck\": {\n      \"missingFields\": [\n        {\n          \"field\": \"field\",\n          \"path\": \"path\"\n        }\n      ],\n      \"status\": \"ok\"\n    },\n    \"sampleCapturedAt\": \"2024-01-15T09:30:00Z\",\n    \"samplePayload\": {\n      \"key\": \"value\"\n    },\n    \"secret\": \"secret\",\n    \"status\": \"pending_setup\",\n    \"url\": \"url\"\n  }\n}",
+        "body": "{\n  \"success\": true,\n  \"webhook\": {\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"eventName\": \"eventName\",\n    \"fieldMapping\": {\n      \"email\": \"email\",\n      \"emailFallbacks\": [\n        \"emailFallbacks\"\n      ],\n      \"eventNamePath\": \"eventNamePath\",\n      \"eventNamePrefix\": \"eventNamePrefix\",\n      \"firstName\": \"firstName\",\n      \"lastName\": \"lastName\",\n      \"passthroughPayload\": true,\n      \"properties\": {\n        \"key\": \"value\"\n      }\n    },\n    \"id\": \"id\",\n    \"integrationEventKey\": \"integrationEventKey\",\n    \"integrationSlug\": \"integrationSlug\",\n    \"isEnabled\": true,\n    \"lastReceivedAt\": \"2024-01-15T09:30:00Z\",\n    \"mappingCheck\": {\n      \"missingFields\": [\n        {\n          \"field\": \"field\",\n          \"path\": \"path\"\n        }\n      ],\n      \"status\": \"ok\"\n    },\n    \"name\": \"name\",\n    \"sampleCapturedAt\": \"2024-01-15T09:30:00Z\",\n    \"samplePayload\": {\n      \"key\": \"value\"\n    },\n    \"secret\": \"secret\",\n    \"status\": \"pending_setup\",\n    \"updatedAt\": \"2024-01-15T09:30:00Z\",\n    \"url\": \"url\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -12466,6 +12619,45 @@
       }
     },
     {
+      "id": "6532d642-adaf-4a3a-bebb-c3ab41a79c80",
+      "name": "Get sequence version - default",
+      "request": {
+        "urlPathTemplate": "/sequences/{sequenceId}/versions/{versionId}",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "sequenceId": {
+            "equalTo": "sequenceId"
+          },
+          "versionId": {
+            "equalTo": "versionId"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"success\": true,\n  \"version\": {\n    \"key\": \"value\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "6532d642-adaf-4a3a-bebb-c3ab41a79c80",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "b520a663-d780-4830-a85e-934abe72e3d8",
       "name": "List sequences - default",
       "request": {
@@ -12516,12 +12708,48 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"audienceEnrollments\": [\n    {\n      \"audience\": {\n        \"includedSubscriberIds\": [\n          \"sub_abc123\",\n          \"sub_def456\"\n        ],\n        \"listIds\": [\n          \"list_abc123\"\n        ],\n        \"segmentId\": \"seg_abc123\",\n        \"type\": \"all\"\n      },\n      \"cancelRequestedAt\": \"2024-01-15T09:30:00Z\",\n      \"completedAt\": \"2024-01-15T09:30:00Z\",\n      \"createdAt\": \"2024-01-15T09:30:00Z\",\n      \"data\": {\n        \"discount_percent\": 20,\n        \"sale_ends_at\": {}\n      },\n      \"enrolledCount\": 3800,\n      \"error\": \"error\",\n      \"estimatedCount\": 12000,\n      \"id\": \"aer_abc123\",\n      \"includedSubscriberCount\": 0,\n      \"processedCount\": 4000,\n      \"scheduledFor\": \"2024-01-15T09:30:00Z\",\n      \"sequenceId\": \"seq_abc123\",\n      \"skippedCount\": 200,\n      \"source\": \"api\",\n      \"startedAt\": \"2024-01-15T09:30:00Z\",\n      \"status\": \"queued\",\n      \"targetNodeId\": \"node_delay_1\"\n    }\n  ],\n  \"success\": true\n}",
+        "body": "{\n  \"audienceEnrollments\": [\n    {\n      \"audience\": {\n        \"includedSubscriberIds\": [\n          \"sub_abc123\",\n          \"sub_def456\"\n        ],\n        \"listIds\": [\n          \"list_abc123\"\n        ],\n        \"segmentId\": \"seg_abc123\",\n        \"type\": \"all\"\n      },\n      \"cancelRequestedAt\": \"2024-01-15T09:30:00Z\",\n      \"completedAt\": \"2024-01-15T09:30:00Z\",\n      \"createdAt\": \"2024-01-15T09:30:00Z\",\n      \"data\": {\n        \"discount_percent\": 20,\n        \"sale_ends_at\": {}\n      },\n      \"enrolledCount\": 3800,\n      \"error\": \"error\",\n      \"estimatedCount\": 12000,\n      \"id\": \"aer_abc123\",\n      \"includedSubscriberCount\": 0,\n      \"nextBatchAt\": \"2024-01-15T09:30:00Z\",\n      \"processedCount\": 4000,\n      \"scheduledFor\": \"2024-01-15T09:30:00Z\",\n      \"sequenceId\": \"seq_abc123\",\n      \"skippedCount\": 200,\n      \"source\": \"api\",\n      \"spreadOverHours\": 12,\n      \"startedAt\": \"2024-01-15T09:30:00Z\",\n      \"status\": \"queued\",\n      \"targetNodeId\": \"node_delay_1\"\n    }\n  ],\n  \"success\": true\n}",
         "headers": {
           "Content-Type": "application/json"
         }
       },
       "uuid": "b9b6a5be-a648-47eb-a34e-94ee2507a69c",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "f5ab365d-3b2f-4bdd-afd2-e1fa80d64dff",
+      "name": "List sequence drafts - default",
+      "request": {
+        "urlPathTemplate": "/sequences/{sequenceId}/drafts",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "sequenceId": {
+            "equalTo": "sequenceId"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"drafts\": [\n    {\n      \"key\": \"value\"\n    }\n  ],\n  \"openDraftCount\": 1,\n  \"success\": true\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "f5ab365d-3b2f-4bdd-afd2-e1fa80d64dff",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -12777,6 +13005,42 @@
       "postServeActions": []
     },
     {
+      "id": "ceaaf11f-fad2-4998-84f1-2bc1c3d87e1d",
+      "name": "List sequence versions - default",
+      "request": {
+        "urlPathTemplate": "/sequences/{sequenceId}/versions",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "sequenceId": {
+            "equalTo": "sequenceId"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"currentVersionNumber\": 1,\n  \"success\": true,\n  \"versions\": [\n    {\n      \"key\": \"value\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "ceaaf11f-fad2-4998-84f1-2bc1c3d87e1d",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "7c1e2be4-22a3-46f8-a6bf-8307386db78d",
       "name": "Move sequence enrollments - Preview the next batch waiting on a delay",
       "request": {
@@ -13027,6 +13291,45 @@
       }
     },
     {
+      "id": "3e8a9ead-f998-4a9c-8a3a-d1b426c3756f",
+      "name": "Restore sequence version - default",
+      "request": {
+        "urlPathTemplate": "/sequences/{sequenceId}/versions/{versionId}/restore",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "sequenceId": {
+            "equalTo": "sequenceId"
+          },
+          "versionId": {
+            "equalTo": "versionId"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"mode\": \"draft\",\n  \"success\": true,\n  \"version\": {\n    \"key\": \"value\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "3e8a9ead-f998-4a9c-8a3a-d1b426c3756f",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "d0b53d11-d839-4279-a014-232cafc94243",
       "name": "Resume sequence enrollments - default",
       "request": {
@@ -13117,7 +13420,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"success\": true,\n  \"webhook\": {\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"eventName\": \"eventName\",\n    \"fieldMapping\": {\n      \"email\": \"email\",\n      \"emailFallbacks\": [\n        \"emailFallbacks\"\n      ],\n      \"eventNamePath\": \"eventNamePath\",\n      \"eventNamePrefix\": \"eventNamePrefix\",\n      \"firstName\": \"firstName\",\n      \"lastName\": \"lastName\",\n      \"passthroughPayload\": true,\n      \"properties\": {\n        \"key\": \"value\"\n      }\n    },\n    \"id\": \"id\",\n    \"mappingCheck\": {\n      \"missingFields\": [\n        {\n          \"field\": \"field\",\n          \"path\": \"path\"\n        }\n      ],\n      \"status\": \"ok\"\n    },\n    \"sampleCapturedAt\": \"2024-01-15T09:30:00Z\",\n    \"samplePayload\": {\n      \"key\": \"value\"\n    },\n    \"secret\": \"secret\",\n    \"status\": \"pending_setup\",\n    \"url\": \"url\"\n  }\n}",
+        "body": "{\n  \"success\": true,\n  \"webhook\": {\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"eventName\": \"eventName\",\n    \"fieldMapping\": {\n      \"email\": \"email\",\n      \"emailFallbacks\": [\n        \"emailFallbacks\"\n      ],\n      \"eventNamePath\": \"eventNamePath\",\n      \"eventNamePrefix\": \"eventNamePrefix\",\n      \"firstName\": \"firstName\",\n      \"lastName\": \"lastName\",\n      \"passthroughPayload\": true,\n      \"properties\": {\n        \"key\": \"value\"\n      }\n    },\n    \"id\": \"id\",\n    \"integrationEventKey\": \"integrationEventKey\",\n    \"integrationSlug\": \"integrationSlug\",\n    \"isEnabled\": true,\n    \"lastReceivedAt\": \"2024-01-15T09:30:00Z\",\n    \"mappingCheck\": {\n      \"missingFields\": [\n        {\n          \"field\": \"field\",\n          \"path\": \"path\"\n        }\n      ],\n      \"status\": \"ok\"\n    },\n    \"name\": \"name\",\n    \"sampleCapturedAt\": \"2024-01-15T09:30:00Z\",\n    \"samplePayload\": {\n      \"key\": \"value\"\n    },\n    \"secret\": \"secret\",\n    \"status\": \"pending_setup\",\n    \"updatedAt\": \"2024-01-15T09:30:00Z\",\n    \"url\": \"url\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -13318,6 +13621,45 @@
       }
     },
     {
+      "id": "a6c00055-13b5-40f0-94cf-764904c6e768",
+      "name": "Reopen discarded sequence draft - default",
+      "request": {
+        "urlPathTemplate": "/sequences/{sequenceId}/drafts/{draftId}/undiscard",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "draftId": {
+            "equalTo": "draftId"
+          },
+          "sequenceId": {
+            "equalTo": "sequenceId"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"draft\": {\n    \"key\": \"value\"\n  },\n  \"success\": true\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "a6c00055-13b5-40f0-94cf-764904c6e768",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "3dc505a6-af6c-44f0-a571-7465228c3573",
       "name": "Update sequence - Rename sequence",
       "request": {
@@ -13342,6 +13684,45 @@
         }
       },
       "uuid": "3dc505a6-af6c-44f0-a571-7465228c3573",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "d26b44b5-144e-43ab-bb20-b8c4c2280faf",
+      "name": "Update sequence draft - default",
+      "request": {
+        "urlPathTemplate": "/sequences/{sequenceId}/drafts/{draftId}",
+        "method": "PUT",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "draftId": {
+            "equalTo": "draftId"
+          },
+          "sequenceId": {
+            "equalTo": "sequenceId"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"draft\": {\n    \"key\": \"value\"\n  },\n  \"success\": true\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "d26b44b5-144e-43ab-bb20-b8c4c2280faf",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -16826,6 +17207,37 @@
       }
     },
     {
+      "id": "35806954-7d87-4962-9736-bdf88eac3000",
+      "name": "Create inbound webhook - default",
+      "request": {
+        "urlPathTemplate": "/inbound-webhooks",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": "{\n  \"success\": true,\n  \"webhook\": {\n    \"attachedSequence\": {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"status\": \"status\"\n    },\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"customIntegration\": {\n      \"key\": \"value\"\n    },\n    \"eventName\": \"eventName\",\n    \"fieldMapping\": {\n      \"email\": \"email\",\n      \"emailFallbacks\": [\n        \"emailFallbacks\"\n      ],\n      \"eventNamePath\": \"eventNamePath\",\n      \"eventNamePrefix\": \"eventNamePrefix\",\n      \"firstName\": \"firstName\",\n      \"lastName\": \"lastName\",\n      \"passthroughPayload\": true,\n      \"properties\": {\n        \"key\": \"value\"\n      }\n    },\n    \"id\": \"id\",\n    \"integrationEventKey\": \"integrationEventKey\",\n    \"integrationSlug\": \"integrationSlug\",\n    \"isEnabled\": true,\n    \"lastReceivedAt\": \"2024-01-15T09:30:00Z\",\n    \"mappingCheck\": {\n      \"key\": \"value\"\n    },\n    \"name\": \"name\",\n    \"sampleCapturedAt\": \"2024-01-15T09:30:00Z\",\n    \"samplePayload\": {\n      \"key\": \"value\"\n    },\n    \"secret\": \"secret\",\n    \"secretPrefix\": \"secretPrefix\",\n    \"status\": \"pending_setup\",\n    \"updatedAt\": \"2024-01-15T09:30:00Z\",\n    \"url\": \"url\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "35806954-7d87-4962-9736-bdf88eac3000",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "390b903c-00ef-4ad9-9b38-1d523ef0d4ff",
       "name": "Delete outbound webhook - default",
       "request": {
@@ -16850,6 +17262,114 @@
         }
       },
       "uuid": "390b903c-00ef-4ad9-9b38-1d523ef0d4ff",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "49f29bcf-abd2-4c48-b123-a9e4a77daba4",
+      "name": "Delete inbound webhook - default",
+      "request": {
+        "urlPathTemplate": "/inbound-webhooks/{webhookId}",
+        "method": "DELETE",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "webhookId": {
+            "equalTo": "webhookId"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"deleted\": true,\n  \"id\": \"id\",\n  \"success\": true\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "49f29bcf-abd2-4c48-b123-a9e4a77daba4",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "9d923612-7192-498c-baae-9d0a584d6dbc",
+      "name": "Detach inbound webhook from sequence - default",
+      "request": {
+        "urlPathTemplate": "/inbound-webhooks/{webhookId}/detach",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "webhookId": {
+            "equalTo": "webhookId"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"convertedSequence\": {\n    \"id\": \"id\",\n    \"name\": \"name\",\n    \"status\": \"status\"\n  },\n  \"detached\": true,\n  \"success\": true,\n  \"webhook\": {\n    \"attachedSequence\": {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"status\": \"status\"\n    },\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"customIntegration\": {\n      \"key\": \"value\"\n    },\n    \"eventName\": \"eventName\",\n    \"fieldMapping\": {\n      \"email\": \"email\",\n      \"emailFallbacks\": [\n        \"emailFallbacks\"\n      ],\n      \"eventNamePath\": \"eventNamePath\",\n      \"eventNamePrefix\": \"eventNamePrefix\",\n      \"firstName\": \"firstName\",\n      \"lastName\": \"lastName\",\n      \"passthroughPayload\": true,\n      \"properties\": {\n        \"key\": \"value\"\n      }\n    },\n    \"id\": \"id\",\n    \"integrationEventKey\": \"integrationEventKey\",\n    \"integrationSlug\": \"integrationSlug\",\n    \"isEnabled\": true,\n    \"lastReceivedAt\": \"2024-01-15T09:30:00Z\",\n    \"mappingCheck\": {\n      \"key\": \"value\"\n    },\n    \"name\": \"name\",\n    \"sampleCapturedAt\": \"2024-01-15T09:30:00Z\",\n    \"samplePayload\": {\n      \"key\": \"value\"\n    },\n    \"secret\": \"secret\",\n    \"secretPrefix\": \"secretPrefix\",\n    \"status\": \"pending_setup\",\n    \"updatedAt\": \"2024-01-15T09:30:00Z\",\n    \"url\": \"url\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "9d923612-7192-498c-baae-9d0a584d6dbc",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "78eb531d-ff0a-4ef9-9ddd-3e905ab5cec5",
+      "name": "Get inbound webhook - default",
+      "request": {
+        "urlPathTemplate": "/inbound-webhooks/{webhookId}",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "webhookId": {
+            "equalTo": "webhookId"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"success\": true,\n  \"webhook\": {\n    \"attachedSequence\": {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"status\": \"status\"\n    },\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"customIntegration\": {\n      \"key\": \"value\"\n    },\n    \"eventName\": \"eventName\",\n    \"fieldMapping\": {\n      \"email\": \"email\",\n      \"emailFallbacks\": [\n        \"emailFallbacks\"\n      ],\n      \"eventNamePath\": \"eventNamePath\",\n      \"eventNamePrefix\": \"eventNamePrefix\",\n      \"firstName\": \"firstName\",\n      \"lastName\": \"lastName\",\n      \"passthroughPayload\": true,\n      \"properties\": {\n        \"key\": \"value\"\n      }\n    },\n    \"id\": \"id\",\n    \"integrationEventKey\": \"integrationEventKey\",\n    \"integrationSlug\": \"integrationSlug\",\n    \"isEnabled\": true,\n    \"lastReceivedAt\": \"2024-01-15T09:30:00Z\",\n    \"mappingCheck\": {\n      \"key\": \"value\"\n    },\n    \"name\": \"name\",\n    \"sampleCapturedAt\": \"2024-01-15T09:30:00Z\",\n    \"samplePayload\": {\n      \"key\": \"value\"\n    },\n    \"secret\": \"secret\",\n    \"secretPrefix\": \"secretPrefix\",\n    \"status\": \"pending_setup\",\n    \"updatedAt\": \"2024-01-15T09:30:00Z\",\n    \"url\": \"url\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "78eb531d-ff0a-4ef9-9ddd-3e905ab5cec5",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -16969,6 +17489,74 @@
       }
     },
     {
+      "id": "ec3e0592-aec2-46c1-9833-fbb15a82dcd0",
+      "name": "List inbound webhooks - default",
+      "request": {
+        "urlPathTemplate": "/inbound-webhooks",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"success\": true,\n  \"webhooks\": [\n    {\n      \"attachedSequence\": {\n        \"id\": \"id\",\n        \"name\": \"name\",\n        \"status\": \"status\"\n      },\n      \"createdAt\": \"2024-01-15T09:30:00Z\",\n      \"eventName\": \"eventName\",\n      \"fieldMapping\": {\n        \"email\": \"email\"\n      },\n      \"id\": \"id\",\n      \"integrationEventKey\": \"integrationEventKey\",\n      \"integrationSlug\": \"integrationSlug\",\n      \"isEnabled\": true,\n      \"lastReceivedAt\": \"2024-01-15T09:30:00Z\",\n      \"mappingCheck\": {\n        \"key\": \"value\"\n      },\n      \"name\": \"name\",\n      \"sampleCapturedAt\": \"2024-01-15T09:30:00Z\",\n      \"secretPrefix\": \"secretPrefix\",\n      \"status\": \"pending_setup\",\n      \"updatedAt\": \"2024-01-15T09:30:00Z\"\n    }\n  ]\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "ec3e0592-aec2-46c1-9833-fbb15a82dcd0",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "979068e7-a874-49c5-aa80-2a9432bb28d3",
+      "name": "List inbound webhook deliveries - default",
+      "request": {
+        "urlPathTemplate": "/inbound-webhooks/{webhookId}/deliveries",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "webhookId": {
+            "equalTo": "webhookId"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"deliveries\": [\n    {\n      \"createdAt\": \"2024-01-15T09:30:00Z\",\n      \"durationMs\": 1,\n      \"error\": \"error\",\n      \"eventId\": \"eventId\",\n      \"eventName\": \"eventName\",\n      \"httpStatus\": 1,\n      \"id\": \"id\",\n      \"payloadBytes\": 1,\n      \"payloadPreview\": {\n        \"key\": \"value\"\n      },\n      \"status\": \"processed\",\n      \"subscriberEmail\": \"subscriberEmail\",\n      \"subscriberId\": \"subscriberId\",\n      \"webhookId\": \"webhookId\"\n    }\n  ],\n  \"success\": true\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "979068e7-a874-49c5-aa80-2a9432bb28d3",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "98919faf-22fd-4359-a142-b950e52aa254",
       "name": "Remove outbound webhook signing secret - default",
       "request": {
@@ -17047,6 +17635,42 @@
       }
     },
     {
+      "id": "09589627-7796-4313-990f-dbd56eea2ce0",
+      "name": "Rotate inbound webhook secret - default",
+      "request": {
+        "urlPathTemplate": "/inbound-webhooks/{webhookId}/rotate-secret",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "webhookId": {
+            "equalTo": "webhookId"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"success\": true,\n  \"webhook\": {\n    \"attachedSequence\": {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"status\": \"status\"\n    },\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"customIntegration\": {\n      \"key\": \"value\"\n    },\n    \"eventName\": \"eventName\",\n    \"fieldMapping\": {\n      \"email\": \"email\",\n      \"emailFallbacks\": [\n        \"emailFallbacks\"\n      ],\n      \"eventNamePath\": \"eventNamePath\",\n      \"eventNamePrefix\": \"eventNamePrefix\",\n      \"firstName\": \"firstName\",\n      \"lastName\": \"lastName\",\n      \"passthroughPayload\": true,\n      \"properties\": {\n        \"key\": \"value\"\n      }\n    },\n    \"id\": \"id\",\n    \"integrationEventKey\": \"integrationEventKey\",\n    \"integrationSlug\": \"integrationSlug\",\n    \"isEnabled\": true,\n    \"lastReceivedAt\": \"2024-01-15T09:30:00Z\",\n    \"mappingCheck\": {\n      \"key\": \"value\"\n    },\n    \"name\": \"name\",\n    \"sampleCapturedAt\": \"2024-01-15T09:30:00Z\",\n    \"samplePayload\": {\n      \"key\": \"value\"\n    },\n    \"secret\": \"secret\",\n    \"secretPrefix\": \"secretPrefix\",\n    \"status\": \"pending_setup\",\n    \"updatedAt\": \"2024-01-15T09:30:00Z\",\n    \"url\": \"url\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "09589627-7796-4313-990f-dbd56eea2ce0",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "fcb02ac1-f9a2-4cd4-a4da-ff3e3715a560",
       "name": "Send test outbound webhook - default",
       "request": {
@@ -17107,6 +17731,42 @@
         }
       },
       "uuid": "1f994cb8-5a24-4e54-b5fc-84b3cdb2757b",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "2bd62f14-fd91-4fe5-8049-9f0c20c169a3",
+      "name": "Update inbound webhook - default",
+      "request": {
+        "urlPathTemplate": "/inbound-webhooks/{webhookId}",
+        "method": "PATCH",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "webhookId": {
+            "equalTo": "webhookId"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"success\": true,\n  \"webhook\": {\n    \"attachedSequence\": {\n      \"id\": \"id\",\n      \"name\": \"name\",\n      \"status\": \"status\"\n    },\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"customIntegration\": {\n      \"key\": \"value\"\n    },\n    \"eventName\": \"eventName\",\n    \"fieldMapping\": {\n      \"email\": \"email\",\n      \"emailFallbacks\": [\n        \"emailFallbacks\"\n      ],\n      \"eventNamePath\": \"eventNamePath\",\n      \"eventNamePrefix\": \"eventNamePrefix\",\n      \"firstName\": \"firstName\",\n      \"lastName\": \"lastName\",\n      \"passthroughPayload\": true,\n      \"properties\": {\n        \"key\": \"value\"\n      }\n    },\n    \"id\": \"id\",\n    \"integrationEventKey\": \"integrationEventKey\",\n    \"integrationSlug\": \"integrationSlug\",\n    \"isEnabled\": true,\n    \"lastReceivedAt\": \"2024-01-15T09:30:00Z\",\n    \"mappingCheck\": {\n      \"key\": \"value\"\n    },\n    \"name\": \"name\",\n    \"sampleCapturedAt\": \"2024-01-15T09:30:00Z\",\n    \"samplePayload\": {\n      \"key\": \"value\"\n    },\n    \"secret\": \"secret\",\n    \"secretPrefix\": \"secretPrefix\",\n    \"status\": \"pending_setup\",\n    \"updatedAt\": \"2024-01-15T09:30:00Z\",\n    \"url\": \"url\"\n  }\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "2bd62f14-fd91-4fe5-8049-9f0c20c169a3",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -18236,6 +18896,6 @@
     }
   ],
   "meta": {
-    "total": 527
+    "total": 545
   }
 }

@@ -130,6 +130,32 @@ func TestWebhooksCreateWithWireMock(
 	VerifyRequestCount(t, "TestWebhooksCreateWithWireMock", "POST", "/webhooks", nil, 1)
 }
 
+func TestWebhooksCreateInboundWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.CreateInboundWebhooksRequest{
+		Name: "name",
+	}
+	_, invocationErr := client.Webhooks.CreateInbound(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestWebhooksCreateInboundWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestWebhooksCreateInboundWithWireMock", "POST", "/inbound-webhooks", nil, 1)
+}
+
 func TestWebhooksDeleteWithWireMock(
 	t *testing.T,
 ) {
@@ -154,6 +180,84 @@ func TestWebhooksDeleteWithWireMock(
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestWebhooksDeleteWithWireMock", "DELETE", "/webhooks/id", nil, 1)
+}
+
+func TestWebhooksDeleteInboundWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.DeleteInboundWebhooksRequest{
+		WebhookID: "webhookId",
+	}
+	_, invocationErr := client.Webhooks.DeleteInbound(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestWebhooksDeleteInboundWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestWebhooksDeleteInboundWithWireMock", "DELETE", "/inbound-webhooks/webhookId", nil, 1)
+}
+
+func TestWebhooksDetachInboundWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.DetachInboundWebhooksRequest{
+		WebhookID: "webhookId",
+	}
+	_, invocationErr := client.Webhooks.DetachInbound(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestWebhooksDetachInboundWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestWebhooksDetachInboundWithWireMock", "POST", "/inbound-webhooks/webhookId/detach", nil, 1)
+}
+
+func TestWebhooksGetInboundWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.GetInboundWebhooksRequest{
+		WebhookID: "webhookId",
+	}
+	_, invocationErr := client.Webhooks.GetInbound(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestWebhooksGetInboundWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestWebhooksGetInboundWithWireMock", "GET", "/inbound-webhooks/webhookId", nil, 1)
 }
 
 func TestWebhooksListWithWireMock(
@@ -231,6 +335,54 @@ func TestWebhooksListDeliveryAttemptsWithWireMock(
 	VerifyRequestCount(t, "TestWebhooksListDeliveryAttemptsWithWireMock", "GET", "/webhooks/id/deliveries/deliveryId/attempts", nil, 1)
 }
 
+func TestWebhooksListInboundWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	_, invocationErr := client.Webhooks.ListInbound(
+		context.TODO(),
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestWebhooksListInboundWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestWebhooksListInboundWithWireMock", "GET", "/inbound-webhooks", nil, 1)
+}
+
+func TestWebhooksListInboundDeliveriesWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.ListInboundDeliveriesWebhooksRequest{
+		WebhookID: "webhookId",
+	}
+	_, invocationErr := client.Webhooks.ListInboundDeliveries(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestWebhooksListInboundDeliveriesWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestWebhooksListInboundDeliveriesWithWireMock", "GET", "/inbound-webhooks/webhookId/deliveries", nil, 1)
+}
+
 func TestWebhooksRemoveSigningSecretWithWireMock(
 	t *testing.T,
 ) {
@@ -285,6 +437,32 @@ func TestWebhooksReplayDeliveryWithWireMock(
 	VerifyRequestCount(t, "TestWebhooksReplayDeliveryWithWireMock", "POST", "/webhooks/id/deliveries/deliveryId/replay", nil, 1)
 }
 
+func TestWebhooksRotateInboundSecretWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.RotateInboundSecretWebhooksRequest{
+		WebhookID: "webhookId",
+	}
+	_, invocationErr := client.Webhooks.RotateInboundSecret(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestWebhooksRotateInboundSecretWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestWebhooksRotateInboundSecretWithWireMock", "POST", "/inbound-webhooks/webhookId/rotate-secret", nil, 1)
+}
+
 func TestWebhooksTestWithWireMock(
 	t *testing.T,
 ) {
@@ -335,4 +513,30 @@ func TestWebhooksUpdateWithWireMock(
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestWebhooksUpdateWithWireMock", "PATCH", "/webhooks/id", nil, 1)
+}
+
+func TestWebhooksUpdateInboundWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.UpdateInboundWebhooksRequest{
+		WebhookID: "webhookId",
+	}
+	_, invocationErr := client.Webhooks.UpdateInbound(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestWebhooksUpdateInboundWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestWebhooksUpdateInboundWithWireMock", "PATCH", "/inbound-webhooks/webhookId", nil, 1)
 }

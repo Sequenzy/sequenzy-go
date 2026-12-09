@@ -25766,6 +25766,99 @@ client.SendingStatus.Resume(
 </details>
 
 ## Sequences
+<details><summary><code>client.Sequences.ApplyDraft(SequenceID, DraftID, request) -> *sequenzygo.ApplyDraftSequencesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Applies an open sequence draft to the live sequence and records a new sealed version. Pass dryRun: true to preview live-contact impact, three-way auto-merges, and conflicts without mutating live. Active sequences require confirmLiveChange: true. Conflicting live edits require overwriteConflicts: true (or rebasing the draft first).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &sequenzygo.ApplyDraftSequencesRequest{
+    SequenceID: "sequenceId",
+    DraftID: "draftId",
+}
+client.Sequences.ApplyDraft(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**sequenceID:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**draftID:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**confirmLiveChange:** `*bool` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**dryRun:** `*bool` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**overwriteConflicts:** `*bool` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Sequences.Archive(SequenceID) -> *sequenzygo.ArchiveSequencesResponse</code></summary>
 <dl>
 <dd>
@@ -26594,6 +26687,106 @@ client.Sequences.Create(
 </dl>
 </details>
 
+<details><summary><code>client.Sequences.CreateDraft(SequenceID, request) -> *sequenzygo.CreateDraftSequencesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Stages proposed changes on a dashboard-managed sequence without mutating the live sequence or affecting enrolled contacts. Returns a reviewUrl (?draft=<draftId>) for visual review and comparison in the dashboard. Pass either definition (readable or raw format, preserving step IDs) or fromLive: true.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &sequenzygo.CreateDraftSequencesRequest{
+    SequenceID: "sequenceId",
+}
+client.Sequences.CreateDraft(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**sequenceID:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**definition:** `map[string]any` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**format:** `*sequenzygo.CreateDraftSequencesRequestFormat` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fromLive:** `*bool` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**summary:** `*string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**title:** `*string` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Sequences.CreateFromExample(request) -> *sequenzygo.CreateFromExampleSequencesResponse</code></summary>
 <dl>
 <dd>
@@ -27077,6 +27270,75 @@ client.Sequences.Disable(
 </dl>
 </details>
 
+<details><summary><code>client.Sequences.DiscardDraft(SequenceID, DraftID) -> *sequenzygo.DiscardDraftSequencesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Discards an open draft without mutating the live sequence. Repeating on an already discarded draft returns the discarded draft.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &sequenzygo.DiscardDraftSequencesRequest{
+    SequenceID: "sequenceId",
+    DraftID: "draftId",
+}
+client.Sequences.DiscardDraft(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**sequenceID:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**draftID:** `string` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Sequences.DiscardEmailVariation(SequenceID, EmailID, VariationID) -> *sequenzygo.DiscardEmailVariationSequencesResponse</code></summary>
 <dl>
 <dd>
@@ -27452,6 +27714,14 @@ client.Sequences.EnrollAudience(
 <dd>
 
 **scheduledFor:** `*time.Time` — Start the run at this moment instead of now (up to one year ahead). The run is created queued with a delayed job and can be cancelled before it starts. A past value starts now.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**spreadOverHours:** `*int` — Optional rollout window in whole hours (1 to 168, up to 7 days) to enroll contacts in evenly spaced batches. Relative delays downstream stay staggered automatically. Omit or pass null to enroll all at once.
     
 </dd>
 </dl>
@@ -28149,7 +28419,100 @@ client.Sequences.GetDefinitionByID(
 <dl>
 <dd>
 
+**draftID:** `*string` — Return an open sequence draft snapshot instead of the live sequence.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **format:** `*sequenzygo.GetDefinitionByIDSequencesRequestFormat` — raw returns the explicit format. A sequence that nesting cannot describe is returned in the explicit format either way.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**includeIDs:** `*bool` — When true, includes each step's stable node ID on the returned definition so edits submitted to sequence drafts preserve step identities without writing generated keys.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Sequences.GetDraft(SequenceID, DraftID) -> *sequenzygo.GetDraftSequencesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns one sequence draft with its reviewUrl, editable definition (with step IDs), contributors, origin provenance, diff vs. live, and stale/conflict state.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &sequenzygo.GetDraftSequencesRequest{
+    SequenceID: "sequenceId",
+    DraftID: "draftId",
+}
+client.Sequences.GetDraft(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**sequenceID:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**draftID:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**format:** `*sequenzygo.GetDraftSequencesRequestFormat` 
     
 </dd>
 </dl>
@@ -28813,6 +29176,83 @@ client.Sequences.GetTestRun(
 </dl>
 </details>
 
+<details><summary><code>client.Sequences.GetVersion(SequenceID, VersionID) -> *sequenzygo.GetVersionSequencesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns a historical sequence version with its definition, versionUrl, contributors, origin provenance, parent baseline snapshot/emails, diff vs. its parent version, and diff vs. the current live sequence.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &sequenzygo.GetVersionSequencesRequest{
+    SequenceID: "sequenceId",
+    VersionID: "versionId",
+}
+client.Sequences.GetVersion(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**sequenceID:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**versionID:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**format:** `*sequenzygo.GetVersionSequencesRequestFormat` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Sequences.List() -> *sequenzygo.ListSequencesResponse</code></summary>
 <dl>
 <dd>
@@ -28976,6 +29416,90 @@ client.Sequences.ListAudienceEnrollments(
 <dd>
 
 **limit:** `*int` — Runs to return.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Sequences.ListDrafts(SequenceID) -> *sequenzygo.ListDraftsSequencesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists proposed-changes drafts on a sequence (open drafts by default), including attribution, change summary, stale status, and dashboard reviewUrl.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &sequenzygo.ListDraftsSequencesRequest{
+    SequenceID: "sequenceId",
+}
+client.Sequences.ListDrafts(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**sequenceID:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**includeDiscarded:** `*bool` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `*int` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**status:** `*sequenzygo.ListDraftsSequencesRequestStatus` 
     
 </dd>
 </dl>
@@ -29599,6 +30123,74 @@ client.Sequences.ListTemplates(
 <dd>
 
 **websiteType:** `*sequenzygo.ListTemplatesSequencesRequestWebsiteType` — `company` uses the company's own category, `all` lists every template. Other values return 400.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Sequences.ListVersions(SequenceID) -> *sequenzygo.ListVersionsSequencesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists recorded versions for a sequence newest first, including version numbers, authors, sources, timestamps, change summaries, and versionUrl (?version=<versionId>).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &sequenzygo.ListVersionsSequencesRequest{
+    SequenceID: "sequenceId",
+}
+client.Sequences.ListVersions(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**sequenceID:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `*int` 
     
 </dd>
 </dl>
@@ -30248,6 +30840,91 @@ client.Sequences.RenderStep(
 </dl>
 </details>
 
+<details><summary><code>client.Sequences.RestoreVersion(SequenceID, VersionID, request) -> *sequenzygo.RestoreVersionSequencesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Restores a sequence to a previous version. Defaults to asDraft: true, creating a reviewable proposed-changes draft and returning reviewUrl. Pass asDraft: false (plus confirmLiveChange: true for active sequences) to apply immediately and record a new version.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &sequenzygo.RestoreVersionSequencesRequest{
+    SequenceID: "sequenceId",
+    VersionID: "versionId",
+}
+client.Sequences.RestoreVersion(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**sequenceID:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**versionID:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**asDraft:** `*bool` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**confirmLiveChange:** `*bool` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Sequences.ResumeEnrollments(SequenceID) -> *sequenzygo.SequenceActionResponse</code></summary>
 <dl>
 <dd>
@@ -30872,6 +31549,75 @@ client.Sequences.Unarchive(
 </dl>
 </details>
 
+<details><summary><code>client.Sequences.UndiscardDraft(SequenceID, DraftID) -> *sequenzygo.UndiscardDraftSequencesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Reopens a previously discarded sequence draft so it appears in active proposals again.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &sequenzygo.UndiscardDraftSequencesRequest{
+    SequenceID: "sequenceId",
+    DraftID: "draftId",
+}
+client.Sequences.UndiscardDraft(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**sequenceID:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**draftID:** `string` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Sequences.Update(SequenceID, request) -> *sequenzygo.UpdateSequencesResponse</code></summary>
 <dl>
 <dd>
@@ -31348,6 +32094,123 @@ client.Sequences.Update(
 <dd>
 
 **userCancellable:** `*bool` — Whether recipients can cancel this sequence from email preferences.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Sequences.UpdateDraft(SequenceID, DraftID, request) -> *sequenzygo.UpdateDraftSequencesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates an open sequence draft in place (preserving the same reviewUrl). Supports optimistic locking via expectedDraftVersion and three-way rebasing onto the latest live version via rebase: true.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &sequenzygo.UpdateDraftSequencesRequest{
+    SequenceID: "sequenceId",
+    DraftID: "draftId",
+}
+client.Sequences.UpdateDraft(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**sequenceID:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**draftID:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**definition:** `map[string]any` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**expectedDraftVersion:** `*int` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**format:** `*sequenzygo.UpdateDraftSequencesRequestFormat` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**rebase:** `*bool` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**summary:** `*string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**title:** `*string` 
     
 </dd>
 </dl>
@@ -39880,6 +40743,114 @@ client.Webhooks.Create(
 </dl>
 </details>
 
+<details><summary><code>client.Webhooks.CreateInbound(request) -> *sequenzygo.CreateInboundWebhooksResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a standalone workspace inbound webhook URL and returns the live secret ingest URL. Requires webhooks:write.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &sequenzygo.CreateInboundWebhooksRequest{
+    Name: "name",
+}
+client.Webhooks.CreateInbound(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**eventName:** `*string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fieldMapping:** `*sequenzygo.SequenceInboundWebhookFieldMapping` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**integrationEventKey:** `*string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**integrationSlug:** `*string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**isEnabled:** `*bool` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**samplePayload:** `map[string]any` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Webhooks.Delete(ID) -> *sequenzygo.DeleteWebhooksResponse</code></summary>
 <dl>
 <dd>
@@ -39929,6 +40900,186 @@ client.Webhooks.Delete(
 <dd>
 
 **id:** `string` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Webhooks.DeleteInbound(WebhookID) -> *sequenzygo.DeleteInboundWebhooksResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Permanently deletes a detached inbound webhook. Returns 409 while still attached to a sequence trigger. Requires webhooks:delete.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &sequenzygo.DeleteInboundWebhooksRequest{
+    WebhookID: "webhookId",
+}
+client.Webhooks.DeleteInbound(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**webhookID:** `string` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Webhooks.DetachInbound(WebhookID) -> *sequenzygo.DetachInboundWebhooksResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Detaches a sequence-attached inbound webhook so it becomes a standalone workspace webhook with the same live URL, and converts the host sequence trigger node to event_received. Requires webhooks:write and sequences:write. Idempotent if already standalone.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &sequenzygo.DetachInboundWebhooksRequest{
+    WebhookID: "webhookId",
+}
+client.Webhooks.DetachInbound(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**webhookID:** `string` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Webhooks.GetInbound(WebhookID) -> *sequenzygo.GetInboundWebhooksResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Returns full details for one inbound webhook, including its live ingest URL. Requires webhooks:write.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &sequenzygo.GetInboundWebhooksRequest{
+    WebhookID: "webhookId",
+}
+client.Webhooks.GetInbound(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**webhookID:** `string` 
     
 </dd>
 </dl>
@@ -40118,6 +41269,123 @@ client.Webhooks.ListDeliveryAttempts(
 </dl>
 </details>
 
+<details><summary><code>client.Webhooks.ListInbound() -> *sequenzygo.ListInboundWebhooksResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists workspace inbound webhooks (standalone and sequence-attached) with masked secret prefixes. Requires webhooks:read.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+client.Webhooks.ListInbound(
+    context.TODO(),
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Webhooks.ListInboundDeliveries(WebhookID) -> *sequenzygo.ListInboundDeliveriesWebhooksResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Lists recent diagnostic delivery logs (last 14 days; sampled under high volume with failures prioritized) for an inbound webhook without exposing the secret URL. Requires webhooks:read.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &sequenzygo.ListInboundDeliveriesWebhooksRequest{
+    WebhookID: "webhookId",
+}
+client.Webhooks.ListInboundDeliveries(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**webhookID:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `*int` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**status:** `*sequenzygo.ListInboundDeliveriesWebhooksRequestStatus` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Webhooks.RemoveSigningSecret(ID, SecretID) -> *sequenzygo.RemoveSigningSecretWebhooksResponse</code></summary>
 <dl>
 <dd>
@@ -40245,6 +41513,66 @@ client.Webhooks.ReplayDelivery(
 <dd>
 
 **deliveryID:** `string` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Webhooks.RotateInboundSecret(WebhookID) -> *sequenzygo.RotateInboundSecretWebhooksResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Replaces the secret token on an inbound webhook and returns its new ingest URL. The old URL stops working immediately. Requires webhooks:write.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &sequenzygo.RotateInboundSecretWebhooksRequest{
+    WebhookID: "webhookId",
+}
+client.Webhooks.RotateInboundSecret(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**webhookID:** `string` 
     
 </dd>
 </dl>
@@ -40397,6 +41725,122 @@ client.Webhooks.Update(
 <dd>
 
 **url:** `*string` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Webhooks.UpdateInbound(WebhookID, request) -> *sequenzygo.UpdateInboundWebhooksResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates an inbound webhook's name, standalone base eventName, pause/resume toggle (isEnabled), fieldMapping, or samplePayload. Returns 409 when changing eventName on a webhook attached to a sequence trigger. Requires webhooks:write.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &sequenzygo.UpdateInboundWebhooksRequest{
+    WebhookID: "webhookId",
+}
+client.Webhooks.UpdateInbound(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**webhookID:** `string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**clearFieldMapping:** `*bool` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**clearSamplePayload:** `*bool` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**eventName:** `*string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**fieldMapping:** `*sequenzygo.SequenceInboundWebhookFieldMapping` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**isEnabled:** `*bool` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `*string` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**samplePayload:** `map[string]any` 
     
 </dd>
 </dl>

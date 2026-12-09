@@ -101,6 +101,106 @@ func (c *CreateWebhooksRequest) MarshalJSON() ([]byte, error) {
 }
 
 var (
+	createInboundWebhooksRequestFieldEventName           = big.NewInt(1 << 0)
+	createInboundWebhooksRequestFieldFieldMapping        = big.NewInt(1 << 1)
+	createInboundWebhooksRequestFieldIntegrationEventKey = big.NewInt(1 << 2)
+	createInboundWebhooksRequestFieldIntegrationSlug     = big.NewInt(1 << 3)
+	createInboundWebhooksRequestFieldIsEnabled           = big.NewInt(1 << 4)
+	createInboundWebhooksRequestFieldName                = big.NewInt(1 << 5)
+	createInboundWebhooksRequestFieldSamplePayload       = big.NewInt(1 << 6)
+)
+
+type CreateInboundWebhooksRequest struct {
+	EventName           *string                             `json:"eventName,omitempty" url:"-"`
+	FieldMapping        *SequenceInboundWebhookFieldMapping `json:"fieldMapping,omitempty" url:"-"`
+	IntegrationEventKey *string                             `json:"integrationEventKey,omitempty" url:"-"`
+	IntegrationSlug     *string                             `json:"integrationSlug,omitempty" url:"-"`
+	IsEnabled           *bool                               `json:"isEnabled,omitempty" url:"-"`
+	Name                string                              `json:"name" url:"-"`
+	SamplePayload       map[string]any                      `json:"samplePayload,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CreateInboundWebhooksRequest) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetEventName sets the EventName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateInboundWebhooksRequest) SetEventName(eventName *string) {
+	c.EventName = eventName
+	c.require(createInboundWebhooksRequestFieldEventName)
+}
+
+// SetFieldMapping sets the FieldMapping field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateInboundWebhooksRequest) SetFieldMapping(fieldMapping *SequenceInboundWebhookFieldMapping) {
+	c.FieldMapping = fieldMapping
+	c.require(createInboundWebhooksRequestFieldFieldMapping)
+}
+
+// SetIntegrationEventKey sets the IntegrationEventKey field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateInboundWebhooksRequest) SetIntegrationEventKey(integrationEventKey *string) {
+	c.IntegrationEventKey = integrationEventKey
+	c.require(createInboundWebhooksRequestFieldIntegrationEventKey)
+}
+
+// SetIntegrationSlug sets the IntegrationSlug field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateInboundWebhooksRequest) SetIntegrationSlug(integrationSlug *string) {
+	c.IntegrationSlug = integrationSlug
+	c.require(createInboundWebhooksRequestFieldIntegrationSlug)
+}
+
+// SetIsEnabled sets the IsEnabled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateInboundWebhooksRequest) SetIsEnabled(isEnabled *bool) {
+	c.IsEnabled = isEnabled
+	c.require(createInboundWebhooksRequestFieldIsEnabled)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateInboundWebhooksRequest) SetName(name string) {
+	c.Name = name
+	c.require(createInboundWebhooksRequestFieldName)
+}
+
+// SetSamplePayload sets the SamplePayload field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateInboundWebhooksRequest) SetSamplePayload(samplePayload map[string]any) {
+	c.SamplePayload = samplePayload
+	c.require(createInboundWebhooksRequestFieldSamplePayload)
+}
+
+func (c *CreateInboundWebhooksRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateInboundWebhooksRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*c = CreateInboundWebhooksRequest(body)
+	return nil
+}
+
+func (c *CreateInboundWebhooksRequest) MarshalJSON() ([]byte, error) {
+	type embed CreateInboundWebhooksRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
 	deleteWebhooksRequestFieldID = big.NewInt(1 << 0)
 )
 
@@ -123,6 +223,81 @@ func (d *DeleteWebhooksRequest) require(field *big.Int) {
 func (d *DeleteWebhooksRequest) SetID(id string) {
 	d.ID = id
 	d.require(deleteWebhooksRequestFieldID)
+}
+
+var (
+	deleteInboundWebhooksRequestFieldWebhookID = big.NewInt(1 << 0)
+)
+
+type DeleteInboundWebhooksRequest struct {
+	WebhookID string `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (d *DeleteInboundWebhooksRequest) require(field *big.Int) {
+	if d.explicitFields == nil {
+		d.explicitFields = big.NewInt(0)
+	}
+	d.explicitFields.Or(d.explicitFields, field)
+}
+
+// SetWebhookID sets the WebhookID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteInboundWebhooksRequest) SetWebhookID(webhookID string) {
+	d.WebhookID = webhookID
+	d.require(deleteInboundWebhooksRequestFieldWebhookID)
+}
+
+var (
+	detachInboundWebhooksRequestFieldWebhookID = big.NewInt(1 << 0)
+)
+
+type DetachInboundWebhooksRequest struct {
+	WebhookID string `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (d *DetachInboundWebhooksRequest) require(field *big.Int) {
+	if d.explicitFields == nil {
+		d.explicitFields = big.NewInt(0)
+	}
+	d.explicitFields.Or(d.explicitFields, field)
+}
+
+// SetWebhookID sets the WebhookID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DetachInboundWebhooksRequest) SetWebhookID(webhookID string) {
+	d.WebhookID = webhookID
+	d.require(detachInboundWebhooksRequestFieldWebhookID)
+}
+
+var (
+	getInboundWebhooksRequestFieldWebhookID = big.NewInt(1 << 0)
+)
+
+type GetInboundWebhooksRequest struct {
+	WebhookID string `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (g *GetInboundWebhooksRequest) require(field *big.Int) {
+	if g.explicitFields == nil {
+		g.explicitFields = big.NewInt(0)
+	}
+	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetWebhookID sets the WebhookID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetInboundWebhooksRequest) SetWebhookID(webhookID string) {
+	g.WebhookID = webhookID
+	g.require(getInboundWebhooksRequestFieldWebhookID)
 }
 
 var (
@@ -194,6 +369,49 @@ func (l *ListDeliveryAttemptsWebhooksRequest) SetDeliveryID(deliveryID string) {
 }
 
 var (
+	listInboundDeliveriesWebhooksRequestFieldWebhookID = big.NewInt(1 << 0)
+	listInboundDeliveriesWebhooksRequestFieldLimit     = big.NewInt(1 << 1)
+	listInboundDeliveriesWebhooksRequestFieldStatus    = big.NewInt(1 << 2)
+)
+
+type ListInboundDeliveriesWebhooksRequest struct {
+	WebhookID string                                      `json:"-" url:"-"`
+	Limit     *int                                        `json:"-" url:"limit,omitempty"`
+	Status    *ListInboundDeliveriesWebhooksRequestStatus `json:"-" url:"status,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (l *ListInboundDeliveriesWebhooksRequest) require(field *big.Int) {
+	if l.explicitFields == nil {
+		l.explicitFields = big.NewInt(0)
+	}
+	l.explicitFields.Or(l.explicitFields, field)
+}
+
+// SetWebhookID sets the WebhookID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListInboundDeliveriesWebhooksRequest) SetWebhookID(webhookID string) {
+	l.WebhookID = webhookID
+	l.require(listInboundDeliveriesWebhooksRequestFieldWebhookID)
+}
+
+// SetLimit sets the Limit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListInboundDeliveriesWebhooksRequest) SetLimit(limit *int) {
+	l.Limit = limit
+	l.require(listInboundDeliveriesWebhooksRequestFieldLimit)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListInboundDeliveriesWebhooksRequest) SetStatus(status *ListInboundDeliveriesWebhooksRequestStatus) {
+	l.Status = status
+	l.require(listInboundDeliveriesWebhooksRequestFieldStatus)
+}
+
+var (
 	removeSigningSecretWebhooksRequestFieldID       = big.NewInt(1 << 0)
 	removeSigningSecretWebhooksRequestFieldSecretID = big.NewInt(1 << 1)
 )
@@ -262,6 +480,31 @@ func (r *ReplayDeliveryWebhooksRequest) SetDeliveryID(deliveryID string) {
 }
 
 var (
+	rotateInboundSecretWebhooksRequestFieldWebhookID = big.NewInt(1 << 0)
+)
+
+type RotateInboundSecretWebhooksRequest struct {
+	WebhookID string `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (r *RotateInboundSecretWebhooksRequest) require(field *big.Int) {
+	if r.explicitFields == nil {
+		r.explicitFields = big.NewInt(0)
+	}
+	r.explicitFields.Or(r.explicitFields, field)
+}
+
+// SetWebhookID sets the WebhookID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RotateInboundSecretWebhooksRequest) SetWebhookID(webhookID string) {
+	r.WebhookID = webhookID
+	r.require(rotateInboundSecretWebhooksRequestFieldWebhookID)
+}
+
+var (
 	testWebhooksRequestFieldID = big.NewInt(1 << 0)
 )
 
@@ -284,6 +527,1243 @@ func (t *TestWebhooksRequest) require(field *big.Int) {
 func (t *TestWebhooksRequest) SetID(id string) {
 	t.ID = id
 	t.require(testWebhooksRequestFieldID)
+}
+
+var (
+	inboundWebhookAttachedSequenceFieldID     = big.NewInt(1 << 0)
+	inboundWebhookAttachedSequenceFieldName   = big.NewInt(1 << 1)
+	inboundWebhookAttachedSequenceFieldStatus = big.NewInt(1 << 2)
+)
+
+type InboundWebhookAttachedSequence struct {
+	ID     string `json:"id" url:"id"`
+	Name   string `json:"name" url:"name"`
+	Status string `json:"status" url:"status"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InboundWebhookAttachedSequence) GetID() string {
+	if i == nil {
+		return ""
+	}
+	return i.ID
+}
+
+func (i *InboundWebhookAttachedSequence) GetName() string {
+	if i == nil {
+		return ""
+	}
+	return i.Name
+}
+
+func (i *InboundWebhookAttachedSequence) GetStatus() string {
+	if i == nil {
+		return ""
+	}
+	return i.Status
+}
+
+func (i *InboundWebhookAttachedSequence) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InboundWebhookAttachedSequence) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookAttachedSequence) SetID(id string) {
+	i.ID = id
+	i.require(inboundWebhookAttachedSequenceFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookAttachedSequence) SetName(name string) {
+	i.Name = name
+	i.require(inboundWebhookAttachedSequenceFieldName)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookAttachedSequence) SetStatus(status string) {
+	i.Status = status
+	i.require(inboundWebhookAttachedSequenceFieldStatus)
+}
+
+func (i *InboundWebhookAttachedSequence) UnmarshalJSON(data []byte) error {
+	type unmarshaler InboundWebhookAttachedSequence
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*i = InboundWebhookAttachedSequence(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InboundWebhookAttachedSequence) MarshalJSON() ([]byte, error) {
+	type embed InboundWebhookAttachedSequence
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*i),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InboundWebhookAttachedSequence) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+var (
+	inboundWebhookDeliveryFieldCreatedAt       = big.NewInt(1 << 0)
+	inboundWebhookDeliveryFieldDurationMs      = big.NewInt(1 << 1)
+	inboundWebhookDeliveryFieldError           = big.NewInt(1 << 2)
+	inboundWebhookDeliveryFieldEventID         = big.NewInt(1 << 3)
+	inboundWebhookDeliveryFieldEventName       = big.NewInt(1 << 4)
+	inboundWebhookDeliveryFieldHTTPStatus      = big.NewInt(1 << 5)
+	inboundWebhookDeliveryFieldID              = big.NewInt(1 << 6)
+	inboundWebhookDeliveryFieldPayloadBytes    = big.NewInt(1 << 7)
+	inboundWebhookDeliveryFieldPayloadPreview  = big.NewInt(1 << 8)
+	inboundWebhookDeliveryFieldStatus          = big.NewInt(1 << 9)
+	inboundWebhookDeliveryFieldSubscriberEmail = big.NewInt(1 << 10)
+	inboundWebhookDeliveryFieldSubscriberID    = big.NewInt(1 << 11)
+	inboundWebhookDeliveryFieldWebhookID       = big.NewInt(1 << 12)
+)
+
+type InboundWebhookDelivery struct {
+	CreatedAt    time.Time `json:"createdAt" url:"createdAt"`
+	DurationMs   int       `json:"durationMs" url:"durationMs"`
+	Error        *string   `json:"error,omitempty" url:"error,omitempty"`
+	EventID      *string   `json:"eventId,omitempty" url:"eventId,omitempty"`
+	EventName    *string   `json:"eventName,omitempty" url:"eventName,omitempty"`
+	HTTPStatus   int       `json:"httpStatus" url:"httpStatus"`
+	ID           string    `json:"id" url:"id"`
+	PayloadBytes int       `json:"payloadBytes" url:"payloadBytes"`
+	// Size-bounded JSON preview (up to 16 KB) of the received payload, or null when skipped while paused.
+	PayloadPreview  *InboundWebhookDeliveryPayloadPreview `json:"payloadPreview,omitempty" url:"payloadPreview,omitempty"`
+	Status          InboundWebhookDeliveryStatus          `json:"status" url:"status"`
+	SubscriberEmail *string                               `json:"subscriberEmail,omitempty" url:"subscriberEmail,omitempty"`
+	SubscriberID    *string                               `json:"subscriberId,omitempty" url:"subscriberId,omitempty"`
+	WebhookID       string                                `json:"webhookId" url:"webhookId"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InboundWebhookDelivery) GetCreatedAt() time.Time {
+	if i == nil {
+		return time.Time{}
+	}
+	return i.CreatedAt
+}
+
+func (i *InboundWebhookDelivery) GetDurationMs() int {
+	if i == nil {
+		return 0
+	}
+	return i.DurationMs
+}
+
+func (i *InboundWebhookDelivery) GetError() *string {
+	if i == nil {
+		return nil
+	}
+	return i.Error
+}
+
+func (i *InboundWebhookDelivery) GetEventID() *string {
+	if i == nil {
+		return nil
+	}
+	return i.EventID
+}
+
+func (i *InboundWebhookDelivery) GetEventName() *string {
+	if i == nil {
+		return nil
+	}
+	return i.EventName
+}
+
+func (i *InboundWebhookDelivery) GetHTTPStatus() int {
+	if i == nil {
+		return 0
+	}
+	return i.HTTPStatus
+}
+
+func (i *InboundWebhookDelivery) GetID() string {
+	if i == nil {
+		return ""
+	}
+	return i.ID
+}
+
+func (i *InboundWebhookDelivery) GetPayloadBytes() int {
+	if i == nil {
+		return 0
+	}
+	return i.PayloadBytes
+}
+
+func (i *InboundWebhookDelivery) GetPayloadPreview() *InboundWebhookDeliveryPayloadPreview {
+	if i == nil {
+		return nil
+	}
+	return i.PayloadPreview
+}
+
+func (i *InboundWebhookDelivery) GetStatus() InboundWebhookDeliveryStatus {
+	if i == nil {
+		return ""
+	}
+	return i.Status
+}
+
+func (i *InboundWebhookDelivery) GetSubscriberEmail() *string {
+	if i == nil {
+		return nil
+	}
+	return i.SubscriberEmail
+}
+
+func (i *InboundWebhookDelivery) GetSubscriberID() *string {
+	if i == nil {
+		return nil
+	}
+	return i.SubscriberID
+}
+
+func (i *InboundWebhookDelivery) GetWebhookID() string {
+	if i == nil {
+		return ""
+	}
+	return i.WebhookID
+}
+
+func (i *InboundWebhookDelivery) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InboundWebhookDelivery) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDelivery) SetCreatedAt(createdAt time.Time) {
+	i.CreatedAt = createdAt
+	i.require(inboundWebhookDeliveryFieldCreatedAt)
+}
+
+// SetDurationMs sets the DurationMs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDelivery) SetDurationMs(durationMs int) {
+	i.DurationMs = durationMs
+	i.require(inboundWebhookDeliveryFieldDurationMs)
+}
+
+// SetError sets the Error field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDelivery) SetError(error_ *string) {
+	i.Error = error_
+	i.require(inboundWebhookDeliveryFieldError)
+}
+
+// SetEventID sets the EventID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDelivery) SetEventID(eventID *string) {
+	i.EventID = eventID
+	i.require(inboundWebhookDeliveryFieldEventID)
+}
+
+// SetEventName sets the EventName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDelivery) SetEventName(eventName *string) {
+	i.EventName = eventName
+	i.require(inboundWebhookDeliveryFieldEventName)
+}
+
+// SetHTTPStatus sets the HTTPStatus field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDelivery) SetHTTPStatus(httpStatus int) {
+	i.HTTPStatus = httpStatus
+	i.require(inboundWebhookDeliveryFieldHTTPStatus)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDelivery) SetID(id string) {
+	i.ID = id
+	i.require(inboundWebhookDeliveryFieldID)
+}
+
+// SetPayloadBytes sets the PayloadBytes field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDelivery) SetPayloadBytes(payloadBytes int) {
+	i.PayloadBytes = payloadBytes
+	i.require(inboundWebhookDeliveryFieldPayloadBytes)
+}
+
+// SetPayloadPreview sets the PayloadPreview field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDelivery) SetPayloadPreview(payloadPreview *InboundWebhookDeliveryPayloadPreview) {
+	i.PayloadPreview = payloadPreview
+	i.require(inboundWebhookDeliveryFieldPayloadPreview)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDelivery) SetStatus(status InboundWebhookDeliveryStatus) {
+	i.Status = status
+	i.require(inboundWebhookDeliveryFieldStatus)
+}
+
+// SetSubscriberEmail sets the SubscriberEmail field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDelivery) SetSubscriberEmail(subscriberEmail *string) {
+	i.SubscriberEmail = subscriberEmail
+	i.require(inboundWebhookDeliveryFieldSubscriberEmail)
+}
+
+// SetSubscriberID sets the SubscriberID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDelivery) SetSubscriberID(subscriberID *string) {
+	i.SubscriberID = subscriberID
+	i.require(inboundWebhookDeliveryFieldSubscriberID)
+}
+
+// SetWebhookID sets the WebhookID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDelivery) SetWebhookID(webhookID string) {
+	i.WebhookID = webhookID
+	i.require(inboundWebhookDeliveryFieldWebhookID)
+}
+
+func (i *InboundWebhookDelivery) UnmarshalJSON(data []byte) error {
+	type embed InboundWebhookDelivery
+	var unmarshaler = struct {
+		embed
+		CreatedAt *internal.DateTime `json:"createdAt"`
+	}{
+		embed: embed(*i),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*i = InboundWebhookDelivery(unmarshaler.embed)
+	i.CreatedAt = unmarshaler.CreatedAt.Time()
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InboundWebhookDelivery) MarshalJSON() ([]byte, error) {
+	type embed InboundWebhookDelivery
+	var marshaler = struct {
+		embed
+		CreatedAt *internal.DateTime `json:"createdAt"`
+	}{
+		embed:     embed(*i),
+		CreatedAt: internal.NewDateTime(i.CreatedAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InboundWebhookDelivery) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+// Size-bounded JSON preview (up to 16 KB) of the received payload, or null when skipped while paused.
+type InboundWebhookDeliveryPayloadPreview struct {
+	StringUnknownMap map[string]any
+	UnknownList      []any
+
+	typ string
+}
+
+func (i *InboundWebhookDeliveryPayloadPreview) GetStringUnknownMap() map[string]any {
+	if i == nil {
+		return nil
+	}
+	return i.StringUnknownMap
+}
+
+func (i *InboundWebhookDeliveryPayloadPreview) GetUnknownList() []any {
+	if i == nil {
+		return nil
+	}
+	return i.UnknownList
+}
+
+func (i *InboundWebhookDeliveryPayloadPreview) UnmarshalJSON(data []byte) error {
+	var valueStringUnknownMap map[string]any
+	if err := json.Unmarshal(data, &valueStringUnknownMap); err == nil {
+		i.typ = "StringUnknownMap"
+		i.StringUnknownMap = valueStringUnknownMap
+		return nil
+	}
+	var valueUnknownList []any
+	if err := json.Unmarshal(data, &valueUnknownList); err == nil {
+		i.typ = "UnknownList"
+		i.UnknownList = valueUnknownList
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, i)
+}
+
+func (i InboundWebhookDeliveryPayloadPreview) MarshalJSON() ([]byte, error) {
+	if i.typ == "StringUnknownMap" || i.StringUnknownMap != nil {
+		return json.Marshal(i.StringUnknownMap)
+	}
+	if i.typ == "UnknownList" || i.UnknownList != nil {
+		return json.Marshal(i.UnknownList)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", i)
+}
+
+type InboundWebhookDeliveryPayloadPreviewVisitor interface {
+	VisitStringUnknownMap(map[string]any) error
+	VisitUnknownList([]any) error
+}
+
+func (i *InboundWebhookDeliveryPayloadPreview) Accept(visitor InboundWebhookDeliveryPayloadPreviewVisitor) error {
+	if i.typ == "StringUnknownMap" || i.StringUnknownMap != nil {
+		return visitor.VisitStringUnknownMap(i.StringUnknownMap)
+	}
+	if i.typ == "UnknownList" || i.UnknownList != nil {
+		return visitor.VisitUnknownList(i.UnknownList)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", i)
+}
+
+type InboundWebhookDeliveryStatus string
+
+const (
+	InboundWebhookDeliveryStatusProcessed      InboundWebhookDeliveryStatus = "processed"
+	InboundWebhookDeliveryStatusCapturedSample InboundWebhookDeliveryStatus = "captured_sample"
+	InboundWebhookDeliveryStatusSkippedPaused  InboundWebhookDeliveryStatus = "skipped_paused"
+	InboundWebhookDeliveryStatusFailed         InboundWebhookDeliveryStatus = "failed"
+)
+
+func NewInboundWebhookDeliveryStatusFromString(s string) (InboundWebhookDeliveryStatus, error) {
+	switch s {
+	case "processed":
+		return InboundWebhookDeliveryStatusProcessed, nil
+	case "captured_sample":
+		return InboundWebhookDeliveryStatusCapturedSample, nil
+	case "skipped_paused":
+		return InboundWebhookDeliveryStatusSkippedPaused, nil
+	case "failed":
+		return InboundWebhookDeliveryStatusFailed, nil
+	}
+	var t InboundWebhookDeliveryStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i InboundWebhookDeliveryStatus) Ptr() *InboundWebhookDeliveryStatus {
+	return &i
+}
+
+var (
+	inboundWebhookDetailFieldAttachedSequence    = big.NewInt(1 << 0)
+	inboundWebhookDetailFieldCreatedAt           = big.NewInt(1 << 1)
+	inboundWebhookDetailFieldEventName           = big.NewInt(1 << 2)
+	inboundWebhookDetailFieldFieldMapping        = big.NewInt(1 << 3)
+	inboundWebhookDetailFieldID                  = big.NewInt(1 << 4)
+	inboundWebhookDetailFieldIntegrationEventKey = big.NewInt(1 << 5)
+	inboundWebhookDetailFieldIntegrationSlug     = big.NewInt(1 << 6)
+	inboundWebhookDetailFieldIsEnabled           = big.NewInt(1 << 7)
+	inboundWebhookDetailFieldLastReceivedAt      = big.NewInt(1 << 8)
+	inboundWebhookDetailFieldMappingCheck        = big.NewInt(1 << 9)
+	inboundWebhookDetailFieldName                = big.NewInt(1 << 10)
+	inboundWebhookDetailFieldSampleCapturedAt    = big.NewInt(1 << 11)
+	inboundWebhookDetailFieldSecretPrefix        = big.NewInt(1 << 12)
+	inboundWebhookDetailFieldStatus              = big.NewInt(1 << 13)
+	inboundWebhookDetailFieldUpdatedAt           = big.NewInt(1 << 14)
+	inboundWebhookDetailFieldCustomIntegration   = big.NewInt(1 << 15)
+	inboundWebhookDetailFieldSamplePayload       = big.NewInt(1 << 16)
+	inboundWebhookDetailFieldSecret              = big.NewInt(1 << 17)
+	inboundWebhookDetailFieldURL                 = big.NewInt(1 << 18)
+)
+
+type InboundWebhookDetail struct {
+	AttachedSequence    *InboundWebhookAttachedSequence     `json:"attachedSequence,omitempty" url:"attachedSequence,omitempty"`
+	CreatedAt           time.Time                           `json:"createdAt" url:"createdAt"`
+	EventName           string                              `json:"eventName" url:"eventName"`
+	FieldMapping        *SequenceInboundWebhookFieldMapping `json:"fieldMapping,omitempty" url:"fieldMapping,omitempty"`
+	ID                  string                              `json:"id" url:"id"`
+	IntegrationEventKey *string                             `json:"integrationEventKey,omitempty" url:"integrationEventKey,omitempty"`
+	IntegrationSlug     *string                             `json:"integrationSlug,omitempty" url:"integrationSlug,omitempty"`
+	IsEnabled           bool                                `json:"isEnabled" url:"isEnabled"`
+	LastReceivedAt      *time.Time                          `json:"lastReceivedAt,omitempty" url:"lastReceivedAt,omitempty"`
+	MappingCheck        map[string]any                      `json:"mappingCheck,omitempty" url:"mappingCheck,omitempty"`
+	Name                string                              `json:"name" url:"name"`
+	SampleCapturedAt    *time.Time                          `json:"sampleCapturedAt,omitempty" url:"sampleCapturedAt,omitempty"`
+	// Masked prefix of the secret token; full URLs are only returned by write-scoped endpoints.
+	SecretPrefix      string                      `json:"secretPrefix" url:"secretPrefix"`
+	Status            InboundWebhookSummaryStatus `json:"status" url:"status"`
+	UpdatedAt         time.Time                   `json:"updatedAt" url:"updatedAt"`
+	CustomIntegration map[string]any              `json:"customIntegration,omitempty" url:"customIntegration,omitempty"`
+	SamplePayload     map[string]any              `json:"samplePayload,omitempty" url:"samplePayload,omitempty"`
+	// Secret URL token. Treat it as a credential.
+	Secret string `json:"secret" url:"secret"`
+	URL    string `json:"url" url:"url"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InboundWebhookDetail) GetAttachedSequence() *InboundWebhookAttachedSequence {
+	if i == nil {
+		return nil
+	}
+	return i.AttachedSequence
+}
+
+func (i *InboundWebhookDetail) GetCreatedAt() time.Time {
+	if i == nil {
+		return time.Time{}
+	}
+	return i.CreatedAt
+}
+
+func (i *InboundWebhookDetail) GetEventName() string {
+	if i == nil {
+		return ""
+	}
+	return i.EventName
+}
+
+func (i *InboundWebhookDetail) GetFieldMapping() *SequenceInboundWebhookFieldMapping {
+	if i == nil {
+		return nil
+	}
+	return i.FieldMapping
+}
+
+func (i *InboundWebhookDetail) GetID() string {
+	if i == nil {
+		return ""
+	}
+	return i.ID
+}
+
+func (i *InboundWebhookDetail) GetIntegrationEventKey() *string {
+	if i == nil {
+		return nil
+	}
+	return i.IntegrationEventKey
+}
+
+func (i *InboundWebhookDetail) GetIntegrationSlug() *string {
+	if i == nil {
+		return nil
+	}
+	return i.IntegrationSlug
+}
+
+func (i *InboundWebhookDetail) GetIsEnabled() bool {
+	if i == nil {
+		return false
+	}
+	return i.IsEnabled
+}
+
+func (i *InboundWebhookDetail) GetLastReceivedAt() *time.Time {
+	if i == nil {
+		return nil
+	}
+	return i.LastReceivedAt
+}
+
+func (i *InboundWebhookDetail) GetMappingCheck() map[string]any {
+	if i == nil {
+		return nil
+	}
+	return i.MappingCheck
+}
+
+func (i *InboundWebhookDetail) GetName() string {
+	if i == nil {
+		return ""
+	}
+	return i.Name
+}
+
+func (i *InboundWebhookDetail) GetSampleCapturedAt() *time.Time {
+	if i == nil {
+		return nil
+	}
+	return i.SampleCapturedAt
+}
+
+func (i *InboundWebhookDetail) GetSecretPrefix() string {
+	if i == nil {
+		return ""
+	}
+	return i.SecretPrefix
+}
+
+func (i *InboundWebhookDetail) GetStatus() InboundWebhookSummaryStatus {
+	if i == nil {
+		return ""
+	}
+	return i.Status
+}
+
+func (i *InboundWebhookDetail) GetUpdatedAt() time.Time {
+	if i == nil {
+		return time.Time{}
+	}
+	return i.UpdatedAt
+}
+
+func (i *InboundWebhookDetail) GetCustomIntegration() map[string]any {
+	if i == nil {
+		return nil
+	}
+	return i.CustomIntegration
+}
+
+func (i *InboundWebhookDetail) GetSamplePayload() map[string]any {
+	if i == nil {
+		return nil
+	}
+	return i.SamplePayload
+}
+
+func (i *InboundWebhookDetail) GetSecret() string {
+	if i == nil {
+		return ""
+	}
+	return i.Secret
+}
+
+func (i *InboundWebhookDetail) GetURL() string {
+	if i == nil {
+		return ""
+	}
+	return i.URL
+}
+
+func (i *InboundWebhookDetail) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InboundWebhookDetail) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetAttachedSequence sets the AttachedSequence field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDetail) SetAttachedSequence(attachedSequence *InboundWebhookAttachedSequence) {
+	i.AttachedSequence = attachedSequence
+	i.require(inboundWebhookDetailFieldAttachedSequence)
+}
+
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDetail) SetCreatedAt(createdAt time.Time) {
+	i.CreatedAt = createdAt
+	i.require(inboundWebhookDetailFieldCreatedAt)
+}
+
+// SetEventName sets the EventName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDetail) SetEventName(eventName string) {
+	i.EventName = eventName
+	i.require(inboundWebhookDetailFieldEventName)
+}
+
+// SetFieldMapping sets the FieldMapping field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDetail) SetFieldMapping(fieldMapping *SequenceInboundWebhookFieldMapping) {
+	i.FieldMapping = fieldMapping
+	i.require(inboundWebhookDetailFieldFieldMapping)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDetail) SetID(id string) {
+	i.ID = id
+	i.require(inboundWebhookDetailFieldID)
+}
+
+// SetIntegrationEventKey sets the IntegrationEventKey field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDetail) SetIntegrationEventKey(integrationEventKey *string) {
+	i.IntegrationEventKey = integrationEventKey
+	i.require(inboundWebhookDetailFieldIntegrationEventKey)
+}
+
+// SetIntegrationSlug sets the IntegrationSlug field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDetail) SetIntegrationSlug(integrationSlug *string) {
+	i.IntegrationSlug = integrationSlug
+	i.require(inboundWebhookDetailFieldIntegrationSlug)
+}
+
+// SetIsEnabled sets the IsEnabled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDetail) SetIsEnabled(isEnabled bool) {
+	i.IsEnabled = isEnabled
+	i.require(inboundWebhookDetailFieldIsEnabled)
+}
+
+// SetLastReceivedAt sets the LastReceivedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDetail) SetLastReceivedAt(lastReceivedAt *time.Time) {
+	i.LastReceivedAt = lastReceivedAt
+	i.require(inboundWebhookDetailFieldLastReceivedAt)
+}
+
+// SetMappingCheck sets the MappingCheck field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDetail) SetMappingCheck(mappingCheck map[string]any) {
+	i.MappingCheck = mappingCheck
+	i.require(inboundWebhookDetailFieldMappingCheck)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDetail) SetName(name string) {
+	i.Name = name
+	i.require(inboundWebhookDetailFieldName)
+}
+
+// SetSampleCapturedAt sets the SampleCapturedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDetail) SetSampleCapturedAt(sampleCapturedAt *time.Time) {
+	i.SampleCapturedAt = sampleCapturedAt
+	i.require(inboundWebhookDetailFieldSampleCapturedAt)
+}
+
+// SetSecretPrefix sets the SecretPrefix field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDetail) SetSecretPrefix(secretPrefix string) {
+	i.SecretPrefix = secretPrefix
+	i.require(inboundWebhookDetailFieldSecretPrefix)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDetail) SetStatus(status InboundWebhookSummaryStatus) {
+	i.Status = status
+	i.require(inboundWebhookDetailFieldStatus)
+}
+
+// SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDetail) SetUpdatedAt(updatedAt time.Time) {
+	i.UpdatedAt = updatedAt
+	i.require(inboundWebhookDetailFieldUpdatedAt)
+}
+
+// SetCustomIntegration sets the CustomIntegration field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDetail) SetCustomIntegration(customIntegration map[string]any) {
+	i.CustomIntegration = customIntegration
+	i.require(inboundWebhookDetailFieldCustomIntegration)
+}
+
+// SetSamplePayload sets the SamplePayload field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDetail) SetSamplePayload(samplePayload map[string]any) {
+	i.SamplePayload = samplePayload
+	i.require(inboundWebhookDetailFieldSamplePayload)
+}
+
+// SetSecret sets the Secret field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDetail) SetSecret(secret string) {
+	i.Secret = secret
+	i.require(inboundWebhookDetailFieldSecret)
+}
+
+// SetURL sets the URL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDetail) SetURL(url string) {
+	i.URL = url
+	i.require(inboundWebhookDetailFieldURL)
+}
+
+func (i *InboundWebhookDetail) UnmarshalJSON(data []byte) error {
+	type embed InboundWebhookDetail
+	var unmarshaler = struct {
+		embed
+		CreatedAt        *internal.DateTime `json:"createdAt"`
+		LastReceivedAt   *internal.DateTime `json:"lastReceivedAt,omitempty"`
+		SampleCapturedAt *internal.DateTime `json:"sampleCapturedAt,omitempty"`
+		UpdatedAt        *internal.DateTime `json:"updatedAt"`
+	}{
+		embed: embed(*i),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*i = InboundWebhookDetail(unmarshaler.embed)
+	i.CreatedAt = unmarshaler.CreatedAt.Time()
+	i.LastReceivedAt = unmarshaler.LastReceivedAt.TimePtr()
+	i.SampleCapturedAt = unmarshaler.SampleCapturedAt.TimePtr()
+	i.UpdatedAt = unmarshaler.UpdatedAt.Time()
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InboundWebhookDetail) MarshalJSON() ([]byte, error) {
+	type embed InboundWebhookDetail
+	var marshaler = struct {
+		embed
+		CreatedAt        *internal.DateTime `json:"createdAt"`
+		LastReceivedAt   *internal.DateTime `json:"lastReceivedAt,omitempty"`
+		SampleCapturedAt *internal.DateTime `json:"sampleCapturedAt,omitempty"`
+		UpdatedAt        *internal.DateTime `json:"updatedAt"`
+	}{
+		embed:            embed(*i),
+		CreatedAt:        internal.NewDateTime(i.CreatedAt),
+		LastReceivedAt:   internal.NewOptionalDateTime(i.LastReceivedAt),
+		SampleCapturedAt: internal.NewOptionalDateTime(i.SampleCapturedAt),
+		UpdatedAt:        internal.NewDateTime(i.UpdatedAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InboundWebhookDetail) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+var (
+	inboundWebhookSummaryFieldAttachedSequence    = big.NewInt(1 << 0)
+	inboundWebhookSummaryFieldCreatedAt           = big.NewInt(1 << 1)
+	inboundWebhookSummaryFieldEventName           = big.NewInt(1 << 2)
+	inboundWebhookSummaryFieldFieldMapping        = big.NewInt(1 << 3)
+	inboundWebhookSummaryFieldID                  = big.NewInt(1 << 4)
+	inboundWebhookSummaryFieldIntegrationEventKey = big.NewInt(1 << 5)
+	inboundWebhookSummaryFieldIntegrationSlug     = big.NewInt(1 << 6)
+	inboundWebhookSummaryFieldIsEnabled           = big.NewInt(1 << 7)
+	inboundWebhookSummaryFieldLastReceivedAt      = big.NewInt(1 << 8)
+	inboundWebhookSummaryFieldMappingCheck        = big.NewInt(1 << 9)
+	inboundWebhookSummaryFieldName                = big.NewInt(1 << 10)
+	inboundWebhookSummaryFieldSampleCapturedAt    = big.NewInt(1 << 11)
+	inboundWebhookSummaryFieldSecretPrefix        = big.NewInt(1 << 12)
+	inboundWebhookSummaryFieldStatus              = big.NewInt(1 << 13)
+	inboundWebhookSummaryFieldUpdatedAt           = big.NewInt(1 << 14)
+)
+
+type InboundWebhookSummary struct {
+	AttachedSequence    *InboundWebhookAttachedSequence     `json:"attachedSequence,omitempty" url:"attachedSequence,omitempty"`
+	CreatedAt           time.Time                           `json:"createdAt" url:"createdAt"`
+	EventName           string                              `json:"eventName" url:"eventName"`
+	FieldMapping        *SequenceInboundWebhookFieldMapping `json:"fieldMapping,omitempty" url:"fieldMapping,omitempty"`
+	ID                  string                              `json:"id" url:"id"`
+	IntegrationEventKey *string                             `json:"integrationEventKey,omitempty" url:"integrationEventKey,omitempty"`
+	IntegrationSlug     *string                             `json:"integrationSlug,omitempty" url:"integrationSlug,omitempty"`
+	IsEnabled           bool                                `json:"isEnabled" url:"isEnabled"`
+	LastReceivedAt      *time.Time                          `json:"lastReceivedAt,omitempty" url:"lastReceivedAt,omitempty"`
+	MappingCheck        map[string]any                      `json:"mappingCheck,omitempty" url:"mappingCheck,omitempty"`
+	Name                string                              `json:"name" url:"name"`
+	SampleCapturedAt    *time.Time                          `json:"sampleCapturedAt,omitempty" url:"sampleCapturedAt,omitempty"`
+	// Masked prefix of the secret token; full URLs are only returned by write-scoped endpoints.
+	SecretPrefix string                      `json:"secretPrefix" url:"secretPrefix"`
+	Status       InboundWebhookSummaryStatus `json:"status" url:"status"`
+	UpdatedAt    time.Time                   `json:"updatedAt" url:"updatedAt"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *InboundWebhookSummary) GetAttachedSequence() *InboundWebhookAttachedSequence {
+	if i == nil {
+		return nil
+	}
+	return i.AttachedSequence
+}
+
+func (i *InboundWebhookSummary) GetCreatedAt() time.Time {
+	if i == nil {
+		return time.Time{}
+	}
+	return i.CreatedAt
+}
+
+func (i *InboundWebhookSummary) GetEventName() string {
+	if i == nil {
+		return ""
+	}
+	return i.EventName
+}
+
+func (i *InboundWebhookSummary) GetFieldMapping() *SequenceInboundWebhookFieldMapping {
+	if i == nil {
+		return nil
+	}
+	return i.FieldMapping
+}
+
+func (i *InboundWebhookSummary) GetID() string {
+	if i == nil {
+		return ""
+	}
+	return i.ID
+}
+
+func (i *InboundWebhookSummary) GetIntegrationEventKey() *string {
+	if i == nil {
+		return nil
+	}
+	return i.IntegrationEventKey
+}
+
+func (i *InboundWebhookSummary) GetIntegrationSlug() *string {
+	if i == nil {
+		return nil
+	}
+	return i.IntegrationSlug
+}
+
+func (i *InboundWebhookSummary) GetIsEnabled() bool {
+	if i == nil {
+		return false
+	}
+	return i.IsEnabled
+}
+
+func (i *InboundWebhookSummary) GetLastReceivedAt() *time.Time {
+	if i == nil {
+		return nil
+	}
+	return i.LastReceivedAt
+}
+
+func (i *InboundWebhookSummary) GetMappingCheck() map[string]any {
+	if i == nil {
+		return nil
+	}
+	return i.MappingCheck
+}
+
+func (i *InboundWebhookSummary) GetName() string {
+	if i == nil {
+		return ""
+	}
+	return i.Name
+}
+
+func (i *InboundWebhookSummary) GetSampleCapturedAt() *time.Time {
+	if i == nil {
+		return nil
+	}
+	return i.SampleCapturedAt
+}
+
+func (i *InboundWebhookSummary) GetSecretPrefix() string {
+	if i == nil {
+		return ""
+	}
+	return i.SecretPrefix
+}
+
+func (i *InboundWebhookSummary) GetStatus() InboundWebhookSummaryStatus {
+	if i == nil {
+		return ""
+	}
+	return i.Status
+}
+
+func (i *InboundWebhookSummary) GetUpdatedAt() time.Time {
+	if i == nil {
+		return time.Time{}
+	}
+	return i.UpdatedAt
+}
+
+func (i *InboundWebhookSummary) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *InboundWebhookSummary) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetAttachedSequence sets the AttachedSequence field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookSummary) SetAttachedSequence(attachedSequence *InboundWebhookAttachedSequence) {
+	i.AttachedSequence = attachedSequence
+	i.require(inboundWebhookSummaryFieldAttachedSequence)
+}
+
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookSummary) SetCreatedAt(createdAt time.Time) {
+	i.CreatedAt = createdAt
+	i.require(inboundWebhookSummaryFieldCreatedAt)
+}
+
+// SetEventName sets the EventName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookSummary) SetEventName(eventName string) {
+	i.EventName = eventName
+	i.require(inboundWebhookSummaryFieldEventName)
+}
+
+// SetFieldMapping sets the FieldMapping field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookSummary) SetFieldMapping(fieldMapping *SequenceInboundWebhookFieldMapping) {
+	i.FieldMapping = fieldMapping
+	i.require(inboundWebhookSummaryFieldFieldMapping)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookSummary) SetID(id string) {
+	i.ID = id
+	i.require(inboundWebhookSummaryFieldID)
+}
+
+// SetIntegrationEventKey sets the IntegrationEventKey field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookSummary) SetIntegrationEventKey(integrationEventKey *string) {
+	i.IntegrationEventKey = integrationEventKey
+	i.require(inboundWebhookSummaryFieldIntegrationEventKey)
+}
+
+// SetIntegrationSlug sets the IntegrationSlug field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookSummary) SetIntegrationSlug(integrationSlug *string) {
+	i.IntegrationSlug = integrationSlug
+	i.require(inboundWebhookSummaryFieldIntegrationSlug)
+}
+
+// SetIsEnabled sets the IsEnabled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookSummary) SetIsEnabled(isEnabled bool) {
+	i.IsEnabled = isEnabled
+	i.require(inboundWebhookSummaryFieldIsEnabled)
+}
+
+// SetLastReceivedAt sets the LastReceivedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookSummary) SetLastReceivedAt(lastReceivedAt *time.Time) {
+	i.LastReceivedAt = lastReceivedAt
+	i.require(inboundWebhookSummaryFieldLastReceivedAt)
+}
+
+// SetMappingCheck sets the MappingCheck field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookSummary) SetMappingCheck(mappingCheck map[string]any) {
+	i.MappingCheck = mappingCheck
+	i.require(inboundWebhookSummaryFieldMappingCheck)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookSummary) SetName(name string) {
+	i.Name = name
+	i.require(inboundWebhookSummaryFieldName)
+}
+
+// SetSampleCapturedAt sets the SampleCapturedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookSummary) SetSampleCapturedAt(sampleCapturedAt *time.Time) {
+	i.SampleCapturedAt = sampleCapturedAt
+	i.require(inboundWebhookSummaryFieldSampleCapturedAt)
+}
+
+// SetSecretPrefix sets the SecretPrefix field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookSummary) SetSecretPrefix(secretPrefix string) {
+	i.SecretPrefix = secretPrefix
+	i.require(inboundWebhookSummaryFieldSecretPrefix)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookSummary) SetStatus(status InboundWebhookSummaryStatus) {
+	i.Status = status
+	i.require(inboundWebhookSummaryFieldStatus)
+}
+
+// SetUpdatedAt sets the UpdatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookSummary) SetUpdatedAt(updatedAt time.Time) {
+	i.UpdatedAt = updatedAt
+	i.require(inboundWebhookSummaryFieldUpdatedAt)
+}
+
+func (i *InboundWebhookSummary) UnmarshalJSON(data []byte) error {
+	type embed InboundWebhookSummary
+	var unmarshaler = struct {
+		embed
+		CreatedAt        *internal.DateTime `json:"createdAt"`
+		LastReceivedAt   *internal.DateTime `json:"lastReceivedAt,omitempty"`
+		SampleCapturedAt *internal.DateTime `json:"sampleCapturedAt,omitempty"`
+		UpdatedAt        *internal.DateTime `json:"updatedAt"`
+	}{
+		embed: embed(*i),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*i = InboundWebhookSummary(unmarshaler.embed)
+	i.CreatedAt = unmarshaler.CreatedAt.Time()
+	i.LastReceivedAt = unmarshaler.LastReceivedAt.TimePtr()
+	i.SampleCapturedAt = unmarshaler.SampleCapturedAt.TimePtr()
+	i.UpdatedAt = unmarshaler.UpdatedAt.Time()
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *InboundWebhookSummary) MarshalJSON() ([]byte, error) {
+	type embed InboundWebhookSummary
+	var marshaler = struct {
+		embed
+		CreatedAt        *internal.DateTime `json:"createdAt"`
+		LastReceivedAt   *internal.DateTime `json:"lastReceivedAt,omitempty"`
+		SampleCapturedAt *internal.DateTime `json:"sampleCapturedAt,omitempty"`
+		UpdatedAt        *internal.DateTime `json:"updatedAt"`
+	}{
+		embed:            embed(*i),
+		CreatedAt:        internal.NewDateTime(i.CreatedAt),
+		LastReceivedAt:   internal.NewOptionalDateTime(i.LastReceivedAt),
+		SampleCapturedAt: internal.NewOptionalDateTime(i.SampleCapturedAt),
+		UpdatedAt:        internal.NewDateTime(i.UpdatedAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *InboundWebhookSummary) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
+type InboundWebhookSummaryStatus string
+
+const (
+	InboundWebhookSummaryStatusPendingSetup InboundWebhookSummaryStatus = "pending_setup"
+	InboundWebhookSummaryStatusActive       InboundWebhookSummaryStatus = "active"
+)
+
+func NewInboundWebhookSummaryStatusFromString(s string) (InboundWebhookSummaryStatus, error) {
+	switch s {
+	case "pending_setup":
+		return InboundWebhookSummaryStatusPendingSetup, nil
+	case "active":
+		return InboundWebhookSummaryStatusActive, nil
+	}
+	var t InboundWebhookSummaryStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i InboundWebhookSummaryStatus) Ptr() *InboundWebhookSummaryStatus {
+	return &i
 }
 
 var (
@@ -1552,6 +3032,106 @@ func (a *AddSigningSecretWebhooksResponse) String() string {
 }
 
 var (
+	createInboundWebhooksResponseFieldSuccess = big.NewInt(1 << 0)
+	createInboundWebhooksResponseFieldWebhook = big.NewInt(1 << 1)
+)
+
+type CreateInboundWebhooksResponse struct {
+	Success *bool                 `json:"success,omitempty" url:"success,omitempty"`
+	Webhook *InboundWebhookDetail `json:"webhook,omitempty" url:"webhook,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateInboundWebhooksResponse) GetSuccess() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.Success
+}
+
+func (c *CreateInboundWebhooksResponse) GetWebhook() *InboundWebhookDetail {
+	if c == nil {
+		return nil
+	}
+	return c.Webhook
+}
+
+func (c *CreateInboundWebhooksResponse) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateInboundWebhooksResponse) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateInboundWebhooksResponse) SetSuccess(success *bool) {
+	c.Success = success
+	c.require(createInboundWebhooksResponseFieldSuccess)
+}
+
+// SetWebhook sets the Webhook field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateInboundWebhooksResponse) SetWebhook(webhook *InboundWebhookDetail) {
+	c.Webhook = webhook
+	c.require(createInboundWebhooksResponseFieldWebhook)
+}
+
+func (c *CreateInboundWebhooksResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateInboundWebhooksResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateInboundWebhooksResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateInboundWebhooksResponse) MarshalJSON() ([]byte, error) {
+	type embed CreateInboundWebhooksResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateInboundWebhooksResponse) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
 	createWebhooksResponseFieldSuccess = big.NewInt(1 << 0)
 	createWebhooksResponseFieldWebhook = big.NewInt(1 << 1)
 )
@@ -1652,6 +3232,122 @@ func (c *CreateWebhooksResponse) String() string {
 }
 
 var (
+	deleteInboundWebhooksResponseFieldDeleted = big.NewInt(1 << 0)
+	deleteInboundWebhooksResponseFieldID      = big.NewInt(1 << 1)
+	deleteInboundWebhooksResponseFieldSuccess = big.NewInt(1 << 2)
+)
+
+type DeleteInboundWebhooksResponse struct {
+	Deleted *bool   `json:"deleted,omitempty" url:"deleted,omitempty"`
+	ID      *string `json:"id,omitempty" url:"id,omitempty"`
+	Success *bool   `json:"success,omitempty" url:"success,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (d *DeleteInboundWebhooksResponse) GetDeleted() *bool {
+	if d == nil {
+		return nil
+	}
+	return d.Deleted
+}
+
+func (d *DeleteInboundWebhooksResponse) GetID() *string {
+	if d == nil {
+		return nil
+	}
+	return d.ID
+}
+
+func (d *DeleteInboundWebhooksResponse) GetSuccess() *bool {
+	if d == nil {
+		return nil
+	}
+	return d.Success
+}
+
+func (d *DeleteInboundWebhooksResponse) GetExtraProperties() map[string]interface{} {
+	if d == nil {
+		return nil
+	}
+	return d.extraProperties
+}
+
+func (d *DeleteInboundWebhooksResponse) require(field *big.Int) {
+	if d.explicitFields == nil {
+		d.explicitFields = big.NewInt(0)
+	}
+	d.explicitFields.Or(d.explicitFields, field)
+}
+
+// SetDeleted sets the Deleted field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteInboundWebhooksResponse) SetDeleted(deleted *bool) {
+	d.Deleted = deleted
+	d.require(deleteInboundWebhooksResponseFieldDeleted)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteInboundWebhooksResponse) SetID(id *string) {
+	d.ID = id
+	d.require(deleteInboundWebhooksResponseFieldID)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteInboundWebhooksResponse) SetSuccess(success *bool) {
+	d.Success = success
+	d.require(deleteInboundWebhooksResponseFieldSuccess)
+}
+
+func (d *DeleteInboundWebhooksResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler DeleteInboundWebhooksResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*d = DeleteInboundWebhooksResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *d)
+	if err != nil {
+		return err
+	}
+	d.extraProperties = extraProperties
+	d.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (d *DeleteInboundWebhooksResponse) MarshalJSON() ([]byte, error) {
+	type embed DeleteInboundWebhooksResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*d),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, d.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (d *DeleteInboundWebhooksResponse) String() string {
+	if d == nil {
+		return "<nil>"
+	}
+	if len(d.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(d); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", d)
+}
+
+var (
 	deleteWebhooksResponseFieldSuccess = big.NewInt(1 << 0)
 	deleteWebhooksResponseFieldWebhook = big.NewInt(1 << 1)
 )
@@ -1749,6 +3445,354 @@ func (d *DeleteWebhooksResponse) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", d)
+}
+
+var (
+	detachInboundWebhooksResponseFieldConvertedSequence = big.NewInt(1 << 0)
+	detachInboundWebhooksResponseFieldDetached          = big.NewInt(1 << 1)
+	detachInboundWebhooksResponseFieldSuccess           = big.NewInt(1 << 2)
+	detachInboundWebhooksResponseFieldWebhook           = big.NewInt(1 << 3)
+)
+
+type DetachInboundWebhooksResponse struct {
+	ConvertedSequence *DetachInboundWebhooksResponseConvertedSequence `json:"convertedSequence,omitempty" url:"convertedSequence,omitempty"`
+	Detached          *bool                                           `json:"detached,omitempty" url:"detached,omitempty"`
+	Success           *bool                                           `json:"success,omitempty" url:"success,omitempty"`
+	Webhook           *InboundWebhookDetail                           `json:"webhook,omitempty" url:"webhook,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (d *DetachInboundWebhooksResponse) GetConvertedSequence() *DetachInboundWebhooksResponseConvertedSequence {
+	if d == nil {
+		return nil
+	}
+	return d.ConvertedSequence
+}
+
+func (d *DetachInboundWebhooksResponse) GetDetached() *bool {
+	if d == nil {
+		return nil
+	}
+	return d.Detached
+}
+
+func (d *DetachInboundWebhooksResponse) GetSuccess() *bool {
+	if d == nil {
+		return nil
+	}
+	return d.Success
+}
+
+func (d *DetachInboundWebhooksResponse) GetWebhook() *InboundWebhookDetail {
+	if d == nil {
+		return nil
+	}
+	return d.Webhook
+}
+
+func (d *DetachInboundWebhooksResponse) GetExtraProperties() map[string]interface{} {
+	if d == nil {
+		return nil
+	}
+	return d.extraProperties
+}
+
+func (d *DetachInboundWebhooksResponse) require(field *big.Int) {
+	if d.explicitFields == nil {
+		d.explicitFields = big.NewInt(0)
+	}
+	d.explicitFields.Or(d.explicitFields, field)
+}
+
+// SetConvertedSequence sets the ConvertedSequence field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DetachInboundWebhooksResponse) SetConvertedSequence(convertedSequence *DetachInboundWebhooksResponseConvertedSequence) {
+	d.ConvertedSequence = convertedSequence
+	d.require(detachInboundWebhooksResponseFieldConvertedSequence)
+}
+
+// SetDetached sets the Detached field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DetachInboundWebhooksResponse) SetDetached(detached *bool) {
+	d.Detached = detached
+	d.require(detachInboundWebhooksResponseFieldDetached)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DetachInboundWebhooksResponse) SetSuccess(success *bool) {
+	d.Success = success
+	d.require(detachInboundWebhooksResponseFieldSuccess)
+}
+
+// SetWebhook sets the Webhook field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DetachInboundWebhooksResponse) SetWebhook(webhook *InboundWebhookDetail) {
+	d.Webhook = webhook
+	d.require(detachInboundWebhooksResponseFieldWebhook)
+}
+
+func (d *DetachInboundWebhooksResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler DetachInboundWebhooksResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*d = DetachInboundWebhooksResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *d)
+	if err != nil {
+		return err
+	}
+	d.extraProperties = extraProperties
+	d.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (d *DetachInboundWebhooksResponse) MarshalJSON() ([]byte, error) {
+	type embed DetachInboundWebhooksResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*d),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, d.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (d *DetachInboundWebhooksResponse) String() string {
+	if d == nil {
+		return "<nil>"
+	}
+	if len(d.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(d); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", d)
+}
+
+var (
+	detachInboundWebhooksResponseConvertedSequenceFieldID     = big.NewInt(1 << 0)
+	detachInboundWebhooksResponseConvertedSequenceFieldName   = big.NewInt(1 << 1)
+	detachInboundWebhooksResponseConvertedSequenceFieldStatus = big.NewInt(1 << 2)
+)
+
+type DetachInboundWebhooksResponseConvertedSequence struct {
+	ID     *string `json:"id,omitempty" url:"id,omitempty"`
+	Name   *string `json:"name,omitempty" url:"name,omitempty"`
+	Status *string `json:"status,omitempty" url:"status,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (d *DetachInboundWebhooksResponseConvertedSequence) GetID() *string {
+	if d == nil {
+		return nil
+	}
+	return d.ID
+}
+
+func (d *DetachInboundWebhooksResponseConvertedSequence) GetName() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Name
+}
+
+func (d *DetachInboundWebhooksResponseConvertedSequence) GetStatus() *string {
+	if d == nil {
+		return nil
+	}
+	return d.Status
+}
+
+func (d *DetachInboundWebhooksResponseConvertedSequence) GetExtraProperties() map[string]interface{} {
+	if d == nil {
+		return nil
+	}
+	return d.extraProperties
+}
+
+func (d *DetachInboundWebhooksResponseConvertedSequence) require(field *big.Int) {
+	if d.explicitFields == nil {
+		d.explicitFields = big.NewInt(0)
+	}
+	d.explicitFields.Or(d.explicitFields, field)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DetachInboundWebhooksResponseConvertedSequence) SetID(id *string) {
+	d.ID = id
+	d.require(detachInboundWebhooksResponseConvertedSequenceFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DetachInboundWebhooksResponseConvertedSequence) SetName(name *string) {
+	d.Name = name
+	d.require(detachInboundWebhooksResponseConvertedSequenceFieldName)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DetachInboundWebhooksResponseConvertedSequence) SetStatus(status *string) {
+	d.Status = status
+	d.require(detachInboundWebhooksResponseConvertedSequenceFieldStatus)
+}
+
+func (d *DetachInboundWebhooksResponseConvertedSequence) UnmarshalJSON(data []byte) error {
+	type unmarshaler DetachInboundWebhooksResponseConvertedSequence
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*d = DetachInboundWebhooksResponseConvertedSequence(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *d)
+	if err != nil {
+		return err
+	}
+	d.extraProperties = extraProperties
+	d.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (d *DetachInboundWebhooksResponseConvertedSequence) MarshalJSON() ([]byte, error) {
+	type embed DetachInboundWebhooksResponseConvertedSequence
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*d),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, d.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (d *DetachInboundWebhooksResponseConvertedSequence) String() string {
+	if d == nil {
+		return "<nil>"
+	}
+	if len(d.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(d); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", d)
+}
+
+var (
+	getInboundWebhooksResponseFieldSuccess = big.NewInt(1 << 0)
+	getInboundWebhooksResponseFieldWebhook = big.NewInt(1 << 1)
+)
+
+type GetInboundWebhooksResponse struct {
+	Success *bool                 `json:"success,omitempty" url:"success,omitempty"`
+	Webhook *InboundWebhookDetail `json:"webhook,omitempty" url:"webhook,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (g *GetInboundWebhooksResponse) GetSuccess() *bool {
+	if g == nil {
+		return nil
+	}
+	return g.Success
+}
+
+func (g *GetInboundWebhooksResponse) GetWebhook() *InboundWebhookDetail {
+	if g == nil {
+		return nil
+	}
+	return g.Webhook
+}
+
+func (g *GetInboundWebhooksResponse) GetExtraProperties() map[string]interface{} {
+	if g == nil {
+		return nil
+	}
+	return g.extraProperties
+}
+
+func (g *GetInboundWebhooksResponse) require(field *big.Int) {
+	if g.explicitFields == nil {
+		g.explicitFields = big.NewInt(0)
+	}
+	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetInboundWebhooksResponse) SetSuccess(success *bool) {
+	g.Success = success
+	g.require(getInboundWebhooksResponseFieldSuccess)
+}
+
+// SetWebhook sets the Webhook field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetInboundWebhooksResponse) SetWebhook(webhook *InboundWebhookDetail) {
+	g.Webhook = webhook
+	g.require(getInboundWebhooksResponseFieldWebhook)
+}
+
+func (g *GetInboundWebhooksResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler GetInboundWebhooksResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*g = GetInboundWebhooksResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *g)
+	if err != nil {
+		return err
+	}
+	g.extraProperties = extraProperties
+	g.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (g *GetInboundWebhooksResponse) MarshalJSON() ([]byte, error) {
+	type embed GetInboundWebhooksResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*g),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, g.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (g *GetInboundWebhooksResponse) String() string {
+	if g == nil {
+		return "<nil>"
+	}
+	if len(g.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(g.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(g); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", g)
 }
 
 var (
@@ -1937,6 +3981,234 @@ func (l *ListDeliveryAttemptsWebhooksResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (l *ListDeliveryAttemptsWebhooksResponse) String() string {
+	if l == nil {
+		return "<nil>"
+	}
+	if len(l.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(l); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", l)
+}
+
+type ListInboundDeliveriesWebhooksRequestStatus string
+
+const (
+	ListInboundDeliveriesWebhooksRequestStatusProcessed      ListInboundDeliveriesWebhooksRequestStatus = "processed"
+	ListInboundDeliveriesWebhooksRequestStatusCapturedSample ListInboundDeliveriesWebhooksRequestStatus = "captured_sample"
+	ListInboundDeliveriesWebhooksRequestStatusSkippedPaused  ListInboundDeliveriesWebhooksRequestStatus = "skipped_paused"
+	ListInboundDeliveriesWebhooksRequestStatusFailed         ListInboundDeliveriesWebhooksRequestStatus = "failed"
+)
+
+func NewListInboundDeliveriesWebhooksRequestStatusFromString(s string) (ListInboundDeliveriesWebhooksRequestStatus, error) {
+	switch s {
+	case "processed":
+		return ListInboundDeliveriesWebhooksRequestStatusProcessed, nil
+	case "captured_sample":
+		return ListInboundDeliveriesWebhooksRequestStatusCapturedSample, nil
+	case "skipped_paused":
+		return ListInboundDeliveriesWebhooksRequestStatusSkippedPaused, nil
+	case "failed":
+		return ListInboundDeliveriesWebhooksRequestStatusFailed, nil
+	}
+	var t ListInboundDeliveriesWebhooksRequestStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (l ListInboundDeliveriesWebhooksRequestStatus) Ptr() *ListInboundDeliveriesWebhooksRequestStatus {
+	return &l
+}
+
+var (
+	listInboundDeliveriesWebhooksResponseFieldDeliveries = big.NewInt(1 << 0)
+	listInboundDeliveriesWebhooksResponseFieldSuccess    = big.NewInt(1 << 1)
+)
+
+type ListInboundDeliveriesWebhooksResponse struct {
+	Deliveries []*InboundWebhookDelivery `json:"deliveries,omitempty" url:"deliveries,omitempty"`
+	Success    *bool                     `json:"success,omitempty" url:"success,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (l *ListInboundDeliveriesWebhooksResponse) GetDeliveries() []*InboundWebhookDelivery {
+	if l == nil {
+		return nil
+	}
+	return l.Deliveries
+}
+
+func (l *ListInboundDeliveriesWebhooksResponse) GetSuccess() *bool {
+	if l == nil {
+		return nil
+	}
+	return l.Success
+}
+
+func (l *ListInboundDeliveriesWebhooksResponse) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
+	return l.extraProperties
+}
+
+func (l *ListInboundDeliveriesWebhooksResponse) require(field *big.Int) {
+	if l.explicitFields == nil {
+		l.explicitFields = big.NewInt(0)
+	}
+	l.explicitFields.Or(l.explicitFields, field)
+}
+
+// SetDeliveries sets the Deliveries field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListInboundDeliveriesWebhooksResponse) SetDeliveries(deliveries []*InboundWebhookDelivery) {
+	l.Deliveries = deliveries
+	l.require(listInboundDeliveriesWebhooksResponseFieldDeliveries)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListInboundDeliveriesWebhooksResponse) SetSuccess(success *bool) {
+	l.Success = success
+	l.require(listInboundDeliveriesWebhooksResponseFieldSuccess)
+}
+
+func (l *ListInboundDeliveriesWebhooksResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler ListInboundDeliveriesWebhooksResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*l = ListInboundDeliveriesWebhooksResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *l)
+	if err != nil {
+		return err
+	}
+	l.extraProperties = extraProperties
+	l.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (l *ListInboundDeliveriesWebhooksResponse) MarshalJSON() ([]byte, error) {
+	type embed ListInboundDeliveriesWebhooksResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*l),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (l *ListInboundDeliveriesWebhooksResponse) String() string {
+	if l == nil {
+		return "<nil>"
+	}
+	if len(l.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(l); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", l)
+}
+
+var (
+	listInboundWebhooksResponseFieldSuccess  = big.NewInt(1 << 0)
+	listInboundWebhooksResponseFieldWebhooks = big.NewInt(1 << 1)
+)
+
+type ListInboundWebhooksResponse struct {
+	Success  *bool                    `json:"success,omitempty" url:"success,omitempty"`
+	Webhooks []*InboundWebhookSummary `json:"webhooks,omitempty" url:"webhooks,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (l *ListInboundWebhooksResponse) GetSuccess() *bool {
+	if l == nil {
+		return nil
+	}
+	return l.Success
+}
+
+func (l *ListInboundWebhooksResponse) GetWebhooks() []*InboundWebhookSummary {
+	if l == nil {
+		return nil
+	}
+	return l.Webhooks
+}
+
+func (l *ListInboundWebhooksResponse) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
+	return l.extraProperties
+}
+
+func (l *ListInboundWebhooksResponse) require(field *big.Int) {
+	if l.explicitFields == nil {
+		l.explicitFields = big.NewInt(0)
+	}
+	l.explicitFields.Or(l.explicitFields, field)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListInboundWebhooksResponse) SetSuccess(success *bool) {
+	l.Success = success
+	l.require(listInboundWebhooksResponseFieldSuccess)
+}
+
+// SetWebhooks sets the Webhooks field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListInboundWebhooksResponse) SetWebhooks(webhooks []*InboundWebhookSummary) {
+	l.Webhooks = webhooks
+	l.require(listInboundWebhooksResponseFieldWebhooks)
+}
+
+func (l *ListInboundWebhooksResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler ListInboundWebhooksResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*l = ListInboundWebhooksResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *l)
+	if err != nil {
+		return err
+	}
+	l.extraProperties = extraProperties
+	l.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (l *ListInboundWebhooksResponse) MarshalJSON() ([]byte, error) {
+	type embed ListInboundWebhooksResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*l),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (l *ListInboundWebhooksResponse) String() string {
 	if l == nil {
 		return "<nil>"
 	}
@@ -2252,6 +4524,106 @@ func (r *ReplayDeliveryWebhooksResponse) String() string {
 }
 
 var (
+	rotateInboundSecretWebhooksResponseFieldSuccess = big.NewInt(1 << 0)
+	rotateInboundSecretWebhooksResponseFieldWebhook = big.NewInt(1 << 1)
+)
+
+type RotateInboundSecretWebhooksResponse struct {
+	Success *bool                 `json:"success,omitempty" url:"success,omitempty"`
+	Webhook *InboundWebhookDetail `json:"webhook,omitempty" url:"webhook,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (r *RotateInboundSecretWebhooksResponse) GetSuccess() *bool {
+	if r == nil {
+		return nil
+	}
+	return r.Success
+}
+
+func (r *RotateInboundSecretWebhooksResponse) GetWebhook() *InboundWebhookDetail {
+	if r == nil {
+		return nil
+	}
+	return r.Webhook
+}
+
+func (r *RotateInboundSecretWebhooksResponse) GetExtraProperties() map[string]interface{} {
+	if r == nil {
+		return nil
+	}
+	return r.extraProperties
+}
+
+func (r *RotateInboundSecretWebhooksResponse) require(field *big.Int) {
+	if r.explicitFields == nil {
+		r.explicitFields = big.NewInt(0)
+	}
+	r.explicitFields.Or(r.explicitFields, field)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RotateInboundSecretWebhooksResponse) SetSuccess(success *bool) {
+	r.Success = success
+	r.require(rotateInboundSecretWebhooksResponseFieldSuccess)
+}
+
+// SetWebhook sets the Webhook field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *RotateInboundSecretWebhooksResponse) SetWebhook(webhook *InboundWebhookDetail) {
+	r.Webhook = webhook
+	r.require(rotateInboundSecretWebhooksResponseFieldWebhook)
+}
+
+func (r *RotateInboundSecretWebhooksResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler RotateInboundSecretWebhooksResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*r = RotateInboundSecretWebhooksResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *r)
+	if err != nil {
+		return err
+	}
+	r.extraProperties = extraProperties
+	r.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (r *RotateInboundSecretWebhooksResponse) MarshalJSON() ([]byte, error) {
+	type embed RotateInboundSecretWebhooksResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*r),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, r.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (r *RotateInboundSecretWebhooksResponse) String() string {
+	if r == nil {
+		return "<nil>"
+	}
+	if len(r.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(r.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(r); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", r)
+}
+
+var (
 	testWebhooksResponseFieldDelivery         = big.NewInt(1 << 0)
 	testWebhooksResponseFieldEventID          = big.NewInt(1 << 1)
 	testWebhooksResponseFieldQueuedDeliveries = big.NewInt(1 << 2)
@@ -2381,6 +4753,106 @@ func (t *TestWebhooksResponse) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", t)
+}
+
+var (
+	updateInboundWebhooksResponseFieldSuccess = big.NewInt(1 << 0)
+	updateInboundWebhooksResponseFieldWebhook = big.NewInt(1 << 1)
+)
+
+type UpdateInboundWebhooksResponse struct {
+	Success *bool                 `json:"success,omitempty" url:"success,omitempty"`
+	Webhook *InboundWebhookDetail `json:"webhook,omitempty" url:"webhook,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdateInboundWebhooksResponse) GetSuccess() *bool {
+	if u == nil {
+		return nil
+	}
+	return u.Success
+}
+
+func (u *UpdateInboundWebhooksResponse) GetWebhook() *InboundWebhookDetail {
+	if u == nil {
+		return nil
+	}
+	return u.Webhook
+}
+
+func (u *UpdateInboundWebhooksResponse) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdateInboundWebhooksResponse) require(field *big.Int) {
+	if u.explicitFields == nil {
+		u.explicitFields = big.NewInt(0)
+	}
+	u.explicitFields.Or(u.explicitFields, field)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateInboundWebhooksResponse) SetSuccess(success *bool) {
+	u.Success = success
+	u.require(updateInboundWebhooksResponseFieldSuccess)
+}
+
+// SetWebhook sets the Webhook field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateInboundWebhooksResponse) SetWebhook(webhook *InboundWebhookDetail) {
+	u.Webhook = webhook
+	u.require(updateInboundWebhooksResponseFieldWebhook)
+}
+
+func (u *UpdateInboundWebhooksResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateInboundWebhooksResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdateInboundWebhooksResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdateInboundWebhooksResponse) MarshalJSON() ([]byte, error) {
+	type embed UpdateInboundWebhooksResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdateInboundWebhooksResponse) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
 }
 
 type UpdateWebhooksRequestStatus string
@@ -2578,6 +5050,115 @@ func (u *UpdateWebhooksRequest) UnmarshalJSON(data []byte) error {
 
 func (u *UpdateWebhooksRequest) MarshalJSON() ([]byte, error) {
 	type embed UpdateWebhooksRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	updateInboundWebhooksRequestFieldWebhookID          = big.NewInt(1 << 0)
+	updateInboundWebhooksRequestFieldClearFieldMapping  = big.NewInt(1 << 1)
+	updateInboundWebhooksRequestFieldClearSamplePayload = big.NewInt(1 << 2)
+	updateInboundWebhooksRequestFieldEventName          = big.NewInt(1 << 3)
+	updateInboundWebhooksRequestFieldFieldMapping       = big.NewInt(1 << 4)
+	updateInboundWebhooksRequestFieldIsEnabled          = big.NewInt(1 << 5)
+	updateInboundWebhooksRequestFieldName               = big.NewInt(1 << 6)
+	updateInboundWebhooksRequestFieldSamplePayload      = big.NewInt(1 << 7)
+)
+
+type UpdateInboundWebhooksRequest struct {
+	WebhookID          string                              `json:"-" url:"-"`
+	ClearFieldMapping  *bool                               `json:"clearFieldMapping,omitempty" url:"-"`
+	ClearSamplePayload *bool                               `json:"clearSamplePayload,omitempty" url:"-"`
+	EventName          *string                             `json:"eventName,omitempty" url:"-"`
+	FieldMapping       *SequenceInboundWebhookFieldMapping `json:"fieldMapping,omitempty" url:"-"`
+	IsEnabled          *bool                               `json:"isEnabled,omitempty" url:"-"`
+	Name               *string                             `json:"name,omitempty" url:"-"`
+	SamplePayload      map[string]any                      `json:"samplePayload,omitempty" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (u *UpdateInboundWebhooksRequest) require(field *big.Int) {
+	if u.explicitFields == nil {
+		u.explicitFields = big.NewInt(0)
+	}
+	u.explicitFields.Or(u.explicitFields, field)
+}
+
+// SetWebhookID sets the WebhookID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateInboundWebhooksRequest) SetWebhookID(webhookID string) {
+	u.WebhookID = webhookID
+	u.require(updateInboundWebhooksRequestFieldWebhookID)
+}
+
+// SetClearFieldMapping sets the ClearFieldMapping field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateInboundWebhooksRequest) SetClearFieldMapping(clearFieldMapping *bool) {
+	u.ClearFieldMapping = clearFieldMapping
+	u.require(updateInboundWebhooksRequestFieldClearFieldMapping)
+}
+
+// SetClearSamplePayload sets the ClearSamplePayload field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateInboundWebhooksRequest) SetClearSamplePayload(clearSamplePayload *bool) {
+	u.ClearSamplePayload = clearSamplePayload
+	u.require(updateInboundWebhooksRequestFieldClearSamplePayload)
+}
+
+// SetEventName sets the EventName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateInboundWebhooksRequest) SetEventName(eventName *string) {
+	u.EventName = eventName
+	u.require(updateInboundWebhooksRequestFieldEventName)
+}
+
+// SetFieldMapping sets the FieldMapping field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateInboundWebhooksRequest) SetFieldMapping(fieldMapping *SequenceInboundWebhookFieldMapping) {
+	u.FieldMapping = fieldMapping
+	u.require(updateInboundWebhooksRequestFieldFieldMapping)
+}
+
+// SetIsEnabled sets the IsEnabled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateInboundWebhooksRequest) SetIsEnabled(isEnabled *bool) {
+	u.IsEnabled = isEnabled
+	u.require(updateInboundWebhooksRequestFieldIsEnabled)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateInboundWebhooksRequest) SetName(name *string) {
+	u.Name = name
+	u.require(updateInboundWebhooksRequestFieldName)
+}
+
+// SetSamplePayload sets the SamplePayload field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateInboundWebhooksRequest) SetSamplePayload(samplePayload map[string]any) {
+	u.SamplePayload = samplePayload
+	u.require(updateInboundWebhooksRequestFieldSamplePayload)
+}
+
+func (u *UpdateInboundWebhooksRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateInboundWebhooksRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*u = UpdateInboundWebhooksRequest(body)
+	return nil
+}
+
+func (u *UpdateInboundWebhooksRequest) MarshalJSON() ([]byte, error) {
+	type embed UpdateInboundWebhooksRequest
 	var marshaler = struct {
 		embed
 	}{
