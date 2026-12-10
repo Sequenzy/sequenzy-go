@@ -153,7 +153,7 @@ type CreateCampaignsRequest struct {
 	Style *string `json:"style,omitempty" url:"-"`
 	// Required with HTML, blocks, or templateId; optional with prompt, where it overrides the generated subject.
 	Subject *string `json:"subject,omitempty" url:"-"`
-	// Campaign audience saved on the draft. Omit to leave targeting unset and choose it when scheduling. The object is a union discriminated on type: {"type":"all"}, {"type":"lists","listIds":["list_123"]}, {"type":"segment","segmentId":"seg_123"}, {"type":"filtered","filters":[],"filterJoinOperator":"and"}, {"type":"rules","include":[],"exclude":[]}. Mutually exclusive with segmentId and listIds.
+	// Campaign audience saved on the draft. Omit to leave targeting unset and choose it when scheduling. The object is a union discriminated on type: {"type":"all"}, {"type":"lists","listIds":["list_123"]}, {"type":"segment","segmentId":"seg_123"}, {"type":"filtered","filters":[],"filterJoinOperator":"and"}, {"type":"rules","include":[],"includeJoinOperator":"or","exclude":[]} (set includeJoinOperator to "and" to intersect multiple include rules). Mutually exclusive with segmentId and listIds.
 	TargetLists map[string]any `json:"targetLists,omitempty" url:"-"`
 	// Company-owned email template to copy into the campaign. Mutually exclusive with prompt, HTML, and blocks. The content snapshot of a code-managed transactional email (created by sends with `trackAs`) is rejected with 400, because it holds one recipient's real content.
 	TemplateID *string `json:"templateId,omitempty" url:"-"`
@@ -1903,7 +1903,7 @@ type ScheduleCampaignsRequest struct {
 	SendTimeWindowHours *int `json:"sendTimeWindowHours,omitempty" url:"-"`
 	// Spread delivery over this many hours. When set, spread delivery takes precedence over send-time optimization. With an A/B test, the spread sets one sending rate for the whole audience; the test sample and the winner are each spread over their share of the window, with the test duration in between. If the account has a minimum spread, a lower or missing value is raised to it and send-time optimization is turned off.
 	SpreadOverHours *float64 `json:"spreadOverHours,omitempty" url:"-"`
-	// Optional targeting object. Omit to reuse saved targeting - or, when none is saved, ALL active subscribers. The object is a union discriminated on type: {"type":"all"}, {"type":"lists","listIds":["list_123"]}, {"type":"segment","segmentId":"seg_123"}, {"type":"filtered","filters":[],"filterJoinOperator":"and"}, {"type":"rules","include":[],"exclude":[]}. Mutually exclusive with listIds.
+	// Optional targeting object. Omit to reuse saved targeting - or, when none is saved, ALL active subscribers. The object is a union discriminated on type: {"type":"all"}, {"type":"lists","listIds":["list_123"]}, {"type":"segment","segmentId":"seg_123"}, {"type":"filtered","filters":[],"filterJoinOperator":"and"}, {"type":"rules","include":[],"includeJoinOperator":"or","exclude":[]} (set includeJoinOperator to "and" to intersect multiple include rules). Mutually exclusive with listIds.
 	TargetLists map[string]any `json:"targetLists,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -5380,11 +5380,12 @@ var (
 	resolvedCampaignAudienceFieldFilters                   = big.NewInt(1 << 4)
 	resolvedCampaignAudienceFieldInclude                   = big.NewInt(1 << 5)
 	resolvedCampaignAudienceFieldIncludedSubscriberIDs     = big.NewInt(1 << 6)
-	resolvedCampaignAudienceFieldIsUnset                   = big.NewInt(1 << 7)
-	resolvedCampaignAudienceFieldLists                     = big.NewInt(1 << 8)
-	resolvedCampaignAudienceFieldSegments                  = big.NewInt(1 << 9)
-	resolvedCampaignAudienceFieldSummary                   = big.NewInt(1 << 10)
-	resolvedCampaignAudienceFieldType                      = big.NewInt(1 << 11)
+	resolvedCampaignAudienceFieldIncludeJoinOperator       = big.NewInt(1 << 7)
+	resolvedCampaignAudienceFieldIsUnset                   = big.NewInt(1 << 8)
+	resolvedCampaignAudienceFieldLists                     = big.NewInt(1 << 9)
+	resolvedCampaignAudienceFieldSegments                  = big.NewInt(1 << 10)
+	resolvedCampaignAudienceFieldSummary                   = big.NewInt(1 << 11)
+	resolvedCampaignAudienceFieldType                      = big.NewInt(1 << 12)
 )
 
 type ResolvedCampaignAudience struct {
@@ -5395,6 +5396,8 @@ type ResolvedCampaignAudience struct {
 	Filters                   []map[string]any                            `json:"filters,omitempty" url:"filters,omitempty"`
 	Include                   []*ResolvedAudienceRule                     `json:"include,omitempty" url:"include,omitempty"`
 	IncludedSubscriberIDs     []string                                    `json:"includedSubscriberIds,omitempty" url:"includedSubscriberIds,omitempty"`
+	// How multiple include rules combine when type is "rules" ("or" by default, "and" for intersection). Null for non-rules targeting.
+	IncludeJoinOperator *ResolvedCampaignAudienceIncludeJoinOperator `json:"includeJoinOperator,omitempty" url:"includeJoinOperator,omitempty"`
 	// True when targeting has never been set, so scheduling sends to every active subscriber.
 	IsUnset  *bool                     `json:"isUnset,omitempty" url:"isUnset,omitempty"`
 	Lists    []*ResolvedAudienceEntity `json:"lists,omitempty" url:"lists,omitempty"`
@@ -5457,6 +5460,13 @@ func (r *ResolvedCampaignAudience) GetIncludedSubscriberIDs() []string {
 		return nil
 	}
 	return r.IncludedSubscriberIDs
+}
+
+func (r *ResolvedCampaignAudience) GetIncludeJoinOperator() *ResolvedCampaignAudienceIncludeJoinOperator {
+	if r == nil {
+		return nil
+	}
+	return r.IncludeJoinOperator
 }
 
 func (r *ResolvedCampaignAudience) GetIsUnset() *bool {
@@ -5557,6 +5567,13 @@ func (r *ResolvedCampaignAudience) SetIncludedSubscriberIDs(includedSubscriberID
 	r.require(resolvedCampaignAudienceFieldIncludedSubscriberIDs)
 }
 
+// SetIncludeJoinOperator sets the IncludeJoinOperator field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *ResolvedCampaignAudience) SetIncludeJoinOperator(includeJoinOperator *ResolvedCampaignAudienceIncludeJoinOperator) {
+	r.IncludeJoinOperator = includeJoinOperator
+	r.require(resolvedCampaignAudienceFieldIncludeJoinOperator)
+}
+
 // SetIsUnset sets the IsUnset field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (r *ResolvedCampaignAudience) SetIsUnset(isUnset *bool) {
@@ -5653,6 +5670,29 @@ func NewResolvedCampaignAudienceFilterJoinOperatorFromString(s string) (Resolved
 }
 
 func (r ResolvedCampaignAudienceFilterJoinOperator) Ptr() *ResolvedCampaignAudienceFilterJoinOperator {
+	return &r
+}
+
+// How multiple include rules combine when type is "rules" ("or" by default, "and" for intersection). Null for non-rules targeting.
+type ResolvedCampaignAudienceIncludeJoinOperator string
+
+const (
+	ResolvedCampaignAudienceIncludeJoinOperatorAnd ResolvedCampaignAudienceIncludeJoinOperator = "and"
+	ResolvedCampaignAudienceIncludeJoinOperatorOr  ResolvedCampaignAudienceIncludeJoinOperator = "or"
+)
+
+func NewResolvedCampaignAudienceIncludeJoinOperatorFromString(s string) (ResolvedCampaignAudienceIncludeJoinOperator, error) {
+	switch s {
+	case "and":
+		return ResolvedCampaignAudienceIncludeJoinOperatorAnd, nil
+	case "or":
+		return ResolvedCampaignAudienceIncludeJoinOperatorOr, nil
+	}
+	var t ResolvedCampaignAudienceIncludeJoinOperator
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (r ResolvedCampaignAudienceIncludeJoinOperator) Ptr() *ResolvedCampaignAudienceIncludeJoinOperator {
 	return &r
 }
 
