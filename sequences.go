@@ -323,13 +323,16 @@ func (c *CheckStepSequencesRequest) MarshalJSON() ([]byte, error) {
 var (
 	configureInboundWebhookSequencesRequestFieldSequenceID    = big.NewInt(1 << 0)
 	configureInboundWebhookSequencesRequestFieldFieldMapping  = big.NewInt(1 << 1)
-	configureInboundWebhookSequencesRequestFieldSamplePayload = big.NewInt(1 << 2)
+	configureInboundWebhookSequencesRequestFieldOptInMode     = big.NewInt(1 << 2)
+	configureInboundWebhookSequencesRequestFieldSamplePayload = big.NewInt(1 << 3)
 )
 
 type ConfigureInboundWebhookSequencesRequest struct {
-	SequenceID    string                              `json:"-" url:"-"`
-	FieldMapping  *SequenceInboundWebhookFieldMapping `json:"fieldMapping,omitempty" url:"-"`
-	SamplePayload map[string]any                      `json:"samplePayload,omitempty" url:"-"`
+	SequenceID   string                              `json:"-" url:"-"`
+	FieldMapping *SequenceInboundWebhookFieldMapping `json:"fieldMapping,omitempty" url:"-"`
+	// Double opt-in behavior for brand-new contacts created by this webhook (`default` follows workspace double opt-in; `confirmed` creates brand-new contacts as active immediately while keeping existing unsubscribed/bounced contacts suppressed).
+	OptInMode     *ConfigureInboundWebhookSequencesRequestOptInMode `json:"optInMode,omitempty" url:"-"`
+	SamplePayload map[string]any                                    `json:"samplePayload,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -354,6 +357,13 @@ func (c *ConfigureInboundWebhookSequencesRequest) SetSequenceID(sequenceID strin
 func (c *ConfigureInboundWebhookSequencesRequest) SetFieldMapping(fieldMapping *SequenceInboundWebhookFieldMapping) {
 	c.FieldMapping = fieldMapping
 	c.require(configureInboundWebhookSequencesRequestFieldFieldMapping)
+}
+
+// SetOptInMode sets the OptInMode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigureInboundWebhookSequencesRequest) SetOptInMode(optInMode *ConfigureInboundWebhookSequencesRequestOptInMode) {
+	c.OptInMode = optInMode
+	c.require(configureInboundWebhookSequencesRequestFieldOptInMode)
 }
 
 // SetSamplePayload sets the SamplePayload field and marks it as non-optional;
@@ -416,21 +426,22 @@ var (
 	sequenceCreateRequestFieldMinCount              = big.NewInt(1 << 28)
 	sequenceCreateRequestFieldName                  = big.NewInt(1 << 29)
 	sequenceCreateRequestFieldPropertyFilters       = big.NewInt(1 << 30)
-	sequenceCreateRequestFieldReplyProfileID        = big.NewInt(1 << 31)
-	sequenceCreateRequestFieldReplyTo               = big.NewInt(1 << 32)
-	sequenceCreateRequestFieldReplyToName           = big.NewInt(1 << 33)
-	sequenceCreateRequestFieldSegmentID             = big.NewInt(1 << 34)
-	sequenceCreateRequestFieldSenderProfileID       = big.NewInt(1 << 35)
-	sequenceCreateRequestFieldSendingWindow         = big.NewInt(1 << 36)
-	sequenceCreateRequestFieldSendToNotSubscribed   = big.NewInt(1 << 37)
-	sequenceCreateRequestFieldSteps                 = big.NewInt(1 << 38)
-	sequenceCreateRequestFieldStopCondition         = big.NewInt(1 << 39)
-	sequenceCreateRequestFieldStopOnSegmentExit     = big.NewInt(1 << 40)
-	sequenceCreateRequestFieldTagName               = big.NewInt(1 << 41)
-	sequenceCreateRequestFieldTagNames              = big.NewInt(1 << 42)
-	sequenceCreateRequestFieldTimeWindowDays        = big.NewInt(1 << 43)
-	sequenceCreateRequestFieldTrigger               = big.NewInt(1 << 44)
-	sequenceCreateRequestFieldUserCancellable       = big.NewInt(1 << 45)
+	sequenceCreateRequestFieldPublicName            = big.NewInt(1 << 31)
+	sequenceCreateRequestFieldReplyProfileID        = big.NewInt(1 << 32)
+	sequenceCreateRequestFieldReplyTo               = big.NewInt(1 << 33)
+	sequenceCreateRequestFieldReplyToName           = big.NewInt(1 << 34)
+	sequenceCreateRequestFieldSegmentID             = big.NewInt(1 << 35)
+	sequenceCreateRequestFieldSenderProfileID       = big.NewInt(1 << 36)
+	sequenceCreateRequestFieldSendingWindow         = big.NewInt(1 << 37)
+	sequenceCreateRequestFieldSendToNotSubscribed   = big.NewInt(1 << 38)
+	sequenceCreateRequestFieldSteps                 = big.NewInt(1 << 39)
+	sequenceCreateRequestFieldStopCondition         = big.NewInt(1 << 40)
+	sequenceCreateRequestFieldStopOnSegmentExit     = big.NewInt(1 << 41)
+	sequenceCreateRequestFieldTagName               = big.NewInt(1 << 42)
+	sequenceCreateRequestFieldTagNames              = big.NewInt(1 << 43)
+	sequenceCreateRequestFieldTimeWindowDays        = big.NewInt(1 << 44)
+	sequenceCreateRequestFieldTrigger               = big.NewInt(1 << 45)
+	sequenceCreateRequestFieldUserCancellable       = big.NewInt(1 << 46)
 )
 
 type SequenceCreateRequest struct {
@@ -494,6 +505,8 @@ type SequenceCreateRequest struct {
 	Name     string   `json:"name" url:"-"`
 	// Event property filters for event_received and inbound_webhook triggers. The sequence only starts when the triggering event's properties match all filters. Use [] in the path to match items inside arrays.
 	PropertyFilters []*SequenceTriggerPropertyFilter `json:"propertyFilters,omitempty" url:"-"`
+	// Optional subscriber-facing display name shown on the unsubscribe and preferences page when `userCancellable` is enabled. Falls back to `name` when omitted, null, or blank.
+	PublicName *string `json:"publicName,omitempty" url:"-"`
 	// Existing reply profile ID. It already supplies both the Reply-To address and display name, so send it on its own and omit replyTo and replyToName.
 	ReplyProfileID *string `json:"replyProfileId,omitempty" url:"-"`
 	// Reply-To address for every email in this sequence. A profile is created when needed.
@@ -749,6 +762,13 @@ func (s *SequenceCreateRequest) SetName(name string) {
 func (s *SequenceCreateRequest) SetPropertyFilters(propertyFilters []*SequenceTriggerPropertyFilter) {
 	s.PropertyFilters = propertyFilters
 	s.require(sequenceCreateRequestFieldPropertyFilters)
+}
+
+// SetPublicName sets the PublicName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceCreateRequest) SetPublicName(publicName *string) {
+	s.PublicName = publicName
+	s.require(sequenceCreateRequestFieldPublicName)
 }
 
 // SetReplyProfileID sets the ReplyProfileID field and marks it as non-optional;
@@ -1384,14 +1404,17 @@ func (d *DiscardEmailVariationSequencesRequest) SetVariationID(variationID strin
 }
 
 var (
-	duplicateSequencesRequestFieldSequenceID = big.NewInt(1 << 0)
-	duplicateSequencesRequestFieldName       = big.NewInt(1 << 1)
+	duplicateSequencesRequestFieldSequenceID      = big.NewInt(1 << 0)
+	duplicateSequencesRequestFieldName            = big.NewInt(1 << 1)
+	duplicateSequencesRequestFieldTargetCompanyID = big.NewInt(1 << 2)
 )
 
 type DuplicateSequencesRequest struct {
 	SequenceID string `json:"-" url:"-"`
-	// Optional name for the copy.
+	// Optional name for the copy. Defaults to the original name plus " (Copy)" in the same workspace, or the original name when duplicating to another workspace.
 	Name *string `json:"name,omitempty" url:"-"`
+	// Optional target workspace/company ID to duplicate the sequence into as a draft. Requires a personal account API key with edit access to both workspaces.
+	TargetCompanyID *string `json:"targetCompanyId,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -1416,6 +1439,13 @@ func (d *DuplicateSequencesRequest) SetSequenceID(sequenceID string) {
 func (d *DuplicateSequencesRequest) SetName(name *string) {
 	d.Name = name
 	d.require(duplicateSequencesRequestFieldName)
+}
+
+// SetTargetCompanyID sets the TargetCompanyID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DuplicateSequencesRequest) SetTargetCompanyID(targetCompanyID *string) {
+	d.TargetCompanyID = targetCompanyID
+	d.require(duplicateSequencesRequestFieldTargetCompanyID)
 }
 
 func (d *DuplicateSequencesRequest) UnmarshalJSON(data []byte) error {
@@ -7230,7 +7260,7 @@ type SequenceBranchConditionInput struct {
 	ConditionType *SequenceBranchConditionInputConditionType `json:"conditionType,omitempty" url:"conditionType,omitempty"`
 	// Event name for event_received conditions.
 	EventName *string `json:"eventName,omitempty" url:"eventName,omitempty"`
-	// Subscriber attribute name for field conditions.
+	// Subscriber attribute or entry event path for field conditions. For example, event.subscription[0].event reads the first subscription and event.subscription[].event matches any item. An absent value fails field_equals.
 	FieldName *string `json:"fieldName,omitempty" url:"fieldName,omitempty"`
 	// Comparison value for field conditions.
 	FieldValue *string `json:"fieldValue,omitempty" url:"fieldValue,omitempty"`
@@ -9300,12 +9330,13 @@ var (
 	sequenceCreateResponseSequenceFieldName                         = big.NewInt(1 << 11)
 	sequenceCreateResponseSequenceFieldNodeCount                    = big.NewInt(1 << 12)
 	sequenceCreateResponseSequenceFieldProcessesExistingEnrollments = big.NewInt(1 << 13)
-	sequenceCreateResponseSequenceFieldSendingWindow                = big.NewInt(1 << 14)
-	sequenceCreateResponseSequenceFieldSendToNotSubscribed          = big.NewInt(1 << 15)
-	sequenceCreateResponseSequenceFieldStatus                       = big.NewInt(1 << 16)
-	sequenceCreateResponseSequenceFieldStopCondition                = big.NewInt(1 << 17)
-	sequenceCreateResponseSequenceFieldSubscriberUpdateCount        = big.NewInt(1 << 18)
-	sequenceCreateResponseSequenceFieldTrigger                      = big.NewInt(1 << 19)
+	sequenceCreateResponseSequenceFieldPublicName                   = big.NewInt(1 << 14)
+	sequenceCreateResponseSequenceFieldSendingWindow                = big.NewInt(1 << 15)
+	sequenceCreateResponseSequenceFieldSendToNotSubscribed          = big.NewInt(1 << 16)
+	sequenceCreateResponseSequenceFieldStatus                       = big.NewInt(1 << 17)
+	sequenceCreateResponseSequenceFieldStopCondition                = big.NewInt(1 << 18)
+	sequenceCreateResponseSequenceFieldSubscriberUpdateCount        = big.NewInt(1 << 19)
+	sequenceCreateResponseSequenceFieldTrigger                      = big.NewInt(1 << 20)
 )
 
 type SequenceCreateResponseSequence struct {
@@ -9328,8 +9359,10 @@ type SequenceCreateResponseSequence struct {
 	Name                *string           `json:"name,omitempty" url:"name,omitempty"`
 	NodeCount           *float64          `json:"nodeCount,omitempty" url:"nodeCount,omitempty"`
 	// Whether subscribers already inside the sequence keep advancing and receiving steps.
-	ProcessesExistingEnrollments *bool                  `json:"processesExistingEnrollments,omitempty" url:"processesExistingEnrollments,omitempty"`
-	SendingWindow                *SequenceSendingWindow `json:"sendingWindow,omitempty" url:"sendingWindow,omitempty"`
+	ProcessesExistingEnrollments *bool `json:"processesExistingEnrollments,omitempty" url:"processesExistingEnrollments,omitempty"`
+	// Optional subscriber-facing display name shown on the unsubscribe and preferences page when `userCancellable` is enabled. `null` falls back to `name`.
+	PublicName    *string                `json:"publicName,omitempty" url:"publicName,omitempty"`
+	SendingWindow *SequenceSendingWindow `json:"sendingWindow,omitempty" url:"sendingWindow,omitempty"`
 	// Whether marketing emails in this sequence also go to contacts whose status is `not_subscribed`. This is the value in effect, after the trigger default is applied.
 	SendToNotSubscribed   *bool                  `json:"sendToNotSubscribed,omitempty" url:"sendToNotSubscribed,omitempty"`
 	Status                *SequenceStatus        `json:"status,omitempty" url:"status,omitempty"`
@@ -9440,6 +9473,13 @@ func (s *SequenceCreateResponseSequence) GetProcessesExistingEnrollments() *bool
 		return nil
 	}
 	return s.ProcessesExistingEnrollments
+}
+
+func (s *SequenceCreateResponseSequence) GetPublicName() *string {
+	if s == nil {
+		return nil
+	}
+	return s.PublicName
 }
 
 func (s *SequenceCreateResponseSequence) GetSendingWindow() *SequenceSendingWindow {
@@ -9594,6 +9634,13 @@ func (s *SequenceCreateResponseSequence) SetNodeCount(nodeCount *float64) {
 func (s *SequenceCreateResponseSequence) SetProcessesExistingEnrollments(processesExistingEnrollments *bool) {
 	s.ProcessesExistingEnrollments = processesExistingEnrollments
 	s.require(sequenceCreateResponseSequenceFieldProcessesExistingEnrollments)
+}
+
+// SetPublicName sets the PublicName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceCreateResponseSequence) SetPublicName(publicName *string) {
+	s.PublicName = publicName
+	s.require(sequenceCreateResponseSequenceFieldPublicName)
 }
 
 // SetSendingWindow sets the SendingWindow field and marks it as non-optional;
@@ -11349,12 +11396,13 @@ var (
 	sequenceDefinitionSettingsFieldEnrollmentFieldPath   = big.NewInt(1 << 2)
 	sequenceDefinitionSettingsFieldEnrollmentMode        = big.NewInt(1 << 3)
 	sequenceDefinitionSettingsFieldFrequencyCapEnabled   = big.NewInt(1 << 4)
-	sequenceDefinitionSettingsFieldReplyProfileID        = big.NewInt(1 << 5)
-	sequenceDefinitionSettingsFieldSenderProfileID       = big.NewInt(1 << 6)
-	sequenceDefinitionSettingsFieldSendingWindow         = big.NewInt(1 << 7)
-	sequenceDefinitionSettingsFieldSendToNotSubscribed   = big.NewInt(1 << 8)
-	sequenceDefinitionSettingsFieldStopCondition         = big.NewInt(1 << 9)
-	sequenceDefinitionSettingsFieldUserCancellable       = big.NewInt(1 << 10)
+	sequenceDefinitionSettingsFieldPublicName            = big.NewInt(1 << 5)
+	sequenceDefinitionSettingsFieldReplyProfileID        = big.NewInt(1 << 6)
+	sequenceDefinitionSettingsFieldSenderProfileID       = big.NewInt(1 << 7)
+	sequenceDefinitionSettingsFieldSendingWindow         = big.NewInt(1 << 8)
+	sequenceDefinitionSettingsFieldSendToNotSubscribed   = big.NewInt(1 << 9)
+	sequenceDefinitionSettingsFieldStopCondition         = big.NewInt(1 << 10)
+	sequenceDefinitionSettingsFieldUserCancellable       = big.NewInt(1 << 11)
 )
 
 type SequenceDefinitionSettings struct {
@@ -11363,6 +11411,8 @@ type SequenceDefinitionSettings struct {
 	EnrollmentFieldPath   *string                                   `json:"enrollmentFieldPath,omitempty" url:"enrollmentFieldPath,omitempty"`
 	EnrollmentMode        *SequenceDefinitionSettingsEnrollmentMode `json:"enrollmentMode,omitempty" url:"enrollmentMode,omitempty"`
 	FrequencyCapEnabled   *bool                                     `json:"frequencyCapEnabled,omitempty" url:"frequencyCapEnabled,omitempty"`
+	// Optional subscriber-facing display name shown on the unsubscribe and preferences page when `userCancellable` is enabled. `null` falls back to `name`.
+	PublicName *string `json:"publicName,omitempty" url:"publicName,omitempty"`
 	// Must be a Reply-To profile in this company.
 	ReplyProfileID *string `json:"replyProfileId,omitempty" url:"replyProfileId,omitempty"`
 	// Must be a sender profile in this company.
@@ -11413,6 +11463,13 @@ func (s *SequenceDefinitionSettings) GetFrequencyCapEnabled() *bool {
 		return nil
 	}
 	return s.FrequencyCapEnabled
+}
+
+func (s *SequenceDefinitionSettings) GetPublicName() *string {
+	if s == nil {
+		return nil
+	}
+	return s.PublicName
 }
 
 func (s *SequenceDefinitionSettings) GetReplyProfileID() *string {
@@ -11504,6 +11561,13 @@ func (s *SequenceDefinitionSettings) SetEnrollmentMode(enrollmentMode *SequenceD
 func (s *SequenceDefinitionSettings) SetFrequencyCapEnabled(frequencyCapEnabled *bool) {
 	s.FrequencyCapEnabled = frequencyCapEnabled
 	s.require(sequenceDefinitionSettingsFieldFrequencyCapEnabled)
+}
+
+// SetPublicName sets the PublicName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceDefinitionSettings) SetPublicName(publicName *string) {
+	s.PublicName = publicName
+	s.require(sequenceDefinitionSettingsFieldPublicName)
 }
 
 // SetReplyProfileID sets the ReplyProfileID field and marks it as non-optional;
@@ -13248,29 +13312,30 @@ var (
 	sequenceDetailsFieldPauseReason                  = big.NewInt(1 << 22)
 	sequenceDetailsFieldPauseSource                  = big.NewInt(1 << 23)
 	sequenceDetailsFieldProcessesExistingEnrollments = big.NewInt(1 << 24)
-	sequenceDetailsFieldRecurringEnrollment          = big.NewInt(1 << 25)
-	sequenceDetailsFieldReplyProfileID               = big.NewInt(1 << 26)
-	sequenceDetailsFieldReplyToEmail                 = big.NewInt(1 << 27)
-	sequenceDetailsFieldReplyToName                  = big.NewInt(1 << 28)
-	sequenceDetailsFieldSenderProfileID              = big.NewInt(1 << 29)
-	sequenceDetailsFieldSendingWindow                = big.NewInt(1 << 30)
-	sequenceDetailsFieldSendToNotSubscribed          = big.NewInt(1 << 31)
-	sequenceDetailsFieldStatus                       = big.NewInt(1 << 32)
-	sequenceDetailsFieldTrigger                      = big.NewInt(1 << 33)
-	sequenceDetailsFieldTriggerConfig                = big.NewInt(1 << 34)
-	sequenceDetailsFieldUpdatedAt                    = big.NewInt(1 << 35)
-	sequenceDetailsFieldUserCancellable              = big.NewInt(1 << 36)
-	sequenceDetailsFieldAbTestCount                  = big.NewInt(1 << 37)
-	sequenceDetailsFieldDiscountCount                = big.NewInt(1 << 38)
-	sequenceDetailsFieldEdges                        = big.NewInt(1 << 39)
-	sequenceDetailsFieldEmailCount                   = big.NewInt(1 << 40)
-	sequenceDetailsFieldEmails                       = big.NewInt(1 << 41)
-	sequenceDetailsFieldEnrichedCount                = big.NewInt(1 << 42)
-	sequenceDetailsFieldEnrichmentStatus             = big.NewInt(1 << 43)
-	sequenceDetailsFieldGraphRevision                = big.NewInt(1 << 44)
-	sequenceDetailsFieldNodes                        = big.NewInt(1 << 45)
-	sequenceDetailsFieldStopCondition                = big.NewInt(1 << 46)
-	sequenceDetailsFieldSubscriberUpdateCount        = big.NewInt(1 << 47)
+	sequenceDetailsFieldPublicName                   = big.NewInt(1 << 25)
+	sequenceDetailsFieldRecurringEnrollment          = big.NewInt(1 << 26)
+	sequenceDetailsFieldReplyProfileID               = big.NewInt(1 << 27)
+	sequenceDetailsFieldReplyToEmail                 = big.NewInt(1 << 28)
+	sequenceDetailsFieldReplyToName                  = big.NewInt(1 << 29)
+	sequenceDetailsFieldSenderProfileID              = big.NewInt(1 << 30)
+	sequenceDetailsFieldSendingWindow                = big.NewInt(1 << 31)
+	sequenceDetailsFieldSendToNotSubscribed          = big.NewInt(1 << 32)
+	sequenceDetailsFieldStatus                       = big.NewInt(1 << 33)
+	sequenceDetailsFieldTrigger                      = big.NewInt(1 << 34)
+	sequenceDetailsFieldTriggerConfig                = big.NewInt(1 << 35)
+	sequenceDetailsFieldUpdatedAt                    = big.NewInt(1 << 36)
+	sequenceDetailsFieldUserCancellable              = big.NewInt(1 << 37)
+	sequenceDetailsFieldAbTestCount                  = big.NewInt(1 << 38)
+	sequenceDetailsFieldDiscountCount                = big.NewInt(1 << 39)
+	sequenceDetailsFieldEdges                        = big.NewInt(1 << 40)
+	sequenceDetailsFieldEmailCount                   = big.NewInt(1 << 41)
+	sequenceDetailsFieldEmails                       = big.NewInt(1 << 42)
+	sequenceDetailsFieldEnrichedCount                = big.NewInt(1 << 43)
+	sequenceDetailsFieldEnrichmentStatus             = big.NewInt(1 << 44)
+	sequenceDetailsFieldGraphRevision                = big.NewInt(1 << 45)
+	sequenceDetailsFieldNodes                        = big.NewInt(1 << 46)
+	sequenceDetailsFieldStopCondition                = big.NewInt(1 << 47)
+	sequenceDetailsFieldSubscriberUpdateCount        = big.NewInt(1 << 48)
 )
 
 type SequenceDetails struct {
@@ -13308,6 +13373,8 @@ type SequenceDetails struct {
 	PauseSource    *string                      `json:"pauseSource,omitempty" url:"pauseSource,omitempty"`
 	// Whether subscribers already inside the sequence keep advancing and receiving steps.
 	ProcessesExistingEnrollments *bool `json:"processesExistingEnrollments,omitempty" url:"processesExistingEnrollments,omitempty"`
+	// Optional subscriber-facing display name shown on the unsubscribe and preferences page when `userCancellable` is enabled. `null` falls back to `name`.
+	PublicName *string `json:"publicName,omitempty" url:"publicName,omitempty"`
 	// Recurring schedule of a manual-trigger sequence, or null. Change it with PUT /sequences/{sequenceId}/recurring-enrollment.
 	RecurringEnrollment *SequenceRecurringEnrollment `json:"recurringEnrollment,omitempty" url:"recurringEnrollment,omitempty"`
 	ReplyProfileID      *string                      `json:"replyProfileId,omitempty" url:"replyProfileId,omitempty"`
@@ -13518,6 +13585,13 @@ func (s *SequenceDetails) GetProcessesExistingEnrollments() *bool {
 		return nil
 	}
 	return s.ProcessesExistingEnrollments
+}
+
+func (s *SequenceDetails) GetPublicName() *string {
+	if s == nil {
+		return nil
+	}
+	return s.PublicName
 }
 
 func (s *SequenceDetails) GetRecurringEnrollment() *SequenceRecurringEnrollment {
@@ -13868,6 +13942,13 @@ func (s *SequenceDetails) SetPauseSource(pauseSource *string) {
 func (s *SequenceDetails) SetProcessesExistingEnrollments(processesExistingEnrollments *bool) {
 	s.ProcessesExistingEnrollments = processesExistingEnrollments
 	s.require(sequenceDetailsFieldProcessesExistingEnrollments)
+}
+
+// SetPublicName sets the PublicName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceDetails) SetPublicName(publicName *string) {
+	s.PublicName = publicName
+	s.require(sequenceDetailsFieldPublicName)
 }
 
 // SetRecurringEnrollment sets the RecurringEnrollment field and marks it as non-optional;
@@ -22798,12 +22879,13 @@ var (
 	sequenceInboundWebhookFieldLastReceivedAt      = big.NewInt(1 << 7)
 	sequenceInboundWebhookFieldMappingCheck        = big.NewInt(1 << 8)
 	sequenceInboundWebhookFieldName                = big.NewInt(1 << 9)
-	sequenceInboundWebhookFieldSampleCapturedAt    = big.NewInt(1 << 10)
-	sequenceInboundWebhookFieldSamplePayload       = big.NewInt(1 << 11)
-	sequenceInboundWebhookFieldSecret              = big.NewInt(1 << 12)
-	sequenceInboundWebhookFieldStatus              = big.NewInt(1 << 13)
-	sequenceInboundWebhookFieldUpdatedAt           = big.NewInt(1 << 14)
-	sequenceInboundWebhookFieldURL                 = big.NewInt(1 << 15)
+	sequenceInboundWebhookFieldOptInMode           = big.NewInt(1 << 10)
+	sequenceInboundWebhookFieldSampleCapturedAt    = big.NewInt(1 << 11)
+	sequenceInboundWebhookFieldSamplePayload       = big.NewInt(1 << 12)
+	sequenceInboundWebhookFieldSecret              = big.NewInt(1 << 13)
+	sequenceInboundWebhookFieldStatus              = big.NewInt(1 << 14)
+	sequenceInboundWebhookFieldUpdatedAt           = big.NewInt(1 << 15)
+	sequenceInboundWebhookFieldURL                 = big.NewInt(1 << 16)
 )
 
 type SequenceInboundWebhook struct {
@@ -22816,10 +22898,12 @@ type SequenceInboundWebhook struct {
 	IsEnabled           *bool                               `json:"isEnabled,omitempty" url:"isEnabled,omitempty"`
 	LastReceivedAt      *time.Time                          `json:"lastReceivedAt,omitempty" url:"lastReceivedAt,omitempty"`
 	// Whether the field mapping finds an email in the last payload received, or in a sample saved through this endpoint. An example sample applied from the integration catalog on first setup is not checked. The endpoint answers 200 to every payload it can parse, but skips one without a valid email and creates no subscriber, so a mapping with status email_not_found means received webhooks are being skipped. Null when no mapping is saved.
-	MappingCheck     *SequenceInboundWebhookMappingCheck `json:"mappingCheck,omitempty" url:"mappingCheck,omitempty"`
-	Name             *string                             `json:"name,omitempty" url:"name,omitempty"`
-	SampleCapturedAt *time.Time                          `json:"sampleCapturedAt,omitempty" url:"sampleCapturedAt,omitempty"`
-	SamplePayload    map[string]any                      `json:"samplePayload,omitempty" url:"samplePayload,omitempty"`
+	MappingCheck *SequenceInboundWebhookMappingCheck `json:"mappingCheck,omitempty" url:"mappingCheck,omitempty"`
+	Name         *string                             `json:"name,omitempty" url:"name,omitempty"`
+	// Double opt-in behavior for brand-new contacts created by this webhook. Use `confirmed` to create new contacts as active immediately even when workspace double opt-in is enabled. Existing unsubscribed or bounced contacts stay suppressed.
+	OptInMode        *SequenceInboundWebhookOptInMode `json:"optInMode,omitempty" url:"optInMode,omitempty"`
+	SampleCapturedAt *time.Time                       `json:"sampleCapturedAt,omitempty" url:"sampleCapturedAt,omitempty"`
+	SamplePayload    map[string]any                   `json:"samplePayload,omitempty" url:"samplePayload,omitempty"`
 	// Secret URL token. Treat it as a credential.
 	Secret    *string                       `json:"secret,omitempty" url:"secret,omitempty"`
 	Status    *SequenceInboundWebhookStatus `json:"status,omitempty" url:"status,omitempty"`
@@ -22901,6 +22985,13 @@ func (s *SequenceInboundWebhook) GetName() *string {
 		return nil
 	}
 	return s.Name
+}
+
+func (s *SequenceInboundWebhook) GetOptInMode() *SequenceInboundWebhookOptInMode {
+	if s == nil {
+		return nil
+	}
+	return s.OptInMode
 }
 
 func (s *SequenceInboundWebhook) GetSampleCapturedAt() *time.Time {
@@ -23027,6 +23118,13 @@ func (s *SequenceInboundWebhook) SetMappingCheck(mappingCheck *SequenceInboundWe
 func (s *SequenceInboundWebhook) SetName(name *string) {
 	s.Name = name
 	s.require(sequenceInboundWebhookFieldName)
+}
+
+// SetOptInMode sets the OptInMode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceInboundWebhook) SetOptInMode(optInMode *SequenceInboundWebhookOptInMode) {
+	s.OptInMode = optInMode
+	s.require(sequenceInboundWebhookFieldOptInMode)
 }
 
 // SetSampleCapturedAt sets the SampleCapturedAt field and marks it as non-optional;
@@ -23359,6 +23457,29 @@ func NewSequenceInboundWebhookMappingCheckStatusFromString(s string) (SequenceIn
 }
 
 func (s SequenceInboundWebhookMappingCheckStatus) Ptr() *SequenceInboundWebhookMappingCheckStatus {
+	return &s
+}
+
+// Double opt-in behavior for brand-new contacts created by this webhook. Use `confirmed` to create new contacts as active immediately even when workspace double opt-in is enabled. Existing unsubscribed or bounced contacts stay suppressed.
+type SequenceInboundWebhookOptInMode string
+
+const (
+	SequenceInboundWebhookOptInModeDefault   SequenceInboundWebhookOptInMode = "default"
+	SequenceInboundWebhookOptInModeConfirmed SequenceInboundWebhookOptInMode = "confirmed"
+)
+
+func NewSequenceInboundWebhookOptInModeFromString(s string) (SequenceInboundWebhookOptInMode, error) {
+	switch s {
+	case "default":
+		return SequenceInboundWebhookOptInModeDefault, nil
+	case "confirmed":
+		return SequenceInboundWebhookOptInModeConfirmed, nil
+	}
+	var t SequenceInboundWebhookOptInMode
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SequenceInboundWebhookOptInMode) Ptr() *SequenceInboundWebhookOptInMode {
 	return &s
 }
 
@@ -23845,19 +23966,20 @@ var (
 	sequenceListItemFieldPauseReason                  = big.NewInt(1 << 22)
 	sequenceListItemFieldPauseSource                  = big.NewInt(1 << 23)
 	sequenceListItemFieldProcessesExistingEnrollments = big.NewInt(1 << 24)
-	sequenceListItemFieldRecurringEnrollment          = big.NewInt(1 << 25)
-	sequenceListItemFieldReplyProfileID               = big.NewInt(1 << 26)
-	sequenceListItemFieldReplyToEmail                 = big.NewInt(1 << 27)
-	sequenceListItemFieldReplyToName                  = big.NewInt(1 << 28)
-	sequenceListItemFieldSenderProfileID              = big.NewInt(1 << 29)
-	sequenceListItemFieldSendingWindow                = big.NewInt(1 << 30)
-	sequenceListItemFieldSendToNotSubscribed          = big.NewInt(1 << 31)
-	sequenceListItemFieldStatus                       = big.NewInt(1 << 32)
-	sequenceListItemFieldTrigger                      = big.NewInt(1 << 33)
-	sequenceListItemFieldTriggerConfig                = big.NewInt(1 << 34)
-	sequenceListItemFieldUpdatedAt                    = big.NewInt(1 << 35)
-	sequenceListItemFieldUserCancellable              = big.NewInt(1 << 36)
-	sequenceListItemFieldEmailCount                   = big.NewInt(1 << 37)
+	sequenceListItemFieldPublicName                   = big.NewInt(1 << 25)
+	sequenceListItemFieldRecurringEnrollment          = big.NewInt(1 << 26)
+	sequenceListItemFieldReplyProfileID               = big.NewInt(1 << 27)
+	sequenceListItemFieldReplyToEmail                 = big.NewInt(1 << 28)
+	sequenceListItemFieldReplyToName                  = big.NewInt(1 << 29)
+	sequenceListItemFieldSenderProfileID              = big.NewInt(1 << 30)
+	sequenceListItemFieldSendingWindow                = big.NewInt(1 << 31)
+	sequenceListItemFieldSendToNotSubscribed          = big.NewInt(1 << 32)
+	sequenceListItemFieldStatus                       = big.NewInt(1 << 33)
+	sequenceListItemFieldTrigger                      = big.NewInt(1 << 34)
+	sequenceListItemFieldTriggerConfig                = big.NewInt(1 << 35)
+	sequenceListItemFieldUpdatedAt                    = big.NewInt(1 << 36)
+	sequenceListItemFieldUserCancellable              = big.NewInt(1 << 37)
+	sequenceListItemFieldEmailCount                   = big.NewInt(1 << 38)
 )
 
 type SequenceListItem struct {
@@ -23895,6 +24017,8 @@ type SequenceListItem struct {
 	PauseSource    *string                      `json:"pauseSource,omitempty" url:"pauseSource,omitempty"`
 	// Whether subscribers already inside the sequence keep advancing and receiving steps.
 	ProcessesExistingEnrollments *bool `json:"processesExistingEnrollments,omitempty" url:"processesExistingEnrollments,omitempty"`
+	// Optional subscriber-facing display name shown on the unsubscribe and preferences page when `userCancellable` is enabled. `null` falls back to `name`.
+	PublicName *string `json:"publicName,omitempty" url:"publicName,omitempty"`
 	// Recurring schedule of a manual-trigger sequence, or null. Change it with PUT /sequences/{sequenceId}/recurring-enrollment.
 	RecurringEnrollment *SequenceRecurringEnrollment `json:"recurringEnrollment,omitempty" url:"recurringEnrollment,omitempty"`
 	ReplyProfileID      *string                      `json:"replyProfileId,omitempty" url:"replyProfileId,omitempty"`
@@ -24092,6 +24216,13 @@ func (s *SequenceListItem) GetProcessesExistingEnrollments() *bool {
 		return nil
 	}
 	return s.ProcessesExistingEnrollments
+}
+
+func (s *SequenceListItem) GetPublicName() *string {
+	if s == nil {
+		return nil
+	}
+	return s.PublicName
 }
 
 func (s *SequenceListItem) GetRecurringEnrollment() *SequenceRecurringEnrollment {
@@ -24372,6 +24503,13 @@ func (s *SequenceListItem) SetPauseSource(pauseSource *string) {
 func (s *SequenceListItem) SetProcessesExistingEnrollments(processesExistingEnrollments *bool) {
 	s.ProcessesExistingEnrollments = processesExistingEnrollments
 	s.require(sequenceListItemFieldProcessesExistingEnrollments)
+}
+
+// SetPublicName sets the PublicName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceListItem) SetPublicName(publicName *string) {
+	s.PublicName = publicName
+	s.require(sequenceListItemFieldPublicName)
 }
 
 // SetRecurringEnrollment sets the RecurringEnrollment field and marks it as non-optional;
@@ -25218,7 +25356,7 @@ type SequencePathStepConfig struct {
 	DelayMinutes *float64 `json:"delayMinutes,omitempty" url:"delayMinutes,omitempty"`
 	// logic_wait_for_event and event_received conditions. Event to wait for or check.
 	EventName *string `json:"eventName,omitempty" url:"eventName,omitempty"`
-	// logic_condition. Subscriber attribute name/path for field comparisons.
+	// logic_condition. Subscriber attribute or entry event path such as event.subscription[0].event for the first item or event.subscription[].event for any item.
 	FieldName *string `json:"fieldName,omitempty" url:"fieldName,omitempty"`
 	// logic_condition. Comparison value for field comparisons.
 	FieldValue *string `json:"fieldValue,omitempty" url:"fieldValue,omitempty"`
@@ -29929,18 +30067,19 @@ var (
 	sequenceSummaryFieldPauseReason                  = big.NewInt(1 << 22)
 	sequenceSummaryFieldPauseSource                  = big.NewInt(1 << 23)
 	sequenceSummaryFieldProcessesExistingEnrollments = big.NewInt(1 << 24)
-	sequenceSummaryFieldRecurringEnrollment          = big.NewInt(1 << 25)
-	sequenceSummaryFieldReplyProfileID               = big.NewInt(1 << 26)
-	sequenceSummaryFieldReplyToEmail                 = big.NewInt(1 << 27)
-	sequenceSummaryFieldReplyToName                  = big.NewInt(1 << 28)
-	sequenceSummaryFieldSenderProfileID              = big.NewInt(1 << 29)
-	sequenceSummaryFieldSendingWindow                = big.NewInt(1 << 30)
-	sequenceSummaryFieldSendToNotSubscribed          = big.NewInt(1 << 31)
-	sequenceSummaryFieldStatus                       = big.NewInt(1 << 32)
-	sequenceSummaryFieldTrigger                      = big.NewInt(1 << 33)
-	sequenceSummaryFieldTriggerConfig                = big.NewInt(1 << 34)
-	sequenceSummaryFieldUpdatedAt                    = big.NewInt(1 << 35)
-	sequenceSummaryFieldUserCancellable              = big.NewInt(1 << 36)
+	sequenceSummaryFieldPublicName                   = big.NewInt(1 << 25)
+	sequenceSummaryFieldRecurringEnrollment          = big.NewInt(1 << 26)
+	sequenceSummaryFieldReplyProfileID               = big.NewInt(1 << 27)
+	sequenceSummaryFieldReplyToEmail                 = big.NewInt(1 << 28)
+	sequenceSummaryFieldReplyToName                  = big.NewInt(1 << 29)
+	sequenceSummaryFieldSenderProfileID              = big.NewInt(1 << 30)
+	sequenceSummaryFieldSendingWindow                = big.NewInt(1 << 31)
+	sequenceSummaryFieldSendToNotSubscribed          = big.NewInt(1 << 32)
+	sequenceSummaryFieldStatus                       = big.NewInt(1 << 33)
+	sequenceSummaryFieldTrigger                      = big.NewInt(1 << 34)
+	sequenceSummaryFieldTriggerConfig                = big.NewInt(1 << 35)
+	sequenceSummaryFieldUpdatedAt                    = big.NewInt(1 << 36)
+	sequenceSummaryFieldUserCancellable              = big.NewInt(1 << 37)
 )
 
 type SequenceSummary struct {
@@ -29978,6 +30117,8 @@ type SequenceSummary struct {
 	PauseSource    *string                      `json:"pauseSource,omitempty" url:"pauseSource,omitempty"`
 	// Whether subscribers already inside the sequence keep advancing and receiving steps.
 	ProcessesExistingEnrollments *bool `json:"processesExistingEnrollments,omitempty" url:"processesExistingEnrollments,omitempty"`
+	// Optional subscriber-facing display name shown on the unsubscribe and preferences page when `userCancellable` is enabled. `null` falls back to `name`.
+	PublicName *string `json:"publicName,omitempty" url:"publicName,omitempty"`
 	// Recurring schedule of a manual-trigger sequence, or null. Change it with PUT /sequences/{sequenceId}/recurring-enrollment.
 	RecurringEnrollment *SequenceRecurringEnrollment `json:"recurringEnrollment,omitempty" url:"recurringEnrollment,omitempty"`
 	ReplyProfileID      *string                      `json:"replyProfileId,omitempty" url:"replyProfileId,omitempty"`
@@ -30173,6 +30314,13 @@ func (s *SequenceSummary) GetProcessesExistingEnrollments() *bool {
 		return nil
 	}
 	return s.ProcessesExistingEnrollments
+}
+
+func (s *SequenceSummary) GetPublicName() *string {
+	if s == nil {
+		return nil
+	}
+	return s.PublicName
 }
 
 func (s *SequenceSummary) GetRecurringEnrollment() *SequenceRecurringEnrollment {
@@ -30446,6 +30594,13 @@ func (s *SequenceSummary) SetPauseSource(pauseSource *string) {
 func (s *SequenceSummary) SetProcessesExistingEnrollments(processesExistingEnrollments *bool) {
 	s.ProcessesExistingEnrollments = processesExistingEnrollments
 	s.require(sequenceSummaryFieldProcessesExistingEnrollments)
+}
+
+// SetPublicName sets the PublicName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceSummary) SetPublicName(publicName *string) {
+	s.PublicName = publicName
+	s.require(sequenceSummaryFieldPublicName)
 }
 
 // SetRecurringEnrollment sets the RecurringEnrollment field and marks it as non-optional;
@@ -34027,7 +34182,7 @@ func (s SequenceWaitUntilWeekdayInputUntilTimezoneSource) Ptr() *SequenceWaitUnt
 	return &s
 }
 
-// Update Subscriber config. String values may use standalone trigger-event merge tags such as {{event.plan}}, {{event.amount}}, or {{event.active}}. Number and boolean values are coerced after resolution.
+// Update Subscriber config. String values may use standalone trigger-event merge tags such as {{event.plan}}, {{event.subscription[0].plan}}, {{event.amount}}, or {{event.active}}. A missing value without a fallback skips the field. Number and boolean values are coerced after resolution.
 var (
 	subscriberUpdateConfigFieldCustomAttributeUpdates = big.NewInt(1 << 0)
 	subscriberUpdateConfigFieldFirstName              = big.NewInt(1 << 1)
@@ -34928,6 +35083,29 @@ func (c *CancelAudienceEnrollmentSequencesResponse) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", c)
+}
+
+// Double opt-in behavior for brand-new contacts created by this webhook (`default` follows workspace double opt-in; `confirmed` creates brand-new contacts as active immediately while keeping existing unsubscribed/bounced contacts suppressed).
+type ConfigureInboundWebhookSequencesRequestOptInMode string
+
+const (
+	ConfigureInboundWebhookSequencesRequestOptInModeDefault   ConfigureInboundWebhookSequencesRequestOptInMode = "default"
+	ConfigureInboundWebhookSequencesRequestOptInModeConfirmed ConfigureInboundWebhookSequencesRequestOptInMode = "confirmed"
+)
+
+func NewConfigureInboundWebhookSequencesRequestOptInModeFromString(s string) (ConfigureInboundWebhookSequencesRequestOptInMode, error) {
+	switch s {
+	case "default":
+		return ConfigureInboundWebhookSequencesRequestOptInModeDefault, nil
+	case "confirmed":
+		return ConfigureInboundWebhookSequencesRequestOptInModeConfirmed, nil
+	}
+	var t ConfigureInboundWebhookSequencesRequestOptInMode
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c ConfigureInboundWebhookSequencesRequestOptInMode) Ptr() *ConfigureInboundWebhookSequencesRequestOptInMode {
+	return &c
 }
 
 var (
@@ -39500,19 +39678,29 @@ func (g *GetDraftSequencesResponse) String() string {
 }
 
 var (
-	getInboundWebhookSequencesResponseFieldSuccess = big.NewInt(1 << 0)
-	getInboundWebhookSequencesResponseFieldWebhook = big.NewInt(1 << 1)
+	getInboundWebhookSequencesResponseFieldConditionPreviews = big.NewInt(1 << 0)
+	getInboundWebhookSequencesResponseFieldSuccess           = big.NewInt(1 << 1)
+	getInboundWebhookSequencesResponseFieldWebhook           = big.NewInt(1 << 2)
 )
 
 type GetInboundWebhookSequencesResponse struct {
-	Success *bool                   `json:"success,omitempty" url:"success,omitempty"`
-	Webhook *SequenceInboundWebhook `json:"webhook,omitempty" url:"webhook,omitempty"`
+	// Saved trigger decisions, null without a sample and empty without trigger-data rules. Each step is evaluated independently.
+	ConditionPreviews []*GetInboundWebhookSequencesResponseConditionPreviewsItem `json:"conditionPreviews,omitempty" url:"conditionPreviews,omitempty"`
+	Success           *bool                                                      `json:"success,omitempty" url:"success,omitempty"`
+	Webhook           *SequenceInboundWebhook                                    `json:"webhook,omitempty" url:"webhook,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 
 	extraProperties map[string]interface{}
 	rawJSON         json.RawMessage
+}
+
+func (g *GetInboundWebhookSequencesResponse) GetConditionPreviews() []*GetInboundWebhookSequencesResponseConditionPreviewsItem {
+	if g == nil {
+		return nil
+	}
+	return g.ConditionPreviews
 }
 
 func (g *GetInboundWebhookSequencesResponse) GetSuccess() *bool {
@@ -39541,6 +39729,13 @@ func (g *GetInboundWebhookSequencesResponse) require(field *big.Int) {
 		g.explicitFields = big.NewInt(0)
 	}
 	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetConditionPreviews sets the ConditionPreviews field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetInboundWebhookSequencesResponse) SetConditionPreviews(conditionPreviews []*GetInboundWebhookSequencesResponseConditionPreviewsItem) {
+	g.ConditionPreviews = conditionPreviews
+	g.require(getInboundWebhookSequencesResponseFieldConditionPreviews)
 }
 
 // SetSuccess sets the Success field and marks it as non-optional;
@@ -39585,6 +39780,258 @@ func (g *GetInboundWebhookSequencesResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (g *GetInboundWebhookSequencesResponse) String() string {
+	if g == nil {
+		return "<nil>"
+	}
+	if len(g.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(g.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(g); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", g)
+}
+
+var (
+	getInboundWebhookSequencesResponseConditionPreviewsItemFieldNodeID  = big.NewInt(1 << 0)
+	getInboundWebhookSequencesResponseConditionPreviewsItemFieldOutcome = big.NewInt(1 << 1)
+	getInboundWebhookSequencesResponseConditionPreviewsItemFieldResults = big.NewInt(1 << 2)
+)
+
+type GetInboundWebhookSequencesResponseConditionPreviewsItem struct {
+	NodeID string `json:"nodeId" url:"nodeId"`
+	// First match (path_1, path_2, etc.), else, match or no_match. Null if the sample cannot decide.
+	Outcome *string `json:"outcome,omitempty" url:"outcome,omitempty"`
+	// In rule order. Non-trigger conditions have null entries.
+	Results []*GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem `json:"results" url:"results"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (g *GetInboundWebhookSequencesResponseConditionPreviewsItem) GetNodeID() string {
+	if g == nil {
+		return ""
+	}
+	return g.NodeID
+}
+
+func (g *GetInboundWebhookSequencesResponseConditionPreviewsItem) GetOutcome() *string {
+	if g == nil {
+		return nil
+	}
+	return g.Outcome
+}
+
+func (g *GetInboundWebhookSequencesResponseConditionPreviewsItem) GetResults() []*GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem {
+	if g == nil {
+		return nil
+	}
+	return g.Results
+}
+
+func (g *GetInboundWebhookSequencesResponseConditionPreviewsItem) GetExtraProperties() map[string]interface{} {
+	if g == nil {
+		return nil
+	}
+	return g.extraProperties
+}
+
+func (g *GetInboundWebhookSequencesResponseConditionPreviewsItem) require(field *big.Int) {
+	if g.explicitFields == nil {
+		g.explicitFields = big.NewInt(0)
+	}
+	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetNodeID sets the NodeID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetInboundWebhookSequencesResponseConditionPreviewsItem) SetNodeID(nodeID string) {
+	g.NodeID = nodeID
+	g.require(getInboundWebhookSequencesResponseConditionPreviewsItemFieldNodeID)
+}
+
+// SetOutcome sets the Outcome field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetInboundWebhookSequencesResponseConditionPreviewsItem) SetOutcome(outcome *string) {
+	g.Outcome = outcome
+	g.require(getInboundWebhookSequencesResponseConditionPreviewsItemFieldOutcome)
+}
+
+// SetResults sets the Results field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetInboundWebhookSequencesResponseConditionPreviewsItem) SetResults(results []*GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem) {
+	g.Results = results
+	g.require(getInboundWebhookSequencesResponseConditionPreviewsItemFieldResults)
+}
+
+func (g *GetInboundWebhookSequencesResponseConditionPreviewsItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler GetInboundWebhookSequencesResponseConditionPreviewsItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*g = GetInboundWebhookSequencesResponseConditionPreviewsItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *g)
+	if err != nil {
+		return err
+	}
+	g.extraProperties = extraProperties
+	g.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (g *GetInboundWebhookSequencesResponseConditionPreviewsItem) MarshalJSON() ([]byte, error) {
+	type embed GetInboundWebhookSequencesResponseConditionPreviewsItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*g),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, g.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (g *GetInboundWebhookSequencesResponseConditionPreviewsItem) String() string {
+	if g == nil {
+		return "<nil>"
+	}
+	if len(g.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(g.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(g); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", g)
+}
+
+var (
+	getInboundWebhookSequencesResponseConditionPreviewsItemResultsItemFieldPassed      = big.NewInt(1 << 0)
+	getInboundWebhookSequencesResponseConditionPreviewsItemResultsItemFieldPath        = big.NewInt(1 << 1)
+	getInboundWebhookSequencesResponseConditionPreviewsItemResultsItemFieldUnavailable = big.NewInt(1 << 2)
+	getInboundWebhookSequencesResponseConditionPreviewsItemResultsItemFieldValue       = big.NewInt(1 << 3)
+)
+
+type GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem struct {
+	// Null for incomplete or unavailable comparisons.
+	Passed      *bool  `json:"passed,omitempty" url:"passed,omitempty"`
+	Path        string `json:"path" url:"path"`
+	Unavailable bool   `json:"unavailable" url:"unavailable"`
+	// Short display value, null if missing or unavailable.
+	Value *string `json:"value,omitempty" url:"value,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (g *GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem) GetPassed() *bool {
+	if g == nil {
+		return nil
+	}
+	return g.Passed
+}
+
+func (g *GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem) GetPath() string {
+	if g == nil {
+		return ""
+	}
+	return g.Path
+}
+
+func (g *GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem) GetUnavailable() bool {
+	if g == nil {
+		return false
+	}
+	return g.Unavailable
+}
+
+func (g *GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem) GetValue() *string {
+	if g == nil {
+		return nil
+	}
+	return g.Value
+}
+
+func (g *GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem) GetExtraProperties() map[string]interface{} {
+	if g == nil {
+		return nil
+	}
+	return g.extraProperties
+}
+
+func (g *GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem) require(field *big.Int) {
+	if g.explicitFields == nil {
+		g.explicitFields = big.NewInt(0)
+	}
+	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetPassed sets the Passed field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem) SetPassed(passed *bool) {
+	g.Passed = passed
+	g.require(getInboundWebhookSequencesResponseConditionPreviewsItemResultsItemFieldPassed)
+}
+
+// SetPath sets the Path field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem) SetPath(path string) {
+	g.Path = path
+	g.require(getInboundWebhookSequencesResponseConditionPreviewsItemResultsItemFieldPath)
+}
+
+// SetUnavailable sets the Unavailable field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem) SetUnavailable(unavailable bool) {
+	g.Unavailable = unavailable
+	g.require(getInboundWebhookSequencesResponseConditionPreviewsItemResultsItemFieldUnavailable)
+}
+
+// SetValue sets the Value field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem) SetValue(value *string) {
+	g.Value = value
+	g.require(getInboundWebhookSequencesResponseConditionPreviewsItemResultsItemFieldValue)
+}
+
+func (g *GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*g = GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *g)
+	if err != nil {
+		return err
+	}
+	g.extraProperties = extraProperties
+	g.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (g *GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem) MarshalJSON() ([]byte, error) {
+	type embed GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*g),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, g.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (g *GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem) String() string {
 	if g == nil {
 		return "<nil>"
 	}
@@ -45111,14 +45558,15 @@ var (
 	updateSequencesResponseSequenceFieldMigratedRecipientCount     = big.NewInt(1 << 15)
 	updateSequencesResponseSequenceFieldMovedNodeID                = big.NewInt(1 << 16)
 	updateSequencesResponseSequenceFieldName                       = big.NewInt(1 << 17)
-	updateSequencesResponseSequenceFieldReplacedEdgeCount          = big.NewInt(1 << 18)
-	updateSequencesResponseSequenceFieldSendingWindow              = big.NewInt(1 << 19)
-	updateSequencesResponseSequenceFieldSendToNotSubscribed        = big.NewInt(1 << 20)
-	updateSequencesResponseSequenceFieldStatus                     = big.NewInt(1 << 21)
-	updateSequencesResponseSequenceFieldStopCondition              = big.NewInt(1 << 22)
-	updateSequencesResponseSequenceFieldUpdatedEmailCount          = big.NewInt(1 << 23)
-	updateSequencesResponseSequenceFieldUpdatedSmsStepCount        = big.NewInt(1 << 24)
-	updateSequencesResponseSequenceFieldUpdatedSubscriberStepCount = big.NewInt(1 << 25)
+	updateSequencesResponseSequenceFieldPublicName                 = big.NewInt(1 << 18)
+	updateSequencesResponseSequenceFieldReplacedEdgeCount          = big.NewInt(1 << 19)
+	updateSequencesResponseSequenceFieldSendingWindow              = big.NewInt(1 << 20)
+	updateSequencesResponseSequenceFieldSendToNotSubscribed        = big.NewInt(1 << 21)
+	updateSequencesResponseSequenceFieldStatus                     = big.NewInt(1 << 22)
+	updateSequencesResponseSequenceFieldStopCondition              = big.NewInt(1 << 23)
+	updateSequencesResponseSequenceFieldUpdatedEmailCount          = big.NewInt(1 << 24)
+	updateSequencesResponseSequenceFieldUpdatedSmsStepCount        = big.NewInt(1 << 25)
+	updateSequencesResponseSequenceFieldUpdatedSubscriberStepCount = big.NewInt(1 << 26)
 )
 
 type UpdateSequencesResponseSequence struct {
@@ -45149,6 +45597,8 @@ type UpdateSequencesResponseSequence struct {
 	// Node moved by a move_node edit.
 	MovedNodeID *string `json:"movedNodeId,omitempty" url:"movedNodeId,omitempty"`
 	Name        *string `json:"name,omitempty" url:"name,omitempty"`
+	// Optional subscriber-facing display name shown on the unsubscribe and preferences page when `userCancellable` is enabled. `null` falls back to `name`.
+	PublicName *string `json:"publicName,omitempty" url:"publicName,omitempty"`
 	// Number of edges in the committed graph after a structural graph edit.
 	ReplacedEdgeCount *float64               `json:"replacedEdgeCount,omitempty" url:"replacedEdgeCount,omitempty"`
 	SendingWindow     *SequenceSendingWindow `json:"sendingWindow,omitempty" url:"sendingWindow,omitempty"`
@@ -45291,6 +45741,13 @@ func (u *UpdateSequencesResponseSequence) GetName() *string {
 		return nil
 	}
 	return u.Name
+}
+
+func (u *UpdateSequencesResponseSequence) GetPublicName() *string {
+	if u == nil {
+		return nil
+	}
+	return u.PublicName
 }
 
 func (u *UpdateSequencesResponseSequence) GetReplacedEdgeCount() *float64 {
@@ -45487,6 +45944,13 @@ func (u *UpdateSequencesResponseSequence) SetMovedNodeID(movedNodeID *string) {
 func (u *UpdateSequencesResponseSequence) SetName(name *string) {
 	u.Name = name
 	u.require(updateSequencesResponseSequenceFieldName)
+}
+
+// SetPublicName sets the PublicName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateSequencesResponseSequence) SetPublicName(publicName *string) {
+	u.PublicName = publicName
+	u.require(updateSequencesResponseSequenceFieldPublicName)
 }
 
 // SetReplacedEdgeCount sets the ReplacedEdgeCount field and marks it as non-optional;
@@ -46058,23 +46522,24 @@ var (
 	sequenceUpdateRequestFieldName                    = big.NewInt(1 << 34)
 	sequenceUpdateRequestFieldNodeUpdates             = big.NewInt(1 << 35)
 	sequenceUpdateRequestFieldPropertyFilters         = big.NewInt(1 << 36)
-	sequenceUpdateRequestFieldReplyProfileID          = big.NewInt(1 << 37)
-	sequenceUpdateRequestFieldReplyTo                 = big.NewInt(1 << 38)
-	sequenceUpdateRequestFieldReplyToName             = big.NewInt(1 << 39)
-	sequenceUpdateRequestFieldSegmentID               = big.NewInt(1 << 40)
-	sequenceUpdateRequestFieldSenderProfileID         = big.NewInt(1 << 41)
-	sequenceUpdateRequestFieldSendingWindow           = big.NewInt(1 << 42)
-	sequenceUpdateRequestFieldSendToNotSubscribed     = big.NewInt(1 << 43)
-	sequenceUpdateRequestFieldSmsSteps                = big.NewInt(1 << 44)
-	sequenceUpdateRequestFieldSteps                   = big.NewInt(1 << 45)
-	sequenceUpdateRequestFieldStopCondition           = big.NewInt(1 << 46)
-	sequenceUpdateRequestFieldStopOnSegmentExit       = big.NewInt(1 << 47)
-	sequenceUpdateRequestFieldSubscriberUpdateSteps   = big.NewInt(1 << 48)
-	sequenceUpdateRequestFieldTagName                 = big.NewInt(1 << 49)
-	sequenceUpdateRequestFieldTagNames                = big.NewInt(1 << 50)
-	sequenceUpdateRequestFieldTimeWindowDays          = big.NewInt(1 << 51)
-	sequenceUpdateRequestFieldTrigger                 = big.NewInt(1 << 52)
-	sequenceUpdateRequestFieldUserCancellable         = big.NewInt(1 << 53)
+	sequenceUpdateRequestFieldPublicName              = big.NewInt(1 << 37)
+	sequenceUpdateRequestFieldReplyProfileID          = big.NewInt(1 << 38)
+	sequenceUpdateRequestFieldReplyTo                 = big.NewInt(1 << 39)
+	sequenceUpdateRequestFieldReplyToName             = big.NewInt(1 << 40)
+	sequenceUpdateRequestFieldSegmentID               = big.NewInt(1 << 41)
+	sequenceUpdateRequestFieldSenderProfileID         = big.NewInt(1 << 42)
+	sequenceUpdateRequestFieldSendingWindow           = big.NewInt(1 << 43)
+	sequenceUpdateRequestFieldSendToNotSubscribed     = big.NewInt(1 << 44)
+	sequenceUpdateRequestFieldSmsSteps                = big.NewInt(1 << 45)
+	sequenceUpdateRequestFieldSteps                   = big.NewInt(1 << 46)
+	sequenceUpdateRequestFieldStopCondition           = big.NewInt(1 << 47)
+	sequenceUpdateRequestFieldStopOnSegmentExit       = big.NewInt(1 << 48)
+	sequenceUpdateRequestFieldSubscriberUpdateSteps   = big.NewInt(1 << 49)
+	sequenceUpdateRequestFieldTagName                 = big.NewInt(1 << 50)
+	sequenceUpdateRequestFieldTagNames                = big.NewInt(1 << 51)
+	sequenceUpdateRequestFieldTimeWindowDays          = big.NewInt(1 << 52)
+	sequenceUpdateRequestFieldTrigger                 = big.NewInt(1 << 53)
+	sequenceUpdateRequestFieldUserCancellable         = big.NewInt(1 << 54)
 )
 
 type SequenceUpdateRequest struct {
@@ -46144,6 +46609,8 @@ type SequenceUpdateRequest struct {
 	// Atomic, type-aware patches for existing sequence nodes. A node may appear only once, and either every patch commits or none do.
 	NodeUpdates     []*SequenceNodeUpdateInput       `json:"nodeUpdates,omitempty" url:"-"`
 	PropertyFilters []*SequenceTriggerPropertyFilter `json:"propertyFilters,omitempty" url:"-"`
+	// Optional subscriber-facing display name shown on the unsubscribe and preferences page when `userCancellable` is enabled. Falls back to `name` when omitted, null, or blank.
+	PublicName *string `json:"publicName,omitempty" url:"-"`
 	// Existing reply profile ID. It already supplies both the Reply-To address and display name, so send it on its own and omit replyTo and replyToName.
 	ReplyProfileID *string `json:"replyProfileId,omitempty" url:"-"`
 	// Reply-To address for every email in this sequence.
@@ -46444,6 +46911,13 @@ func (s *SequenceUpdateRequest) SetNodeUpdates(nodeUpdates []*SequenceNodeUpdate
 func (s *SequenceUpdateRequest) SetPropertyFilters(propertyFilters []*SequenceTriggerPropertyFilter) {
 	s.PropertyFilters = propertyFilters
 	s.require(sequenceUpdateRequestFieldPropertyFilters)
+}
+
+// SetPublicName sets the PublicName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceUpdateRequest) SetPublicName(publicName *string) {
+	s.PublicName = publicName
+	s.require(sequenceUpdateRequestFieldPublicName)
 }
 
 // SetReplyProfileID sets the ReplyProfileID field and marks it as non-optional;

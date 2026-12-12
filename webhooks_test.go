@@ -227,6 +227,14 @@ func TestSettersCreateInboundWebhooksRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetOptInMode", func(t *testing.T) {
+		obj := &CreateInboundWebhooksRequest{}
+		var fernTestValueOptInMode *CreateInboundWebhooksRequestOptInMode
+		obj.SetOptInMode(fernTestValueOptInMode)
+		assert.Equal(t, fernTestValueOptInMode, obj.OptInMode)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetSamplePayload", func(t *testing.T) {
 		obj := &CreateInboundWebhooksRequest{}
 		var fernTestValueSamplePayload map[string]any
@@ -401,6 +409,37 @@ func TestSettersMarkExplicitCreateInboundWebhooksRequest(t *testing.T) {
 
 		// Act
 		obj.SetName(fernTestValueName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetOptInMode_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateInboundWebhooksRequest{}
+		var fernTestValueOptInMode *CreateInboundWebhooksRequestOptInMode
+
+		// Act
+		obj.SetOptInMode(fernTestValueOptInMode)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -2414,6 +2453,14 @@ func TestSettersInboundWebhookDetail(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetOptInMode", func(t *testing.T) {
+		obj := &InboundWebhookDetail{}
+		var fernTestValueOptInMode *InboundWebhookSummaryOptInMode
+		obj.SetOptInMode(fernTestValueOptInMode)
+		assert.Equal(t, fernTestValueOptInMode, obj.OptInMode)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetSampleCapturedAt", func(t *testing.T) {
 		obj := &InboundWebhookDetail{}
 		var fernTestValueSampleCapturedAt *time.Time
@@ -2792,6 +2839,39 @@ func TestGettersInboundWebhookDetail(t *testing.T) {
 			}
 		}()
 		_ = obj.GetName() // Should return zero value
+	})
+
+	t.Run("GetOptInMode", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &InboundWebhookDetail{}
+		var expected *InboundWebhookSummaryOptInMode
+		obj.OptInMode = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetOptInMode(), "getter should return the property value")
+	})
+
+	t.Run("GetOptInMode_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &InboundWebhookDetail{}
+		obj.OptInMode = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetOptInMode(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetOptInMode_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *InboundWebhookDetail
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetOptInMode() // Should return zero value
 	})
 
 	t.Run("GetSampleCapturedAt", func(t *testing.T) {
@@ -3352,6 +3432,37 @@ func TestSettersMarkExplicitInboundWebhookDetail(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetOptInMode_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &InboundWebhookDetail{}
+		var fernTestValueOptInMode *InboundWebhookSummaryOptInMode
+
+		// Act
+		obj.SetOptInMode(fernTestValueOptInMode)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetSampleCapturedAt_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -3688,6 +3799,14 @@ func TestSettersInboundWebhookSummary(t *testing.T) {
 		var fernTestValueName string
 		obj.SetName(fernTestValueName)
 		assert.Equal(t, fernTestValueName, obj.Name)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetOptInMode", func(t *testing.T) {
+		obj := &InboundWebhookSummary{}
+		var fernTestValueOptInMode *InboundWebhookSummaryOptInMode
+		obj.SetOptInMode(fernTestValueOptInMode)
+		assert.Equal(t, fernTestValueOptInMode, obj.OptInMode)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -4037,6 +4156,39 @@ func TestGettersInboundWebhookSummary(t *testing.T) {
 			}
 		}()
 		_ = obj.GetName() // Should return zero value
+	})
+
+	t.Run("GetOptInMode", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &InboundWebhookSummary{}
+		var expected *InboundWebhookSummaryOptInMode
+		obj.OptInMode = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetOptInMode(), "getter should return the property value")
+	})
+
+	t.Run("GetOptInMode_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &InboundWebhookSummary{}
+		obj.OptInMode = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetOptInMode(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetOptInMode_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *InboundWebhookSummary
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetOptInMode() // Should return zero value
 	})
 
 	t.Run("GetSampleCapturedAt", func(t *testing.T) {
@@ -4462,6 +4614,37 @@ func TestSettersMarkExplicitInboundWebhookSummary(t *testing.T) {
 
 		// Act
 		obj.SetName(fernTestValueName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetOptInMode_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &InboundWebhookSummary{}
+		var fernTestValueOptInMode *InboundWebhookSummaryOptInMode
+
+		// Act
+		obj.SetOptInMode(fernTestValueOptInMode)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -11124,6 +11307,14 @@ func TestSettersUpdateInboundWebhooksRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetOptInMode", func(t *testing.T) {
+		obj := &UpdateInboundWebhooksRequest{}
+		var fernTestValueOptInMode *UpdateInboundWebhooksRequestOptInMode
+		obj.SetOptInMode(fernTestValueOptInMode)
+		assert.Equal(t, fernTestValueOptInMode, obj.OptInMode)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetSamplePayload", func(t *testing.T) {
 		obj := &UpdateInboundWebhooksRequest{}
 		var fernTestValueSamplePayload map[string]any
@@ -11329,6 +11520,37 @@ func TestSettersMarkExplicitUpdateInboundWebhooksRequest(t *testing.T) {
 
 		// Act
 		obj.SetName(fernTestValueName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetOptInMode_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateInboundWebhooksRequest{}
+		var fernTestValueOptInMode *UpdateInboundWebhooksRequestOptInMode
+
+		// Act
+		obj.SetOptInMode(fernTestValueOptInMode)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -12708,6 +12930,35 @@ func TestStringUpdateWebhooksResponse(t *testing.T) {
 	})
 }
 
+func TestEnumCreateInboundWebhooksRequestOptInMode(t *testing.T) {
+	t.Run("NewFromString_default", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateInboundWebhooksRequestOptInModeFromString("default")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateInboundWebhooksRequestOptInMode("default"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_confirmed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateInboundWebhooksRequestOptInModeFromString("confirmed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateInboundWebhooksRequestOptInMode("confirmed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewCreateInboundWebhooksRequestOptInModeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewCreateInboundWebhooksRequestOptInModeFromString("default")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumInboundWebhookDeliveryStatus(t *testing.T) {
 	t.Run("NewFromString_processed", func(t *testing.T) {
 		t.Parallel()
@@ -12744,6 +12995,35 @@ func TestEnumInboundWebhookDeliveryStatus(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewInboundWebhookDeliveryStatusFromString("processed")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumInboundWebhookSummaryOptInMode(t *testing.T) {
+	t.Run("NewFromString_default", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewInboundWebhookSummaryOptInModeFromString("default")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, InboundWebhookSummaryOptInMode("default"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_confirmed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewInboundWebhookSummaryOptInModeFromString("confirmed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, InboundWebhookSummaryOptInMode("confirmed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewInboundWebhookSummaryOptInModeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewInboundWebhookSummaryOptInModeFromString("default")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -13128,6 +13408,35 @@ func TestEnumOutboundWebhookEventType(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewOutboundWebhookEventTypeFromString("email.sent")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumUpdateInboundWebhooksRequestOptInMode(t *testing.T) {
+	t.Run("NewFromString_default", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateInboundWebhooksRequestOptInModeFromString("default")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateInboundWebhooksRequestOptInMode("default"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_confirmed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateInboundWebhooksRequestOptInModeFromString("confirmed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateInboundWebhooksRequestOptInMode("confirmed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewUpdateInboundWebhooksRequestOptInModeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewUpdateInboundWebhooksRequestOptInModeFromString("default")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)

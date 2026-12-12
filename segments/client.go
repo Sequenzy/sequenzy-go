@@ -121,19 +121,23 @@ func (c *Client) GetCount(
 	return response.Body, nil
 }
 
-// Lists saved segments with counts recalculated from their filters for the authenticated company. subscriberCount includes every status; activeSubscriberCount includes only active subscribers. Custom-attribute updates sync asynchronously and may take roughly 30–35 seconds or longer to appear, even after an import completes.
+// Lists saved segments for the authenticated company. By default, subscriberCount and activeSubscriberCount are served from cached snapshots when available (marked approximate=true with countedAt) or returned as null with countUnavailable=true so listing never blocks on expensive segment scans. Pass includeCounts=true to compute live counts on a bounded concurrency and per-segment time budget; slow or failing segments degrade to null with countUnavailable=true instead of failing the request. Use GET /segments/{segmentId}/count for an exact single-segment count.
 //
 // Example:
 //
+//	request := &sequenzygo.ListSegmentsRequest{}
 //	client.Segments.List(
 //	    context.TODO(),
+//	    request,
 //	)
 func (c *Client) List(
 	ctx context.Context,
+	request *sequenzygo.ListSegmentsRequest,
 	opts ...option.RequestOption,
 ) (*sequenzygo.ListSegmentsResponse, error) {
 	response, err := c.WithRawResponse.List(
 		ctx,
+		request,
 		opts...,
 	)
 	if err != nil {

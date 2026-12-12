@@ -7,6 +7,7 @@ import (
 	assert "github.com/stretchr/testify/assert"
 	require "github.com/stretchr/testify/require"
 	testing "testing"
+	time "time"
 )
 
 func TestSettersDeleteSegmentsRequest(t *testing.T) {
@@ -99,12 +100,81 @@ func TestSettersMarkExplicitGetCountSegmentsRequest(t *testing.T) {
 
 }
 
+func TestSettersListSegmentsRequest(t *testing.T) {
+	t.Run("SetIncludeCounts", func(t *testing.T) {
+		obj := &ListSegmentsRequest{}
+		var fernTestValueIncludeCounts *bool
+		obj.SetIncludeCounts(fernTestValueIncludeCounts)
+		assert.Equal(t, fernTestValueIncludeCounts, obj.IncludeCounts)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestSettersMarkExplicitListSegmentsRequest(t *testing.T) {
+	t.Run("SetIncludeCounts_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListSegmentsRequest{}
+		var fernTestValueIncludeCounts *bool
+
+		// Act
+		obj.SetIncludeCounts(fernTestValueIncludeCounts)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
 func TestSettersSegment(t *testing.T) {
 	t.Run("SetActiveSubscriberCount", func(t *testing.T) {
 		obj := &Segment{}
 		var fernTestValueActiveSubscriberCount *int
 		obj.SetActiveSubscriberCount(fernTestValueActiveSubscriberCount)
 		assert.Equal(t, fernTestValueActiveSubscriberCount, obj.ActiveSubscriberCount)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetApproximate", func(t *testing.T) {
+		obj := &Segment{}
+		var fernTestValueApproximate *bool
+		obj.SetApproximate(fernTestValueApproximate)
+		assert.Equal(t, fernTestValueApproximate, obj.Approximate)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCountedAt", func(t *testing.T) {
+		obj := &Segment{}
+		var fernTestValueCountedAt *time.Time
+		obj.SetCountedAt(fernTestValueCountedAt)
+		assert.Equal(t, fernTestValueCountedAt, obj.CountedAt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetCountUnavailable", func(t *testing.T) {
+		obj := &Segment{}
+		var fernTestValueCountUnavailable *bool
+		obj.SetCountUnavailable(fernTestValueCountUnavailable)
+		assert.Equal(t, fernTestValueCountUnavailable, obj.CountUnavailable)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -198,6 +268,105 @@ func TestGettersSegment(t *testing.T) {
 			}
 		}()
 		_ = obj.GetActiveSubscriberCount() // Should return zero value
+	})
+
+	t.Run("GetApproximate", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Segment{}
+		var expected *bool
+		obj.Approximate = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetApproximate(), "getter should return the property value")
+	})
+
+	t.Run("GetApproximate_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Segment{}
+		obj.Approximate = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetApproximate(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetApproximate_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *Segment
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetApproximate() // Should return zero value
+	})
+
+	t.Run("GetCountedAt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Segment{}
+		var expected *time.Time
+		obj.CountedAt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCountedAt(), "getter should return the property value")
+	})
+
+	t.Run("GetCountedAt_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Segment{}
+		obj.CountedAt = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCountedAt(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCountedAt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *Segment
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCountedAt() // Should return zero value
+	})
+
+	t.Run("GetCountUnavailable", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Segment{}
+		var expected *bool
+		obj.CountUnavailable = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCountUnavailable(), "getter should return the property value")
+	})
+
+	t.Run("GetCountUnavailable_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Segment{}
+		obj.CountUnavailable = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCountUnavailable(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCountUnavailable_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *Segment
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCountUnavailable() // Should return zero value
 	})
 
 	t.Run("GetFilterJoinOperator", func(t *testing.T) {
@@ -442,6 +611,99 @@ func TestSettersMarkExplicitSegment(t *testing.T) {
 
 		// Act
 		obj.SetActiveSubscriberCount(fernTestValueActiveSubscriberCount)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetApproximate_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Segment{}
+		var fernTestValueApproximate *bool
+
+		// Act
+		obj.SetApproximate(fernTestValueApproximate)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCountedAt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Segment{}
+		var fernTestValueCountedAt *time.Time
+
+		// Act
+		obj.SetCountedAt(fernTestValueCountedAt)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCountUnavailable_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &Segment{}
+		var fernTestValueCountUnavailable *bool
+
+		// Act
+		obj.SetCountUnavailable(fernTestValueCountUnavailable)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)

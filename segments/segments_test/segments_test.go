@@ -168,8 +168,10 @@ func TestSegmentsListWithWireMock(
 		option.WithBaseURL(WireMockBaseURL),
 		option.WithAPIKey("test-token"),
 	)
+	request := &sequenzygo.ListSegmentsRequest{}
 	_, invocationErr := client.Segments.List(
 		context.TODO(),
+		request,
 		option.WithHTTPHeader(
 			http.Header{"X-Test-Id": []string{"TestSegmentsListWithWireMock"}},
 		),

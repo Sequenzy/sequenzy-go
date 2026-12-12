@@ -7,6 +7,7 @@ import (
 	fmt "fmt"
 	internal "github.com/sequenzy/sequenzy-go/internal"
 	big "math/big"
+	time "time"
 )
 
 var (
@@ -61,26 +62,63 @@ func (g *GetCountSegmentsRequest) SetSegmentID(segmentID string) {
 }
 
 var (
+	listSegmentsRequestFieldIncludeCounts = big.NewInt(1 << 0)
+)
+
+type ListSegmentsRequest struct {
+	// Set to true to compute live subscriberCount and activeSubscriberCount per segment within a bounded per-segment time budget. Defaults to false (cached counts or null).
+	IncludeCounts *bool `json:"-" url:"includeCounts,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (l *ListSegmentsRequest) require(field *big.Int) {
+	if l.explicitFields == nil {
+		l.explicitFields = big.NewInt(0)
+	}
+	l.explicitFields.Or(l.explicitFields, field)
+}
+
+// SetIncludeCounts sets the IncludeCounts field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListSegmentsRequest) SetIncludeCounts(includeCounts *bool) {
+	l.IncludeCounts = includeCounts
+	l.require(listSegmentsRequestFieldIncludeCounts)
+}
+
+var (
 	segmentFieldActiveSubscriberCount = big.NewInt(1 << 0)
-	segmentFieldFilterJoinOperator    = big.NewInt(1 << 1)
-	segmentFieldFilters               = big.NewInt(1 << 2)
-	segmentFieldFormat                = big.NewInt(1 << 3)
-	segmentFieldID                    = big.NewInt(1 << 4)
-	segmentFieldName                  = big.NewInt(1 << 5)
-	segmentFieldRoot                  = big.NewInt(1 << 6)
-	segmentFieldSubscriberCount       = big.NewInt(1 << 7)
+	segmentFieldApproximate           = big.NewInt(1 << 1)
+	segmentFieldCountedAt             = big.NewInt(1 << 2)
+	segmentFieldCountUnavailable      = big.NewInt(1 << 3)
+	segmentFieldFilterJoinOperator    = big.NewInt(1 << 4)
+	segmentFieldFilters               = big.NewInt(1 << 5)
+	segmentFieldFormat                = big.NewInt(1 << 6)
+	segmentFieldID                    = big.NewInt(1 << 7)
+	segmentFieldName                  = big.NewInt(1 << 8)
+	segmentFieldRoot                  = big.NewInt(1 << 9)
+	segmentFieldSubscriberCount       = big.NewInt(1 << 10)
 )
 
 type Segment struct {
-	ActiveSubscriberCount *int                       `json:"activeSubscriberCount,omitempty" url:"activeSubscriberCount,omitempty"`
-	FilterJoinOperator    *SegmentFilterJoinOperator `json:"filterJoinOperator,omitempty" url:"filterJoinOperator,omitempty"`
+	// Active matched contacts eligible for campaigns, or null when a count is unavailable.
+	ActiveSubscriberCount *int `json:"activeSubscriberCount,omitempty" url:"activeSubscriberCount,omitempty"`
+	// Present and true when counts were served from a cached snapshot rather than recomputed live.
+	Approximate *bool `json:"approximate,omitempty" url:"approximate,omitempty"`
+	// ISO 8601 timestamp when the returned count was computed.
+	CountedAt *time.Time `json:"countedAt,omitempty" url:"countedAt,omitempty"`
+	// Present and true when no cached count was available or a live count exceeded its time budget.
+	CountUnavailable   *bool                      `json:"countUnavailable,omitempty" url:"countUnavailable,omitempty"`
+	FilterJoinOperator *SegmentFilterJoinOperator `json:"filterJoinOperator,omitempty" url:"filterJoinOperator,omitempty"`
 	// Legacy v1 flat filters, or flattened leaves for v2 responses.
-	Filters         []*FilterLeaf  `json:"filters,omitempty" url:"filters,omitempty"`
-	Format          *SegmentFormat `json:"format,omitempty" url:"format,omitempty"`
-	ID              *string        `json:"id,omitempty" url:"id,omitempty"`
-	Name            *string        `json:"name,omitempty" url:"name,omitempty"`
-	Root            *FilterGroup   `json:"root,omitempty" url:"root,omitempty"`
-	SubscriberCount *int           `json:"subscriberCount,omitempty" url:"subscriberCount,omitempty"`
+	Filters []*FilterLeaf  `json:"filters,omitempty" url:"filters,omitempty"`
+	Format  *SegmentFormat `json:"format,omitempty" url:"format,omitempty"`
+	ID      *string        `json:"id,omitempty" url:"id,omitempty"`
+	Name    *string        `json:"name,omitempty" url:"name,omitempty"`
+	Root    *FilterGroup   `json:"root,omitempty" url:"root,omitempty"`
+	// Total matched contacts of any status, or null when a count is unavailable.
+	SubscriberCount *int `json:"subscriberCount,omitempty" url:"subscriberCount,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -94,6 +132,27 @@ func (s *Segment) GetActiveSubscriberCount() *int {
 		return nil
 	}
 	return s.ActiveSubscriberCount
+}
+
+func (s *Segment) GetApproximate() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.Approximate
+}
+
+func (s *Segment) GetCountedAt() *time.Time {
+	if s == nil {
+		return nil
+	}
+	return s.CountedAt
+}
+
+func (s *Segment) GetCountUnavailable() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.CountUnavailable
 }
 
 func (s *Segment) GetFilterJoinOperator() *SegmentFilterJoinOperator {
@@ -166,6 +225,27 @@ func (s *Segment) SetActiveSubscriberCount(activeSubscriberCount *int) {
 	s.require(segmentFieldActiveSubscriberCount)
 }
 
+// SetApproximate sets the Approximate field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *Segment) SetApproximate(approximate *bool) {
+	s.Approximate = approximate
+	s.require(segmentFieldApproximate)
+}
+
+// SetCountedAt sets the CountedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *Segment) SetCountedAt(countedAt *time.Time) {
+	s.CountedAt = countedAt
+	s.require(segmentFieldCountedAt)
+}
+
+// SetCountUnavailable sets the CountUnavailable field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *Segment) SetCountUnavailable(countUnavailable *bool) {
+	s.CountUnavailable = countUnavailable
+	s.require(segmentFieldCountUnavailable)
+}
+
 // SetFilterJoinOperator sets the FilterJoinOperator field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (s *Segment) SetFilterJoinOperator(filterJoinOperator *SegmentFilterJoinOperator) {
@@ -216,12 +296,18 @@ func (s *Segment) SetSubscriberCount(subscriberCount *int) {
 }
 
 func (s *Segment) UnmarshalJSON(data []byte) error {
-	type unmarshaler Segment
-	var value unmarshaler
-	if err := json.Unmarshal(data, &value); err != nil {
+	type embed Segment
+	var unmarshaler = struct {
+		embed
+		CountedAt *internal.DateTime `json:"countedAt,omitempty"`
+	}{
+		embed: embed(*s),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
 		return err
 	}
-	*s = Segment(value)
+	*s = Segment(unmarshaler.embed)
+	s.CountedAt = unmarshaler.CountedAt.TimePtr()
 	extraProperties, err := internal.ExtractExtraProperties(data, *s)
 	if err != nil {
 		return err
@@ -235,8 +321,10 @@ func (s *Segment) MarshalJSON() ([]byte, error) {
 	type embed Segment
 	var marshaler = struct {
 		embed
+		CountedAt *internal.DateTime `json:"countedAt,omitempty"`
 	}{
-		embed: embed(*s),
+		embed:     embed(*s),
+		CountedAt: internal.NewOptionalDateTime(s.CountedAt),
 	}
 	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
 	return json.Marshal(explicitMarshaler)

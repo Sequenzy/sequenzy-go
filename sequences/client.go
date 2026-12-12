@@ -512,7 +512,7 @@ func (c *Client) DiscardEmailVariation(
 	return response.Body, nil
 }
 
-// Creates an independent draft copy of the sequence graph, email templates, and sequence A/B tests.
+// Creates an independent draft copy of the sequence graph, email templates, localizations, and sequence A/B tests. Pass targetCompanyId with a personal API key to duplicate into another workspace where you have edit access. Cross-workspace copies clear workspace-specific fields (sender/reply profiles, fromName, replyTo, replyToName, ccEmails, bccEmails, labelIds, list/segment stop conditions, migration metadata, sourceInboundWebhookId, discount planIds, list/segment/sequence/goal IDs and cached display names, and workspace-scoped email block filters or catalog product selections), convert list-scoped contact_added triggers to manual, and remap tag IDs by name when a matching tag exists in the target workspace.
 //
 // Example:
 //

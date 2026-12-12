@@ -107,7 +107,8 @@ var (
 	createInboundWebhooksRequestFieldIntegrationSlug     = big.NewInt(1 << 3)
 	createInboundWebhooksRequestFieldIsEnabled           = big.NewInt(1 << 4)
 	createInboundWebhooksRequestFieldName                = big.NewInt(1 << 5)
-	createInboundWebhooksRequestFieldSamplePayload       = big.NewInt(1 << 6)
+	createInboundWebhooksRequestFieldOptInMode           = big.NewInt(1 << 6)
+	createInboundWebhooksRequestFieldSamplePayload       = big.NewInt(1 << 7)
 )
 
 type CreateInboundWebhooksRequest struct {
@@ -117,7 +118,9 @@ type CreateInboundWebhooksRequest struct {
 	IntegrationSlug     *string                             `json:"integrationSlug,omitempty" url:"-"`
 	IsEnabled           *bool                               `json:"isEnabled,omitempty" url:"-"`
 	Name                string                              `json:"name" url:"-"`
-	SamplePayload       map[string]any                      `json:"samplePayload,omitempty" url:"-"`
+	// Double opt-in behavior for brand-new contacts (`default` follows workspace double opt-in; `confirmed` creates brand-new contacts as active immediately while keeping existing unsubscribed/bounced contacts suppressed).
+	OptInMode     *CreateInboundWebhooksRequestOptInMode `json:"optInMode,omitempty" url:"-"`
+	SamplePayload map[string]any                         `json:"samplePayload,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -170,6 +173,13 @@ func (c *CreateInboundWebhooksRequest) SetIsEnabled(isEnabled *bool) {
 func (c *CreateInboundWebhooksRequest) SetName(name string) {
 	c.Name = name
 	c.require(createInboundWebhooksRequestFieldName)
+}
+
+// SetOptInMode sets the OptInMode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateInboundWebhooksRequest) SetOptInMode(optInMode *CreateInboundWebhooksRequestOptInMode) {
+	c.OptInMode = optInMode
+	c.require(createInboundWebhooksRequestFieldOptInMode)
 }
 
 // SetSamplePayload sets the SamplePayload field and marks it as non-optional;
@@ -1033,14 +1043,15 @@ var (
 	inboundWebhookDetailFieldLastReceivedAt      = big.NewInt(1 << 8)
 	inboundWebhookDetailFieldMappingCheck        = big.NewInt(1 << 9)
 	inboundWebhookDetailFieldName                = big.NewInt(1 << 10)
-	inboundWebhookDetailFieldSampleCapturedAt    = big.NewInt(1 << 11)
-	inboundWebhookDetailFieldSecretPrefix        = big.NewInt(1 << 12)
-	inboundWebhookDetailFieldStatus              = big.NewInt(1 << 13)
-	inboundWebhookDetailFieldUpdatedAt           = big.NewInt(1 << 14)
-	inboundWebhookDetailFieldCustomIntegration   = big.NewInt(1 << 15)
-	inboundWebhookDetailFieldSamplePayload       = big.NewInt(1 << 16)
-	inboundWebhookDetailFieldSecret              = big.NewInt(1 << 17)
-	inboundWebhookDetailFieldURL                 = big.NewInt(1 << 18)
+	inboundWebhookDetailFieldOptInMode           = big.NewInt(1 << 11)
+	inboundWebhookDetailFieldSampleCapturedAt    = big.NewInt(1 << 12)
+	inboundWebhookDetailFieldSecretPrefix        = big.NewInt(1 << 13)
+	inboundWebhookDetailFieldStatus              = big.NewInt(1 << 14)
+	inboundWebhookDetailFieldUpdatedAt           = big.NewInt(1 << 15)
+	inboundWebhookDetailFieldCustomIntegration   = big.NewInt(1 << 16)
+	inboundWebhookDetailFieldSamplePayload       = big.NewInt(1 << 17)
+	inboundWebhookDetailFieldSecret              = big.NewInt(1 << 18)
+	inboundWebhookDetailFieldURL                 = big.NewInt(1 << 19)
 )
 
 type InboundWebhookDetail struct {
@@ -1055,7 +1066,9 @@ type InboundWebhookDetail struct {
 	LastReceivedAt      *time.Time                          `json:"lastReceivedAt,omitempty" url:"lastReceivedAt,omitempty"`
 	MappingCheck        map[string]any                      `json:"mappingCheck,omitempty" url:"mappingCheck,omitempty"`
 	Name                string                              `json:"name" url:"name"`
-	SampleCapturedAt    *time.Time                          `json:"sampleCapturedAt,omitempty" url:"sampleCapturedAt,omitempty"`
+	// Double opt-in behavior for brand-new contacts created by this webhook. Use `confirmed` to skip workspace double opt-in for brand-new contacts while leaving existing unsubscribed/bounced contacts suppressed.
+	OptInMode        *InboundWebhookSummaryOptInMode `json:"optInMode,omitempty" url:"optInMode,omitempty"`
+	SampleCapturedAt *time.Time                      `json:"sampleCapturedAt,omitempty" url:"sampleCapturedAt,omitempty"`
 	// Masked prefix of the secret token; full URLs are only returned by write-scoped endpoints.
 	SecretPrefix      string                      `json:"secretPrefix" url:"secretPrefix"`
 	Status            InboundWebhookSummaryStatus `json:"status" url:"status"`
@@ -1148,6 +1161,13 @@ func (i *InboundWebhookDetail) GetName() string {
 		return ""
 	}
 	return i.Name
+}
+
+func (i *InboundWebhookDetail) GetOptInMode() *InboundWebhookSummaryOptInMode {
+	if i == nil {
+		return nil
+	}
+	return i.OptInMode
 }
 
 func (i *InboundWebhookDetail) GetSampleCapturedAt() *time.Time {
@@ -1297,6 +1317,13 @@ func (i *InboundWebhookDetail) SetName(name string) {
 	i.require(inboundWebhookDetailFieldName)
 }
 
+// SetOptInMode sets the OptInMode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookDetail) SetOptInMode(optInMode *InboundWebhookSummaryOptInMode) {
+	i.OptInMode = optInMode
+	i.require(inboundWebhookDetailFieldOptInMode)
+}
+
 // SetSampleCapturedAt sets the SampleCapturedAt field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (i *InboundWebhookDetail) SetSampleCapturedAt(sampleCapturedAt *time.Time) {
@@ -1427,10 +1454,11 @@ var (
 	inboundWebhookSummaryFieldLastReceivedAt      = big.NewInt(1 << 8)
 	inboundWebhookSummaryFieldMappingCheck        = big.NewInt(1 << 9)
 	inboundWebhookSummaryFieldName                = big.NewInt(1 << 10)
-	inboundWebhookSummaryFieldSampleCapturedAt    = big.NewInt(1 << 11)
-	inboundWebhookSummaryFieldSecretPrefix        = big.NewInt(1 << 12)
-	inboundWebhookSummaryFieldStatus              = big.NewInt(1 << 13)
-	inboundWebhookSummaryFieldUpdatedAt           = big.NewInt(1 << 14)
+	inboundWebhookSummaryFieldOptInMode           = big.NewInt(1 << 11)
+	inboundWebhookSummaryFieldSampleCapturedAt    = big.NewInt(1 << 12)
+	inboundWebhookSummaryFieldSecretPrefix        = big.NewInt(1 << 13)
+	inboundWebhookSummaryFieldStatus              = big.NewInt(1 << 14)
+	inboundWebhookSummaryFieldUpdatedAt           = big.NewInt(1 << 15)
 )
 
 type InboundWebhookSummary struct {
@@ -1445,7 +1473,9 @@ type InboundWebhookSummary struct {
 	LastReceivedAt      *time.Time                          `json:"lastReceivedAt,omitempty" url:"lastReceivedAt,omitempty"`
 	MappingCheck        map[string]any                      `json:"mappingCheck,omitempty" url:"mappingCheck,omitempty"`
 	Name                string                              `json:"name" url:"name"`
-	SampleCapturedAt    *time.Time                          `json:"sampleCapturedAt,omitempty" url:"sampleCapturedAt,omitempty"`
+	// Double opt-in behavior for brand-new contacts created by this webhook. Use `confirmed` to skip workspace double opt-in for brand-new contacts while leaving existing unsubscribed/bounced contacts suppressed.
+	OptInMode        *InboundWebhookSummaryOptInMode `json:"optInMode,omitempty" url:"optInMode,omitempty"`
+	SampleCapturedAt *time.Time                      `json:"sampleCapturedAt,omitempty" url:"sampleCapturedAt,omitempty"`
 	// Masked prefix of the secret token; full URLs are only returned by write-scoped endpoints.
 	SecretPrefix string                      `json:"secretPrefix" url:"secretPrefix"`
 	Status       InboundWebhookSummaryStatus `json:"status" url:"status"`
@@ -1533,6 +1563,13 @@ func (i *InboundWebhookSummary) GetName() string {
 		return ""
 	}
 	return i.Name
+}
+
+func (i *InboundWebhookSummary) GetOptInMode() *InboundWebhookSummaryOptInMode {
+	if i == nil {
+		return nil
+	}
+	return i.OptInMode
 }
 
 func (i *InboundWebhookSummary) GetSampleCapturedAt() *time.Time {
@@ -1654,6 +1691,13 @@ func (i *InboundWebhookSummary) SetName(name string) {
 	i.require(inboundWebhookSummaryFieldName)
 }
 
+// SetOptInMode sets the OptInMode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *InboundWebhookSummary) SetOptInMode(optInMode *InboundWebhookSummaryOptInMode) {
+	i.OptInMode = optInMode
+	i.require(inboundWebhookSummaryFieldOptInMode)
+}
+
 // SetSampleCapturedAt sets the SampleCapturedAt field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (i *InboundWebhookSummary) SetSampleCapturedAt(sampleCapturedAt *time.Time) {
@@ -1742,6 +1786,29 @@ func (i *InboundWebhookSummary) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", i)
+}
+
+// Double opt-in behavior for brand-new contacts created by this webhook. Use `confirmed` to skip workspace double opt-in for brand-new contacts while leaving existing unsubscribed/bounced contacts suppressed.
+type InboundWebhookSummaryOptInMode string
+
+const (
+	InboundWebhookSummaryOptInModeDefault   InboundWebhookSummaryOptInMode = "default"
+	InboundWebhookSummaryOptInModeConfirmed InboundWebhookSummaryOptInMode = "confirmed"
+)
+
+func NewInboundWebhookSummaryOptInModeFromString(s string) (InboundWebhookSummaryOptInMode, error) {
+	switch s {
+	case "default":
+		return InboundWebhookSummaryOptInModeDefault, nil
+	case "confirmed":
+		return InboundWebhookSummaryOptInModeConfirmed, nil
+	}
+	var t InboundWebhookSummaryOptInMode
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i InboundWebhookSummaryOptInMode) Ptr() *InboundWebhookSummaryOptInMode {
+	return &i
 }
 
 type InboundWebhookSummaryStatus string
@@ -3029,6 +3096,29 @@ func (a *AddSigningSecretWebhooksResponse) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", a)
+}
+
+// Double opt-in behavior for brand-new contacts (`default` follows workspace double opt-in; `confirmed` creates brand-new contacts as active immediately while keeping existing unsubscribed/bounced contacts suppressed).
+type CreateInboundWebhooksRequestOptInMode string
+
+const (
+	CreateInboundWebhooksRequestOptInModeDefault   CreateInboundWebhooksRequestOptInMode = "default"
+	CreateInboundWebhooksRequestOptInModeConfirmed CreateInboundWebhooksRequestOptInMode = "confirmed"
+)
+
+func NewCreateInboundWebhooksRequestOptInModeFromString(s string) (CreateInboundWebhooksRequestOptInMode, error) {
+	switch s {
+	case "default":
+		return CreateInboundWebhooksRequestOptInModeDefault, nil
+	case "confirmed":
+		return CreateInboundWebhooksRequestOptInModeConfirmed, nil
+	}
+	var t CreateInboundWebhooksRequestOptInMode
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreateInboundWebhooksRequestOptInMode) Ptr() *CreateInboundWebhooksRequestOptInMode {
+	return &c
 }
 
 var (
@@ -4755,6 +4845,29 @@ func (t *TestWebhooksResponse) String() string {
 	return fmt.Sprintf("%#v", t)
 }
 
+// Double opt-in behavior for brand-new contacts (`default` follows workspace double opt-in; `confirmed` creates brand-new contacts as active immediately while keeping existing unsubscribed/bounced contacts suppressed).
+type UpdateInboundWebhooksRequestOptInMode string
+
+const (
+	UpdateInboundWebhooksRequestOptInModeDefault   UpdateInboundWebhooksRequestOptInMode = "default"
+	UpdateInboundWebhooksRequestOptInModeConfirmed UpdateInboundWebhooksRequestOptInMode = "confirmed"
+)
+
+func NewUpdateInboundWebhooksRequestOptInModeFromString(s string) (UpdateInboundWebhooksRequestOptInMode, error) {
+	switch s {
+	case "default":
+		return UpdateInboundWebhooksRequestOptInModeDefault, nil
+	case "confirmed":
+		return UpdateInboundWebhooksRequestOptInModeConfirmed, nil
+	}
+	var t UpdateInboundWebhooksRequestOptInMode
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UpdateInboundWebhooksRequestOptInMode) Ptr() *UpdateInboundWebhooksRequestOptInMode {
+	return &u
+}
+
 var (
 	updateInboundWebhooksResponseFieldSuccess = big.NewInt(1 << 0)
 	updateInboundWebhooksResponseFieldWebhook = big.NewInt(1 << 1)
@@ -5067,7 +5180,8 @@ var (
 	updateInboundWebhooksRequestFieldFieldMapping       = big.NewInt(1 << 4)
 	updateInboundWebhooksRequestFieldIsEnabled          = big.NewInt(1 << 5)
 	updateInboundWebhooksRequestFieldName               = big.NewInt(1 << 6)
-	updateInboundWebhooksRequestFieldSamplePayload      = big.NewInt(1 << 7)
+	updateInboundWebhooksRequestFieldOptInMode          = big.NewInt(1 << 7)
+	updateInboundWebhooksRequestFieldSamplePayload      = big.NewInt(1 << 8)
 )
 
 type UpdateInboundWebhooksRequest struct {
@@ -5078,7 +5192,9 @@ type UpdateInboundWebhooksRequest struct {
 	FieldMapping       *SequenceInboundWebhookFieldMapping `json:"fieldMapping,omitempty" url:"-"`
 	IsEnabled          *bool                               `json:"isEnabled,omitempty" url:"-"`
 	Name               *string                             `json:"name,omitempty" url:"-"`
-	SamplePayload      map[string]any                      `json:"samplePayload,omitempty" url:"-"`
+	// Double opt-in behavior for brand-new contacts (`default` follows workspace double opt-in; `confirmed` creates brand-new contacts as active immediately while keeping existing unsubscribed/bounced contacts suppressed).
+	OptInMode     *UpdateInboundWebhooksRequestOptInMode `json:"optInMode,omitempty" url:"-"`
+	SamplePayload map[string]any                         `json:"samplePayload,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -5138,6 +5254,13 @@ func (u *UpdateInboundWebhooksRequest) SetIsEnabled(isEnabled *bool) {
 func (u *UpdateInboundWebhooksRequest) SetName(name *string) {
 	u.Name = name
 	u.require(updateInboundWebhooksRequestFieldName)
+}
+
+// SetOptInMode sets the OptInMode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateInboundWebhooksRequest) SetOptInMode(optInMode *UpdateInboundWebhooksRequestOptInMode) {
+	u.OptInMode = optInMode
+	u.require(updateInboundWebhooksRequestFieldOptInMode)
 }
 
 // SetSamplePayload sets the SamplePayload field and marks it as non-optional;

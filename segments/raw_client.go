@@ -167,6 +167,7 @@ func (r *RawClient) GetCount(
 
 func (r *RawClient) List(
 	ctx context.Context,
+	request *sequenzygo.ListSegmentsRequest,
 	opts ...option.RequestOption,
 ) (*core.Response[*sequenzygo.ListSegmentsResponse], error) {
 	options := core.NewRequestOptions(opts...)
@@ -176,6 +177,13 @@ func (r *RawClient) List(
 		"https://api.sequenzy.com/api/v1",
 	)
 	endpointURL := baseURL + "/segments"
+	queryParams, err := internal.QueryValues(request)
+	if err != nil {
+		return nil, err
+	}
+	if len(queryParams) > 0 {
+		endpointURL += "?" + queryParams.Encode()
+	}
 	headers := internal.MergeHeaders(
 		r.options.ToHeader(),
 		options.ToHeader(),

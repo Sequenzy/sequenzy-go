@@ -759,6 +759,14 @@ func TestSettersConfigureInboundWebhookSequencesRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetOptInMode", func(t *testing.T) {
+		obj := &ConfigureInboundWebhookSequencesRequest{}
+		var fernTestValueOptInMode *ConfigureInboundWebhookSequencesRequestOptInMode
+		obj.SetOptInMode(fernTestValueOptInMode)
+		assert.Equal(t, fernTestValueOptInMode, obj.OptInMode)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetSamplePayload", func(t *testing.T) {
 		obj := &ConfigureInboundWebhookSequencesRequest{}
 		var fernTestValueSamplePayload map[string]any
@@ -809,6 +817,37 @@ func TestSettersMarkExplicitConfigureInboundWebhookSequencesRequest(t *testing.T
 
 		// Act
 		obj.SetFieldMapping(fernTestValueFieldMapping)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetOptInMode_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ConfigureInboundWebhookSequencesRequest{}
+		var fernTestValueOptInMode *ConfigureInboundWebhookSequencesRequestOptInMode
+
+		// Act
+		obj.SetOptInMode(fernTestValueOptInMode)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -1111,6 +1150,14 @@ func TestSettersSequenceCreateRequest(t *testing.T) {
 		var fernTestValuePropertyFilters []*SequenceTriggerPropertyFilter
 		obj.SetPropertyFilters(fernTestValuePropertyFilters)
 		assert.Equal(t, fernTestValuePropertyFilters, obj.PropertyFilters)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetPublicName", func(t *testing.T) {
+		obj := &SequenceCreateRequest{}
+		var fernTestValuePublicName *string
+		obj.SetPublicName(fernTestValuePublicName)
+		assert.Equal(t, fernTestValuePublicName, obj.PublicName)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -2175,6 +2222,37 @@ func TestSettersMarkExplicitSequenceCreateRequest(t *testing.T) {
 
 		// Act
 		obj.SetPropertyFilters(fernTestValuePropertyFilters)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPublicName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceCreateRequest{}
+		var fernTestValuePublicName *string
+
+		// Act
+		obj.SetPublicName(fernTestValuePublicName)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -3756,6 +3834,14 @@ func TestSettersDuplicateSequencesRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetTargetCompanyID", func(t *testing.T) {
+		obj := &DuplicateSequencesRequest{}
+		var fernTestValueTargetCompanyID *string
+		obj.SetTargetCompanyID(fernTestValueTargetCompanyID)
+		assert.Equal(t, fernTestValueTargetCompanyID, obj.TargetCompanyID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestSettersMarkExplicitDuplicateSequencesRequest(t *testing.T) {
@@ -3798,6 +3884,37 @@ func TestSettersMarkExplicitDuplicateSequencesRequest(t *testing.T) {
 
 		// Act
 		obj.SetName(fernTestValueName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTargetCompanyID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DuplicateSequencesRequest{}
+		var fernTestValueTargetCompanyID *string
+
+		// Act
+		obj.SetTargetCompanyID(fernTestValueTargetCompanyID)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -25235,6 +25352,14 @@ func TestSettersSequenceCreateResponseSequence(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetPublicName", func(t *testing.T) {
+		obj := &SequenceCreateResponseSequence{}
+		var fernTestValuePublicName *string
+		obj.SetPublicName(fernTestValuePublicName)
+		assert.Equal(t, fernTestValuePublicName, obj.PublicName)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetSendingWindow", func(t *testing.T) {
 		obj := &SequenceCreateResponseSequence{}
 		var fernTestValueSendingWindow *SequenceSendingWindow
@@ -25746,6 +25871,39 @@ func TestGettersSequenceCreateResponseSequence(t *testing.T) {
 			}
 		}()
 		_ = obj.GetProcessesExistingEnrollments() // Should return zero value
+	})
+
+	t.Run("GetPublicName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceCreateResponseSequence{}
+		var expected *string
+		obj.PublicName = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPublicName(), "getter should return the property value")
+	})
+
+	t.Run("GetPublicName_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceCreateResponseSequence{}
+		obj.PublicName = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPublicName(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPublicName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceCreateResponseSequence
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPublicName() // Should return zero value
 	})
 
 	t.Run("GetSendingWindow", func(t *testing.T) {
@@ -26360,6 +26518,37 @@ func TestSettersMarkExplicitSequenceCreateResponseSequence(t *testing.T) {
 
 		// Act
 		obj.SetProcessesExistingEnrollments(fernTestValueProcessesExistingEnrollments)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPublicName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceCreateResponseSequence{}
+		var fernTestValuePublicName *string
+
+		// Act
+		obj.SetPublicName(fernTestValuePublicName)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -30218,6 +30407,14 @@ func TestSettersSequenceDefinitionSettings(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetPublicName", func(t *testing.T) {
+		obj := &SequenceDefinitionSettings{}
+		var fernTestValuePublicName *string
+		obj.SetPublicName(fernTestValuePublicName)
+		assert.Equal(t, fernTestValuePublicName, obj.PublicName)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetReplyProfileID", func(t *testing.T) {
 		obj := &SequenceDefinitionSettings{}
 		var fernTestValueReplyProfileID *string
@@ -30432,6 +30629,39 @@ func TestGettersSequenceDefinitionSettings(t *testing.T) {
 			}
 		}()
 		_ = obj.GetFrequencyCapEnabled() // Should return zero value
+	})
+
+	t.Run("GetPublicName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceDefinitionSettings{}
+		var expected *string
+		obj.PublicName = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPublicName(), "getter should return the property value")
+	})
+
+	t.Run("GetPublicName_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceDefinitionSettings{}
+		obj.PublicName = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPublicName(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPublicName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceDefinitionSettings
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPublicName() // Should return zero value
 	})
 
 	t.Run("GetReplyProfileID", func(t *testing.T) {
@@ -30767,6 +30997,37 @@ func TestSettersMarkExplicitSequenceDefinitionSettings(t *testing.T) {
 
 		// Act
 		obj.SetFrequencyCapEnabled(fernTestValueFrequencyCapEnabled)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPublicName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceDefinitionSettings{}
+		var fernTestValuePublicName *string
+
+		// Act
+		obj.SetPublicName(fernTestValuePublicName)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -35317,6 +35578,14 @@ func TestSettersSequenceDetails(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetPublicName", func(t *testing.T) {
+		obj := &SequenceDetails{}
+		var fernTestValuePublicName *string
+		obj.SetPublicName(fernTestValuePublicName)
+		assert.Equal(t, fernTestValuePublicName, obj.PublicName)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetRecurringEnrollment", func(t *testing.T) {
 		obj := &SequenceDetails{}
 		var fernTestValueRecurringEnrollment *SequenceRecurringEnrollment
@@ -36327,6 +36596,39 @@ func TestGettersSequenceDetails(t *testing.T) {
 			}
 		}()
 		_ = obj.GetProcessesExistingEnrollments() // Should return zero value
+	})
+
+	t.Run("GetPublicName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceDetails{}
+		var expected *string
+		obj.PublicName = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPublicName(), "getter should return the property value")
+	})
+
+	t.Run("GetPublicName_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceDetails{}
+		obj.PublicName = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPublicName(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPublicName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceDetails
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPublicName() // Should return zero value
 	})
 
 	t.Run("GetRecurringEnrollment", func(t *testing.T) {
@@ -37843,6 +38145,37 @@ func TestSettersMarkExplicitSequenceDetails(t *testing.T) {
 
 		// Act
 		obj.SetProcessesExistingEnrollments(fernTestValueProcessesExistingEnrollments)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPublicName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceDetails{}
+		var fernTestValuePublicName *string
+
+		// Act
+		obj.SetPublicName(fernTestValuePublicName)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -62706,6 +63039,14 @@ func TestSettersSequenceInboundWebhook(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetOptInMode", func(t *testing.T) {
+		obj := &SequenceInboundWebhook{}
+		var fernTestValueOptInMode *SequenceInboundWebhookOptInMode
+		obj.SetOptInMode(fernTestValueOptInMode)
+		assert.Equal(t, fernTestValueOptInMode, obj.OptInMode)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetSampleCapturedAt", func(t *testing.T) {
 		obj := &SequenceInboundWebhook{}
 		var fernTestValueSampleCapturedAt *time.Time
@@ -63085,6 +63426,39 @@ func TestGettersSequenceInboundWebhook(t *testing.T) {
 			}
 		}()
 		_ = obj.GetName() // Should return zero value
+	})
+
+	t.Run("GetOptInMode", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceInboundWebhook{}
+		var expected *SequenceInboundWebhookOptInMode
+		obj.OptInMode = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetOptInMode(), "getter should return the property value")
+	})
+
+	t.Run("GetOptInMode_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceInboundWebhook{}
+		obj.OptInMode = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetOptInMode(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetOptInMode_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceInboundWebhook
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetOptInMode() // Should return zero value
 	})
 
 	t.Run("GetSampleCapturedAt", func(t *testing.T) {
@@ -63575,6 +63949,37 @@ func TestSettersMarkExplicitSequenceInboundWebhook(t *testing.T) {
 
 		// Act
 		obj.SetName(fernTestValueName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetOptInMode_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceInboundWebhook{}
+		var fernTestValueOptInMode *SequenceInboundWebhookOptInMode
+
+		// Act
+		obj.SetOptInMode(fernTestValueOptInMode)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -64927,6 +65332,14 @@ func TestSettersSequenceListItem(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetPublicName", func(t *testing.T) {
+		obj := &SequenceListItem{}
+		var fernTestValuePublicName *string
+		obj.SetPublicName(fernTestValuePublicName)
+		assert.Equal(t, fernTestValuePublicName, obj.PublicName)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetRecurringEnrollment", func(t *testing.T) {
 		obj := &SequenceListItem{}
 		var fernTestValueRecurringEnrollment *SequenceRecurringEnrollment
@@ -65857,6 +66270,39 @@ func TestGettersSequenceListItem(t *testing.T) {
 			}
 		}()
 		_ = obj.GetProcessesExistingEnrollments() // Should return zero value
+	})
+
+	t.Run("GetPublicName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceListItem{}
+		var expected *string
+		obj.PublicName = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPublicName(), "getter should return the property value")
+	})
+
+	t.Run("GetPublicName_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceListItem{}
+		obj.PublicName = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPublicName(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPublicName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceListItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPublicName() // Should return zero value
 	})
 
 	t.Run("GetRecurringEnrollment", func(t *testing.T) {
@@ -67043,6 +67489,37 @@ func TestSettersMarkExplicitSequenceListItem(t *testing.T) {
 
 		// Act
 		obj.SetProcessesExistingEnrollments(fernTestValueProcessesExistingEnrollments)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPublicName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceListItem{}
+		var fernTestValuePublicName *string
+
+		// Act
+		obj.SetPublicName(fernTestValuePublicName)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -79642,6 +80119,14 @@ func TestSettersSequenceSummary(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetPublicName", func(t *testing.T) {
+		obj := &SequenceSummary{}
+		var fernTestValuePublicName *string
+		obj.SetPublicName(fernTestValuePublicName)
+		assert.Equal(t, fernTestValuePublicName, obj.PublicName)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetRecurringEnrollment", func(t *testing.T) {
 		obj := &SequenceSummary{}
 		var fernTestValueRecurringEnrollment *SequenceRecurringEnrollment
@@ -80564,6 +81049,39 @@ func TestGettersSequenceSummary(t *testing.T) {
 			}
 		}()
 		_ = obj.GetProcessesExistingEnrollments() // Should return zero value
+	})
+
+	t.Run("GetPublicName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceSummary{}
+		var expected *string
+		obj.PublicName = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPublicName(), "getter should return the property value")
+	})
+
+	t.Run("GetPublicName_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceSummary{}
+		obj.PublicName = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPublicName(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPublicName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceSummary
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPublicName() // Should return zero value
 	})
 
 	t.Run("GetRecurringEnrollment", func(t *testing.T) {
@@ -81717,6 +82235,37 @@ func TestSettersMarkExplicitSequenceSummary(t *testing.T) {
 
 		// Act
 		obj.SetProcessesExistingEnrollments(fernTestValueProcessesExistingEnrollments)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPublicName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceSummary{}
+		var fernTestValuePublicName *string
+
+		// Act
+		obj.SetPublicName(fernTestValuePublicName)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -101022,6 +101571,14 @@ func TestSettersMarkExplicitGetDraftSequencesResponse(t *testing.T) {
 }
 
 func TestSettersGetInboundWebhookSequencesResponse(t *testing.T) {
+	t.Run("SetConditionPreviews", func(t *testing.T) {
+		obj := &GetInboundWebhookSequencesResponse{}
+		var fernTestValueConditionPreviews []*GetInboundWebhookSequencesResponseConditionPreviewsItem
+		obj.SetConditionPreviews(fernTestValueConditionPreviews)
+		assert.Equal(t, fernTestValueConditionPreviews, obj.ConditionPreviews)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetSuccess", func(t *testing.T) {
 		obj := &GetInboundWebhookSequencesResponse{}
 		var fernTestValueSuccess *bool
@@ -101041,6 +101598,39 @@ func TestSettersGetInboundWebhookSequencesResponse(t *testing.T) {
 }
 
 func TestGettersGetInboundWebhookSequencesResponse(t *testing.T) {
+	t.Run("GetConditionPreviews", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetInboundWebhookSequencesResponse{}
+		var expected []*GetInboundWebhookSequencesResponseConditionPreviewsItem
+		obj.ConditionPreviews = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetConditionPreviews(), "getter should return the property value")
+	})
+
+	t.Run("GetConditionPreviews_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetInboundWebhookSequencesResponse{}
+		obj.ConditionPreviews = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetConditionPreviews(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetConditionPreviews_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetInboundWebhookSequencesResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetConditionPreviews() // Should return zero value
+	})
+
 	t.Run("GetSuccess", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -101110,6 +101700,37 @@ func TestGettersGetInboundWebhookSequencesResponse(t *testing.T) {
 }
 
 func TestSettersMarkExplicitGetInboundWebhookSequencesResponse(t *testing.T) {
+	t.Run("SetConditionPreviews_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetInboundWebhookSequencesResponse{}
+		var fernTestValueConditionPreviews []*GetInboundWebhookSequencesResponseConditionPreviewsItem
+
+		// Act
+		obj.SetConditionPreviews(fernTestValueConditionPreviews)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetSuccess_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -101149,6 +101770,498 @@ func TestSettersMarkExplicitGetInboundWebhookSequencesResponse(t *testing.T) {
 
 		// Act
 		obj.SetWebhook(fernTestValueWebhook)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersGetInboundWebhookSequencesResponseConditionPreviewsItem(t *testing.T) {
+	t.Run("SetNodeID", func(t *testing.T) {
+		obj := &GetInboundWebhookSequencesResponseConditionPreviewsItem{}
+		var fernTestValueNodeID string
+		obj.SetNodeID(fernTestValueNodeID)
+		assert.Equal(t, fernTestValueNodeID, obj.NodeID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetOutcome", func(t *testing.T) {
+		obj := &GetInboundWebhookSequencesResponseConditionPreviewsItem{}
+		var fernTestValueOutcome *string
+		obj.SetOutcome(fernTestValueOutcome)
+		assert.Equal(t, fernTestValueOutcome, obj.Outcome)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetResults", func(t *testing.T) {
+		obj := &GetInboundWebhookSequencesResponseConditionPreviewsItem{}
+		var fernTestValueResults []*GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem
+		obj.SetResults(fernTestValueResults)
+		assert.Equal(t, fernTestValueResults, obj.Results)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersGetInboundWebhookSequencesResponseConditionPreviewsItem(t *testing.T) {
+	t.Run("GetNodeID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetInboundWebhookSequencesResponseConditionPreviewsItem{}
+		var expected string
+		obj.NodeID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetNodeID(), "getter should return the property value")
+	})
+
+	t.Run("GetNodeID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetInboundWebhookSequencesResponseConditionPreviewsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetNodeID() // Should return zero value
+	})
+
+	t.Run("GetOutcome", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetInboundWebhookSequencesResponseConditionPreviewsItem{}
+		var expected *string
+		obj.Outcome = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetOutcome(), "getter should return the property value")
+	})
+
+	t.Run("GetOutcome_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetInboundWebhookSequencesResponseConditionPreviewsItem{}
+		obj.Outcome = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetOutcome(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetOutcome_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetInboundWebhookSequencesResponseConditionPreviewsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetOutcome() // Should return zero value
+	})
+
+	t.Run("GetResults", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetInboundWebhookSequencesResponseConditionPreviewsItem{}
+		var expected []*GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem
+		obj.Results = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetResults(), "getter should return the property value")
+	})
+
+	t.Run("GetResults_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetInboundWebhookSequencesResponseConditionPreviewsItem{}
+		obj.Results = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetResults(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetResults_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetInboundWebhookSequencesResponseConditionPreviewsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetResults() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitGetInboundWebhookSequencesResponseConditionPreviewsItem(t *testing.T) {
+	t.Run("SetNodeID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetInboundWebhookSequencesResponseConditionPreviewsItem{}
+		var fernTestValueNodeID string
+
+		// Act
+		obj.SetNodeID(fernTestValueNodeID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetOutcome_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetInboundWebhookSequencesResponseConditionPreviewsItem{}
+		var fernTestValueOutcome *string
+
+		// Act
+		obj.SetOutcome(fernTestValueOutcome)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetResults_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetInboundWebhookSequencesResponseConditionPreviewsItem{}
+		var fernTestValueResults []*GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem
+
+		// Act
+		obj.SetResults(fernTestValueResults)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersGetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem(t *testing.T) {
+	t.Run("SetPassed", func(t *testing.T) {
+		obj := &GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem{}
+		var fernTestValuePassed *bool
+		obj.SetPassed(fernTestValuePassed)
+		assert.Equal(t, fernTestValuePassed, obj.Passed)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetPath", func(t *testing.T) {
+		obj := &GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem{}
+		var fernTestValuePath string
+		obj.SetPath(fernTestValuePath)
+		assert.Equal(t, fernTestValuePath, obj.Path)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetUnavailable", func(t *testing.T) {
+		obj := &GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem{}
+		var fernTestValueUnavailable bool
+		obj.SetUnavailable(fernTestValueUnavailable)
+		assert.Equal(t, fernTestValueUnavailable, obj.Unavailable)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetValue", func(t *testing.T) {
+		obj := &GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem{}
+		var fernTestValueValue *string
+		obj.SetValue(fernTestValueValue)
+		assert.Equal(t, fernTestValueValue, obj.Value)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersGetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem(t *testing.T) {
+	t.Run("GetPassed", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem{}
+		var expected *bool
+		obj.Passed = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPassed(), "getter should return the property value")
+	})
+
+	t.Run("GetPassed_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem{}
+		obj.Passed = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPassed(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPassed_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPassed() // Should return zero value
+	})
+
+	t.Run("GetPath", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem{}
+		var expected string
+		obj.Path = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPath(), "getter should return the property value")
+	})
+
+	t.Run("GetPath_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPath() // Should return zero value
+	})
+
+	t.Run("GetUnavailable", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem{}
+		var expected bool
+		obj.Unavailable = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetUnavailable(), "getter should return the property value")
+	})
+
+	t.Run("GetUnavailable_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetUnavailable() // Should return zero value
+	})
+
+	t.Run("GetValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem{}
+		var expected *string
+		obj.Value = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetValue(), "getter should return the property value")
+	})
+
+	t.Run("GetValue_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem{}
+		obj.Value = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetValue(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetValue_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetValue() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitGetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem(t *testing.T) {
+	t.Run("SetPassed_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem{}
+		var fernTestValuePassed *bool
+
+		// Act
+		obj.SetPassed(fernTestValuePassed)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPath_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem{}
+		var fernTestValuePath string
+
+		// Act
+		obj.SetPath(fernTestValuePath)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetUnavailable_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem{}
+		var fernTestValueUnavailable bool
+
+		// Act
+		obj.SetUnavailable(fernTestValueUnavailable)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetValue_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem{}
+		var fernTestValueValue *string
+
+		// Act
+		obj.SetValue(fernTestValueValue)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -112695,6 +113808,14 @@ func TestSettersUpdateSequencesResponseSequence(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetPublicName", func(t *testing.T) {
+		obj := &UpdateSequencesResponseSequence{}
+		var fernTestValuePublicName *string
+		obj.SetPublicName(fernTestValuePublicName)
+		assert.Equal(t, fernTestValuePublicName, obj.PublicName)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetReplacedEdgeCount", func(t *testing.T) {
 		obj := &UpdateSequencesResponseSequence{}
 		var fernTestValueReplacedEdgeCount *float64
@@ -113354,6 +114475,39 @@ func TestGettersUpdateSequencesResponseSequence(t *testing.T) {
 			}
 		}()
 		_ = obj.GetName() // Should return zero value
+	})
+
+	t.Run("GetPublicName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateSequencesResponseSequence{}
+		var expected *string
+		obj.PublicName = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPublicName(), "getter should return the property value")
+	})
+
+	t.Run("GetPublicName_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateSequencesResponseSequence{}
+		obj.PublicName = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPublicName(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPublicName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateSequencesResponseSequence
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPublicName() // Should return zero value
 	})
 
 	t.Run("GetReplacedEdgeCount", func(t *testing.T) {
@@ -114158,6 +115312,37 @@ func TestSettersMarkExplicitUpdateSequencesResponseSequence(t *testing.T) {
 
 		// Act
 		obj.SetName(fernTestValueName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPublicName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateSequencesResponseSequence{}
+		var fernTestValuePublicName *string
+
+		// Act
+		obj.SetPublicName(fernTestValuePublicName)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -115595,6 +116780,14 @@ func TestSettersSequenceUpdateRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetPublicName", func(t *testing.T) {
+		obj := &SequenceUpdateRequest{}
+		var fernTestValuePublicName *string
+		obj.SetPublicName(fernTestValuePublicName)
+		assert.Equal(t, fernTestValuePublicName, obj.PublicName)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetReplyProfileID", func(t *testing.T) {
 		obj := &SequenceUpdateRequest{}
 		var fernTestValueReplyProfileID *string
@@ -116858,6 +118051,37 @@ func TestSettersMarkExplicitSequenceUpdateRequest(t *testing.T) {
 
 		// Act
 		obj.SetPropertyFilters(fernTestValuePropertyFilters)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPublicName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceUpdateRequest{}
+		var fernTestValuePublicName *string
+
+		// Act
+		obj.SetPublicName(fernTestValuePublicName)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -119262,6 +120486,72 @@ func TestJSONMarshalingGetInboundWebhookSequencesResponse(t *testing.T) {
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
 		var obj GetInboundWebhookSequencesResponse
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingGetInboundWebhookSequencesResponseConditionPreviewsItem(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetInboundWebhookSequencesResponseConditionPreviewsItem{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled GetInboundWebhookSequencesResponseConditionPreviewsItem
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj GetInboundWebhookSequencesResponseConditionPreviewsItem
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj GetInboundWebhookSequencesResponseConditionPreviewsItem
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingGetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
@@ -124957,6 +126247,38 @@ func TestStringGetInboundWebhookSequencesResponse(t *testing.T) {
 	})
 }
 
+func TestStringGetInboundWebhookSequencesResponseConditionPreviewsItem(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &GetInboundWebhookSequencesResponseConditionPreviewsItem{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetInboundWebhookSequencesResponseConditionPreviewsItem
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringGetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringGetOutcomesAliasSequencesResponse(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -127418,6 +128740,35 @@ func TestStringUseEmailVariationSequencesResponseEmailsItem(t *testing.T) {
 		var obj *UseEmailVariationSequencesResponseEmailsItem
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestEnumConfigureInboundWebhookSequencesRequestOptInMode(t *testing.T) {
+	t.Run("NewFromString_default", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewConfigureInboundWebhookSequencesRequestOptInModeFromString("default")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ConfigureInboundWebhookSequencesRequestOptInMode("default"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_confirmed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewConfigureInboundWebhookSequencesRequestOptInModeFromString("confirmed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ConfigureInboundWebhookSequencesRequestOptInMode("confirmed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewConfigureInboundWebhookSequencesRequestOptInModeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewConfigureInboundWebhookSequencesRequestOptInModeFromString("default")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
 	})
 }
 
@@ -131188,6 +132539,35 @@ func TestEnumSequenceInboundWebhookMappingCheckStatus(t *testing.T) {
 	})
 }
 
+func TestEnumSequenceInboundWebhookOptInMode(t *testing.T) {
+	t.Run("NewFromString_default", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceInboundWebhookOptInModeFromString("default")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceInboundWebhookOptInMode("default"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_confirmed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceInboundWebhookOptInModeFromString("confirmed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceInboundWebhookOptInMode("confirmed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewSequenceInboundWebhookOptInModeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewSequenceInboundWebhookOptInModeFromString("default")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumSequenceInboundWebhookStatus(t *testing.T) {
 	t.Run("NewFromString_pending_setup", func(t *testing.T) {
 		t.Parallel()
@@ -134620,6 +136000,52 @@ func TestExtraPropertiesGetInboundWebhookSequencesResponse(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *GetInboundWebhookSequencesResponse
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesGetInboundWebhookSequencesResponseConditionPreviewsItem(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &GetInboundWebhookSequencesResponseConditionPreviewsItem{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetInboundWebhookSequencesResponseConditionPreviewsItem
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesGetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetInboundWebhookSequencesResponseConditionPreviewsItemResultsItem
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
