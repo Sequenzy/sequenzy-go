@@ -5699,6 +5699,22 @@ func TestSettersCampaignDetail(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetRejectedAt", func(t *testing.T) {
+		obj := &CampaignDetail{}
+		var fernTestValueRejectedAt *time.Time
+		obj.SetRejectedAt(fernTestValueRejectedAt)
+		assert.Equal(t, fernTestValueRejectedAt, obj.RejectedAt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetRejectionCategory", func(t *testing.T) {
+		obj := &CampaignDetail{}
+		var fernTestValueRejectionCategory *CampaignRejectionCategory
+		obj.SetRejectionCategory(fernTestValueRejectionCategory)
+		assert.Equal(t, fernTestValueRejectionCategory, obj.RejectionCategory)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetRejectionComment", func(t *testing.T) {
 		obj := &CampaignDetail{}
 		var fernTestValueRejectionComment *string
@@ -6303,6 +6319,72 @@ func TestGettersCampaignDetail(t *testing.T) {
 			}
 		}()
 		_ = obj.GetPublicArchive() // Should return zero value
+	})
+
+	t.Run("GetRejectedAt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CampaignDetail{}
+		var expected *time.Time
+		obj.RejectedAt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetRejectedAt(), "getter should return the property value")
+	})
+
+	t.Run("GetRejectedAt_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CampaignDetail{}
+		obj.RejectedAt = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRejectedAt(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetRejectedAt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CampaignDetail
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRejectedAt() // Should return zero value
+	})
+
+	t.Run("GetRejectionCategory", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CampaignDetail{}
+		var expected *CampaignRejectionCategory
+		obj.RejectionCategory = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetRejectionCategory(), "getter should return the property value")
+	})
+
+	t.Run("GetRejectionCategory_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CampaignDetail{}
+		obj.RejectionCategory = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRejectionCategory(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetRejectionCategory_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CampaignDetail
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRejectionCategory() // Should return zero value
 	})
 
 	t.Run("GetRejectionComment", func(t *testing.T) {
@@ -7616,6 +7698,68 @@ func TestSettersMarkExplicitCampaignDetail(t *testing.T) {
 
 		// Act
 		obj.SetPublicArchive(fernTestValuePublicArchive)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetRejectedAt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CampaignDetail{}
+		var fernTestValueRejectedAt *time.Time
+
+		// Act
+		obj.SetRejectedAt(fernTestValueRejectedAt)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetRejectionCategory_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CampaignDetail{}
+		var fernTestValueRejectionCategory *CampaignRejectionCategory
+
+		// Act
+		obj.SetRejectionCategory(fernTestValueRejectionCategory)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -10766,6 +10910,22 @@ func TestSettersCampaignSummary(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetRejectedAt", func(t *testing.T) {
+		obj := &CampaignSummary{}
+		var fernTestValueRejectedAt *time.Time
+		obj.SetRejectedAt(fernTestValueRejectedAt)
+		assert.Equal(t, fernTestValueRejectedAt, obj.RejectedAt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetRejectionCategory", func(t *testing.T) {
+		obj := &CampaignSummary{}
+		var fernTestValueRejectionCategory *CampaignRejectionCategory
+		obj.SetRejectionCategory(fernTestValueRejectionCategory)
+		assert.Equal(t, fernTestValueRejectionCategory, obj.RejectionCategory)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetRejectionComment", func(t *testing.T) {
 		obj := &CampaignSummary{}
 		var fernTestValueRejectionComment *string
@@ -11226,6 +11386,72 @@ func TestGettersCampaignSummary(t *testing.T) {
 			}
 		}()
 		_ = obj.GetPublicArchive() // Should return zero value
+	})
+
+	t.Run("GetRejectedAt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CampaignSummary{}
+		var expected *time.Time
+		obj.RejectedAt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetRejectedAt(), "getter should return the property value")
+	})
+
+	t.Run("GetRejectedAt_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CampaignSummary{}
+		obj.RejectedAt = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRejectedAt(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetRejectedAt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CampaignSummary
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRejectedAt() // Should return zero value
+	})
+
+	t.Run("GetRejectionCategory", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CampaignSummary{}
+		var expected *CampaignRejectionCategory
+		obj.RejectionCategory = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetRejectionCategory(), "getter should return the property value")
+	})
+
+	t.Run("GetRejectionCategory_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CampaignSummary{}
+		obj.RejectionCategory = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRejectionCategory(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetRejectionCategory_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CampaignSummary
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRejectionCategory() // Should return zero value
 	})
 
 	t.Run("GetRejectionComment", func(t *testing.T) {
@@ -11945,6 +12171,68 @@ func TestSettersMarkExplicitCampaignSummary(t *testing.T) {
 
 		// Act
 		obj.SetPublicArchive(fernTestValuePublicArchive)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetRejectedAt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CampaignSummary{}
+		var fernTestValueRejectedAt *time.Time
+
+		// Act
+		obj.SetRejectedAt(fernTestValueRejectedAt)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetRejectionCategory_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CampaignSummary{}
+		var fernTestValueRejectionCategory *CampaignRejectionCategory
+
+		// Act
+		obj.SetRejectionCategory(fernTestValueRejectionCategory)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -22158,6 +22446,22 @@ func TestSettersDuplicateCampaignsResponseCampaign(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetRejectedAt", func(t *testing.T) {
+		obj := &DuplicateCampaignsResponseCampaign{}
+		var fernTestValueRejectedAt *time.Time
+		obj.SetRejectedAt(fernTestValueRejectedAt)
+		assert.Equal(t, fernTestValueRejectedAt, obj.RejectedAt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetRejectionCategory", func(t *testing.T) {
+		obj := &DuplicateCampaignsResponseCampaign{}
+		var fernTestValueRejectionCategory *CampaignRejectionCategory
+		obj.SetRejectionCategory(fernTestValueRejectionCategory)
+		assert.Equal(t, fernTestValueRejectionCategory, obj.RejectionCategory)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetRejectionComment", func(t *testing.T) {
 		obj := &DuplicateCampaignsResponseCampaign{}
 		var fernTestValueRejectionComment *string
@@ -23062,6 +23366,72 @@ func TestGettersDuplicateCampaignsResponseCampaign(t *testing.T) {
 			}
 		}()
 		_ = obj.GetPublicArchive() // Should return zero value
+	})
+
+	t.Run("GetRejectedAt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DuplicateCampaignsResponseCampaign{}
+		var expected *time.Time
+		obj.RejectedAt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetRejectedAt(), "getter should return the property value")
+	})
+
+	t.Run("GetRejectedAt_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DuplicateCampaignsResponseCampaign{}
+		obj.RejectedAt = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRejectedAt(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetRejectedAt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DuplicateCampaignsResponseCampaign
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRejectedAt() // Should return zero value
+	})
+
+	t.Run("GetRejectionCategory", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DuplicateCampaignsResponseCampaign{}
+		var expected *CampaignRejectionCategory
+		obj.RejectionCategory = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetRejectionCategory(), "getter should return the property value")
+	})
+
+	t.Run("GetRejectionCategory_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DuplicateCampaignsResponseCampaign{}
+		obj.RejectionCategory = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRejectionCategory(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetRejectionCategory_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DuplicateCampaignsResponseCampaign
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRejectionCategory() // Should return zero value
 	})
 
 	t.Run("GetRejectionComment", func(t *testing.T) {
@@ -24351,6 +24721,68 @@ func TestSettersMarkExplicitDuplicateCampaignsResponseCampaign(t *testing.T) {
 
 		// Act
 		obj.SetPublicArchive(fernTestValuePublicArchive)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetRejectedAt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DuplicateCampaignsResponseCampaign{}
+		var fernTestValueRejectedAt *time.Time
+
+		// Act
+		obj.SetRejectedAt(fernTestValueRejectedAt)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetRejectionCategory_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DuplicateCampaignsResponseCampaign{}
+		var fernTestValueRejectionCategory *CampaignRejectionCategory
+
+		// Act
+		obj.SetRejectionCategory(fernTestValueRejectionCategory)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -31012,6 +31444,22 @@ func TestSettersResendToNonOpenersCampaignsResponseCampaign(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetRejectedAt", func(t *testing.T) {
+		obj := &ResendToNonOpenersCampaignsResponseCampaign{}
+		var fernTestValueRejectedAt *time.Time
+		obj.SetRejectedAt(fernTestValueRejectedAt)
+		assert.Equal(t, fernTestValueRejectedAt, obj.RejectedAt)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetRejectionCategory", func(t *testing.T) {
+		obj := &ResendToNonOpenersCampaignsResponseCampaign{}
+		var fernTestValueRejectionCategory *CampaignRejectionCategory
+		obj.SetRejectionCategory(fernTestValueRejectionCategory)
+		assert.Equal(t, fernTestValueRejectionCategory, obj.RejectionCategory)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetRejectionComment", func(t *testing.T) {
 		obj := &ResendToNonOpenersCampaignsResponseCampaign{}
 		var fernTestValueRejectionComment *string
@@ -31916,6 +32364,72 @@ func TestGettersResendToNonOpenersCampaignsResponseCampaign(t *testing.T) {
 			}
 		}()
 		_ = obj.GetPublicArchive() // Should return zero value
+	})
+
+	t.Run("GetRejectedAt", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ResendToNonOpenersCampaignsResponseCampaign{}
+		var expected *time.Time
+		obj.RejectedAt = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetRejectedAt(), "getter should return the property value")
+	})
+
+	t.Run("GetRejectedAt_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ResendToNonOpenersCampaignsResponseCampaign{}
+		obj.RejectedAt = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRejectedAt(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetRejectedAt_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ResendToNonOpenersCampaignsResponseCampaign
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRejectedAt() // Should return zero value
+	})
+
+	t.Run("GetRejectionCategory", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ResendToNonOpenersCampaignsResponseCampaign{}
+		var expected *CampaignRejectionCategory
+		obj.RejectionCategory = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetRejectionCategory(), "getter should return the property value")
+	})
+
+	t.Run("GetRejectionCategory_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ResendToNonOpenersCampaignsResponseCampaign{}
+		obj.RejectionCategory = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRejectionCategory(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetRejectionCategory_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ResendToNonOpenersCampaignsResponseCampaign
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRejectionCategory() // Should return zero value
 	})
 
 	t.Run("GetRejectionComment", func(t *testing.T) {
@@ -33205,6 +33719,68 @@ func TestSettersMarkExplicitResendToNonOpenersCampaignsResponseCampaign(t *testi
 
 		// Act
 		obj.SetPublicArchive(fernTestValuePublicArchive)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetRejectedAt_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ResendToNonOpenersCampaignsResponseCampaign{}
+		var fernTestValueRejectedAt *time.Time
+
+		// Act
+		obj.SetRejectedAt(fernTestValueRejectedAt)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetRejectionCategory_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ResendToNonOpenersCampaignsResponseCampaign{}
+		var fernTestValueRejectionCategory *CampaignRejectionCategory
+
+		// Act
+		obj.SetRejectionCategory(fernTestValueRejectionCategory)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -44840,6 +45416,49 @@ func TestEnumCampaignGoalTriggerType(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewCampaignGoalTriggerTypeFromString("event")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumCampaignRejectionCategory(t *testing.T) {
+	t.Run("NewFromString_content_not_allowed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCampaignRejectionCategoryFromString("content_not_allowed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CampaignRejectionCategory("content_not_allowed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_audience_consent", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCampaignRejectionCategoryFromString("audience_consent")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CampaignRejectionCategory("audience_consent"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_fixable_content", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCampaignRejectionCategoryFromString("fixable_content")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CampaignRejectionCategory("fixable_content"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_other", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCampaignRejectionCategoryFromString("other")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CampaignRejectionCategory("other"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewCampaignRejectionCategoryFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewCampaignRejectionCategoryFromString("content_not_allowed")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)

@@ -224,6 +224,33 @@ func (c *Client) RevokeAPIKey(
 	return response.Body, nil
 }
 
+// Emails a 30-minute single-use verification link to the authenticated account owner's own signup address (never accepts a recipient address). Use when an endpoint returns EMAIL_VERIFICATION_REQUIRED. Rate-limited (60s cooldown, max 3 per hour) and returns alreadyVerified=true without sending if the address is already verified.
+//
+// Example:
+//
+//	request := map[string]any{
+//	    "key": "value",
+//	}
+//	client.Account.SendVerificationEmail(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) SendVerificationEmail(
+	ctx context.Context,
+	request map[string]any,
+	opts ...option.RequestOption,
+) (*sequenzygo.SendVerificationEmailAccountResponse, error) {
+	response, err := c.WithRawResponse.SendVerificationEmail(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Renames a company-scoped API key and/or replaces its permissions in place. The caller must have the `api_keys:manage` permission. The key value is unchanged. Added permissions apply on the next retry; removed permissions may remain usable for up to five minutes while API caches expire. `preset` and `scopes` replace the whole selection rather than merging into it. The response contains non-secret metadata only.
 //
 // Example:

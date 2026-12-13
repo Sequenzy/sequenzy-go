@@ -2359,36 +2359,38 @@ var (
 	campaignDetailFieldMaxRecipients           = big.NewInt(1 << 8)
 	campaignDetailFieldName                    = big.NewInt(1 << 9)
 	campaignDetailFieldPublicArchive           = big.NewInt(1 << 10)
-	campaignDetailFieldRejectionComment        = big.NewInt(1 << 11)
-	campaignDetailFieldScheduledAt             = big.NewInt(1 << 12)
-	campaignDetailFieldScheduledTimezone       = big.NewInt(1 << 13)
-	campaignDetailFieldSendInRecipientTimezone = big.NewInt(1 << 14)
-	campaignDetailFieldSendTimeOptimization    = big.NewInt(1 << 15)
-	campaignDetailFieldSendTimeWindowHours     = big.NewInt(1 << 16)
-	campaignDetailFieldSentAt                  = big.NewInt(1 << 17)
-	campaignDetailFieldSpreadOverHours         = big.NewInt(1 << 18)
-	campaignDetailFieldStatus                  = big.NewInt(1 << 19)
-	campaignDetailFieldSubject                 = big.NewInt(1 << 20)
-	campaignDetailFieldTrackingCode            = big.NewInt(1 << 21)
-	campaignDetailFieldType                    = big.NewInt(1 << 22)
-	campaignDetailFieldAttachments             = big.NewInt(1 << 23)
-	campaignDetailFieldBccEmails               = big.NewInt(1 << 24)
-	campaignDetailFieldBlocks                  = big.NewInt(1 << 25)
-	campaignDetailFieldCampaignData            = big.NewInt(1 << 26)
-	campaignDetailFieldCcEmails                = big.NewInt(1 << 27)
-	campaignDetailFieldComputedLists           = big.NewInt(1 << 28)
-	campaignDetailFieldEmailTheme              = big.NewInt(1 << 29)
-	campaignDetailFieldFontFamily              = big.NewInt(1 << 30)
-	campaignDetailFieldFromEmail               = big.NewInt(1 << 31)
-	campaignDetailFieldFromName                = big.NewInt(1 << 32)
-	campaignDetailFieldPreheader               = big.NewInt(1 << 33)
-	campaignDetailFieldPreheaderText           = big.NewInt(1 << 34)
-	campaignDetailFieldReplyProfileID          = big.NewInt(1 << 35)
-	campaignDetailFieldReplyToEmail            = big.NewInt(1 << 36)
-	campaignDetailFieldReplyToName             = big.NewInt(1 << 37)
-	campaignDetailFieldSenderProfileID         = big.NewInt(1 << 38)
-	campaignDetailFieldShareURL                = big.NewInt(1 << 39)
-	campaignDetailFieldTargetLists             = big.NewInt(1 << 40)
+	campaignDetailFieldRejectedAt              = big.NewInt(1 << 11)
+	campaignDetailFieldRejectionCategory       = big.NewInt(1 << 12)
+	campaignDetailFieldRejectionComment        = big.NewInt(1 << 13)
+	campaignDetailFieldScheduledAt             = big.NewInt(1 << 14)
+	campaignDetailFieldScheduledTimezone       = big.NewInt(1 << 15)
+	campaignDetailFieldSendInRecipientTimezone = big.NewInt(1 << 16)
+	campaignDetailFieldSendTimeOptimization    = big.NewInt(1 << 17)
+	campaignDetailFieldSendTimeWindowHours     = big.NewInt(1 << 18)
+	campaignDetailFieldSentAt                  = big.NewInt(1 << 19)
+	campaignDetailFieldSpreadOverHours         = big.NewInt(1 << 20)
+	campaignDetailFieldStatus                  = big.NewInt(1 << 21)
+	campaignDetailFieldSubject                 = big.NewInt(1 << 22)
+	campaignDetailFieldTrackingCode            = big.NewInt(1 << 23)
+	campaignDetailFieldType                    = big.NewInt(1 << 24)
+	campaignDetailFieldAttachments             = big.NewInt(1 << 25)
+	campaignDetailFieldBccEmails               = big.NewInt(1 << 26)
+	campaignDetailFieldBlocks                  = big.NewInt(1 << 27)
+	campaignDetailFieldCampaignData            = big.NewInt(1 << 28)
+	campaignDetailFieldCcEmails                = big.NewInt(1 << 29)
+	campaignDetailFieldComputedLists           = big.NewInt(1 << 30)
+	campaignDetailFieldEmailTheme              = big.NewInt(1 << 31)
+	campaignDetailFieldFontFamily              = big.NewInt(1 << 32)
+	campaignDetailFieldFromEmail               = big.NewInt(1 << 33)
+	campaignDetailFieldFromName                = big.NewInt(1 << 34)
+	campaignDetailFieldPreheader               = big.NewInt(1 << 35)
+	campaignDetailFieldPreheaderText           = big.NewInt(1 << 36)
+	campaignDetailFieldReplyProfileID          = big.NewInt(1 << 37)
+	campaignDetailFieldReplyToEmail            = big.NewInt(1 << 38)
+	campaignDetailFieldReplyToName             = big.NewInt(1 << 39)
+	campaignDetailFieldSenderProfileID         = big.NewInt(1 << 40)
+	campaignDetailFieldShareURL                = big.NewInt(1 << 41)
+	campaignDetailFieldTargetLists             = big.NewInt(1 << 42)
 )
 
 type CampaignDetail struct {
@@ -2411,6 +2413,9 @@ type CampaignDetail struct {
 	Name          *string `json:"name,omitempty" url:"name,omitempty"`
 	// Whether the campaign is published to the public newsletter archive. Change it with POST or DELETE /campaigns/{campaignId}/public-archive.
 	PublicArchive *bool `json:"publicArchive,omitempty" url:"publicArchive,omitempty"`
+	// Time of the rejection, or null if no rejection time was recorded or the campaign is not rejected.
+	RejectedAt        *time.Time                 `json:"rejectedAt,omitempty" url:"rejectedAt,omitempty"`
+	RejectionCategory *CampaignRejectionCategory `json:"rejectionCategory,omitempty" url:"rejectionCategory,omitempty"`
 	// Reviewer feedback when the campaign status is rejected. Stays null while a campaign is still in waiting_approval.
 	RejectionComment *string    `json:"rejectionComment,omitempty" url:"rejectionComment,omitempty"`
 	ScheduledAt      *time.Time `json:"scheduledAt,omitempty" url:"scheduledAt,omitempty"`
@@ -2540,6 +2545,20 @@ func (c *CampaignDetail) GetPublicArchive() *bool {
 		return nil
 	}
 	return c.PublicArchive
+}
+
+func (c *CampaignDetail) GetRejectedAt() *time.Time {
+	if c == nil {
+		return nil
+	}
+	return c.RejectedAt
+}
+
+func (c *CampaignDetail) GetRejectionCategory() *CampaignRejectionCategory {
+	if c == nil {
+		return nil
+	}
+	return c.RejectionCategory
 }
 
 func (c *CampaignDetail) GetRejectionComment() *string {
@@ -2843,6 +2862,20 @@ func (c *CampaignDetail) SetPublicArchive(publicArchive *bool) {
 	c.require(campaignDetailFieldPublicArchive)
 }
 
+// SetRejectedAt sets the RejectedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignDetail) SetRejectedAt(rejectedAt *time.Time) {
+	c.RejectedAt = rejectedAt
+	c.require(campaignDetailFieldRejectedAt)
+}
+
+// SetRejectionCategory sets the RejectionCategory field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignDetail) SetRejectionCategory(rejectionCategory *CampaignRejectionCategory) {
+	c.RejectionCategory = rejectionCategory
+	c.require(campaignDetailFieldRejectionCategory)
+}
+
 // SetRejectionComment sets the RejectionComment field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *CampaignDetail) SetRejectionComment(rejectionComment *string) {
@@ -3058,6 +3091,7 @@ func (c *CampaignDetail) UnmarshalJSON(data []byte) error {
 	var unmarshaler = struct {
 		embed
 		CreatedAt   *internal.DateTime `json:"createdAt,omitempty"`
+		RejectedAt  *internal.DateTime `json:"rejectedAt,omitempty"`
 		ScheduledAt *internal.DateTime `json:"scheduledAt,omitempty"`
 		SentAt      *internal.DateTime `json:"sentAt,omitempty"`
 	}{
@@ -3068,6 +3102,7 @@ func (c *CampaignDetail) UnmarshalJSON(data []byte) error {
 	}
 	*c = CampaignDetail(unmarshaler.embed)
 	c.CreatedAt = unmarshaler.CreatedAt.TimePtr()
+	c.RejectedAt = unmarshaler.RejectedAt.TimePtr()
 	c.ScheduledAt = unmarshaler.ScheduledAt.TimePtr()
 	c.SentAt = unmarshaler.SentAt.TimePtr()
 	extraProperties, err := internal.ExtractExtraProperties(data, *c)
@@ -3084,11 +3119,13 @@ func (c *CampaignDetail) MarshalJSON() ([]byte, error) {
 	var marshaler = struct {
 		embed
 		CreatedAt   *internal.DateTime `json:"createdAt,omitempty"`
+		RejectedAt  *internal.DateTime `json:"rejectedAt,omitempty"`
 		ScheduledAt *internal.DateTime `json:"scheduledAt,omitempty"`
 		SentAt      *internal.DateTime `json:"sentAt,omitempty"`
 	}{
 		embed:       embed(*c),
 		CreatedAt:   internal.NewOptionalDateTime(c.CreatedAt),
+		RejectedAt:  internal.NewOptionalDateTime(c.RejectedAt),
 		ScheduledAt: internal.NewOptionalDateTime(c.ScheduledAt),
 		SentAt:      internal.NewOptionalDateTime(c.SentAt),
 	}
@@ -3830,6 +3867,35 @@ func (c CampaignGoalTriggerType) Ptr() *CampaignGoalTriggerType {
 	return &c
 }
 
+// Null unless rejected. Older comments are classified when recognized, otherwise other. Only fixable_content suggests revising a new draft.
+type CampaignRejectionCategory string
+
+const (
+	CampaignRejectionCategoryContentNotAllowed CampaignRejectionCategory = "content_not_allowed"
+	CampaignRejectionCategoryAudienceConsent   CampaignRejectionCategory = "audience_consent"
+	CampaignRejectionCategoryFixableContent    CampaignRejectionCategory = "fixable_content"
+	CampaignRejectionCategoryOther             CampaignRejectionCategory = "other"
+)
+
+func NewCampaignRejectionCategoryFromString(s string) (CampaignRejectionCategory, error) {
+	switch s {
+	case "content_not_allowed":
+		return CampaignRejectionCategoryContentNotAllowed, nil
+	case "audience_consent":
+		return CampaignRejectionCategoryAudienceConsent, nil
+	case "fixable_content":
+		return CampaignRejectionCategoryFixableContent, nil
+	case "other":
+		return CampaignRejectionCategoryOther, nil
+	}
+	var t CampaignRejectionCategory
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CampaignRejectionCategory) Ptr() *CampaignRejectionCategory {
+	return &c
+}
+
 // Campaign status. `waiting_approval` means the campaign is held for safety review and is not sending; this is most common on new accounts and recently registered sending domains. See https://docs.sequenzy.com/concepts/campaigns#safety-review
 type CampaignStatus string
 
@@ -3883,18 +3949,20 @@ var (
 	campaignSummaryFieldMaxRecipients           = big.NewInt(1 << 8)
 	campaignSummaryFieldName                    = big.NewInt(1 << 9)
 	campaignSummaryFieldPublicArchive           = big.NewInt(1 << 10)
-	campaignSummaryFieldRejectionComment        = big.NewInt(1 << 11)
-	campaignSummaryFieldScheduledAt             = big.NewInt(1 << 12)
-	campaignSummaryFieldScheduledTimezone       = big.NewInt(1 << 13)
-	campaignSummaryFieldSendInRecipientTimezone = big.NewInt(1 << 14)
-	campaignSummaryFieldSendTimeOptimization    = big.NewInt(1 << 15)
-	campaignSummaryFieldSendTimeWindowHours     = big.NewInt(1 << 16)
-	campaignSummaryFieldSentAt                  = big.NewInt(1 << 17)
-	campaignSummaryFieldSpreadOverHours         = big.NewInt(1 << 18)
-	campaignSummaryFieldStatus                  = big.NewInt(1 << 19)
-	campaignSummaryFieldSubject                 = big.NewInt(1 << 20)
-	campaignSummaryFieldTrackingCode            = big.NewInt(1 << 21)
-	campaignSummaryFieldType                    = big.NewInt(1 << 22)
+	campaignSummaryFieldRejectedAt              = big.NewInt(1 << 11)
+	campaignSummaryFieldRejectionCategory       = big.NewInt(1 << 12)
+	campaignSummaryFieldRejectionComment        = big.NewInt(1 << 13)
+	campaignSummaryFieldScheduledAt             = big.NewInt(1 << 14)
+	campaignSummaryFieldScheduledTimezone       = big.NewInt(1 << 15)
+	campaignSummaryFieldSendInRecipientTimezone = big.NewInt(1 << 16)
+	campaignSummaryFieldSendTimeOptimization    = big.NewInt(1 << 17)
+	campaignSummaryFieldSendTimeWindowHours     = big.NewInt(1 << 18)
+	campaignSummaryFieldSentAt                  = big.NewInt(1 << 19)
+	campaignSummaryFieldSpreadOverHours         = big.NewInt(1 << 20)
+	campaignSummaryFieldStatus                  = big.NewInt(1 << 21)
+	campaignSummaryFieldSubject                 = big.NewInt(1 << 22)
+	campaignSummaryFieldTrackingCode            = big.NewInt(1 << 23)
+	campaignSummaryFieldType                    = big.NewInt(1 << 24)
 )
 
 type CampaignSummary struct {
@@ -3917,6 +3985,9 @@ type CampaignSummary struct {
 	Name          *string `json:"name,omitempty" url:"name,omitempty"`
 	// Whether the campaign is published to the public newsletter archive. Change it with POST or DELETE /campaigns/{campaignId}/public-archive.
 	PublicArchive *bool `json:"publicArchive,omitempty" url:"publicArchive,omitempty"`
+	// Time of the rejection, or null if no rejection time was recorded or the campaign is not rejected.
+	RejectedAt        *time.Time                 `json:"rejectedAt,omitempty" url:"rejectedAt,omitempty"`
+	RejectionCategory *CampaignRejectionCategory `json:"rejectionCategory,omitempty" url:"rejectionCategory,omitempty"`
 	// Reviewer feedback when the campaign status is rejected. Stays null while a campaign is still in waiting_approval.
 	RejectionComment *string    `json:"rejectionComment,omitempty" url:"rejectionComment,omitempty"`
 	ScheduledAt      *time.Time `json:"scheduledAt,omitempty" url:"scheduledAt,omitempty"`
@@ -4020,6 +4091,20 @@ func (c *CampaignSummary) GetPublicArchive() *bool {
 		return nil
 	}
 	return c.PublicArchive
+}
+
+func (c *CampaignSummary) GetRejectedAt() *time.Time {
+	if c == nil {
+		return nil
+	}
+	return c.RejectedAt
+}
+
+func (c *CampaignSummary) GetRejectionCategory() *CampaignRejectionCategory {
+	if c == nil {
+		return nil
+	}
+	return c.RejectionCategory
 }
 
 func (c *CampaignSummary) GetRejectionComment() *string {
@@ -4197,6 +4282,20 @@ func (c *CampaignSummary) SetPublicArchive(publicArchive *bool) {
 	c.require(campaignSummaryFieldPublicArchive)
 }
 
+// SetRejectedAt sets the RejectedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignSummary) SetRejectedAt(rejectedAt *time.Time) {
+	c.RejectedAt = rejectedAt
+	c.require(campaignSummaryFieldRejectedAt)
+}
+
+// SetRejectionCategory sets the RejectionCategory field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CampaignSummary) SetRejectionCategory(rejectionCategory *CampaignRejectionCategory) {
+	c.RejectionCategory = rejectionCategory
+	c.require(campaignSummaryFieldRejectionCategory)
+}
+
 // SetRejectionComment sets the RejectionComment field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *CampaignSummary) SetRejectionComment(rejectionComment *string) {
@@ -4286,6 +4385,7 @@ func (c *CampaignSummary) UnmarshalJSON(data []byte) error {
 	var unmarshaler = struct {
 		embed
 		CreatedAt   *internal.DateTime `json:"createdAt,omitempty"`
+		RejectedAt  *internal.DateTime `json:"rejectedAt,omitempty"`
 		ScheduledAt *internal.DateTime `json:"scheduledAt,omitempty"`
 		SentAt      *internal.DateTime `json:"sentAt,omitempty"`
 	}{
@@ -4296,6 +4396,7 @@ func (c *CampaignSummary) UnmarshalJSON(data []byte) error {
 	}
 	*c = CampaignSummary(unmarshaler.embed)
 	c.CreatedAt = unmarshaler.CreatedAt.TimePtr()
+	c.RejectedAt = unmarshaler.RejectedAt.TimePtr()
 	c.ScheduledAt = unmarshaler.ScheduledAt.TimePtr()
 	c.SentAt = unmarshaler.SentAt.TimePtr()
 	extraProperties, err := internal.ExtractExtraProperties(data, *c)
@@ -4312,11 +4413,13 @@ func (c *CampaignSummary) MarshalJSON() ([]byte, error) {
 	var marshaler = struct {
 		embed
 		CreatedAt   *internal.DateTime `json:"createdAt,omitempty"`
+		RejectedAt  *internal.DateTime `json:"rejectedAt,omitempty"`
 		ScheduledAt *internal.DateTime `json:"scheduledAt,omitempty"`
 		SentAt      *internal.DateTime `json:"sentAt,omitempty"`
 	}{
 		embed:       embed(*c),
 		CreatedAt:   internal.NewOptionalDateTime(c.CreatedAt),
+		RejectedAt:  internal.NewOptionalDateTime(c.RejectedAt),
 		ScheduledAt: internal.NewOptionalDateTime(c.ScheduledAt),
 		SentAt:      internal.NewOptionalDateTime(c.SentAt),
 	}
@@ -8926,24 +9029,26 @@ var (
 	duplicateCampaignsResponseCampaignFieldPreheader               = big.NewInt(1 << 20)
 	duplicateCampaignsResponseCampaignFieldPreheaderText           = big.NewInt(1 << 21)
 	duplicateCampaignsResponseCampaignFieldPublicArchive           = big.NewInt(1 << 22)
-	duplicateCampaignsResponseCampaignFieldRejectionComment        = big.NewInt(1 << 23)
-	duplicateCampaignsResponseCampaignFieldReplyProfileID          = big.NewInt(1 << 24)
-	duplicateCampaignsResponseCampaignFieldReplyToEmail            = big.NewInt(1 << 25)
-	duplicateCampaignsResponseCampaignFieldReplyToName             = big.NewInt(1 << 26)
-	duplicateCampaignsResponseCampaignFieldScheduledAt             = big.NewInt(1 << 27)
-	duplicateCampaignsResponseCampaignFieldScheduledTimezone       = big.NewInt(1 << 28)
-	duplicateCampaignsResponseCampaignFieldSenderProfileID         = big.NewInt(1 << 29)
-	duplicateCampaignsResponseCampaignFieldSendInRecipientTimezone = big.NewInt(1 << 30)
-	duplicateCampaignsResponseCampaignFieldSendTimeOptimization    = big.NewInt(1 << 31)
-	duplicateCampaignsResponseCampaignFieldSendTimeWindowHours     = big.NewInt(1 << 32)
-	duplicateCampaignsResponseCampaignFieldSentAt                  = big.NewInt(1 << 33)
-	duplicateCampaignsResponseCampaignFieldShareURL                = big.NewInt(1 << 34)
-	duplicateCampaignsResponseCampaignFieldSpreadOverHours         = big.NewInt(1 << 35)
-	duplicateCampaignsResponseCampaignFieldStatus                  = big.NewInt(1 << 36)
-	duplicateCampaignsResponseCampaignFieldSubject                 = big.NewInt(1 << 37)
-	duplicateCampaignsResponseCampaignFieldTargetLists             = big.NewInt(1 << 38)
-	duplicateCampaignsResponseCampaignFieldTrackingCode            = big.NewInt(1 << 39)
-	duplicateCampaignsResponseCampaignFieldType                    = big.NewInt(1 << 40)
+	duplicateCampaignsResponseCampaignFieldRejectedAt              = big.NewInt(1 << 23)
+	duplicateCampaignsResponseCampaignFieldRejectionCategory       = big.NewInt(1 << 24)
+	duplicateCampaignsResponseCampaignFieldRejectionComment        = big.NewInt(1 << 25)
+	duplicateCampaignsResponseCampaignFieldReplyProfileID          = big.NewInt(1 << 26)
+	duplicateCampaignsResponseCampaignFieldReplyToEmail            = big.NewInt(1 << 27)
+	duplicateCampaignsResponseCampaignFieldReplyToName             = big.NewInt(1 << 28)
+	duplicateCampaignsResponseCampaignFieldScheduledAt             = big.NewInt(1 << 29)
+	duplicateCampaignsResponseCampaignFieldScheduledTimezone       = big.NewInt(1 << 30)
+	duplicateCampaignsResponseCampaignFieldSenderProfileID         = big.NewInt(1 << 31)
+	duplicateCampaignsResponseCampaignFieldSendInRecipientTimezone = big.NewInt(1 << 32)
+	duplicateCampaignsResponseCampaignFieldSendTimeOptimization    = big.NewInt(1 << 33)
+	duplicateCampaignsResponseCampaignFieldSendTimeWindowHours     = big.NewInt(1 << 34)
+	duplicateCampaignsResponseCampaignFieldSentAt                  = big.NewInt(1 << 35)
+	duplicateCampaignsResponseCampaignFieldShareURL                = big.NewInt(1 << 36)
+	duplicateCampaignsResponseCampaignFieldSpreadOverHours         = big.NewInt(1 << 37)
+	duplicateCampaignsResponseCampaignFieldStatus                  = big.NewInt(1 << 38)
+	duplicateCampaignsResponseCampaignFieldSubject                 = big.NewInt(1 << 39)
+	duplicateCampaignsResponseCampaignFieldTargetLists             = big.NewInt(1 << 40)
+	duplicateCampaignsResponseCampaignFieldTrackingCode            = big.NewInt(1 << 41)
+	duplicateCampaignsResponseCampaignFieldType                    = big.NewInt(1 << 42)
 )
 
 type DuplicateCampaignsResponseCampaign struct {
@@ -8984,6 +9089,9 @@ type DuplicateCampaignsResponseCampaign struct {
 	PreheaderText *string `json:"preheaderText,omitempty" url:"preheaderText,omitempty"`
 	// Whether the campaign is published to the public newsletter archive. Change it with POST or DELETE /campaigns/{campaignId}/public-archive.
 	PublicArchive *bool `json:"publicArchive,omitempty" url:"publicArchive,omitempty"`
+	// Time of the rejection, or null if no rejection time was recorded or the campaign is not rejected.
+	RejectedAt        *time.Time                 `json:"rejectedAt,omitempty" url:"rejectedAt,omitempty"`
+	RejectionCategory *CampaignRejectionCategory `json:"rejectionCategory,omitempty" url:"rejectionCategory,omitempty"`
 	// Reviewer feedback when the campaign status is rejected. Stays null while a campaign is still in waiting_approval.
 	RejectionComment *string    `json:"rejectionComment,omitempty" url:"rejectionComment,omitempty"`
 	ReplyProfileID   *string    `json:"replyProfileId,omitempty" url:"replyProfileId,omitempty"`
@@ -9179,6 +9287,20 @@ func (d *DuplicateCampaignsResponseCampaign) GetPublicArchive() *bool {
 		return nil
 	}
 	return d.PublicArchive
+}
+
+func (d *DuplicateCampaignsResponseCampaign) GetRejectedAt() *time.Time {
+	if d == nil {
+		return nil
+	}
+	return d.RejectedAt
+}
+
+func (d *DuplicateCampaignsResponseCampaign) GetRejectionCategory() *CampaignRejectionCategory {
+	if d == nil {
+		return nil
+	}
+	return d.RejectionCategory
 }
 
 func (d *DuplicateCampaignsResponseCampaign) GetRejectionComment() *string {
@@ -9482,6 +9604,20 @@ func (d *DuplicateCampaignsResponseCampaign) SetPublicArchive(publicArchive *boo
 	d.require(duplicateCampaignsResponseCampaignFieldPublicArchive)
 }
 
+// SetRejectedAt sets the RejectedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DuplicateCampaignsResponseCampaign) SetRejectedAt(rejectedAt *time.Time) {
+	d.RejectedAt = rejectedAt
+	d.require(duplicateCampaignsResponseCampaignFieldRejectedAt)
+}
+
+// SetRejectionCategory sets the RejectionCategory field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DuplicateCampaignsResponseCampaign) SetRejectionCategory(rejectionCategory *CampaignRejectionCategory) {
+	d.RejectionCategory = rejectionCategory
+	d.require(duplicateCampaignsResponseCampaignFieldRejectionCategory)
+}
+
 // SetRejectionComment sets the RejectionComment field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (d *DuplicateCampaignsResponseCampaign) SetRejectionComment(rejectionComment *string) {
@@ -9613,6 +9749,7 @@ func (d *DuplicateCampaignsResponseCampaign) UnmarshalJSON(data []byte) error {
 	var unmarshaler = struct {
 		embed
 		CreatedAt   *internal.DateTime `json:"createdAt,omitempty"`
+		RejectedAt  *internal.DateTime `json:"rejectedAt,omitempty"`
 		ScheduledAt *internal.DateTime `json:"scheduledAt,omitempty"`
 		SentAt      *internal.DateTime `json:"sentAt,omitempty"`
 	}{
@@ -9623,6 +9760,7 @@ func (d *DuplicateCampaignsResponseCampaign) UnmarshalJSON(data []byte) error {
 	}
 	*d = DuplicateCampaignsResponseCampaign(unmarshaler.embed)
 	d.CreatedAt = unmarshaler.CreatedAt.TimePtr()
+	d.RejectedAt = unmarshaler.RejectedAt.TimePtr()
 	d.ScheduledAt = unmarshaler.ScheduledAt.TimePtr()
 	d.SentAt = unmarshaler.SentAt.TimePtr()
 	extraProperties, err := internal.ExtractExtraProperties(data, *d)
@@ -9639,11 +9777,13 @@ func (d *DuplicateCampaignsResponseCampaign) MarshalJSON() ([]byte, error) {
 	var marshaler = struct {
 		embed
 		CreatedAt   *internal.DateTime `json:"createdAt,omitempty"`
+		RejectedAt  *internal.DateTime `json:"rejectedAt,omitempty"`
 		ScheduledAt *internal.DateTime `json:"scheduledAt,omitempty"`
 		SentAt      *internal.DateTime `json:"sentAt,omitempty"`
 	}{
 		embed:       embed(*d),
 		CreatedAt:   internal.NewOptionalDateTime(d.CreatedAt),
+		RejectedAt:  internal.NewOptionalDateTime(d.RejectedAt),
 		ScheduledAt: internal.NewOptionalDateTime(d.ScheduledAt),
 		SentAt:      internal.NewOptionalDateTime(d.SentAt),
 	}
@@ -12373,24 +12513,26 @@ var (
 	resendToNonOpenersCampaignsResponseCampaignFieldPreheader               = big.NewInt(1 << 20)
 	resendToNonOpenersCampaignsResponseCampaignFieldPreheaderText           = big.NewInt(1 << 21)
 	resendToNonOpenersCampaignsResponseCampaignFieldPublicArchive           = big.NewInt(1 << 22)
-	resendToNonOpenersCampaignsResponseCampaignFieldRejectionComment        = big.NewInt(1 << 23)
-	resendToNonOpenersCampaignsResponseCampaignFieldReplyProfileID          = big.NewInt(1 << 24)
-	resendToNonOpenersCampaignsResponseCampaignFieldReplyToEmail            = big.NewInt(1 << 25)
-	resendToNonOpenersCampaignsResponseCampaignFieldReplyToName             = big.NewInt(1 << 26)
-	resendToNonOpenersCampaignsResponseCampaignFieldScheduledAt             = big.NewInt(1 << 27)
-	resendToNonOpenersCampaignsResponseCampaignFieldScheduledTimezone       = big.NewInt(1 << 28)
-	resendToNonOpenersCampaignsResponseCampaignFieldSenderProfileID         = big.NewInt(1 << 29)
-	resendToNonOpenersCampaignsResponseCampaignFieldSendInRecipientTimezone = big.NewInt(1 << 30)
-	resendToNonOpenersCampaignsResponseCampaignFieldSendTimeOptimization    = big.NewInt(1 << 31)
-	resendToNonOpenersCampaignsResponseCampaignFieldSendTimeWindowHours     = big.NewInt(1 << 32)
-	resendToNonOpenersCampaignsResponseCampaignFieldSentAt                  = big.NewInt(1 << 33)
-	resendToNonOpenersCampaignsResponseCampaignFieldShareURL                = big.NewInt(1 << 34)
-	resendToNonOpenersCampaignsResponseCampaignFieldSpreadOverHours         = big.NewInt(1 << 35)
-	resendToNonOpenersCampaignsResponseCampaignFieldStatus                  = big.NewInt(1 << 36)
-	resendToNonOpenersCampaignsResponseCampaignFieldSubject                 = big.NewInt(1 << 37)
-	resendToNonOpenersCampaignsResponseCampaignFieldTargetLists             = big.NewInt(1 << 38)
-	resendToNonOpenersCampaignsResponseCampaignFieldTrackingCode            = big.NewInt(1 << 39)
-	resendToNonOpenersCampaignsResponseCampaignFieldType                    = big.NewInt(1 << 40)
+	resendToNonOpenersCampaignsResponseCampaignFieldRejectedAt              = big.NewInt(1 << 23)
+	resendToNonOpenersCampaignsResponseCampaignFieldRejectionCategory       = big.NewInt(1 << 24)
+	resendToNonOpenersCampaignsResponseCampaignFieldRejectionComment        = big.NewInt(1 << 25)
+	resendToNonOpenersCampaignsResponseCampaignFieldReplyProfileID          = big.NewInt(1 << 26)
+	resendToNonOpenersCampaignsResponseCampaignFieldReplyToEmail            = big.NewInt(1 << 27)
+	resendToNonOpenersCampaignsResponseCampaignFieldReplyToName             = big.NewInt(1 << 28)
+	resendToNonOpenersCampaignsResponseCampaignFieldScheduledAt             = big.NewInt(1 << 29)
+	resendToNonOpenersCampaignsResponseCampaignFieldScheduledTimezone       = big.NewInt(1 << 30)
+	resendToNonOpenersCampaignsResponseCampaignFieldSenderProfileID         = big.NewInt(1 << 31)
+	resendToNonOpenersCampaignsResponseCampaignFieldSendInRecipientTimezone = big.NewInt(1 << 32)
+	resendToNonOpenersCampaignsResponseCampaignFieldSendTimeOptimization    = big.NewInt(1 << 33)
+	resendToNonOpenersCampaignsResponseCampaignFieldSendTimeWindowHours     = big.NewInt(1 << 34)
+	resendToNonOpenersCampaignsResponseCampaignFieldSentAt                  = big.NewInt(1 << 35)
+	resendToNonOpenersCampaignsResponseCampaignFieldShareURL                = big.NewInt(1 << 36)
+	resendToNonOpenersCampaignsResponseCampaignFieldSpreadOverHours         = big.NewInt(1 << 37)
+	resendToNonOpenersCampaignsResponseCampaignFieldStatus                  = big.NewInt(1 << 38)
+	resendToNonOpenersCampaignsResponseCampaignFieldSubject                 = big.NewInt(1 << 39)
+	resendToNonOpenersCampaignsResponseCampaignFieldTargetLists             = big.NewInt(1 << 40)
+	resendToNonOpenersCampaignsResponseCampaignFieldTrackingCode            = big.NewInt(1 << 41)
+	resendToNonOpenersCampaignsResponseCampaignFieldType                    = big.NewInt(1 << 42)
 )
 
 type ResendToNonOpenersCampaignsResponseCampaign struct {
@@ -12431,6 +12573,9 @@ type ResendToNonOpenersCampaignsResponseCampaign struct {
 	PreheaderText *string `json:"preheaderText,omitempty" url:"preheaderText,omitempty"`
 	// Whether the campaign is published to the public newsletter archive. Change it with POST or DELETE /campaigns/{campaignId}/public-archive.
 	PublicArchive *bool `json:"publicArchive,omitempty" url:"publicArchive,omitempty"`
+	// Time of the rejection, or null if no rejection time was recorded or the campaign is not rejected.
+	RejectedAt        *time.Time                 `json:"rejectedAt,omitempty" url:"rejectedAt,omitempty"`
+	RejectionCategory *CampaignRejectionCategory `json:"rejectionCategory,omitempty" url:"rejectionCategory,omitempty"`
 	// Reviewer feedback when the campaign status is rejected. Stays null while a campaign is still in waiting_approval.
 	RejectionComment *string    `json:"rejectionComment,omitempty" url:"rejectionComment,omitempty"`
 	ReplyProfileID   *string    `json:"replyProfileId,omitempty" url:"replyProfileId,omitempty"`
@@ -12626,6 +12771,20 @@ func (r *ResendToNonOpenersCampaignsResponseCampaign) GetPublicArchive() *bool {
 		return nil
 	}
 	return r.PublicArchive
+}
+
+func (r *ResendToNonOpenersCampaignsResponseCampaign) GetRejectedAt() *time.Time {
+	if r == nil {
+		return nil
+	}
+	return r.RejectedAt
+}
+
+func (r *ResendToNonOpenersCampaignsResponseCampaign) GetRejectionCategory() *CampaignRejectionCategory {
+	if r == nil {
+		return nil
+	}
+	return r.RejectionCategory
 }
 
 func (r *ResendToNonOpenersCampaignsResponseCampaign) GetRejectionComment() *string {
@@ -12929,6 +13088,20 @@ func (r *ResendToNonOpenersCampaignsResponseCampaign) SetPublicArchive(publicArc
 	r.require(resendToNonOpenersCampaignsResponseCampaignFieldPublicArchive)
 }
 
+// SetRejectedAt sets the RejectedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *ResendToNonOpenersCampaignsResponseCampaign) SetRejectedAt(rejectedAt *time.Time) {
+	r.RejectedAt = rejectedAt
+	r.require(resendToNonOpenersCampaignsResponseCampaignFieldRejectedAt)
+}
+
+// SetRejectionCategory sets the RejectionCategory field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (r *ResendToNonOpenersCampaignsResponseCampaign) SetRejectionCategory(rejectionCategory *CampaignRejectionCategory) {
+	r.RejectionCategory = rejectionCategory
+	r.require(resendToNonOpenersCampaignsResponseCampaignFieldRejectionCategory)
+}
+
 // SetRejectionComment sets the RejectionComment field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (r *ResendToNonOpenersCampaignsResponseCampaign) SetRejectionComment(rejectionComment *string) {
@@ -13060,6 +13233,7 @@ func (r *ResendToNonOpenersCampaignsResponseCampaign) UnmarshalJSON(data []byte)
 	var unmarshaler = struct {
 		embed
 		CreatedAt   *internal.DateTime `json:"createdAt,omitempty"`
+		RejectedAt  *internal.DateTime `json:"rejectedAt,omitempty"`
 		ScheduledAt *internal.DateTime `json:"scheduledAt,omitempty"`
 		SentAt      *internal.DateTime `json:"sentAt,omitempty"`
 	}{
@@ -13070,6 +13244,7 @@ func (r *ResendToNonOpenersCampaignsResponseCampaign) UnmarshalJSON(data []byte)
 	}
 	*r = ResendToNonOpenersCampaignsResponseCampaign(unmarshaler.embed)
 	r.CreatedAt = unmarshaler.CreatedAt.TimePtr()
+	r.RejectedAt = unmarshaler.RejectedAt.TimePtr()
 	r.ScheduledAt = unmarshaler.ScheduledAt.TimePtr()
 	r.SentAt = unmarshaler.SentAt.TimePtr()
 	extraProperties, err := internal.ExtractExtraProperties(data, *r)
@@ -13086,11 +13261,13 @@ func (r *ResendToNonOpenersCampaignsResponseCampaign) MarshalJSON() ([]byte, err
 	var marshaler = struct {
 		embed
 		CreatedAt   *internal.DateTime `json:"createdAt,omitempty"`
+		RejectedAt  *internal.DateTime `json:"rejectedAt,omitempty"`
 		ScheduledAt *internal.DateTime `json:"scheduledAt,omitempty"`
 		SentAt      *internal.DateTime `json:"sentAt,omitempty"`
 	}{
 		embed:       embed(*r),
 		CreatedAt:   internal.NewOptionalDateTime(r.CreatedAt),
+		RejectedAt:  internal.NewOptionalDateTime(r.RejectedAt),
 		ScheduledAt: internal.NewOptionalDateTime(r.ScheduledAt),
 		SentAt:      internal.NewOptionalDateTime(r.SentAt),
 	}

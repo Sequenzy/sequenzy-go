@@ -263,6 +263,32 @@ func TestAccountRevokeAPIKeyWithWireMock(
 	VerifyRequestCount(t, "TestAccountRevokeAPIKeyWithWireMock", "DELETE", "/api-keys/apiKeyId", nil, 1)
 }
 
+func TestAccountSendVerificationEmailWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := map[string]any{
+		"key": "value",
+	}
+	_, invocationErr := client.Account.SendVerificationEmail(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestAccountSendVerificationEmailWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestAccountSendVerificationEmailWithWireMock", "POST", "/account/send-verification-email", nil, 1)
+}
+
 func TestAccountUpdateAPIKeyWithWireMock(
 	t *testing.T,
 ) {

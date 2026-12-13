@@ -8118,6 +8118,14 @@ func TestSettersUpdateCompaniesRequestEmailThemeLayout(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetBlockSpacingMode", func(t *testing.T) {
+		obj := &UpdateCompaniesRequestEmailThemeLayout{}
+		var fernTestValueBlockSpacingMode *UpdateCompaniesRequestEmailThemeLayoutBlockSpacingMode
+		obj.SetBlockSpacingMode(fernTestValueBlockSpacingMode)
+		assert.Equal(t, fernTestValueBlockSpacingMode, obj.BlockSpacingMode)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetBorderedBlockPadding", func(t *testing.T) {
 		obj := &UpdateCompaniesRequestEmailThemeLayout{}
 		var fernTestValueBorderedBlockPadding *float64
@@ -8265,6 +8273,39 @@ func TestGettersUpdateCompaniesRequestEmailThemeLayout(t *testing.T) {
 			}
 		}()
 		_ = obj.GetBlockSpacing() // Should return zero value
+	})
+
+	t.Run("GetBlockSpacingMode", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateCompaniesRequestEmailThemeLayout{}
+		var expected *UpdateCompaniesRequestEmailThemeLayoutBlockSpacingMode
+		obj.BlockSpacingMode = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetBlockSpacingMode(), "getter should return the property value")
+	})
+
+	t.Run("GetBlockSpacingMode_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateCompaniesRequestEmailThemeLayout{}
+		obj.BlockSpacingMode = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetBlockSpacingMode(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetBlockSpacingMode_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateCompaniesRequestEmailThemeLayout
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetBlockSpacingMode() // Should return zero value
 	})
 
 	t.Run("GetBorderedBlockPadding", func(t *testing.T) {
@@ -8639,6 +8680,37 @@ func TestSettersMarkExplicitUpdateCompaniesRequestEmailThemeLayout(t *testing.T)
 
 		// Act
 		obj.SetBlockSpacing(fernTestValueBlockSpacing)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetBlockSpacingMode_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateCompaniesRequestEmailThemeLayout{}
+		var fernTestValueBlockSpacingMode *UpdateCompaniesRequestEmailThemeLayoutBlockSpacingMode
+
+		// Act
+		obj.SetBlockSpacingMode(fernTestValueBlockSpacingMode)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -14780,6 +14852,35 @@ func TestEnumUpdateCompaniesRequestEmailThemeChromePack(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewUpdateCompaniesRequestEmailThemeChromePackFromString("product")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumUpdateCompaniesRequestEmailThemeLayoutBlockSpacingMode(t *testing.T) {
+	t.Run("NewFromString_auto", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateCompaniesRequestEmailThemeLayoutBlockSpacingModeFromString("auto")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateCompaniesRequestEmailThemeLayoutBlockSpacingMode("auto"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_manual", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateCompaniesRequestEmailThemeLayoutBlockSpacingModeFromString("manual")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateCompaniesRequestEmailThemeLayoutBlockSpacingMode("manual"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewUpdateCompaniesRequestEmailThemeLayoutBlockSpacingModeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewUpdateCompaniesRequestEmailThemeLayoutBlockSpacingModeFromString("auto")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)

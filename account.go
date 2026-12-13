@@ -2218,8 +2218,8 @@ var (
 )
 
 type GetWorkspaceBriefResponse struct {
-	Brief   map[string]any `json:"brief" url:"brief"`
-	Success bool           `json:"success" url:"success"`
+	Brief   *GetWorkspaceBriefResponseBrief `json:"brief" url:"brief"`
+	Success bool                            `json:"success" url:"success"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -2228,7 +2228,7 @@ type GetWorkspaceBriefResponse struct {
 	rawJSON         json.RawMessage
 }
 
-func (g *GetWorkspaceBriefResponse) GetBrief() map[string]any {
+func (g *GetWorkspaceBriefResponse) GetBrief() *GetWorkspaceBriefResponseBrief {
 	if g == nil {
 		return nil
 	}
@@ -2258,7 +2258,7 @@ func (g *GetWorkspaceBriefResponse) require(field *big.Int) {
 
 // SetBrief sets the Brief field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (g *GetWorkspaceBriefResponse) SetBrief(brief map[string]any) {
+func (g *GetWorkspaceBriefResponse) SetBrief(brief *GetWorkspaceBriefResponseBrief) {
 	g.Brief = brief
 	g.require(getWorkspaceBriefResponseFieldBrief)
 }
@@ -2310,6 +2310,494 @@ func (g *GetWorkspaceBriefResponse) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", g)
+}
+
+var (
+	getWorkspaceBriefResponseBriefFieldPermissions = big.NewInt(1 << 0)
+	getWorkspaceBriefResponseBriefFieldSending     = big.NewInt(1 << 1)
+)
+
+type GetWorkspaceBriefResponseBrief struct {
+	// Effective key and workspace role permissions, independent of sender and workspace state.
+	Permissions *GetWorkspaceBriefResponseBriefPermissions `json:"permissions,omitempty" url:"permissions,omitempty"`
+	Sending     *GetWorkspaceBriefResponseBriefSending     `json:"sending,omitempty" url:"sending,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	ExtraProperties map[string]interface{} `json:"-" url:"-"`
+
+	rawJSON json.RawMessage
+}
+
+func (g *GetWorkspaceBriefResponseBrief) GetPermissions() *GetWorkspaceBriefResponseBriefPermissions {
+	if g == nil {
+		return nil
+	}
+	return g.Permissions
+}
+
+func (g *GetWorkspaceBriefResponseBrief) GetSending() *GetWorkspaceBriefResponseBriefSending {
+	if g == nil {
+		return nil
+	}
+	return g.Sending
+}
+
+func (g *GetWorkspaceBriefResponseBrief) GetExtraProperties() map[string]interface{} {
+	if g == nil {
+		return nil
+	}
+	return g.ExtraProperties
+}
+
+func (g *GetWorkspaceBriefResponseBrief) require(field *big.Int) {
+	if g.explicitFields == nil {
+		g.explicitFields = big.NewInt(0)
+	}
+	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetPermissions sets the Permissions field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetWorkspaceBriefResponseBrief) SetPermissions(permissions *GetWorkspaceBriefResponseBriefPermissions) {
+	g.Permissions = permissions
+	g.require(getWorkspaceBriefResponseBriefFieldPermissions)
+}
+
+// SetSending sets the Sending field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetWorkspaceBriefResponseBrief) SetSending(sending *GetWorkspaceBriefResponseBriefSending) {
+	g.Sending = sending
+	g.require(getWorkspaceBriefResponseBriefFieldSending)
+}
+
+func (g *GetWorkspaceBriefResponseBrief) UnmarshalJSON(data []byte) error {
+	type embed GetWorkspaceBriefResponseBrief
+	var unmarshaler = struct {
+		embed
+	}{
+		embed: embed(*g),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*g = GetWorkspaceBriefResponseBrief(unmarshaler.embed)
+	extraProperties, err := internal.ExtractExtraProperties(data, *g)
+	if err != nil {
+		return err
+	}
+	g.ExtraProperties = extraProperties
+	g.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (g *GetWorkspaceBriefResponseBrief) MarshalJSON() ([]byte, error) {
+	type embed GetWorkspaceBriefResponseBrief
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*g),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, g.explicitFields)
+	return internal.MarshalJSONWithExtraProperties(explicitMarshaler, g.ExtraProperties)
+}
+
+func (g *GetWorkspaceBriefResponseBrief) String() string {
+	if g == nil {
+		return "<nil>"
+	}
+	if len(g.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(g.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(g); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", g)
+}
+
+// Effective key and workspace role permissions, independent of sender and workspace state.
+var (
+	getWorkspaceBriefResponseBriefPermissionsFieldCanSendCampaigns     = big.NewInt(1 << 0)
+	getWorkspaceBriefResponseBriefPermissionsFieldCanSendLive          = big.NewInt(1 << 1)
+	getWorkspaceBriefResponseBriefPermissionsFieldCanSendTest          = big.NewInt(1 << 2)
+	getWorkspaceBriefResponseBriefPermissionsFieldCanSendTransactional = big.NewInt(1 << 3)
+)
+
+type GetWorkspaceBriefResponseBriefPermissions struct {
+	CanSendCampaigns *bool `json:"canSendCampaigns,omitempty" url:"canSendCampaigns,omitempty"`
+	// True if you can send campaigns or transactional email.
+	CanSendLive          *bool `json:"canSendLive,omitempty" url:"canSendLive,omitempty"`
+	CanSendTest          *bool `json:"canSendTest,omitempty" url:"canSendTest,omitempty"`
+	CanSendTransactional *bool `json:"canSendTransactional,omitempty" url:"canSendTransactional,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (g *GetWorkspaceBriefResponseBriefPermissions) GetCanSendCampaigns() *bool {
+	if g == nil {
+		return nil
+	}
+	return g.CanSendCampaigns
+}
+
+func (g *GetWorkspaceBriefResponseBriefPermissions) GetCanSendLive() *bool {
+	if g == nil {
+		return nil
+	}
+	return g.CanSendLive
+}
+
+func (g *GetWorkspaceBriefResponseBriefPermissions) GetCanSendTest() *bool {
+	if g == nil {
+		return nil
+	}
+	return g.CanSendTest
+}
+
+func (g *GetWorkspaceBriefResponseBriefPermissions) GetCanSendTransactional() *bool {
+	if g == nil {
+		return nil
+	}
+	return g.CanSendTransactional
+}
+
+func (g *GetWorkspaceBriefResponseBriefPermissions) GetExtraProperties() map[string]interface{} {
+	if g == nil {
+		return nil
+	}
+	return g.extraProperties
+}
+
+func (g *GetWorkspaceBriefResponseBriefPermissions) require(field *big.Int) {
+	if g.explicitFields == nil {
+		g.explicitFields = big.NewInt(0)
+	}
+	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetCanSendCampaigns sets the CanSendCampaigns field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetWorkspaceBriefResponseBriefPermissions) SetCanSendCampaigns(canSendCampaigns *bool) {
+	g.CanSendCampaigns = canSendCampaigns
+	g.require(getWorkspaceBriefResponseBriefPermissionsFieldCanSendCampaigns)
+}
+
+// SetCanSendLive sets the CanSendLive field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetWorkspaceBriefResponseBriefPermissions) SetCanSendLive(canSendLive *bool) {
+	g.CanSendLive = canSendLive
+	g.require(getWorkspaceBriefResponseBriefPermissionsFieldCanSendLive)
+}
+
+// SetCanSendTest sets the CanSendTest field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetWorkspaceBriefResponseBriefPermissions) SetCanSendTest(canSendTest *bool) {
+	g.CanSendTest = canSendTest
+	g.require(getWorkspaceBriefResponseBriefPermissionsFieldCanSendTest)
+}
+
+// SetCanSendTransactional sets the CanSendTransactional field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetWorkspaceBriefResponseBriefPermissions) SetCanSendTransactional(canSendTransactional *bool) {
+	g.CanSendTransactional = canSendTransactional
+	g.require(getWorkspaceBriefResponseBriefPermissionsFieldCanSendTransactional)
+}
+
+func (g *GetWorkspaceBriefResponseBriefPermissions) UnmarshalJSON(data []byte) error {
+	type unmarshaler GetWorkspaceBriefResponseBriefPermissions
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*g = GetWorkspaceBriefResponseBriefPermissions(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *g)
+	if err != nil {
+		return err
+	}
+	g.extraProperties = extraProperties
+	g.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (g *GetWorkspaceBriefResponseBriefPermissions) MarshalJSON() ([]byte, error) {
+	type embed GetWorkspaceBriefResponseBriefPermissions
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*g),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, g.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (g *GetWorkspaceBriefResponseBriefPermissions) String() string {
+	if g == nil {
+		return "<nil>"
+	}
+	if len(g.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(g.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(g); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", g)
+}
+
+var (
+	getWorkspaceBriefResponseBriefSendingFieldSender = big.NewInt(1 << 0)
+	getWorkspaceBriefResponseBriefSendingFieldStatus = big.NewInt(1 << 1)
+)
+
+type GetWorkspaceBriefResponseBriefSending struct {
+	// Sender chosen for a new campaign when you omit the sender.
+	Sender *GetWorkspaceBriefResponseBriefSendingSender `json:"sender,omitempty" url:"sender,omitempty"`
+	// Workspace sending state, independent of sender readiness and permissions.
+	Status *GetWorkspaceBriefResponseBriefSendingStatus `json:"status,omitempty" url:"status,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (g *GetWorkspaceBriefResponseBriefSending) GetSender() *GetWorkspaceBriefResponseBriefSendingSender {
+	if g == nil {
+		return nil
+	}
+	return g.Sender
+}
+
+func (g *GetWorkspaceBriefResponseBriefSending) GetStatus() *GetWorkspaceBriefResponseBriefSendingStatus {
+	if g == nil {
+		return nil
+	}
+	return g.Status
+}
+
+func (g *GetWorkspaceBriefResponseBriefSending) GetExtraProperties() map[string]interface{} {
+	if g == nil {
+		return nil
+	}
+	return g.extraProperties
+}
+
+func (g *GetWorkspaceBriefResponseBriefSending) require(field *big.Int) {
+	if g.explicitFields == nil {
+		g.explicitFields = big.NewInt(0)
+	}
+	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetSender sets the Sender field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetWorkspaceBriefResponseBriefSending) SetSender(sender *GetWorkspaceBriefResponseBriefSendingSender) {
+	g.Sender = sender
+	g.require(getWorkspaceBriefResponseBriefSendingFieldSender)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetWorkspaceBriefResponseBriefSending) SetStatus(status *GetWorkspaceBriefResponseBriefSendingStatus) {
+	g.Status = status
+	g.require(getWorkspaceBriefResponseBriefSendingFieldStatus)
+}
+
+func (g *GetWorkspaceBriefResponseBriefSending) UnmarshalJSON(data []byte) error {
+	type unmarshaler GetWorkspaceBriefResponseBriefSending
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*g = GetWorkspaceBriefResponseBriefSending(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *g)
+	if err != nil {
+		return err
+	}
+	g.extraProperties = extraProperties
+	g.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (g *GetWorkspaceBriefResponseBriefSending) MarshalJSON() ([]byte, error) {
+	type embed GetWorkspaceBriefResponseBriefSending
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*g),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, g.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (g *GetWorkspaceBriefResponseBriefSending) String() string {
+	if g == nil {
+		return "<nil>"
+	}
+	if len(g.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(g.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(g); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", g)
+}
+
+// Sender chosen for a new campaign when you omit the sender.
+var (
+	getWorkspaceBriefResponseBriefSendingSenderFieldReady  = big.NewInt(1 << 0)
+	getWorkspaceBriefResponseBriefSendingSenderFieldReason = big.NewInt(1 << 1)
+	getWorkspaceBriefResponseBriefSendingSenderFieldShared = big.NewInt(1 << 2)
+)
+
+type GetWorkspaceBriefResponseBriefSendingSender struct {
+	// Whether the sender passes domain and sending policy checks.
+	Ready *bool `json:"ready,omitempty" url:"ready,omitempty"`
+	// Null when ready. Otherwise missing_sender, custom_sending_domain_required, dns_not_started, dns_pending, dns_failed, activation_pending, activation_failed, or sending_unavailable.
+	Reason *string `json:"reason,omitempty" url:"reason,omitempty"`
+	// True for a Sequenzy shared domain.
+	Shared *bool `json:"shared,omitempty" url:"shared,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (g *GetWorkspaceBriefResponseBriefSendingSender) GetReady() *bool {
+	if g == nil {
+		return nil
+	}
+	return g.Ready
+}
+
+func (g *GetWorkspaceBriefResponseBriefSendingSender) GetReason() *string {
+	if g == nil {
+		return nil
+	}
+	return g.Reason
+}
+
+func (g *GetWorkspaceBriefResponseBriefSendingSender) GetShared() *bool {
+	if g == nil {
+		return nil
+	}
+	return g.Shared
+}
+
+func (g *GetWorkspaceBriefResponseBriefSendingSender) GetExtraProperties() map[string]interface{} {
+	if g == nil {
+		return nil
+	}
+	return g.extraProperties
+}
+
+func (g *GetWorkspaceBriefResponseBriefSendingSender) require(field *big.Int) {
+	if g.explicitFields == nil {
+		g.explicitFields = big.NewInt(0)
+	}
+	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetReady sets the Ready field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetWorkspaceBriefResponseBriefSendingSender) SetReady(ready *bool) {
+	g.Ready = ready
+	g.require(getWorkspaceBriefResponseBriefSendingSenderFieldReady)
+}
+
+// SetReason sets the Reason field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetWorkspaceBriefResponseBriefSendingSender) SetReason(reason *string) {
+	g.Reason = reason
+	g.require(getWorkspaceBriefResponseBriefSendingSenderFieldReason)
+}
+
+// SetShared sets the Shared field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetWorkspaceBriefResponseBriefSendingSender) SetShared(shared *bool) {
+	g.Shared = shared
+	g.require(getWorkspaceBriefResponseBriefSendingSenderFieldShared)
+}
+
+func (g *GetWorkspaceBriefResponseBriefSendingSender) UnmarshalJSON(data []byte) error {
+	type unmarshaler GetWorkspaceBriefResponseBriefSendingSender
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*g = GetWorkspaceBriefResponseBriefSendingSender(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *g)
+	if err != nil {
+		return err
+	}
+	g.extraProperties = extraProperties
+	g.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (g *GetWorkspaceBriefResponseBriefSendingSender) MarshalJSON() ([]byte, error) {
+	type embed GetWorkspaceBriefResponseBriefSendingSender
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*g),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, g.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (g *GetWorkspaceBriefResponseBriefSendingSender) String() string {
+	if g == nil {
+		return "<nil>"
+	}
+	if len(g.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(g.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(g); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", g)
+}
+
+// Workspace sending state, independent of sender readiness and permissions.
+type GetWorkspaceBriefResponseBriefSendingStatus string
+
+const (
+	GetWorkspaceBriefResponseBriefSendingStatusActive    GetWorkspaceBriefResponseBriefSendingStatus = "active"
+	GetWorkspaceBriefResponseBriefSendingStatusPaused    GetWorkspaceBriefResponseBriefSendingStatus = "paused"
+	GetWorkspaceBriefResponseBriefSendingStatusSuspended GetWorkspaceBriefResponseBriefSendingStatus = "suspended"
+)
+
+func NewGetWorkspaceBriefResponseBriefSendingStatusFromString(s string) (GetWorkspaceBriefResponseBriefSendingStatus, error) {
+	switch s {
+	case "active":
+		return GetWorkspaceBriefResponseBriefSendingStatusActive, nil
+	case "paused":
+		return GetWorkspaceBriefResponseBriefSendingStatusPaused, nil
+	case "suspended":
+		return GetWorkspaceBriefResponseBriefSendingStatusSuspended, nil
+	}
+	var t GetWorkspaceBriefResponseBriefSendingStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (g GetWorkspaceBriefResponseBriefSendingStatus) Ptr() *GetWorkspaceBriefResponseBriefSendingStatus {
+	return &g
 }
 
 var (
@@ -3090,6 +3578,162 @@ func (r *RevokeAPIKeyResponse) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", r)
+}
+
+var (
+	sendVerificationEmailAccountResponseFieldAlreadyVerified = big.NewInt(1 << 0)
+	sendVerificationEmailAccountResponseFieldEmail           = big.NewInt(1 << 1)
+	sendVerificationEmailAccountResponseFieldExpiresAt       = big.NewInt(1 << 2)
+	sendVerificationEmailAccountResponseFieldMessage         = big.NewInt(1 << 3)
+	sendVerificationEmailAccountResponseFieldSuccess         = big.NewInt(1 << 4)
+)
+
+type SendVerificationEmailAccountResponse struct {
+	AlreadyVerified *bool      `json:"alreadyVerified,omitempty" url:"alreadyVerified,omitempty"`
+	Email           *string    `json:"email,omitempty" url:"email,omitempty"`
+	ExpiresAt       *time.Time `json:"expiresAt,omitempty" url:"expiresAt,omitempty"`
+	Message         *string    `json:"message,omitempty" url:"message,omitempty"`
+	Success         *bool      `json:"success,omitempty" url:"success,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SendVerificationEmailAccountResponse) GetAlreadyVerified() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.AlreadyVerified
+}
+
+func (s *SendVerificationEmailAccountResponse) GetEmail() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Email
+}
+
+func (s *SendVerificationEmailAccountResponse) GetExpiresAt() *time.Time {
+	if s == nil {
+		return nil
+	}
+	return s.ExpiresAt
+}
+
+func (s *SendVerificationEmailAccountResponse) GetMessage() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Message
+}
+
+func (s *SendVerificationEmailAccountResponse) GetSuccess() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.Success
+}
+
+func (s *SendVerificationEmailAccountResponse) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SendVerificationEmailAccountResponse) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetAlreadyVerified sets the AlreadyVerified field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SendVerificationEmailAccountResponse) SetAlreadyVerified(alreadyVerified *bool) {
+	s.AlreadyVerified = alreadyVerified
+	s.require(sendVerificationEmailAccountResponseFieldAlreadyVerified)
+}
+
+// SetEmail sets the Email field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SendVerificationEmailAccountResponse) SetEmail(email *string) {
+	s.Email = email
+	s.require(sendVerificationEmailAccountResponseFieldEmail)
+}
+
+// SetExpiresAt sets the ExpiresAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SendVerificationEmailAccountResponse) SetExpiresAt(expiresAt *time.Time) {
+	s.ExpiresAt = expiresAt
+	s.require(sendVerificationEmailAccountResponseFieldExpiresAt)
+}
+
+// SetMessage sets the Message field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SendVerificationEmailAccountResponse) SetMessage(message *string) {
+	s.Message = message
+	s.require(sendVerificationEmailAccountResponseFieldMessage)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SendVerificationEmailAccountResponse) SetSuccess(success *bool) {
+	s.Success = success
+	s.require(sendVerificationEmailAccountResponseFieldSuccess)
+}
+
+func (s *SendVerificationEmailAccountResponse) UnmarshalJSON(data []byte) error {
+	type embed SendVerificationEmailAccountResponse
+	var unmarshaler = struct {
+		embed
+		ExpiresAt *internal.DateTime `json:"expiresAt,omitempty"`
+	}{
+		embed: embed(*s),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*s = SendVerificationEmailAccountResponse(unmarshaler.embed)
+	s.ExpiresAt = unmarshaler.ExpiresAt.TimePtr()
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SendVerificationEmailAccountResponse) MarshalJSON() ([]byte, error) {
+	type embed SendVerificationEmailAccountResponse
+	var marshaler = struct {
+		embed
+		ExpiresAt *internal.DateTime `json:"expiresAt,omitempty"`
+	}{
+		embed:     embed(*s),
+		ExpiresAt: internal.NewOptionalDateTime(s.ExpiresAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SendVerificationEmailAccountResponse) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
 }
 
 // Replacement permission preset. Full-access keys are stored with scopes set to null, meaning all current and future permissions.

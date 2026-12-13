@@ -155,7 +155,7 @@ type EmailAiStyleCanvas struct {
 	Blocks      []map[string]any              `json:"blocks" url:"blocks"`
 	EmailPreset EmailAiStyleCanvasEmailPreset `json:"emailPreset" url:"emailPreset"`
 	FontFamily  string                        `json:"fontFamily" url:"fontFamily"`
-	// Complete editor theme. Required color keys are primary, background, surface, text, mutedText, heading, border and link. Required typography keys are baseFontSize, leadFontSize, baseLineHeight, heading1Size, heading2Size, heading3Size and buttonFontSize. Required layout keys are contentWidth, containerPaddingX, containerPaddingY, blockSpacing, baseRadius, sectionPadding, buttonPaddingX, buttonPaddingY and borderedBlockPadding. Optional theme fields match the editor, including content color, heading font, button radius and weight, layout.contentAlign (center or left) and layout.contentWidthMode (fixed or fluid).
+	// Complete editor theme. Required color keys are primary, background, surface, text, mutedText, heading, border and link. Required typography keys are baseFontSize, leadFontSize, baseLineHeight, heading1Size, heading2Size, heading3Size and buttonFontSize. Required layout keys are contentWidth, containerPaddingX, containerPaddingY, blockSpacing, baseRadius, sectionPadding, buttonPaddingX, buttonPaddingY and borderedBlockPadding. Optional theme fields match the editor, including content color, heading font, button radius and weight, layout.contentAlign (center or left) and layout.contentWidthMode (fixed or fluid) and layout.blockSpacingMode (auto or manual).
 	Theme *EmailAiStyleCanvasTheme `json:"theme" url:"theme"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -299,7 +299,7 @@ func (e EmailAiStyleCanvasEmailPreset) Ptr() *EmailAiStyleCanvasEmailPreset {
 	return &e
 }
 
-// Complete editor theme. Required color keys are primary, background, surface, text, mutedText, heading, border and link. Required typography keys are baseFontSize, leadFontSize, baseLineHeight, heading1Size, heading2Size, heading3Size and buttonFontSize. Required layout keys are contentWidth, containerPaddingX, containerPaddingY, blockSpacing, baseRadius, sectionPadding, buttonPaddingX, buttonPaddingY and borderedBlockPadding. Optional theme fields match the editor, including content color, heading font, button radius and weight, layout.contentAlign (center or left) and layout.contentWidthMode (fixed or fluid).
+// Complete editor theme. Required color keys are primary, background, surface, text, mutedText, heading, border and link. Required typography keys are baseFontSize, leadFontSize, baseLineHeight, heading1Size, heading2Size, heading3Size and buttonFontSize. Required layout keys are contentWidth, containerPaddingX, containerPaddingY, blockSpacing, baseRadius, sectionPadding, buttonPaddingX, buttonPaddingY and borderedBlockPadding. Optional theme fields match the editor, including content color, heading font, button radius and weight, layout.contentAlign (center or left) and layout.contentWidthMode (fixed or fluid) and layout.blockSpacingMode (auto or manual).
 var (
 	emailAiStyleCanvasThemeFieldColors     = big.NewInt(1 << 0)
 	emailAiStyleCanvasThemeFieldLayout     = big.NewInt(1 << 1)
@@ -438,11 +438,14 @@ func (e *EmailAiStyleCanvasTheme) String() string {
 }
 
 var (
-	emailAiStyleCanvasThemeLayoutFieldContentAlign     = big.NewInt(1 << 0)
-	emailAiStyleCanvasThemeLayoutFieldContentWidthMode = big.NewInt(1 << 1)
+	emailAiStyleCanvasThemeLayoutFieldBlockSpacingMode = big.NewInt(1 << 0)
+	emailAiStyleCanvasThemeLayoutFieldContentAlign     = big.NewInt(1 << 1)
+	emailAiStyleCanvasThemeLayoutFieldContentWidthMode = big.NewInt(1 << 2)
 )
 
 type EmailAiStyleCanvasThemeLayout struct {
+	// Preserve this value when copying a theme. Manual keeps your chosen gap in pixels. Auto spaces new body paragraphs one line apart.
+	BlockSpacingMode *EmailAiStyleCanvasThemeLayoutBlockSpacingMode `json:"blockSpacingMode,omitempty" url:"blockSpacingMode,omitempty"`
 	ContentAlign     *EmailAiStyleCanvasThemeLayoutContentAlign     `json:"contentAlign,omitempty" url:"contentAlign,omitempty"`
 	ContentWidthMode *EmailAiStyleCanvasThemeLayoutContentWidthMode `json:"contentWidthMode,omitempty" url:"contentWidthMode,omitempty"`
 
@@ -451,6 +454,13 @@ type EmailAiStyleCanvasThemeLayout struct {
 
 	extraProperties map[string]interface{}
 	rawJSON         json.RawMessage
+}
+
+func (e *EmailAiStyleCanvasThemeLayout) GetBlockSpacingMode() *EmailAiStyleCanvasThemeLayoutBlockSpacingMode {
+	if e == nil {
+		return nil
+	}
+	return e.BlockSpacingMode
 }
 
 func (e *EmailAiStyleCanvasThemeLayout) GetContentAlign() *EmailAiStyleCanvasThemeLayoutContentAlign {
@@ -479,6 +489,13 @@ func (e *EmailAiStyleCanvasThemeLayout) require(field *big.Int) {
 		e.explicitFields = big.NewInt(0)
 	}
 	e.explicitFields.Or(e.explicitFields, field)
+}
+
+// SetBlockSpacingMode sets the BlockSpacingMode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailAiStyleCanvasThemeLayout) SetBlockSpacingMode(blockSpacingMode *EmailAiStyleCanvasThemeLayoutBlockSpacingMode) {
+	e.BlockSpacingMode = blockSpacingMode
+	e.require(emailAiStyleCanvasThemeLayoutFieldBlockSpacingMode)
 }
 
 // SetContentAlign sets the ContentAlign field and marks it as non-optional;
@@ -535,6 +552,29 @@ func (e *EmailAiStyleCanvasThemeLayout) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", e)
+}
+
+// Preserve this value when copying a theme. Manual keeps your chosen gap in pixels. Auto spaces new body paragraphs one line apart.
+type EmailAiStyleCanvasThemeLayoutBlockSpacingMode string
+
+const (
+	EmailAiStyleCanvasThemeLayoutBlockSpacingModeAuto   EmailAiStyleCanvasThemeLayoutBlockSpacingMode = "auto"
+	EmailAiStyleCanvasThemeLayoutBlockSpacingModeManual EmailAiStyleCanvasThemeLayoutBlockSpacingMode = "manual"
+)
+
+func NewEmailAiStyleCanvasThemeLayoutBlockSpacingModeFromString(s string) (EmailAiStyleCanvasThemeLayoutBlockSpacingMode, error) {
+	switch s {
+	case "auto":
+		return EmailAiStyleCanvasThemeLayoutBlockSpacingModeAuto, nil
+	case "manual":
+		return EmailAiStyleCanvasThemeLayoutBlockSpacingModeManual, nil
+	}
+	var t EmailAiStyleCanvasThemeLayoutBlockSpacingMode
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EmailAiStyleCanvasThemeLayoutBlockSpacingMode) Ptr() *EmailAiStyleCanvasThemeLayoutBlockSpacingMode {
+	return &e
 }
 
 type EmailAiStyleCanvasThemeLayoutContentAlign string

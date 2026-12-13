@@ -913,6 +913,14 @@ func TestSettersSequenceCreateRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetAdditionalTriggers", func(t *testing.T) {
+		obj := &SequenceCreateRequest{}
+		var fernTestValueAdditionalTriggers *SequenceAdditionalTriggers
+		obj.SetAdditionalTriggers(fernTestValueAdditionalTriggers)
+		assert.Equal(t, fernTestValueAdditionalTriggers, obj.AdditionalTriggers)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetBccEmails", func(t *testing.T) {
 		obj := &SequenceCreateRequest{}
 		var fernTestValueBccEmails []string
@@ -1292,6 +1300,37 @@ func TestSettersMarkExplicitSequenceCreateRequest(t *testing.T) {
 
 		// Act
 		obj.SetActiveSubscribersOnly(fernTestValueActiveSubscribersOnly)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAdditionalTriggers_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceCreateRequest{}
+		var fernTestValueAdditionalTriggers *SequenceAdditionalTriggers
+
+		// Act
+		obj.SetAdditionalTriggers(fernTestValueAdditionalTriggers)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -12840,6 +12879,14 @@ func TestSettersEmailThemePatchLayout(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetBlockSpacingMode", func(t *testing.T) {
+		obj := &EmailThemePatchLayout{}
+		var fernTestValueBlockSpacingMode *EmailThemePatchLayoutBlockSpacingMode
+		obj.SetBlockSpacingMode(fernTestValueBlockSpacingMode)
+		assert.Equal(t, fernTestValueBlockSpacingMode, obj.BlockSpacingMode)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetBorderedBlockPadding", func(t *testing.T) {
 		obj := &EmailThemePatchLayout{}
 		var fernTestValueBorderedBlockPadding *float64
@@ -12987,6 +13034,39 @@ func TestGettersEmailThemePatchLayout(t *testing.T) {
 			}
 		}()
 		_ = obj.GetBlockSpacing() // Should return zero value
+	})
+
+	t.Run("GetBlockSpacingMode", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EmailThemePatchLayout{}
+		var expected *EmailThemePatchLayoutBlockSpacingMode
+		obj.BlockSpacingMode = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetBlockSpacingMode(), "getter should return the property value")
+	})
+
+	t.Run("GetBlockSpacingMode_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EmailThemePatchLayout{}
+		obj.BlockSpacingMode = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetBlockSpacingMode(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetBlockSpacingMode_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EmailThemePatchLayout
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetBlockSpacingMode() // Should return zero value
 	})
 
 	t.Run("GetBorderedBlockPadding", func(t *testing.T) {
@@ -13361,6 +13441,37 @@ func TestSettersMarkExplicitEmailThemePatchLayout(t *testing.T) {
 
 		// Act
 		obj.SetBlockSpacing(fernTestValueBlockSpacing)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetBlockSpacingMode_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EmailThemePatchLayout{}
+		var fernTestValueBlockSpacingMode *EmailThemePatchLayoutBlockSpacingMode
+
+		// Act
+		obj.SetBlockSpacingMode(fernTestValueBlockSpacingMode)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -16864,6 +16975,2485 @@ func TestSettersMarkExplicitSequenceActionResponse(t *testing.T) {
 
 		// Act
 		obj.SetWarnings(fernTestValueWarnings)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestGettersSequenceAdditionalTriggersItem(t *testing.T) {
+	t.Run("GetSequenceAdditionalTriggersItemPropertyFilters", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItem{}
+		var expected *SequenceAdditionalTriggersItemPropertyFilters
+		obj.SequenceAdditionalTriggersItemPropertyFilters = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSequenceAdditionalTriggersItemPropertyFilters(), "getter should return the property value")
+	})
+
+	t.Run("GetSequenceAdditionalTriggersItemPropertyFilters_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItem{}
+		obj.SequenceAdditionalTriggersItemPropertyFilters = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSequenceAdditionalTriggersItemPropertyFilters(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSequenceAdditionalTriggersItemPropertyFilters_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSequenceAdditionalTriggersItemPropertyFilters() // Should return zero value
+	})
+
+	t.Run("GetSequenceAdditionalTriggersItemTagName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItem{}
+		var expected *SequenceAdditionalTriggersItemTagName
+		obj.SequenceAdditionalTriggersItemTagName = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSequenceAdditionalTriggersItemTagName(), "getter should return the property value")
+	})
+
+	t.Run("GetSequenceAdditionalTriggersItemTagName_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItem{}
+		obj.SequenceAdditionalTriggersItemTagName = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSequenceAdditionalTriggersItemTagName(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSequenceAdditionalTriggersItemTagName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSequenceAdditionalTriggersItemTagName() // Should return zero value
+	})
+
+	t.Run("GetSequenceAdditionalTriggersItemListID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItem{}
+		var expected *SequenceAdditionalTriggersItemListID
+		obj.SequenceAdditionalTriggersItemListID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSequenceAdditionalTriggersItemListID(), "getter should return the property value")
+	})
+
+	t.Run("GetSequenceAdditionalTriggersItemListID_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItem{}
+		obj.SequenceAdditionalTriggersItemListID = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSequenceAdditionalTriggersItemListID(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSequenceAdditionalTriggersItemListID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSequenceAdditionalTriggersItemListID() // Should return zero value
+	})
+
+	t.Run("GetSequenceAdditionalTriggersItemFieldFromValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItem{}
+		var expected *SequenceAdditionalTriggersItemFieldFromValue
+		obj.SequenceAdditionalTriggersItemFieldFromValue = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSequenceAdditionalTriggersItemFieldFromValue(), "getter should return the property value")
+	})
+
+	t.Run("GetSequenceAdditionalTriggersItemFieldFromValue_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItem{}
+		obj.SequenceAdditionalTriggersItemFieldFromValue = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSequenceAdditionalTriggersItemFieldFromValue(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSequenceAdditionalTriggersItemFieldFromValue_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSequenceAdditionalTriggersItemFieldFromValue() // Should return zero value
+	})
+
+	t.Run("GetSequenceAdditionalTriggersItemStopOnSegmentExit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItem{}
+		var expected *SequenceAdditionalTriggersItemStopOnSegmentExit
+		obj.SequenceAdditionalTriggersItemStopOnSegmentExit = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSequenceAdditionalTriggersItemStopOnSegmentExit(), "getter should return the property value")
+	})
+
+	t.Run("GetSequenceAdditionalTriggersItemStopOnSegmentExit_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItem{}
+		obj.SequenceAdditionalTriggersItemStopOnSegmentExit = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSequenceAdditionalTriggersItemStopOnSegmentExit(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSequenceAdditionalTriggersItemStopOnSegmentExit_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSequenceAdditionalTriggersItemStopOnSegmentExit() // Should return zero value
+	})
+
+	t.Run("GetSequenceAdditionalTriggersItemFive", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItem{}
+		var expected *SequenceAdditionalTriggersItemFive
+		obj.SequenceAdditionalTriggersItemFive = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSequenceAdditionalTriggersItemFive(), "getter should return the property value")
+	})
+
+	t.Run("GetSequenceAdditionalTriggersItemFive_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItem{}
+		obj.SequenceAdditionalTriggersItemFive = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSequenceAdditionalTriggersItemFive(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSequenceAdditionalTriggersItemFive_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSequenceAdditionalTriggersItemFive() // Should return zero value
+	})
+
+	t.Run("GetSequenceAdditionalTriggersItemInactiveDays", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItem{}
+		var expected *SequenceAdditionalTriggersItemInactiveDays
+		obj.SequenceAdditionalTriggersItemInactiveDays = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSequenceAdditionalTriggersItemInactiveDays(), "getter should return the property value")
+	})
+
+	t.Run("GetSequenceAdditionalTriggersItemInactiveDays_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItem{}
+		obj.SequenceAdditionalTriggersItemInactiveDays = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSequenceAdditionalTriggersItemInactiveDays(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSequenceAdditionalTriggersItemInactiveDays_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSequenceAdditionalTriggersItemInactiveDays() // Should return zero value
+	})
+
+	t.Run("GetSequenceAdditionalTriggersItemEventName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItem{}
+		var expected *SequenceAdditionalTriggersItemEventName
+		obj.SequenceAdditionalTriggersItemEventName = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSequenceAdditionalTriggersItemEventName(), "getter should return the property value")
+	})
+
+	t.Run("GetSequenceAdditionalTriggersItemEventName_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItem{}
+		obj.SequenceAdditionalTriggersItemEventName = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSequenceAdditionalTriggersItemEventName(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSequenceAdditionalTriggersItemEventName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSequenceAdditionalTriggersItemEventName() // Should return zero value
+	})
+
+}
+
+func TestSettersSequenceAdditionalTriggersItemEventName(t *testing.T) {
+	t.Run("SetEventName", func(t *testing.T) {
+		obj := &SequenceAdditionalTriggersItemEventName{}
+		var fernTestValueEventName string
+		obj.SetEventName(fernTestValueEventName)
+		assert.Equal(t, fernTestValueEventName, obj.EventName)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetMinCount", func(t *testing.T) {
+		obj := &SequenceAdditionalTriggersItemEventName{}
+		var fernTestValueMinCount int
+		obj.SetMinCount(fernTestValueMinCount)
+		assert.Equal(t, fernTestValueMinCount, obj.MinCount)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetTimeWindowDays", func(t *testing.T) {
+		obj := &SequenceAdditionalTriggersItemEventName{}
+		var fernTestValueTimeWindowDays int
+		obj.SetTimeWindowDays(fernTestValueTimeWindowDays)
+		assert.Equal(t, fernTestValueTimeWindowDays, obj.TimeWindowDays)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetTriggerType", func(t *testing.T) {
+		obj := &SequenceAdditionalTriggersItemEventName{}
+		var fernTestValueTriggerType SequenceAdditionalTriggersItemEventNameTriggerType
+		obj.SetTriggerType(fernTestValueTriggerType)
+		assert.Equal(t, fernTestValueTriggerType, obj.TriggerType)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersSequenceAdditionalTriggersItemEventName(t *testing.T) {
+	t.Run("GetEventName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemEventName{}
+		var expected string
+		obj.EventName = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEventName(), "getter should return the property value")
+	})
+
+	t.Run("GetEventName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemEventName
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEventName() // Should return zero value
+	})
+
+	t.Run("GetMinCount", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemEventName{}
+		var expected int
+		obj.MinCount = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMinCount(), "getter should return the property value")
+	})
+
+	t.Run("GetMinCount_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemEventName
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMinCount() // Should return zero value
+	})
+
+	t.Run("GetTimeWindowDays", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemEventName{}
+		var expected int
+		obj.TimeWindowDays = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTimeWindowDays(), "getter should return the property value")
+	})
+
+	t.Run("GetTimeWindowDays_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemEventName
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTimeWindowDays() // Should return zero value
+	})
+
+	t.Run("GetTriggerType", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemEventName{}
+		var expected SequenceAdditionalTriggersItemEventNameTriggerType
+		obj.TriggerType = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTriggerType(), "getter should return the property value")
+	})
+
+	t.Run("GetTriggerType_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemEventName
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTriggerType() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitSequenceAdditionalTriggersItemEventName(t *testing.T) {
+	t.Run("SetEventName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemEventName{}
+		var fernTestValueEventName string
+
+		// Act
+		obj.SetEventName(fernTestValueEventName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetMinCount_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemEventName{}
+		var fernTestValueMinCount int
+
+		// Act
+		obj.SetMinCount(fernTestValueMinCount)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTimeWindowDays_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemEventName{}
+		var fernTestValueTimeWindowDays int
+
+		// Act
+		obj.SetTimeWindowDays(fernTestValueTimeWindowDays)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTriggerType_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemEventName{}
+		var fernTestValueTriggerType SequenceAdditionalTriggersItemEventNameTriggerType
+
+		// Act
+		obj.SetTriggerType(fernTestValueTriggerType)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersSequenceAdditionalTriggersItemFieldFromValue(t *testing.T) {
+	t.Run("SetFieldFromValue", func(t *testing.T) {
+		obj := &SequenceAdditionalTriggersItemFieldFromValue{}
+		var fernTestValueFieldFromValue *string
+		obj.SetFieldFromValue(fernTestValueFieldFromValue)
+		assert.Equal(t, fernTestValueFieldFromValue, obj.FieldFromValue)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFieldName", func(t *testing.T) {
+		obj := &SequenceAdditionalTriggersItemFieldFromValue{}
+		var fernTestValueFieldName string
+		obj.SetFieldName(fernTestValueFieldName)
+		assert.Equal(t, fernTestValueFieldName, obj.FieldName)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFieldOperator", func(t *testing.T) {
+		obj := &SequenceAdditionalTriggersItemFieldFromValue{}
+		var fernTestValueFieldOperator *SequenceAdditionalTriggersItemFieldFromValueFieldOperator
+		obj.SetFieldOperator(fernTestValueFieldOperator)
+		assert.Equal(t, fernTestValueFieldOperator, obj.FieldOperator)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFieldValue", func(t *testing.T) {
+		obj := &SequenceAdditionalTriggersItemFieldFromValue{}
+		var fernTestValueFieldValue *string
+		obj.SetFieldValue(fernTestValueFieldValue)
+		assert.Equal(t, fernTestValueFieldValue, obj.FieldValue)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetFieldValues", func(t *testing.T) {
+		obj := &SequenceAdditionalTriggersItemFieldFromValue{}
+		var fernTestValueFieldValues []string
+		obj.SetFieldValues(fernTestValueFieldValues)
+		assert.Equal(t, fernTestValueFieldValues, obj.FieldValues)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetTriggerType", func(t *testing.T) {
+		obj := &SequenceAdditionalTriggersItemFieldFromValue{}
+		var fernTestValueTriggerType SequenceAdditionalTriggersItemFieldFromValueTriggerType
+		obj.SetTriggerType(fernTestValueTriggerType)
+		assert.Equal(t, fernTestValueTriggerType, obj.TriggerType)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersSequenceAdditionalTriggersItemFieldFromValue(t *testing.T) {
+	t.Run("GetFieldFromValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemFieldFromValue{}
+		var expected *string
+		obj.FieldFromValue = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFieldFromValue(), "getter should return the property value")
+	})
+
+	t.Run("GetFieldFromValue_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemFieldFromValue{}
+		obj.FieldFromValue = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFieldFromValue(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFieldFromValue_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemFieldFromValue
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFieldFromValue() // Should return zero value
+	})
+
+	t.Run("GetFieldName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemFieldFromValue{}
+		var expected string
+		obj.FieldName = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFieldName(), "getter should return the property value")
+	})
+
+	t.Run("GetFieldName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemFieldFromValue
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFieldName() // Should return zero value
+	})
+
+	t.Run("GetFieldOperator", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemFieldFromValue{}
+		var expected *SequenceAdditionalTriggersItemFieldFromValueFieldOperator
+		obj.FieldOperator = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFieldOperator(), "getter should return the property value")
+	})
+
+	t.Run("GetFieldOperator_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemFieldFromValue{}
+		obj.FieldOperator = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFieldOperator(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFieldOperator_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemFieldFromValue
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFieldOperator() // Should return zero value
+	})
+
+	t.Run("GetFieldValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemFieldFromValue{}
+		var expected *string
+		obj.FieldValue = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFieldValue(), "getter should return the property value")
+	})
+
+	t.Run("GetFieldValue_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemFieldFromValue{}
+		obj.FieldValue = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFieldValue(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFieldValue_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemFieldFromValue
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFieldValue() // Should return zero value
+	})
+
+	t.Run("GetFieldValues", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemFieldFromValue{}
+		var expected []string
+		obj.FieldValues = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetFieldValues(), "getter should return the property value")
+	})
+
+	t.Run("GetFieldValues_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemFieldFromValue{}
+		obj.FieldValues = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetFieldValues(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetFieldValues_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemFieldFromValue
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetFieldValues() // Should return zero value
+	})
+
+	t.Run("GetTriggerType", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemFieldFromValue{}
+		var expected SequenceAdditionalTriggersItemFieldFromValueTriggerType
+		obj.TriggerType = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTriggerType(), "getter should return the property value")
+	})
+
+	t.Run("GetTriggerType_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemFieldFromValue
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTriggerType() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitSequenceAdditionalTriggersItemFieldFromValue(t *testing.T) {
+	t.Run("SetFieldFromValue_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemFieldFromValue{}
+		var fernTestValueFieldFromValue *string
+
+		// Act
+		obj.SetFieldFromValue(fernTestValueFieldFromValue)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFieldName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemFieldFromValue{}
+		var fernTestValueFieldName string
+
+		// Act
+		obj.SetFieldName(fernTestValueFieldName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFieldOperator_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemFieldFromValue{}
+		var fernTestValueFieldOperator *SequenceAdditionalTriggersItemFieldFromValueFieldOperator
+
+		// Act
+		obj.SetFieldOperator(fernTestValueFieldOperator)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFieldValue_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemFieldFromValue{}
+		var fernTestValueFieldValue *string
+
+		// Act
+		obj.SetFieldValue(fernTestValueFieldValue)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetFieldValues_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemFieldFromValue{}
+		var fernTestValueFieldValues []string
+
+		// Act
+		obj.SetFieldValues(fernTestValueFieldValues)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTriggerType_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemFieldFromValue{}
+		var fernTestValueTriggerType SequenceAdditionalTriggersItemFieldFromValueTriggerType
+
+		// Act
+		obj.SetTriggerType(fernTestValueTriggerType)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersSequenceAdditionalTriggersItemFive(t *testing.T) {
+	t.Run("SetSegmentID", func(t *testing.T) {
+		obj := &SequenceAdditionalTriggersItemFive{}
+		var fernTestValueSegmentID string
+		obj.SetSegmentID(fernTestValueSegmentID)
+		assert.Equal(t, fernTestValueSegmentID, obj.SegmentID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSegmentName", func(t *testing.T) {
+		obj := &SequenceAdditionalTriggersItemFive{}
+		var fernTestValueSegmentName *string
+		obj.SetSegmentName(fernTestValueSegmentName)
+		assert.Equal(t, fernTestValueSegmentName, obj.SegmentName)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetTriggerType", func(t *testing.T) {
+		obj := &SequenceAdditionalTriggersItemFive{}
+		var fernTestValueTriggerType SequenceAdditionalTriggersItemFiveTriggerType
+		obj.SetTriggerType(fernTestValueTriggerType)
+		assert.Equal(t, fernTestValueTriggerType, obj.TriggerType)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersSequenceAdditionalTriggersItemFive(t *testing.T) {
+	t.Run("GetSegmentID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemFive{}
+		var expected string
+		obj.SegmentID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSegmentID(), "getter should return the property value")
+	})
+
+	t.Run("GetSegmentID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemFive
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSegmentID() // Should return zero value
+	})
+
+	t.Run("GetSegmentName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemFive{}
+		var expected *string
+		obj.SegmentName = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSegmentName(), "getter should return the property value")
+	})
+
+	t.Run("GetSegmentName_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemFive{}
+		obj.SegmentName = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSegmentName(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSegmentName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemFive
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSegmentName() // Should return zero value
+	})
+
+	t.Run("GetTriggerType", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemFive{}
+		var expected SequenceAdditionalTriggersItemFiveTriggerType
+		obj.TriggerType = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTriggerType(), "getter should return the property value")
+	})
+
+	t.Run("GetTriggerType_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemFive
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTriggerType() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitSequenceAdditionalTriggersItemFive(t *testing.T) {
+	t.Run("SetSegmentID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemFive{}
+		var fernTestValueSegmentID string
+
+		// Act
+		obj.SetSegmentID(fernTestValueSegmentID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSegmentName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemFive{}
+		var fernTestValueSegmentName *string
+
+		// Act
+		obj.SetSegmentName(fernTestValueSegmentName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTriggerType_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemFive{}
+		var fernTestValueTriggerType SequenceAdditionalTriggersItemFiveTriggerType
+
+		// Act
+		obj.SetTriggerType(fernTestValueTriggerType)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersSequenceAdditionalTriggersItemInactiveDays(t *testing.T) {
+	t.Run("SetEventName", func(t *testing.T) {
+		obj := &SequenceAdditionalTriggersItemInactiveDays{}
+		var fernTestValueEventName string
+		obj.SetEventName(fernTestValueEventName)
+		assert.Equal(t, fernTestValueEventName, obj.EventName)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetInactiveDays", func(t *testing.T) {
+		obj := &SequenceAdditionalTriggersItemInactiveDays{}
+		var fernTestValueInactiveDays int
+		obj.SetInactiveDays(fernTestValueInactiveDays)
+		assert.Equal(t, fernTestValueInactiveDays, obj.InactiveDays)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetInactivityBaseline", func(t *testing.T) {
+		obj := &SequenceAdditionalTriggersItemInactiveDays{}
+		var fernTestValueInactivityBaseline *SequenceAdditionalTriggersItemInactiveDaysInactivityBaseline
+		obj.SetInactivityBaseline(fernTestValueInactivityBaseline)
+		assert.Equal(t, fernTestValueInactivityBaseline, obj.InactivityBaseline)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetTriggerType", func(t *testing.T) {
+		obj := &SequenceAdditionalTriggersItemInactiveDays{}
+		var fernTestValueTriggerType SequenceAdditionalTriggersItemInactiveDaysTriggerType
+		obj.SetTriggerType(fernTestValueTriggerType)
+		assert.Equal(t, fernTestValueTriggerType, obj.TriggerType)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersSequenceAdditionalTriggersItemInactiveDays(t *testing.T) {
+	t.Run("GetEventName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemInactiveDays{}
+		var expected string
+		obj.EventName = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEventName(), "getter should return the property value")
+	})
+
+	t.Run("GetEventName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemInactiveDays
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEventName() // Should return zero value
+	})
+
+	t.Run("GetInactiveDays", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemInactiveDays{}
+		var expected int
+		obj.InactiveDays = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetInactiveDays(), "getter should return the property value")
+	})
+
+	t.Run("GetInactiveDays_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemInactiveDays
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetInactiveDays() // Should return zero value
+	})
+
+	t.Run("GetInactivityBaseline", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemInactiveDays{}
+		var expected *SequenceAdditionalTriggersItemInactiveDaysInactivityBaseline
+		obj.InactivityBaseline = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetInactivityBaseline(), "getter should return the property value")
+	})
+
+	t.Run("GetInactivityBaseline_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemInactiveDays{}
+		obj.InactivityBaseline = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetInactivityBaseline(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetInactivityBaseline_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemInactiveDays
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetInactivityBaseline() // Should return zero value
+	})
+
+	t.Run("GetTriggerType", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemInactiveDays{}
+		var expected SequenceAdditionalTriggersItemInactiveDaysTriggerType
+		obj.TriggerType = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTriggerType(), "getter should return the property value")
+	})
+
+	t.Run("GetTriggerType_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemInactiveDays
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTriggerType() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitSequenceAdditionalTriggersItemInactiveDays(t *testing.T) {
+	t.Run("SetEventName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemInactiveDays{}
+		var fernTestValueEventName string
+
+		// Act
+		obj.SetEventName(fernTestValueEventName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetInactiveDays_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemInactiveDays{}
+		var fernTestValueInactiveDays int
+
+		// Act
+		obj.SetInactiveDays(fernTestValueInactiveDays)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetInactivityBaseline_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemInactiveDays{}
+		var fernTestValueInactivityBaseline *SequenceAdditionalTriggersItemInactiveDaysInactivityBaseline
+
+		// Act
+		obj.SetInactivityBaseline(fernTestValueInactivityBaseline)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTriggerType_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemInactiveDays{}
+		var fernTestValueTriggerType SequenceAdditionalTriggersItemInactiveDaysTriggerType
+
+		// Act
+		obj.SetTriggerType(fernTestValueTriggerType)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersSequenceAdditionalTriggersItemListID(t *testing.T) {
+	t.Run("SetListID", func(t *testing.T) {
+		obj := &SequenceAdditionalTriggersItemListID{}
+		var fernTestValueListID *string
+		obj.SetListID(fernTestValueListID)
+		assert.Equal(t, fernTestValueListID, obj.ListID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetListIDs", func(t *testing.T) {
+		obj := &SequenceAdditionalTriggersItemListID{}
+		var fernTestValueListIDs []string
+		obj.SetListIDs(fernTestValueListIDs)
+		assert.Equal(t, fernTestValueListIDs, obj.ListIDs)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetListName", func(t *testing.T) {
+		obj := &SequenceAdditionalTriggersItemListID{}
+		var fernTestValueListName *string
+		obj.SetListName(fernTestValueListName)
+		assert.Equal(t, fernTestValueListName, obj.ListName)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetListScope", func(t *testing.T) {
+		obj := &SequenceAdditionalTriggersItemListID{}
+		var fernTestValueListScope *SequenceAdditionalTriggersItemListIDListScope
+		obj.SetListScope(fernTestValueListScope)
+		assert.Equal(t, fernTestValueListScope, obj.ListScope)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetTriggerType", func(t *testing.T) {
+		obj := &SequenceAdditionalTriggersItemListID{}
+		var fernTestValueTriggerType SequenceAdditionalTriggersItemListIDTriggerType
+		obj.SetTriggerType(fernTestValueTriggerType)
+		assert.Equal(t, fernTestValueTriggerType, obj.TriggerType)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersSequenceAdditionalTriggersItemListID(t *testing.T) {
+	t.Run("GetListID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemListID{}
+		var expected *string
+		obj.ListID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetListID(), "getter should return the property value")
+	})
+
+	t.Run("GetListID_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemListID{}
+		obj.ListID = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetListID(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetListID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemListID
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetListID() // Should return zero value
+	})
+
+	t.Run("GetListIDs", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemListID{}
+		var expected []string
+		obj.ListIDs = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetListIDs(), "getter should return the property value")
+	})
+
+	t.Run("GetListIDs_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemListID{}
+		obj.ListIDs = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetListIDs(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetListIDs_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemListID
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetListIDs() // Should return zero value
+	})
+
+	t.Run("GetListName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemListID{}
+		var expected *string
+		obj.ListName = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetListName(), "getter should return the property value")
+	})
+
+	t.Run("GetListName_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemListID{}
+		obj.ListName = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetListName(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetListName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemListID
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetListName() // Should return zero value
+	})
+
+	t.Run("GetListScope", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemListID{}
+		var expected *SequenceAdditionalTriggersItemListIDListScope
+		obj.ListScope = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetListScope(), "getter should return the property value")
+	})
+
+	t.Run("GetListScope_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemListID{}
+		obj.ListScope = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetListScope(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetListScope_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemListID
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetListScope() // Should return zero value
+	})
+
+	t.Run("GetTriggerType", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemListID{}
+		var expected SequenceAdditionalTriggersItemListIDTriggerType
+		obj.TriggerType = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTriggerType(), "getter should return the property value")
+	})
+
+	t.Run("GetTriggerType_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemListID
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTriggerType() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitSequenceAdditionalTriggersItemListID(t *testing.T) {
+	t.Run("SetListID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemListID{}
+		var fernTestValueListID *string
+
+		// Act
+		obj.SetListID(fernTestValueListID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetListIDs_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemListID{}
+		var fernTestValueListIDs []string
+
+		// Act
+		obj.SetListIDs(fernTestValueListIDs)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetListName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemListID{}
+		var fernTestValueListName *string
+
+		// Act
+		obj.SetListName(fernTestValueListName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetListScope_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemListID{}
+		var fernTestValueListScope *SequenceAdditionalTriggersItemListIDListScope
+
+		// Act
+		obj.SetListScope(fernTestValueListScope)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTriggerType_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemListID{}
+		var fernTestValueTriggerType SequenceAdditionalTriggersItemListIDTriggerType
+
+		// Act
+		obj.SetTriggerType(fernTestValueTriggerType)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersSequenceAdditionalTriggersItemPropertyFilters(t *testing.T) {
+	t.Run("SetEventName", func(t *testing.T) {
+		obj := &SequenceAdditionalTriggersItemPropertyFilters{}
+		var fernTestValueEventName string
+		obj.SetEventName(fernTestValueEventName)
+		assert.Equal(t, fernTestValueEventName, obj.EventName)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetPropertyFilters", func(t *testing.T) {
+		obj := &SequenceAdditionalTriggersItemPropertyFilters{}
+		var fernTestValuePropertyFilters []*SequenceTriggerPropertyFilter
+		obj.SetPropertyFilters(fernTestValuePropertyFilters)
+		assert.Equal(t, fernTestValuePropertyFilters, obj.PropertyFilters)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetTriggerType", func(t *testing.T) {
+		obj := &SequenceAdditionalTriggersItemPropertyFilters{}
+		var fernTestValueTriggerType SequenceAdditionalTriggersItemPropertyFiltersTriggerType
+		obj.SetTriggerType(fernTestValueTriggerType)
+		assert.Equal(t, fernTestValueTriggerType, obj.TriggerType)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersSequenceAdditionalTriggersItemPropertyFilters(t *testing.T) {
+	t.Run("GetEventName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemPropertyFilters{}
+		var expected string
+		obj.EventName = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetEventName(), "getter should return the property value")
+	})
+
+	t.Run("GetEventName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemPropertyFilters
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetEventName() // Should return zero value
+	})
+
+	t.Run("GetPropertyFilters", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemPropertyFilters{}
+		var expected []*SequenceTriggerPropertyFilter
+		obj.PropertyFilters = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPropertyFilters(), "getter should return the property value")
+	})
+
+	t.Run("GetPropertyFilters_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemPropertyFilters{}
+		obj.PropertyFilters = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPropertyFilters(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPropertyFilters_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemPropertyFilters
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPropertyFilters() // Should return zero value
+	})
+
+	t.Run("GetTriggerType", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemPropertyFilters{}
+		var expected SequenceAdditionalTriggersItemPropertyFiltersTriggerType
+		obj.TriggerType = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTriggerType(), "getter should return the property value")
+	})
+
+	t.Run("GetTriggerType_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemPropertyFilters
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTriggerType() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitSequenceAdditionalTriggersItemPropertyFilters(t *testing.T) {
+	t.Run("SetEventName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemPropertyFilters{}
+		var fernTestValueEventName string
+
+		// Act
+		obj.SetEventName(fernTestValueEventName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPropertyFilters_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemPropertyFilters{}
+		var fernTestValuePropertyFilters []*SequenceTriggerPropertyFilter
+
+		// Act
+		obj.SetPropertyFilters(fernTestValuePropertyFilters)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTriggerType_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemPropertyFilters{}
+		var fernTestValueTriggerType SequenceAdditionalTriggersItemPropertyFiltersTriggerType
+
+		// Act
+		obj.SetTriggerType(fernTestValueTriggerType)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersSequenceAdditionalTriggersItemStopOnSegmentExit(t *testing.T) {
+	t.Run("SetSegmentID", func(t *testing.T) {
+		obj := &SequenceAdditionalTriggersItemStopOnSegmentExit{}
+		var fernTestValueSegmentID string
+		obj.SetSegmentID(fernTestValueSegmentID)
+		assert.Equal(t, fernTestValueSegmentID, obj.SegmentID)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetSegmentName", func(t *testing.T) {
+		obj := &SequenceAdditionalTriggersItemStopOnSegmentExit{}
+		var fernTestValueSegmentName *string
+		obj.SetSegmentName(fernTestValueSegmentName)
+		assert.Equal(t, fernTestValueSegmentName, obj.SegmentName)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetStopOnSegmentExit", func(t *testing.T) {
+		obj := &SequenceAdditionalTriggersItemStopOnSegmentExit{}
+		var fernTestValueStopOnSegmentExit *bool
+		obj.SetStopOnSegmentExit(fernTestValueStopOnSegmentExit)
+		assert.Equal(t, fernTestValueStopOnSegmentExit, obj.StopOnSegmentExit)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetTriggerType", func(t *testing.T) {
+		obj := &SequenceAdditionalTriggersItemStopOnSegmentExit{}
+		var fernTestValueTriggerType SequenceAdditionalTriggersItemStopOnSegmentExitTriggerType
+		obj.SetTriggerType(fernTestValueTriggerType)
+		assert.Equal(t, fernTestValueTriggerType, obj.TriggerType)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersSequenceAdditionalTriggersItemStopOnSegmentExit(t *testing.T) {
+	t.Run("GetSegmentID", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemStopOnSegmentExit{}
+		var expected string
+		obj.SegmentID = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSegmentID(), "getter should return the property value")
+	})
+
+	t.Run("GetSegmentID_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemStopOnSegmentExit
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSegmentID() // Should return zero value
+	})
+
+	t.Run("GetSegmentName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemStopOnSegmentExit{}
+		var expected *string
+		obj.SegmentName = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSegmentName(), "getter should return the property value")
+	})
+
+	t.Run("GetSegmentName_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemStopOnSegmentExit{}
+		obj.SegmentName = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSegmentName(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSegmentName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemStopOnSegmentExit
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSegmentName() // Should return zero value
+	})
+
+	t.Run("GetStopOnSegmentExit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemStopOnSegmentExit{}
+		var expected *bool
+		obj.StopOnSegmentExit = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetStopOnSegmentExit(), "getter should return the property value")
+	})
+
+	t.Run("GetStopOnSegmentExit_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemStopOnSegmentExit{}
+		obj.StopOnSegmentExit = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetStopOnSegmentExit(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetStopOnSegmentExit_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemStopOnSegmentExit
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetStopOnSegmentExit() // Should return zero value
+	})
+
+	t.Run("GetTriggerType", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemStopOnSegmentExit{}
+		var expected SequenceAdditionalTriggersItemStopOnSegmentExitTriggerType
+		obj.TriggerType = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTriggerType(), "getter should return the property value")
+	})
+
+	t.Run("GetTriggerType_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemStopOnSegmentExit
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTriggerType() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitSequenceAdditionalTriggersItemStopOnSegmentExit(t *testing.T) {
+	t.Run("SetSegmentID_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemStopOnSegmentExit{}
+		var fernTestValueSegmentID string
+
+		// Act
+		obj.SetSegmentID(fernTestValueSegmentID)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSegmentName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemStopOnSegmentExit{}
+		var fernTestValueSegmentName *string
+
+		// Act
+		obj.SetSegmentName(fernTestValueSegmentName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetStopOnSegmentExit_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemStopOnSegmentExit{}
+		var fernTestValueStopOnSegmentExit *bool
+
+		// Act
+		obj.SetStopOnSegmentExit(fernTestValueStopOnSegmentExit)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetTriggerType_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemStopOnSegmentExit{}
+		var fernTestValueTriggerType SequenceAdditionalTriggersItemStopOnSegmentExitTriggerType
+
+		// Act
+		obj.SetTriggerType(fernTestValueTriggerType)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestGettersSequenceAdditionalTriggersItemTagName(t *testing.T) {
+	t.Run("GetSequenceAdditionalTriggersItemTagNameTagName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemTagName{}
+		var expected *SequenceAdditionalTriggersItemTagNameTagName
+		obj.SequenceAdditionalTriggersItemTagNameTagName = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSequenceAdditionalTriggersItemTagNameTagName(), "getter should return the property value")
+	})
+
+	t.Run("GetSequenceAdditionalTriggersItemTagNameTagName_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemTagName{}
+		obj.SequenceAdditionalTriggersItemTagNameTagName = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSequenceAdditionalTriggersItemTagNameTagName(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSequenceAdditionalTriggersItemTagNameTagName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemTagName
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSequenceAdditionalTriggersItemTagNameTagName() // Should return zero value
+	})
+
+	t.Run("GetSequenceAdditionalTriggersItemTagNameTagNames", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemTagName{}
+		var expected *SequenceAdditionalTriggersItemTagNameTagNames
+		obj.SequenceAdditionalTriggersItemTagNameTagNames = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSequenceAdditionalTriggersItemTagNameTagNames(), "getter should return the property value")
+	})
+
+	t.Run("GetSequenceAdditionalTriggersItemTagNameTagNames_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemTagName{}
+		obj.SequenceAdditionalTriggersItemTagNameTagNames = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSequenceAdditionalTriggersItemTagNameTagNames(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSequenceAdditionalTriggersItemTagNameTagNames_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemTagName
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSequenceAdditionalTriggersItemTagNameTagNames() // Should return zero value
+	})
+
+}
+
+func TestSettersSequenceAdditionalTriggersItemTagNameTagName(t *testing.T) {
+	t.Run("SetTagName", func(t *testing.T) {
+		obj := &SequenceAdditionalTriggersItemTagNameTagName{}
+		var fernTestValueTagName string
+		obj.SetTagName(fernTestValueTagName)
+		assert.Equal(t, fernTestValueTagName, obj.TagName)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersSequenceAdditionalTriggersItemTagNameTagName(t *testing.T) {
+	t.Run("GetTagName", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemTagNameTagName{}
+		var expected string
+		obj.TagName = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTagName(), "getter should return the property value")
+	})
+
+	t.Run("GetTagName_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemTagNameTagName
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTagName() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitSequenceAdditionalTriggersItemTagNameTagName(t *testing.T) {
+	t.Run("SetTagName_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemTagNameTagName{}
+		var fernTestValueTagName string
+
+		// Act
+		obj.SetTagName(fernTestValueTagName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersSequenceAdditionalTriggersItemTagNameTagNames(t *testing.T) {
+	t.Run("SetTagNames", func(t *testing.T) {
+		obj := &SequenceAdditionalTriggersItemTagNameTagNames{}
+		var fernTestValueTagNames []string
+		obj.SetTagNames(fernTestValueTagNames)
+		assert.Equal(t, fernTestValueTagNames, obj.TagNames)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersSequenceAdditionalTriggersItemTagNameTagNames(t *testing.T) {
+	t.Run("GetTagNames", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemTagNameTagNames{}
+		var expected []string
+		obj.TagNames = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetTagNames(), "getter should return the property value")
+	})
+
+	t.Run("GetTagNames_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemTagNameTagNames{}
+		obj.TagNames = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetTagNames(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetTagNames_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemTagNameTagNames
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetTagNames() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitSequenceAdditionalTriggersItemTagNameTagNames(t *testing.T) {
+	t.Run("SetTagNames_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemTagNameTagNames{}
+		var fernTestValueTagNames []string
+
+		// Act
+		obj.SetTagNames(fernTestValueTagNames)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -116500,6 +119090,14 @@ func TestSettersSequenceUpdateRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetAdditionalTriggers", func(t *testing.T) {
+		obj := &SequenceUpdateRequest{}
+		var fernTestValueAdditionalTriggers *SequenceAdditionalTriggers
+		obj.SetAdditionalTriggers(fernTestValueAdditionalTriggers)
+		assert.Equal(t, fernTestValueAdditionalTriggers, obj.AdditionalTriggers)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetAudienceAutoEnroll", func(t *testing.T) {
 		obj := &SequenceUpdateRequest{}
 		var fernTestValueAudienceAutoEnroll *SequenceAudienceAutoEnroll
@@ -116966,6 +119564,37 @@ func TestSettersMarkExplicitSequenceUpdateRequest(t *testing.T) {
 
 		// Act
 		obj.SetActiveSubscribersOnly(fernTestValueActiveSubscribersOnly)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAdditionalTriggers_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceUpdateRequest{}
+		var fernTestValueAdditionalTriggers *SequenceAdditionalTriggers
+
+		// Act
+		obj.SetAdditionalTriggers(fernTestValueAdditionalTriggers)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -121542,6 +124171,303 @@ func TestJSONMarshalingSequenceActionResponse(t *testing.T) {
 	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
 		t.Parallel()
 		var obj SequenceActionResponse
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingSequenceAdditionalTriggersItemEventName(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemEventName{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled SequenceAdditionalTriggersItemEventName
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj SequenceAdditionalTriggersItemEventName
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj SequenceAdditionalTriggersItemEventName
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingSequenceAdditionalTriggersItemFieldFromValue(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemFieldFromValue{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled SequenceAdditionalTriggersItemFieldFromValue
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj SequenceAdditionalTriggersItemFieldFromValue
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj SequenceAdditionalTriggersItemFieldFromValue
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingSequenceAdditionalTriggersItemFive(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemFive{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled SequenceAdditionalTriggersItemFive
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj SequenceAdditionalTriggersItemFive
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj SequenceAdditionalTriggersItemFive
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingSequenceAdditionalTriggersItemInactiveDays(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemInactiveDays{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled SequenceAdditionalTriggersItemInactiveDays
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj SequenceAdditionalTriggersItemInactiveDays
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj SequenceAdditionalTriggersItemInactiveDays
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingSequenceAdditionalTriggersItemListID(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemListID{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled SequenceAdditionalTriggersItemListID
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj SequenceAdditionalTriggersItemListID
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj SequenceAdditionalTriggersItemListID
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingSequenceAdditionalTriggersItemPropertyFilters(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemPropertyFilters{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled SequenceAdditionalTriggersItemPropertyFilters
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj SequenceAdditionalTriggersItemPropertyFilters
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj SequenceAdditionalTriggersItemPropertyFilters
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingSequenceAdditionalTriggersItemStopOnSegmentExit(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemStopOnSegmentExit{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled SequenceAdditionalTriggersItemStopOnSegmentExit
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj SequenceAdditionalTriggersItemStopOnSegmentExit
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj SequenceAdditionalTriggersItemStopOnSegmentExit
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingSequenceAdditionalTriggersItemTagNameTagName(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemTagNameTagName{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled SequenceAdditionalTriggersItemTagNameTagName
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj SequenceAdditionalTriggersItemTagNameTagName
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj SequenceAdditionalTriggersItemTagNameTagName
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingSequenceAdditionalTriggersItemTagNameTagNames(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceAdditionalTriggersItemTagNameTagNames{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled SequenceAdditionalTriggersItemTagNameTagNames
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj SequenceAdditionalTriggersItemTagNameTagNames
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj SequenceAdditionalTriggersItemTagNameTagNames
 		err := json.Unmarshal([]byte(`{}`), &obj)
 		assert.NoError(t, err, "unmarshaling empty object should succeed")
 	})
@@ -126759,6 +129685,150 @@ func TestStringSequenceActionResponse(t *testing.T) {
 	})
 }
 
+func TestStringSequenceAdditionalTriggersItemEventName(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &SequenceAdditionalTriggersItemEventName{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemEventName
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringSequenceAdditionalTriggersItemFieldFromValue(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &SequenceAdditionalTriggersItemFieldFromValue{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemFieldFromValue
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringSequenceAdditionalTriggersItemFive(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &SequenceAdditionalTriggersItemFive{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemFive
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringSequenceAdditionalTriggersItemInactiveDays(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &SequenceAdditionalTriggersItemInactiveDays{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemInactiveDays
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringSequenceAdditionalTriggersItemListID(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &SequenceAdditionalTriggersItemListID{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemListID
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringSequenceAdditionalTriggersItemPropertyFilters(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &SequenceAdditionalTriggersItemPropertyFilters{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemPropertyFilters
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringSequenceAdditionalTriggersItemStopOnSegmentExit(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &SequenceAdditionalTriggersItemStopOnSegmentExit{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemStopOnSegmentExit
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringSequenceAdditionalTriggersItemTagNameTagName(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &SequenceAdditionalTriggersItemTagNameTagName{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemTagNameTagName
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringSequenceAdditionalTriggersItemTagNameTagNames(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &SequenceAdditionalTriggersItemTagNameTagNames{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemTagNameTagNames
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringSequenceAudience(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -129090,6 +132160,35 @@ func TestEnumEmailThemePatchChromePack(t *testing.T) {
 	})
 }
 
+func TestEnumEmailThemePatchLayoutBlockSpacingMode(t *testing.T) {
+	t.Run("NewFromString_auto", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEmailThemePatchLayoutBlockSpacingModeFromString("auto")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EmailThemePatchLayoutBlockSpacingMode("auto"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_manual", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEmailThemePatchLayoutBlockSpacingModeFromString("manual")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EmailThemePatchLayoutBlockSpacingMode("manual"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewEmailThemePatchLayoutBlockSpacingModeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewEmailThemePatchLayoutBlockSpacingModeFromString("auto")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumEmailThemePatchLayoutContentAlign(t *testing.T) {
 	t.Run("NewFromString_center", func(t *testing.T) {
 		t.Parallel()
@@ -130038,6 +133137,325 @@ func TestEnumSequenceAbTestStepSummaryTestType(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewSequenceAbTestStepSummaryTestTypeFromString("subject")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumSequenceAdditionalTriggersItemEventNameTriggerType(t *testing.T) {
+	t.Run("NewFromString_frequency", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceAdditionalTriggersItemEventNameTriggerTypeFromString("frequency")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceAdditionalTriggersItemEventNameTriggerType("frequency"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewSequenceAdditionalTriggersItemEventNameTriggerTypeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewSequenceAdditionalTriggersItemEventNameTriggerTypeFromString("frequency")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumSequenceAdditionalTriggersItemFieldFromValueFieldOperator(t *testing.T) {
+	t.Run("NewFromString_any_change", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceAdditionalTriggersItemFieldFromValueFieldOperatorFromString("any_change")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceAdditionalTriggersItemFieldFromValueFieldOperator("any_change"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_equals", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceAdditionalTriggersItemFieldFromValueFieldOperatorFromString("equals")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceAdditionalTriggersItemFieldFromValueFieldOperator("equals"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_not_equals", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceAdditionalTriggersItemFieldFromValueFieldOperatorFromString("not_equals")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceAdditionalTriggersItemFieldFromValueFieldOperator("not_equals"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_one_of", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceAdditionalTriggersItemFieldFromValueFieldOperatorFromString("one_of")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceAdditionalTriggersItemFieldFromValueFieldOperator("one_of"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_contains", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceAdditionalTriggersItemFieldFromValueFieldOperatorFromString("contains")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceAdditionalTriggersItemFieldFromValueFieldOperator("contains"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_not_contains", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceAdditionalTriggersItemFieldFromValueFieldOperatorFromString("not_contains")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceAdditionalTriggersItemFieldFromValueFieldOperator("not_contains"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_greater_than", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceAdditionalTriggersItemFieldFromValueFieldOperatorFromString("greater_than")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceAdditionalTriggersItemFieldFromValueFieldOperator("greater_than"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_less_than", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceAdditionalTriggersItemFieldFromValueFieldOperatorFromString("less_than")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceAdditionalTriggersItemFieldFromValueFieldOperator("less_than"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_is_set", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceAdditionalTriggersItemFieldFromValueFieldOperatorFromString("is_set")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceAdditionalTriggersItemFieldFromValueFieldOperator("is_set"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_is_empty", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceAdditionalTriggersItemFieldFromValueFieldOperatorFromString("is_empty")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceAdditionalTriggersItemFieldFromValueFieldOperator("is_empty"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewSequenceAdditionalTriggersItemFieldFromValueFieldOperatorFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewSequenceAdditionalTriggersItemFieldFromValueFieldOperatorFromString("any_change")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumSequenceAdditionalTriggersItemFieldFromValueTriggerType(t *testing.T) {
+	t.Run("NewFromString_field_changed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceAdditionalTriggersItemFieldFromValueTriggerTypeFromString("field_changed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceAdditionalTriggersItemFieldFromValueTriggerType("field_changed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewSequenceAdditionalTriggersItemFieldFromValueTriggerTypeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewSequenceAdditionalTriggersItemFieldFromValueTriggerTypeFromString("field_changed")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumSequenceAdditionalTriggersItemFiveTriggerType(t *testing.T) {
+	t.Run("NewFromString_segment_exited", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceAdditionalTriggersItemFiveTriggerTypeFromString("segment_exited")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceAdditionalTriggersItemFiveTriggerType("segment_exited"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewSequenceAdditionalTriggersItemFiveTriggerTypeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewSequenceAdditionalTriggersItemFiveTriggerTypeFromString("segment_exited")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumSequenceAdditionalTriggersItemInactiveDaysInactivityBaseline(t *testing.T) {
+	t.Run("NewFromString_sequence_created_at", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceAdditionalTriggersItemInactiveDaysInactivityBaselineFromString("sequence_created_at")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceAdditionalTriggersItemInactiveDaysInactivityBaseline("sequence_created_at"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_subscriber_created_at", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceAdditionalTriggersItemInactiveDaysInactivityBaselineFromString("subscriber_created_at")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceAdditionalTriggersItemInactiveDaysInactivityBaseline("subscriber_created_at"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewSequenceAdditionalTriggersItemInactiveDaysInactivityBaselineFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewSequenceAdditionalTriggersItemInactiveDaysInactivityBaselineFromString("sequence_created_at")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumSequenceAdditionalTriggersItemInactiveDaysTriggerType(t *testing.T) {
+	t.Run("NewFromString_inactivity", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceAdditionalTriggersItemInactiveDaysTriggerTypeFromString("inactivity")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceAdditionalTriggersItemInactiveDaysTriggerType("inactivity"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewSequenceAdditionalTriggersItemInactiveDaysTriggerTypeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewSequenceAdditionalTriggersItemInactiveDaysTriggerTypeFromString("inactivity")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumSequenceAdditionalTriggersItemListIDListScope(t *testing.T) {
+	t.Run("NewFromString_any_contact", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceAdditionalTriggersItemListIDListScopeFromString("any_contact")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceAdditionalTriggersItemListIDListScope("any_contact"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_any_list", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceAdditionalTriggersItemListIDListScopeFromString("any_list")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceAdditionalTriggersItemListIDListScope("any_list"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewSequenceAdditionalTriggersItemListIDListScopeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewSequenceAdditionalTriggersItemListIDListScopeFromString("any_contact")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumSequenceAdditionalTriggersItemListIDTriggerType(t *testing.T) {
+	t.Run("NewFromString_contact_added", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceAdditionalTriggersItemListIDTriggerTypeFromString("contact_added")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceAdditionalTriggersItemListIDTriggerType("contact_added"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewSequenceAdditionalTriggersItemListIDTriggerTypeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewSequenceAdditionalTriggersItemListIDTriggerTypeFromString("contact_added")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumSequenceAdditionalTriggersItemPropertyFiltersTriggerType(t *testing.T) {
+	t.Run("NewFromString_event_received", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceAdditionalTriggersItemPropertyFiltersTriggerTypeFromString("event_received")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceAdditionalTriggersItemPropertyFiltersTriggerType("event_received"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewSequenceAdditionalTriggersItemPropertyFiltersTriggerTypeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewSequenceAdditionalTriggersItemPropertyFiltersTriggerTypeFromString("event_received")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumSequenceAdditionalTriggersItemStopOnSegmentExitTriggerType(t *testing.T) {
+	t.Run("NewFromString_segment_entered", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceAdditionalTriggersItemStopOnSegmentExitTriggerTypeFromString("segment_entered")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceAdditionalTriggersItemStopOnSegmentExitTriggerType("segment_entered"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewSequenceAdditionalTriggersItemStopOnSegmentExitTriggerTypeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewSequenceAdditionalTriggersItemStopOnSegmentExitTriggerTypeFromString("segment_entered")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumSequenceAdditionalTriggersItemTagNameTriggerType(t *testing.T) {
+	t.Run("NewFromString_tag_added", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceAdditionalTriggersItemTagNameTriggerTypeFromString("tag_added")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceAdditionalTriggersItemTagNameTriggerType("tag_added"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewSequenceAdditionalTriggersItemTagNameTriggerTypeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewSequenceAdditionalTriggersItemTagNameTriggerTypeFromString("tag_added")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -133736,6 +137154,13 @@ func TestEnumSequenceStopConditionType(t *testing.T) {
 		assert.Equal(t, SequenceStopConditionType("entered_segment"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_goal_met", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceStopConditionTypeFromString("goal_met")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceStopConditionType("goal_met"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_field_changed", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewSequenceStopConditionTypeFromString("field_changed")
@@ -136736,6 +140161,213 @@ func TestExtraPropertiesSequenceActionResponse(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *SequenceActionResponse
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesSequenceAdditionalTriggersItemEventName(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &SequenceAdditionalTriggersItemEventName{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemEventName
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesSequenceAdditionalTriggersItemFieldFromValue(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &SequenceAdditionalTriggersItemFieldFromValue{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemFieldFromValue
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesSequenceAdditionalTriggersItemFive(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &SequenceAdditionalTriggersItemFive{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemFive
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesSequenceAdditionalTriggersItemInactiveDays(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &SequenceAdditionalTriggersItemInactiveDays{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemInactiveDays
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesSequenceAdditionalTriggersItemListID(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &SequenceAdditionalTriggersItemListID{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemListID
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesSequenceAdditionalTriggersItemPropertyFilters(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &SequenceAdditionalTriggersItemPropertyFilters{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemPropertyFilters
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesSequenceAdditionalTriggersItemStopOnSegmentExit(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &SequenceAdditionalTriggersItemStopOnSegmentExit{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemStopOnSegmentExit
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesSequenceAdditionalTriggersItemTagNameTagName(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &SequenceAdditionalTriggersItemTagNameTagName{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemTagNameTagName
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesSequenceAdditionalTriggersItemTagNameTagNames(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &SequenceAdditionalTriggersItemTagNameTagNames{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceAdditionalTriggersItemTagNameTagNames
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

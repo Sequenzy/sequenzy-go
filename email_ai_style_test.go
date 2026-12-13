@@ -821,6 +821,14 @@ func TestSettersMarkExplicitEmailAiStyleCanvasTheme(t *testing.T) {
 }
 
 func TestSettersEmailAiStyleCanvasThemeLayout(t *testing.T) {
+	t.Run("SetBlockSpacingMode", func(t *testing.T) {
+		obj := &EmailAiStyleCanvasThemeLayout{}
+		var fernTestValueBlockSpacingMode *EmailAiStyleCanvasThemeLayoutBlockSpacingMode
+		obj.SetBlockSpacingMode(fernTestValueBlockSpacingMode)
+		assert.Equal(t, fernTestValueBlockSpacingMode, obj.BlockSpacingMode)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetContentAlign", func(t *testing.T) {
 		obj := &EmailAiStyleCanvasThemeLayout{}
 		var fernTestValueContentAlign *EmailAiStyleCanvasThemeLayoutContentAlign
@@ -840,6 +848,39 @@ func TestSettersEmailAiStyleCanvasThemeLayout(t *testing.T) {
 }
 
 func TestGettersEmailAiStyleCanvasThemeLayout(t *testing.T) {
+	t.Run("GetBlockSpacingMode", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EmailAiStyleCanvasThemeLayout{}
+		var expected *EmailAiStyleCanvasThemeLayoutBlockSpacingMode
+		obj.BlockSpacingMode = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetBlockSpacingMode(), "getter should return the property value")
+	})
+
+	t.Run("GetBlockSpacingMode_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EmailAiStyleCanvasThemeLayout{}
+		obj.BlockSpacingMode = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetBlockSpacingMode(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetBlockSpacingMode_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *EmailAiStyleCanvasThemeLayout
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetBlockSpacingMode() // Should return zero value
+	})
+
 	t.Run("GetContentAlign", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -909,6 +950,37 @@ func TestGettersEmailAiStyleCanvasThemeLayout(t *testing.T) {
 }
 
 func TestSettersMarkExplicitEmailAiStyleCanvasThemeLayout(t *testing.T) {
+	t.Run("SetBlockSpacingMode_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &EmailAiStyleCanvasThemeLayout{}
+		var fernTestValueBlockSpacingMode *EmailAiStyleCanvasThemeLayoutBlockSpacingMode
+
+		// Act
+		obj.SetBlockSpacingMode(fernTestValueBlockSpacingMode)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetContentAlign_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -2898,6 +2970,35 @@ func TestEnumEmailAiStyleCanvasEmailPreset(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewEmailAiStyleCanvasEmailPresetFromString("branded")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumEmailAiStyleCanvasThemeLayoutBlockSpacingMode(t *testing.T) {
+	t.Run("NewFromString_auto", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEmailAiStyleCanvasThemeLayoutBlockSpacingModeFromString("auto")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EmailAiStyleCanvasThemeLayoutBlockSpacingMode("auto"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_manual", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewEmailAiStyleCanvasThemeLayoutBlockSpacingModeFromString("manual")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, EmailAiStyleCanvasThemeLayoutBlockSpacingMode("manual"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewEmailAiStyleCanvasThemeLayoutBlockSpacingModeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewEmailAiStyleCanvasThemeLayoutBlockSpacingModeFromString("auto")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)

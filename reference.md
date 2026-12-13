@@ -1568,6 +1568,66 @@ client.Account.RevokeAPIKey(
 </dl>
 </details>
 
+<details><summary><code>client.Account.SendVerificationEmail(request) -> *sequenzygo.SendVerificationEmailAccountResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Emails a 30-minute single-use verification link to the authenticated account owner's own signup address (never accepts a recipient address). Use when an endpoint returns EMAIL_VERIFICATION_REQUIRED. Rate-limited (60s cooldown, max 3 per hour) and returns alreadyVerified=true without sending if the address is already verified.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := map[string]any{
+    "key": "value",
+}
+client.Account.SendVerificationEmail(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request:** `map[string]any` 
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.Account.UpdateAPIKey(APIKeyID, request) -> *sequenzygo.UpdateAPIKeyResponse</code></summary>
 <dl>
 <dd>
@@ -26348,6 +26408,14 @@ client.Sequences.Create(
 <dl>
 <dd>
 
+**additionalTriggers:** `*sequenzygo.SequenceAdditionalTriggers` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **bccEmails:** `[]string` — Addresses blind-copied on every sequence email.
     
 </dd>
@@ -26644,7 +26712,7 @@ client.Sequences.Create(
 <dl>
 <dd>
 
-**sendToNotSubscribed:** `*bool` — Whether marketing emails in this sequence also go to contacts whose status is `not_subscribed` (never opted in, never opted out). Omit it or pass `null` to use the default for the trigger: `true` when the sequence starts on the `ecommerce.checkout_started` event, `false` otherwise. Unsubscribed and bounced contacts never receive marketing email. With `activeSubscribersOnly: true`, not subscribed contacts do not enter the sequence at all.
+**sendToNotSubscribed:** `*bool` — Whether marketing emails in this sequence also go to contacts whose status is `not_subscribed` (never opted in, never opted out). Omit it or pass `null` to use the default for the trigger: `true` when the only trigger is the `ecommerce.checkout_started` event, `false` otherwise. Unsubscribed and bounced contacts never receive marketing email. With `activeSubscribersOnly: true`, not subscribed contacts do not enter the sequence at all.
     
 </dd>
 </dl>
@@ -31726,6 +31794,14 @@ client.Sequences.Update(
 <dl>
 <dd>
 
+**additionalTriggers:** `*sequenzygo.SequenceAdditionalTriggers` 
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **audienceAutoEnroll:** `*sequenzygo.SequenceAudienceAutoEnroll` — Keep enrolling later joiners of an audience until the last key date. Null clears it. Changing the trigger away from manual switches it off (endedReason "disabled").
     
 </dd>
@@ -32062,7 +32138,7 @@ client.Sequences.Update(
 <dl>
 <dd>
 
-**sendToNotSubscribed:** `*bool` — Whether marketing emails in this sequence also go to contacts whose status is `not_subscribed` (never opted in, never opted out). Omit it to keep the current choice. Pass `null` to go back to the default for the trigger: `true` when the sequence starts on the `ecommerce.checkout_started` event, `false` otherwise. Unsubscribed and bounced contacts never receive marketing email. With `activeSubscribersOnly: true`, not subscribed contacts do not enter the sequence at all.
+**sendToNotSubscribed:** `*bool` — Whether marketing emails in this sequence also go to contacts whose status is `not_subscribed` (never opted in, never opted out). Omit it to keep the current choice. Pass `null` to go back to the default for the trigger: `true` when the only trigger is the `ecommerce.checkout_started` event, `false` otherwise. Unsubscribed and bounced contacts never receive marketing email. With `activeSubscribersOnly: true`, not subscribed contacts do not enter the sequence at all.
     
 </dd>
 </dl>

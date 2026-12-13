@@ -396,57 +396,59 @@ func (c *ConfigureInboundWebhookSequencesRequest) MarshalJSON() ([]byte, error) 
 
 var (
 	sequenceCreateRequestFieldActiveSubscribersOnly = big.NewInt(1 << 0)
-	sequenceCreateRequestFieldBccEmails             = big.NewInt(1 << 1)
-	sequenceCreateRequestFieldCustomIntegration     = big.NewInt(1 << 2)
-	sequenceCreateRequestFieldDescription           = big.NewInt(1 << 3)
-	sequenceCreateRequestFieldDurationDays          = big.NewInt(1 << 4)
-	sequenceCreateRequestFieldEmailCount            = big.NewInt(1 << 5)
-	sequenceCreateRequestFieldEmailStyle            = big.NewInt(1 << 6)
-	sequenceCreateRequestFieldEnrollmentFieldPath   = big.NewInt(1 << 7)
-	sequenceCreateRequestFieldEnrollmentMode        = big.NewInt(1 << 8)
-	sequenceCreateRequestFieldEventName             = big.NewInt(1 << 9)
-	sequenceCreateRequestFieldFieldFromValue        = big.NewInt(1 << 10)
-	sequenceCreateRequestFieldFieldName             = big.NewInt(1 << 11)
-	sequenceCreateRequestFieldFieldOperator         = big.NewInt(1 << 12)
-	sequenceCreateRequestFieldFieldValue            = big.NewInt(1 << 13)
-	sequenceCreateRequestFieldFieldValues           = big.NewInt(1 << 14)
-	sequenceCreateRequestFieldFrequencyCapEnabled   = big.NewInt(1 << 15)
-	sequenceCreateRequestFieldFromEmail             = big.NewInt(1 << 16)
-	sequenceCreateRequestFieldFromName              = big.NewInt(1 << 17)
-	sequenceCreateRequestFieldGoal                  = big.NewInt(1 << 18)
-	sequenceCreateRequestFieldInactiveDays          = big.NewInt(1 << 19)
-	sequenceCreateRequestFieldInactivityBaseline    = big.NewInt(1 << 20)
-	sequenceCreateRequestFieldIntegrationEventKey   = big.NewInt(1 << 21)
-	sequenceCreateRequestFieldIntegrationSlug       = big.NewInt(1 << 22)
-	sequenceCreateRequestFieldKeyDates              = big.NewInt(1 << 23)
-	sequenceCreateRequestFieldLabels                = big.NewInt(1 << 24)
-	sequenceCreateRequestFieldListID                = big.NewInt(1 << 25)
-	sequenceCreateRequestFieldListIDs               = big.NewInt(1 << 26)
-	sequenceCreateRequestFieldListScope             = big.NewInt(1 << 27)
-	sequenceCreateRequestFieldMinCount              = big.NewInt(1 << 28)
-	sequenceCreateRequestFieldName                  = big.NewInt(1 << 29)
-	sequenceCreateRequestFieldPropertyFilters       = big.NewInt(1 << 30)
-	sequenceCreateRequestFieldPublicName            = big.NewInt(1 << 31)
-	sequenceCreateRequestFieldReplyProfileID        = big.NewInt(1 << 32)
-	sequenceCreateRequestFieldReplyTo               = big.NewInt(1 << 33)
-	sequenceCreateRequestFieldReplyToName           = big.NewInt(1 << 34)
-	sequenceCreateRequestFieldSegmentID             = big.NewInt(1 << 35)
-	sequenceCreateRequestFieldSenderProfileID       = big.NewInt(1 << 36)
-	sequenceCreateRequestFieldSendingWindow         = big.NewInt(1 << 37)
-	sequenceCreateRequestFieldSendToNotSubscribed   = big.NewInt(1 << 38)
-	sequenceCreateRequestFieldSteps                 = big.NewInt(1 << 39)
-	sequenceCreateRequestFieldStopCondition         = big.NewInt(1 << 40)
-	sequenceCreateRequestFieldStopOnSegmentExit     = big.NewInt(1 << 41)
-	sequenceCreateRequestFieldTagName               = big.NewInt(1 << 42)
-	sequenceCreateRequestFieldTagNames              = big.NewInt(1 << 43)
-	sequenceCreateRequestFieldTimeWindowDays        = big.NewInt(1 << 44)
-	sequenceCreateRequestFieldTrigger               = big.NewInt(1 << 45)
-	sequenceCreateRequestFieldUserCancellable       = big.NewInt(1 << 46)
+	sequenceCreateRequestFieldAdditionalTriggers    = big.NewInt(1 << 1)
+	sequenceCreateRequestFieldBccEmails             = big.NewInt(1 << 2)
+	sequenceCreateRequestFieldCustomIntegration     = big.NewInt(1 << 3)
+	sequenceCreateRequestFieldDescription           = big.NewInt(1 << 4)
+	sequenceCreateRequestFieldDurationDays          = big.NewInt(1 << 5)
+	sequenceCreateRequestFieldEmailCount            = big.NewInt(1 << 6)
+	sequenceCreateRequestFieldEmailStyle            = big.NewInt(1 << 7)
+	sequenceCreateRequestFieldEnrollmentFieldPath   = big.NewInt(1 << 8)
+	sequenceCreateRequestFieldEnrollmentMode        = big.NewInt(1 << 9)
+	sequenceCreateRequestFieldEventName             = big.NewInt(1 << 10)
+	sequenceCreateRequestFieldFieldFromValue        = big.NewInt(1 << 11)
+	sequenceCreateRequestFieldFieldName             = big.NewInt(1 << 12)
+	sequenceCreateRequestFieldFieldOperator         = big.NewInt(1 << 13)
+	sequenceCreateRequestFieldFieldValue            = big.NewInt(1 << 14)
+	sequenceCreateRequestFieldFieldValues           = big.NewInt(1 << 15)
+	sequenceCreateRequestFieldFrequencyCapEnabled   = big.NewInt(1 << 16)
+	sequenceCreateRequestFieldFromEmail             = big.NewInt(1 << 17)
+	sequenceCreateRequestFieldFromName              = big.NewInt(1 << 18)
+	sequenceCreateRequestFieldGoal                  = big.NewInt(1 << 19)
+	sequenceCreateRequestFieldInactiveDays          = big.NewInt(1 << 20)
+	sequenceCreateRequestFieldInactivityBaseline    = big.NewInt(1 << 21)
+	sequenceCreateRequestFieldIntegrationEventKey   = big.NewInt(1 << 22)
+	sequenceCreateRequestFieldIntegrationSlug       = big.NewInt(1 << 23)
+	sequenceCreateRequestFieldKeyDates              = big.NewInt(1 << 24)
+	sequenceCreateRequestFieldLabels                = big.NewInt(1 << 25)
+	sequenceCreateRequestFieldListID                = big.NewInt(1 << 26)
+	sequenceCreateRequestFieldListIDs               = big.NewInt(1 << 27)
+	sequenceCreateRequestFieldListScope             = big.NewInt(1 << 28)
+	sequenceCreateRequestFieldMinCount              = big.NewInt(1 << 29)
+	sequenceCreateRequestFieldName                  = big.NewInt(1 << 30)
+	sequenceCreateRequestFieldPropertyFilters       = big.NewInt(1 << 31)
+	sequenceCreateRequestFieldPublicName            = big.NewInt(1 << 32)
+	sequenceCreateRequestFieldReplyProfileID        = big.NewInt(1 << 33)
+	sequenceCreateRequestFieldReplyTo               = big.NewInt(1 << 34)
+	sequenceCreateRequestFieldReplyToName           = big.NewInt(1 << 35)
+	sequenceCreateRequestFieldSegmentID             = big.NewInt(1 << 36)
+	sequenceCreateRequestFieldSenderProfileID       = big.NewInt(1 << 37)
+	sequenceCreateRequestFieldSendingWindow         = big.NewInt(1 << 38)
+	sequenceCreateRequestFieldSendToNotSubscribed   = big.NewInt(1 << 39)
+	sequenceCreateRequestFieldSteps                 = big.NewInt(1 << 40)
+	sequenceCreateRequestFieldStopCondition         = big.NewInt(1 << 41)
+	sequenceCreateRequestFieldStopOnSegmentExit     = big.NewInt(1 << 42)
+	sequenceCreateRequestFieldTagName               = big.NewInt(1 << 43)
+	sequenceCreateRequestFieldTagNames              = big.NewInt(1 << 44)
+	sequenceCreateRequestFieldTimeWindowDays        = big.NewInt(1 << 45)
+	sequenceCreateRequestFieldTrigger               = big.NewInt(1 << 46)
+	sequenceCreateRequestFieldUserCancellable       = big.NewInt(1 << 47)
 )
 
 type SequenceCreateRequest struct {
 	// Only enroll contacts whose status is `active`. Defaults to `false`: unsubscribed, bounced and not subscribed contacts still enter on tag, event, list and contact triggers so non-marketing steps run for them. Marketing emails are skipped at send time for unsubscribed and bounced contacts, and for not subscribed contacts unless `sendToNotSubscribed` is on. When `true`, none of them enter, including not subscribed contacts when `sendToNotSubscribed` is on. Pending double opt-in contacts still wait for confirmation.
-	ActiveSubscribersOnly *bool `json:"activeSubscribersOnly,omitempty" url:"-"`
+	ActiveSubscribersOnly *bool                       `json:"activeSubscribersOnly,omitempty" url:"-"`
+	AdditionalTriggers    *SequenceAdditionalTriggers `json:"additionalTriggers,omitempty" url:"-"`
 	// Addresses blind-copied on every sequence email.
 	BccEmails []string `json:"bccEmails,omitempty" url:"-"`
 	// Custom inbound-webhook integration metadata.
@@ -518,7 +520,7 @@ type SequenceCreateRequest struct {
 	// Existing sender profile ID. It already supplies both the From address and display name, so send it on its own and omit fromEmail and fromName. To keep this profile under a different display name, set fromName on the email steps instead, where it is a per-step override.
 	SenderProfileID *string                `json:"senderProfileId,omitempty" url:"-"`
 	SendingWindow   *SequenceSendingWindow `json:"sendingWindow,omitempty" url:"-"`
-	// Whether marketing emails in this sequence also go to contacts whose status is `not_subscribed` (never opted in, never opted out). Omit it or pass `null` to use the default for the trigger: `true` when the sequence starts on the `ecommerce.checkout_started` event, `false` otherwise. Unsubscribed and bounced contacts never receive marketing email. With `activeSubscribersOnly: true`, not subscribed contacts do not enter the sequence at all.
+	// Whether marketing emails in this sequence also go to contacts whose status is `not_subscribed` (never opted in, never opted out). Omit it or pass `null` to use the default for the trigger: `true` when the only trigger is the `ecommerce.checkout_started` event, `false` otherwise. Unsubscribed and bounced contacts never receive marketing email. With `activeSubscribersOnly: true`, not subscribed contacts do not enter the sequence at all.
 	SendToNotSubscribed *bool `json:"sendToNotSubscribed,omitempty" url:"-"`
 	// Explicit email and action steps. Provide either steps or goal, or omit both for a blank dashboard-compatible draft.
 	Steps         []*SequenceStepInput   `json:"steps,omitempty" url:"-"`
@@ -552,6 +554,13 @@ func (s *SequenceCreateRequest) require(field *big.Int) {
 func (s *SequenceCreateRequest) SetActiveSubscribersOnly(activeSubscribersOnly *bool) {
 	s.ActiveSubscribersOnly = activeSubscribersOnly
 	s.require(sequenceCreateRequestFieldActiveSubscribersOnly)
+}
+
+// SetAdditionalTriggers sets the AdditionalTriggers field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceCreateRequest) SetAdditionalTriggers(additionalTriggers *SequenceAdditionalTriggers) {
+	s.AdditionalTriggers = additionalTriggers
+	s.require(sequenceCreateRequestFieldAdditionalTriggers)
 }
 
 // SetBccEmails sets the BccEmails field and marks it as non-optional;
@@ -4861,27 +4870,30 @@ func (e *EmailThemePatchColors) String() string {
 var (
 	emailThemePatchLayoutFieldBaseRadius           = big.NewInt(1 << 0)
 	emailThemePatchLayoutFieldBlockSpacing         = big.NewInt(1 << 1)
-	emailThemePatchLayoutFieldBorderedBlockPadding = big.NewInt(1 << 2)
-	emailThemePatchLayoutFieldButtonPaddingX       = big.NewInt(1 << 3)
-	emailThemePatchLayoutFieldButtonPaddingY       = big.NewInt(1 << 4)
-	emailThemePatchLayoutFieldButtonRadius         = big.NewInt(1 << 5)
-	emailThemePatchLayoutFieldContainerPaddingX    = big.NewInt(1 << 6)
-	emailThemePatchLayoutFieldContainerPaddingY    = big.NewInt(1 << 7)
-	emailThemePatchLayoutFieldContentAlign         = big.NewInt(1 << 8)
-	emailThemePatchLayoutFieldContentWidth         = big.NewInt(1 << 9)
-	emailThemePatchLayoutFieldContentWidthMode     = big.NewInt(1 << 10)
-	emailThemePatchLayoutFieldSectionPadding       = big.NewInt(1 << 11)
+	emailThemePatchLayoutFieldBlockSpacingMode     = big.NewInt(1 << 2)
+	emailThemePatchLayoutFieldBorderedBlockPadding = big.NewInt(1 << 3)
+	emailThemePatchLayoutFieldButtonPaddingX       = big.NewInt(1 << 4)
+	emailThemePatchLayoutFieldButtonPaddingY       = big.NewInt(1 << 5)
+	emailThemePatchLayoutFieldButtonRadius         = big.NewInt(1 << 6)
+	emailThemePatchLayoutFieldContainerPaddingX    = big.NewInt(1 << 7)
+	emailThemePatchLayoutFieldContainerPaddingY    = big.NewInt(1 << 8)
+	emailThemePatchLayoutFieldContentAlign         = big.NewInt(1 << 9)
+	emailThemePatchLayoutFieldContentWidth         = big.NewInt(1 << 10)
+	emailThemePatchLayoutFieldContentWidthMode     = big.NewInt(1 << 11)
+	emailThemePatchLayoutFieldSectionPadding       = big.NewInt(1 << 12)
 )
 
 type EmailThemePatchLayout struct {
-	BaseRadius           *float64 `json:"baseRadius,omitempty" url:"baseRadius,omitempty"`
-	BlockSpacing         *float64 `json:"blockSpacing,omitempty" url:"blockSpacing,omitempty"`
-	BorderedBlockPadding *float64 `json:"borderedBlockPadding,omitempty" url:"borderedBlockPadding,omitempty"`
-	ButtonPaddingX       *float64 `json:"buttonPaddingX,omitempty" url:"buttonPaddingX,omitempty"`
-	ButtonPaddingY       *float64 `json:"buttonPaddingY,omitempty" url:"buttonPaddingY,omitempty"`
-	ButtonRadius         *float64 `json:"buttonRadius,omitempty" url:"buttonRadius,omitempty"`
-	ContainerPaddingX    *float64 `json:"containerPaddingX,omitempty" url:"containerPaddingX,omitempty"`
-	ContainerPaddingY    *float64 `json:"containerPaddingY,omitempty" url:"containerPaddingY,omitempty"`
+	BaseRadius   *float64 `json:"baseRadius,omitempty" url:"baseRadius,omitempty"`
+	BlockSpacing *float64 `json:"blockSpacing,omitempty" url:"blockSpacing,omitempty"`
+	// Preserve this value when copying a theme. Manual keeps your chosen gap in pixels. Auto spaces new body paragraphs one line apart.
+	BlockSpacingMode     *EmailThemePatchLayoutBlockSpacingMode `json:"blockSpacingMode,omitempty" url:"blockSpacingMode,omitempty"`
+	BorderedBlockPadding *float64                               `json:"borderedBlockPadding,omitempty" url:"borderedBlockPadding,omitempty"`
+	ButtonPaddingX       *float64                               `json:"buttonPaddingX,omitempty" url:"buttonPaddingX,omitempty"`
+	ButtonPaddingY       *float64                               `json:"buttonPaddingY,omitempty" url:"buttonPaddingY,omitempty"`
+	ButtonRadius         *float64                               `json:"buttonRadius,omitempty" url:"buttonRadius,omitempty"`
+	ContainerPaddingX    *float64                               `json:"containerPaddingX,omitempty" url:"containerPaddingX,omitempty"`
+	ContainerPaddingY    *float64                               `json:"containerPaddingY,omitempty" url:"containerPaddingY,omitempty"`
 	// Where the content column sits in a wide email client. center (default) or left (flush left, like a plain personal email). With left, buttons, the logo and footers line up on the left too unless set to right, or centered with styles.keepAlign. Phones show the column full width either way.
 	ContentAlign *EmailThemePatchLayoutContentAlign `json:"contentAlign,omitempty" url:"contentAlign,omitempty"`
 	ContentWidth *float64                           `json:"contentWidth,omitempty" url:"contentWidth,omitempty"`
@@ -4908,6 +4920,13 @@ func (e *EmailThemePatchLayout) GetBlockSpacing() *float64 {
 		return nil
 	}
 	return e.BlockSpacing
+}
+
+func (e *EmailThemePatchLayout) GetBlockSpacingMode() *EmailThemePatchLayoutBlockSpacingMode {
+	if e == nil {
+		return nil
+	}
+	return e.BlockSpacingMode
 }
 
 func (e *EmailThemePatchLayout) GetBorderedBlockPadding() *float64 {
@@ -5006,6 +5025,13 @@ func (e *EmailThemePatchLayout) SetBaseRadius(baseRadius *float64) {
 func (e *EmailThemePatchLayout) SetBlockSpacing(blockSpacing *float64) {
 	e.BlockSpacing = blockSpacing
 	e.require(emailThemePatchLayoutFieldBlockSpacing)
+}
+
+// SetBlockSpacingMode sets the BlockSpacingMode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (e *EmailThemePatchLayout) SetBlockSpacingMode(blockSpacingMode *EmailThemePatchLayoutBlockSpacingMode) {
+	e.BlockSpacingMode = blockSpacingMode
+	e.require(emailThemePatchLayoutFieldBlockSpacingMode)
 }
 
 // SetBorderedBlockPadding sets the BorderedBlockPadding field and marks it as non-optional;
@@ -5118,6 +5144,29 @@ func (e *EmailThemePatchLayout) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", e)
+}
+
+// Preserve this value when copying a theme. Manual keeps your chosen gap in pixels. Auto spaces new body paragraphs one line apart.
+type EmailThemePatchLayoutBlockSpacingMode string
+
+const (
+	EmailThemePatchLayoutBlockSpacingModeAuto   EmailThemePatchLayoutBlockSpacingMode = "auto"
+	EmailThemePatchLayoutBlockSpacingModeManual EmailThemePatchLayoutBlockSpacingMode = "manual"
+)
+
+func NewEmailThemePatchLayoutBlockSpacingModeFromString(s string) (EmailThemePatchLayoutBlockSpacingMode, error) {
+	switch s {
+	case "auto":
+		return EmailThemePatchLayoutBlockSpacingModeAuto, nil
+	case "manual":
+		return EmailThemePatchLayoutBlockSpacingModeManual, nil
+	}
+	var t EmailThemePatchLayoutBlockSpacingMode
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (e EmailThemePatchLayoutBlockSpacingMode) Ptr() *EmailThemePatchLayoutBlockSpacingMode {
+	return &e
 }
 
 // Where the content column sits in a wide email client. center (default) or left (flush left, like a plain personal email). With left, buttons, the logo and footers line up on the left too unless set to right, or centered with styles.keepAlign. Phones show the column full width either way.
@@ -6271,6 +6320,1609 @@ func (s *SequenceActionResponse) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", s)
+}
+
+// Any rule can start the same sequence. Supply any non-manual trigger as the primary trigger. Put an attached webhook in the primary trigger. A sequence can include at most one segment trigger (segment_entered or segment_exited) and at most one time trigger (inactivity or frequency). All filters within one event rule must match. Tag names and list IDs within a rule are alternatives. Omit on create for a single trigger. A trigger replacement replaces the whole array. Use [] to clear it. Null and nested rules are invalid.
+type SequenceAdditionalTriggers = []*SequenceAdditionalTriggersItem
+
+type SequenceAdditionalTriggersItem struct {
+	SequenceAdditionalTriggersItemPropertyFilters   *SequenceAdditionalTriggersItemPropertyFilters
+	SequenceAdditionalTriggersItemTagName           *SequenceAdditionalTriggersItemTagName
+	SequenceAdditionalTriggersItemListID            *SequenceAdditionalTriggersItemListID
+	SequenceAdditionalTriggersItemFieldFromValue    *SequenceAdditionalTriggersItemFieldFromValue
+	SequenceAdditionalTriggersItemStopOnSegmentExit *SequenceAdditionalTriggersItemStopOnSegmentExit
+	SequenceAdditionalTriggersItemFive              *SequenceAdditionalTriggersItemFive
+	SequenceAdditionalTriggersItemInactiveDays      *SequenceAdditionalTriggersItemInactiveDays
+	SequenceAdditionalTriggersItemEventName         *SequenceAdditionalTriggersItemEventName
+
+	typ string
+}
+
+func (s *SequenceAdditionalTriggersItem) GetSequenceAdditionalTriggersItemPropertyFilters() *SequenceAdditionalTriggersItemPropertyFilters {
+	if s == nil {
+		return nil
+	}
+	return s.SequenceAdditionalTriggersItemPropertyFilters
+}
+
+func (s *SequenceAdditionalTriggersItem) GetSequenceAdditionalTriggersItemTagName() *SequenceAdditionalTriggersItemTagName {
+	if s == nil {
+		return nil
+	}
+	return s.SequenceAdditionalTriggersItemTagName
+}
+
+func (s *SequenceAdditionalTriggersItem) GetSequenceAdditionalTriggersItemListID() *SequenceAdditionalTriggersItemListID {
+	if s == nil {
+		return nil
+	}
+	return s.SequenceAdditionalTriggersItemListID
+}
+
+func (s *SequenceAdditionalTriggersItem) GetSequenceAdditionalTriggersItemFieldFromValue() *SequenceAdditionalTriggersItemFieldFromValue {
+	if s == nil {
+		return nil
+	}
+	return s.SequenceAdditionalTriggersItemFieldFromValue
+}
+
+func (s *SequenceAdditionalTriggersItem) GetSequenceAdditionalTriggersItemStopOnSegmentExit() *SequenceAdditionalTriggersItemStopOnSegmentExit {
+	if s == nil {
+		return nil
+	}
+	return s.SequenceAdditionalTriggersItemStopOnSegmentExit
+}
+
+func (s *SequenceAdditionalTriggersItem) GetSequenceAdditionalTriggersItemFive() *SequenceAdditionalTriggersItemFive {
+	if s == nil {
+		return nil
+	}
+	return s.SequenceAdditionalTriggersItemFive
+}
+
+func (s *SequenceAdditionalTriggersItem) GetSequenceAdditionalTriggersItemInactiveDays() *SequenceAdditionalTriggersItemInactiveDays {
+	if s == nil {
+		return nil
+	}
+	return s.SequenceAdditionalTriggersItemInactiveDays
+}
+
+func (s *SequenceAdditionalTriggersItem) GetSequenceAdditionalTriggersItemEventName() *SequenceAdditionalTriggersItemEventName {
+	if s == nil {
+		return nil
+	}
+	return s.SequenceAdditionalTriggersItemEventName
+}
+
+func (s *SequenceAdditionalTriggersItem) UnmarshalJSON(data []byte) error {
+	valueSequenceAdditionalTriggersItemPropertyFilters := new(SequenceAdditionalTriggersItemPropertyFilters)
+	if err := json.Unmarshal(data, &valueSequenceAdditionalTriggersItemPropertyFilters); err == nil {
+		s.typ = "SequenceAdditionalTriggersItemPropertyFilters"
+		s.SequenceAdditionalTriggersItemPropertyFilters = valueSequenceAdditionalTriggersItemPropertyFilters
+		return nil
+	}
+	valueSequenceAdditionalTriggersItemTagName := new(SequenceAdditionalTriggersItemTagName)
+	if err := json.Unmarshal(data, &valueSequenceAdditionalTriggersItemTagName); err == nil {
+		s.typ = "SequenceAdditionalTriggersItemTagName"
+		s.SequenceAdditionalTriggersItemTagName = valueSequenceAdditionalTriggersItemTagName
+		return nil
+	}
+	valueSequenceAdditionalTriggersItemListID := new(SequenceAdditionalTriggersItemListID)
+	if err := json.Unmarshal(data, &valueSequenceAdditionalTriggersItemListID); err == nil {
+		s.typ = "SequenceAdditionalTriggersItemListID"
+		s.SequenceAdditionalTriggersItemListID = valueSequenceAdditionalTriggersItemListID
+		return nil
+	}
+	valueSequenceAdditionalTriggersItemFieldFromValue := new(SequenceAdditionalTriggersItemFieldFromValue)
+	if err := json.Unmarshal(data, &valueSequenceAdditionalTriggersItemFieldFromValue); err == nil {
+		s.typ = "SequenceAdditionalTriggersItemFieldFromValue"
+		s.SequenceAdditionalTriggersItemFieldFromValue = valueSequenceAdditionalTriggersItemFieldFromValue
+		return nil
+	}
+	valueSequenceAdditionalTriggersItemStopOnSegmentExit := new(SequenceAdditionalTriggersItemStopOnSegmentExit)
+	if err := json.Unmarshal(data, &valueSequenceAdditionalTriggersItemStopOnSegmentExit); err == nil {
+		s.typ = "SequenceAdditionalTriggersItemStopOnSegmentExit"
+		s.SequenceAdditionalTriggersItemStopOnSegmentExit = valueSequenceAdditionalTriggersItemStopOnSegmentExit
+		return nil
+	}
+	valueSequenceAdditionalTriggersItemFive := new(SequenceAdditionalTriggersItemFive)
+	if err := json.Unmarshal(data, &valueSequenceAdditionalTriggersItemFive); err == nil {
+		s.typ = "SequenceAdditionalTriggersItemFive"
+		s.SequenceAdditionalTriggersItemFive = valueSequenceAdditionalTriggersItemFive
+		return nil
+	}
+	valueSequenceAdditionalTriggersItemInactiveDays := new(SequenceAdditionalTriggersItemInactiveDays)
+	if err := json.Unmarshal(data, &valueSequenceAdditionalTriggersItemInactiveDays); err == nil {
+		s.typ = "SequenceAdditionalTriggersItemInactiveDays"
+		s.SequenceAdditionalTriggersItemInactiveDays = valueSequenceAdditionalTriggersItemInactiveDays
+		return nil
+	}
+	valueSequenceAdditionalTriggersItemEventName := new(SequenceAdditionalTriggersItemEventName)
+	if err := json.Unmarshal(data, &valueSequenceAdditionalTriggersItemEventName); err == nil {
+		s.typ = "SequenceAdditionalTriggersItemEventName"
+		s.SequenceAdditionalTriggersItemEventName = valueSequenceAdditionalTriggersItemEventName
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, s)
+}
+
+func (s SequenceAdditionalTriggersItem) MarshalJSON() ([]byte, error) {
+	if s.typ == "SequenceAdditionalTriggersItemPropertyFilters" || s.SequenceAdditionalTriggersItemPropertyFilters != nil {
+		return json.Marshal(s.SequenceAdditionalTriggersItemPropertyFilters)
+	}
+	if s.typ == "SequenceAdditionalTriggersItemTagName" || s.SequenceAdditionalTriggersItemTagName != nil {
+		return json.Marshal(s.SequenceAdditionalTriggersItemTagName)
+	}
+	if s.typ == "SequenceAdditionalTriggersItemListID" || s.SequenceAdditionalTriggersItemListID != nil {
+		return json.Marshal(s.SequenceAdditionalTriggersItemListID)
+	}
+	if s.typ == "SequenceAdditionalTriggersItemFieldFromValue" || s.SequenceAdditionalTriggersItemFieldFromValue != nil {
+		return json.Marshal(s.SequenceAdditionalTriggersItemFieldFromValue)
+	}
+	if s.typ == "SequenceAdditionalTriggersItemStopOnSegmentExit" || s.SequenceAdditionalTriggersItemStopOnSegmentExit != nil {
+		return json.Marshal(s.SequenceAdditionalTriggersItemStopOnSegmentExit)
+	}
+	if s.typ == "SequenceAdditionalTriggersItemFive" || s.SequenceAdditionalTriggersItemFive != nil {
+		return json.Marshal(s.SequenceAdditionalTriggersItemFive)
+	}
+	if s.typ == "SequenceAdditionalTriggersItemInactiveDays" || s.SequenceAdditionalTriggersItemInactiveDays != nil {
+		return json.Marshal(s.SequenceAdditionalTriggersItemInactiveDays)
+	}
+	if s.typ == "SequenceAdditionalTriggersItemEventName" || s.SequenceAdditionalTriggersItemEventName != nil {
+		return json.Marshal(s.SequenceAdditionalTriggersItemEventName)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", s)
+}
+
+type SequenceAdditionalTriggersItemVisitor interface {
+	VisitSequenceAdditionalTriggersItemPropertyFilters(*SequenceAdditionalTriggersItemPropertyFilters) error
+	VisitSequenceAdditionalTriggersItemTagName(*SequenceAdditionalTriggersItemTagName) error
+	VisitSequenceAdditionalTriggersItemListID(*SequenceAdditionalTriggersItemListID) error
+	VisitSequenceAdditionalTriggersItemFieldFromValue(*SequenceAdditionalTriggersItemFieldFromValue) error
+	VisitSequenceAdditionalTriggersItemStopOnSegmentExit(*SequenceAdditionalTriggersItemStopOnSegmentExit) error
+	VisitSequenceAdditionalTriggersItemFive(*SequenceAdditionalTriggersItemFive) error
+	VisitSequenceAdditionalTriggersItemInactiveDays(*SequenceAdditionalTriggersItemInactiveDays) error
+	VisitSequenceAdditionalTriggersItemEventName(*SequenceAdditionalTriggersItemEventName) error
+}
+
+func (s *SequenceAdditionalTriggersItem) Accept(visitor SequenceAdditionalTriggersItemVisitor) error {
+	if s.typ == "SequenceAdditionalTriggersItemPropertyFilters" || s.SequenceAdditionalTriggersItemPropertyFilters != nil {
+		return visitor.VisitSequenceAdditionalTriggersItemPropertyFilters(s.SequenceAdditionalTriggersItemPropertyFilters)
+	}
+	if s.typ == "SequenceAdditionalTriggersItemTagName" || s.SequenceAdditionalTriggersItemTagName != nil {
+		return visitor.VisitSequenceAdditionalTriggersItemTagName(s.SequenceAdditionalTriggersItemTagName)
+	}
+	if s.typ == "SequenceAdditionalTriggersItemListID" || s.SequenceAdditionalTriggersItemListID != nil {
+		return visitor.VisitSequenceAdditionalTriggersItemListID(s.SequenceAdditionalTriggersItemListID)
+	}
+	if s.typ == "SequenceAdditionalTriggersItemFieldFromValue" || s.SequenceAdditionalTriggersItemFieldFromValue != nil {
+		return visitor.VisitSequenceAdditionalTriggersItemFieldFromValue(s.SequenceAdditionalTriggersItemFieldFromValue)
+	}
+	if s.typ == "SequenceAdditionalTriggersItemStopOnSegmentExit" || s.SequenceAdditionalTriggersItemStopOnSegmentExit != nil {
+		return visitor.VisitSequenceAdditionalTriggersItemStopOnSegmentExit(s.SequenceAdditionalTriggersItemStopOnSegmentExit)
+	}
+	if s.typ == "SequenceAdditionalTriggersItemFive" || s.SequenceAdditionalTriggersItemFive != nil {
+		return visitor.VisitSequenceAdditionalTriggersItemFive(s.SequenceAdditionalTriggersItemFive)
+	}
+	if s.typ == "SequenceAdditionalTriggersItemInactiveDays" || s.SequenceAdditionalTriggersItemInactiveDays != nil {
+		return visitor.VisitSequenceAdditionalTriggersItemInactiveDays(s.SequenceAdditionalTriggersItemInactiveDays)
+	}
+	if s.typ == "SequenceAdditionalTriggersItemEventName" || s.SequenceAdditionalTriggersItemEventName != nil {
+		return visitor.VisitSequenceAdditionalTriggersItemEventName(s.SequenceAdditionalTriggersItemEventName)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", s)
+}
+
+var (
+	sequenceAdditionalTriggersItemEventNameFieldEventName      = big.NewInt(1 << 0)
+	sequenceAdditionalTriggersItemEventNameFieldMinCount       = big.NewInt(1 << 1)
+	sequenceAdditionalTriggersItemEventNameFieldTimeWindowDays = big.NewInt(1 << 2)
+	sequenceAdditionalTriggersItemEventNameFieldTriggerType    = big.NewInt(1 << 3)
+)
+
+type SequenceAdditionalTriggersItemEventName struct {
+	EventName      string                                             `json:"eventName" url:"eventName"`
+	MinCount       int                                                `json:"minCount" url:"minCount"`
+	TimeWindowDays int                                                `json:"timeWindowDays" url:"timeWindowDays"`
+	TriggerType    SequenceAdditionalTriggersItemEventNameTriggerType `json:"triggerType" url:"triggerType"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SequenceAdditionalTriggersItemEventName) GetEventName() string {
+	if s == nil {
+		return ""
+	}
+	return s.EventName
+}
+
+func (s *SequenceAdditionalTriggersItemEventName) GetMinCount() int {
+	if s == nil {
+		return 0
+	}
+	return s.MinCount
+}
+
+func (s *SequenceAdditionalTriggersItemEventName) GetTimeWindowDays() int {
+	if s == nil {
+		return 0
+	}
+	return s.TimeWindowDays
+}
+
+func (s *SequenceAdditionalTriggersItemEventName) GetTriggerType() SequenceAdditionalTriggersItemEventNameTriggerType {
+	if s == nil {
+		return ""
+	}
+	return s.TriggerType
+}
+
+func (s *SequenceAdditionalTriggersItemEventName) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SequenceAdditionalTriggersItemEventName) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetEventName sets the EventName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAdditionalTriggersItemEventName) SetEventName(eventName string) {
+	s.EventName = eventName
+	s.require(sequenceAdditionalTriggersItemEventNameFieldEventName)
+}
+
+// SetMinCount sets the MinCount field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAdditionalTriggersItemEventName) SetMinCount(minCount int) {
+	s.MinCount = minCount
+	s.require(sequenceAdditionalTriggersItemEventNameFieldMinCount)
+}
+
+// SetTimeWindowDays sets the TimeWindowDays field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAdditionalTriggersItemEventName) SetTimeWindowDays(timeWindowDays int) {
+	s.TimeWindowDays = timeWindowDays
+	s.require(sequenceAdditionalTriggersItemEventNameFieldTimeWindowDays)
+}
+
+// SetTriggerType sets the TriggerType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAdditionalTriggersItemEventName) SetTriggerType(triggerType SequenceAdditionalTriggersItemEventNameTriggerType) {
+	s.TriggerType = triggerType
+	s.require(sequenceAdditionalTriggersItemEventNameFieldTriggerType)
+}
+
+func (s *SequenceAdditionalTriggersItemEventName) UnmarshalJSON(data []byte) error {
+	type unmarshaler SequenceAdditionalTriggersItemEventName
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SequenceAdditionalTriggersItemEventName(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SequenceAdditionalTriggersItemEventName) MarshalJSON() ([]byte, error) {
+	type embed SequenceAdditionalTriggersItemEventName
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SequenceAdditionalTriggersItemEventName) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+type SequenceAdditionalTriggersItemEventNameTriggerType string
+
+const (
+	SequenceAdditionalTriggersItemEventNameTriggerTypeFrequency SequenceAdditionalTriggersItemEventNameTriggerType = "frequency"
+)
+
+func NewSequenceAdditionalTriggersItemEventNameTriggerTypeFromString(s string) (SequenceAdditionalTriggersItemEventNameTriggerType, error) {
+	switch s {
+	case "frequency":
+		return SequenceAdditionalTriggersItemEventNameTriggerTypeFrequency, nil
+	}
+	var t SequenceAdditionalTriggersItemEventNameTriggerType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SequenceAdditionalTriggersItemEventNameTriggerType) Ptr() *SequenceAdditionalTriggersItemEventNameTriggerType {
+	return &s
+}
+
+var (
+	sequenceAdditionalTriggersItemFieldFromValueFieldFieldFromValue = big.NewInt(1 << 0)
+	sequenceAdditionalTriggersItemFieldFromValueFieldFieldName      = big.NewInt(1 << 1)
+	sequenceAdditionalTriggersItemFieldFromValueFieldFieldOperator  = big.NewInt(1 << 2)
+	sequenceAdditionalTriggersItemFieldFromValueFieldFieldValue     = big.NewInt(1 << 3)
+	sequenceAdditionalTriggersItemFieldFromValueFieldFieldValues    = big.NewInt(1 << 4)
+	sequenceAdditionalTriggersItemFieldFromValueFieldTriggerType    = big.NewInt(1 << 5)
+)
+
+type SequenceAdditionalTriggersItemFieldFromValue struct {
+	FieldFromValue *string                                                    `json:"fieldFromValue,omitempty" url:"fieldFromValue,omitempty"`
+	FieldName      string                                                     `json:"fieldName" url:"fieldName"`
+	FieldOperator  *SequenceAdditionalTriggersItemFieldFromValueFieldOperator `json:"fieldOperator,omitempty" url:"fieldOperator,omitempty"`
+	FieldValue     *string                                                    `json:"fieldValue,omitempty" url:"fieldValue,omitempty"`
+	FieldValues    []string                                                   `json:"fieldValues,omitempty" url:"fieldValues,omitempty"`
+	TriggerType    SequenceAdditionalTriggersItemFieldFromValueTriggerType    `json:"triggerType" url:"triggerType"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SequenceAdditionalTriggersItemFieldFromValue) GetFieldFromValue() *string {
+	if s == nil {
+		return nil
+	}
+	return s.FieldFromValue
+}
+
+func (s *SequenceAdditionalTriggersItemFieldFromValue) GetFieldName() string {
+	if s == nil {
+		return ""
+	}
+	return s.FieldName
+}
+
+func (s *SequenceAdditionalTriggersItemFieldFromValue) GetFieldOperator() *SequenceAdditionalTriggersItemFieldFromValueFieldOperator {
+	if s == nil {
+		return nil
+	}
+	return s.FieldOperator
+}
+
+func (s *SequenceAdditionalTriggersItemFieldFromValue) GetFieldValue() *string {
+	if s == nil {
+		return nil
+	}
+	return s.FieldValue
+}
+
+func (s *SequenceAdditionalTriggersItemFieldFromValue) GetFieldValues() []string {
+	if s == nil {
+		return nil
+	}
+	return s.FieldValues
+}
+
+func (s *SequenceAdditionalTriggersItemFieldFromValue) GetTriggerType() SequenceAdditionalTriggersItemFieldFromValueTriggerType {
+	if s == nil {
+		return ""
+	}
+	return s.TriggerType
+}
+
+func (s *SequenceAdditionalTriggersItemFieldFromValue) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SequenceAdditionalTriggersItemFieldFromValue) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetFieldFromValue sets the FieldFromValue field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAdditionalTriggersItemFieldFromValue) SetFieldFromValue(fieldFromValue *string) {
+	s.FieldFromValue = fieldFromValue
+	s.require(sequenceAdditionalTriggersItemFieldFromValueFieldFieldFromValue)
+}
+
+// SetFieldName sets the FieldName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAdditionalTriggersItemFieldFromValue) SetFieldName(fieldName string) {
+	s.FieldName = fieldName
+	s.require(sequenceAdditionalTriggersItemFieldFromValueFieldFieldName)
+}
+
+// SetFieldOperator sets the FieldOperator field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAdditionalTriggersItemFieldFromValue) SetFieldOperator(fieldOperator *SequenceAdditionalTriggersItemFieldFromValueFieldOperator) {
+	s.FieldOperator = fieldOperator
+	s.require(sequenceAdditionalTriggersItemFieldFromValueFieldFieldOperator)
+}
+
+// SetFieldValue sets the FieldValue field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAdditionalTriggersItemFieldFromValue) SetFieldValue(fieldValue *string) {
+	s.FieldValue = fieldValue
+	s.require(sequenceAdditionalTriggersItemFieldFromValueFieldFieldValue)
+}
+
+// SetFieldValues sets the FieldValues field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAdditionalTriggersItemFieldFromValue) SetFieldValues(fieldValues []string) {
+	s.FieldValues = fieldValues
+	s.require(sequenceAdditionalTriggersItemFieldFromValueFieldFieldValues)
+}
+
+// SetTriggerType sets the TriggerType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAdditionalTriggersItemFieldFromValue) SetTriggerType(triggerType SequenceAdditionalTriggersItemFieldFromValueTriggerType) {
+	s.TriggerType = triggerType
+	s.require(sequenceAdditionalTriggersItemFieldFromValueFieldTriggerType)
+}
+
+func (s *SequenceAdditionalTriggersItemFieldFromValue) UnmarshalJSON(data []byte) error {
+	type unmarshaler SequenceAdditionalTriggersItemFieldFromValue
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SequenceAdditionalTriggersItemFieldFromValue(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SequenceAdditionalTriggersItemFieldFromValue) MarshalJSON() ([]byte, error) {
+	type embed SequenceAdditionalTriggersItemFieldFromValue
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SequenceAdditionalTriggersItemFieldFromValue) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+type SequenceAdditionalTriggersItemFieldFromValueFieldOperator string
+
+const (
+	SequenceAdditionalTriggersItemFieldFromValueFieldOperatorAnyChange   SequenceAdditionalTriggersItemFieldFromValueFieldOperator = "any_change"
+	SequenceAdditionalTriggersItemFieldFromValueFieldOperatorEquals      SequenceAdditionalTriggersItemFieldFromValueFieldOperator = "equals"
+	SequenceAdditionalTriggersItemFieldFromValueFieldOperatorNotEquals   SequenceAdditionalTriggersItemFieldFromValueFieldOperator = "not_equals"
+	SequenceAdditionalTriggersItemFieldFromValueFieldOperatorOneOf       SequenceAdditionalTriggersItemFieldFromValueFieldOperator = "one_of"
+	SequenceAdditionalTriggersItemFieldFromValueFieldOperatorContains    SequenceAdditionalTriggersItemFieldFromValueFieldOperator = "contains"
+	SequenceAdditionalTriggersItemFieldFromValueFieldOperatorNotContains SequenceAdditionalTriggersItemFieldFromValueFieldOperator = "not_contains"
+	SequenceAdditionalTriggersItemFieldFromValueFieldOperatorGreaterThan SequenceAdditionalTriggersItemFieldFromValueFieldOperator = "greater_than"
+	SequenceAdditionalTriggersItemFieldFromValueFieldOperatorLessThan    SequenceAdditionalTriggersItemFieldFromValueFieldOperator = "less_than"
+	SequenceAdditionalTriggersItemFieldFromValueFieldOperatorIsSet       SequenceAdditionalTriggersItemFieldFromValueFieldOperator = "is_set"
+	SequenceAdditionalTriggersItemFieldFromValueFieldOperatorIsEmpty     SequenceAdditionalTriggersItemFieldFromValueFieldOperator = "is_empty"
+)
+
+func NewSequenceAdditionalTriggersItemFieldFromValueFieldOperatorFromString(s string) (SequenceAdditionalTriggersItemFieldFromValueFieldOperator, error) {
+	switch s {
+	case "any_change":
+		return SequenceAdditionalTriggersItemFieldFromValueFieldOperatorAnyChange, nil
+	case "equals":
+		return SequenceAdditionalTriggersItemFieldFromValueFieldOperatorEquals, nil
+	case "not_equals":
+		return SequenceAdditionalTriggersItemFieldFromValueFieldOperatorNotEquals, nil
+	case "one_of":
+		return SequenceAdditionalTriggersItemFieldFromValueFieldOperatorOneOf, nil
+	case "contains":
+		return SequenceAdditionalTriggersItemFieldFromValueFieldOperatorContains, nil
+	case "not_contains":
+		return SequenceAdditionalTriggersItemFieldFromValueFieldOperatorNotContains, nil
+	case "greater_than":
+		return SequenceAdditionalTriggersItemFieldFromValueFieldOperatorGreaterThan, nil
+	case "less_than":
+		return SequenceAdditionalTriggersItemFieldFromValueFieldOperatorLessThan, nil
+	case "is_set":
+		return SequenceAdditionalTriggersItemFieldFromValueFieldOperatorIsSet, nil
+	case "is_empty":
+		return SequenceAdditionalTriggersItemFieldFromValueFieldOperatorIsEmpty, nil
+	}
+	var t SequenceAdditionalTriggersItemFieldFromValueFieldOperator
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SequenceAdditionalTriggersItemFieldFromValueFieldOperator) Ptr() *SequenceAdditionalTriggersItemFieldFromValueFieldOperator {
+	return &s
+}
+
+type SequenceAdditionalTriggersItemFieldFromValueTriggerType string
+
+const (
+	SequenceAdditionalTriggersItemFieldFromValueTriggerTypeFieldChanged SequenceAdditionalTriggersItemFieldFromValueTriggerType = "field_changed"
+)
+
+func NewSequenceAdditionalTriggersItemFieldFromValueTriggerTypeFromString(s string) (SequenceAdditionalTriggersItemFieldFromValueTriggerType, error) {
+	switch s {
+	case "field_changed":
+		return SequenceAdditionalTriggersItemFieldFromValueTriggerTypeFieldChanged, nil
+	}
+	var t SequenceAdditionalTriggersItemFieldFromValueTriggerType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SequenceAdditionalTriggersItemFieldFromValueTriggerType) Ptr() *SequenceAdditionalTriggersItemFieldFromValueTriggerType {
+	return &s
+}
+
+var (
+	sequenceAdditionalTriggersItemFiveFieldSegmentID   = big.NewInt(1 << 0)
+	sequenceAdditionalTriggersItemFiveFieldSegmentName = big.NewInt(1 << 1)
+	sequenceAdditionalTriggersItemFiveFieldTriggerType = big.NewInt(1 << 2)
+)
+
+type SequenceAdditionalTriggersItemFive struct {
+	SegmentID   string                                        `json:"segmentId" url:"segmentId"`
+	SegmentName *string                                       `json:"segmentName,omitempty" url:"segmentName,omitempty"`
+	TriggerType SequenceAdditionalTriggersItemFiveTriggerType `json:"triggerType" url:"triggerType"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SequenceAdditionalTriggersItemFive) GetSegmentID() string {
+	if s == nil {
+		return ""
+	}
+	return s.SegmentID
+}
+
+func (s *SequenceAdditionalTriggersItemFive) GetSegmentName() *string {
+	if s == nil {
+		return nil
+	}
+	return s.SegmentName
+}
+
+func (s *SequenceAdditionalTriggersItemFive) GetTriggerType() SequenceAdditionalTriggersItemFiveTriggerType {
+	if s == nil {
+		return ""
+	}
+	return s.TriggerType
+}
+
+func (s *SequenceAdditionalTriggersItemFive) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SequenceAdditionalTriggersItemFive) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetSegmentID sets the SegmentID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAdditionalTriggersItemFive) SetSegmentID(segmentID string) {
+	s.SegmentID = segmentID
+	s.require(sequenceAdditionalTriggersItemFiveFieldSegmentID)
+}
+
+// SetSegmentName sets the SegmentName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAdditionalTriggersItemFive) SetSegmentName(segmentName *string) {
+	s.SegmentName = segmentName
+	s.require(sequenceAdditionalTriggersItemFiveFieldSegmentName)
+}
+
+// SetTriggerType sets the TriggerType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAdditionalTriggersItemFive) SetTriggerType(triggerType SequenceAdditionalTriggersItemFiveTriggerType) {
+	s.TriggerType = triggerType
+	s.require(sequenceAdditionalTriggersItemFiveFieldTriggerType)
+}
+
+func (s *SequenceAdditionalTriggersItemFive) UnmarshalJSON(data []byte) error {
+	type unmarshaler SequenceAdditionalTriggersItemFive
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SequenceAdditionalTriggersItemFive(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SequenceAdditionalTriggersItemFive) MarshalJSON() ([]byte, error) {
+	type embed SequenceAdditionalTriggersItemFive
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SequenceAdditionalTriggersItemFive) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+type SequenceAdditionalTriggersItemFiveTriggerType string
+
+const (
+	SequenceAdditionalTriggersItemFiveTriggerTypeSegmentExited SequenceAdditionalTriggersItemFiveTriggerType = "segment_exited"
+)
+
+func NewSequenceAdditionalTriggersItemFiveTriggerTypeFromString(s string) (SequenceAdditionalTriggersItemFiveTriggerType, error) {
+	switch s {
+	case "segment_exited":
+		return SequenceAdditionalTriggersItemFiveTriggerTypeSegmentExited, nil
+	}
+	var t SequenceAdditionalTriggersItemFiveTriggerType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SequenceAdditionalTriggersItemFiveTriggerType) Ptr() *SequenceAdditionalTriggersItemFiveTriggerType {
+	return &s
+}
+
+var (
+	sequenceAdditionalTriggersItemInactiveDaysFieldEventName          = big.NewInt(1 << 0)
+	sequenceAdditionalTriggersItemInactiveDaysFieldInactiveDays       = big.NewInt(1 << 1)
+	sequenceAdditionalTriggersItemInactiveDaysFieldInactivityBaseline = big.NewInt(1 << 2)
+	sequenceAdditionalTriggersItemInactiveDaysFieldTriggerType        = big.NewInt(1 << 3)
+)
+
+type SequenceAdditionalTriggersItemInactiveDays struct {
+	EventName          string                                                        `json:"eventName" url:"eventName"`
+	InactiveDays       int                                                           `json:"inactiveDays" url:"inactiveDays"`
+	InactivityBaseline *SequenceAdditionalTriggersItemInactiveDaysInactivityBaseline `json:"inactivityBaseline,omitempty" url:"inactivityBaseline,omitempty"`
+	TriggerType        SequenceAdditionalTriggersItemInactiveDaysTriggerType         `json:"triggerType" url:"triggerType"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SequenceAdditionalTriggersItemInactiveDays) GetEventName() string {
+	if s == nil {
+		return ""
+	}
+	return s.EventName
+}
+
+func (s *SequenceAdditionalTriggersItemInactiveDays) GetInactiveDays() int {
+	if s == nil {
+		return 0
+	}
+	return s.InactiveDays
+}
+
+func (s *SequenceAdditionalTriggersItemInactiveDays) GetInactivityBaseline() *SequenceAdditionalTriggersItemInactiveDaysInactivityBaseline {
+	if s == nil {
+		return nil
+	}
+	return s.InactivityBaseline
+}
+
+func (s *SequenceAdditionalTriggersItemInactiveDays) GetTriggerType() SequenceAdditionalTriggersItemInactiveDaysTriggerType {
+	if s == nil {
+		return ""
+	}
+	return s.TriggerType
+}
+
+func (s *SequenceAdditionalTriggersItemInactiveDays) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SequenceAdditionalTriggersItemInactiveDays) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetEventName sets the EventName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAdditionalTriggersItemInactiveDays) SetEventName(eventName string) {
+	s.EventName = eventName
+	s.require(sequenceAdditionalTriggersItemInactiveDaysFieldEventName)
+}
+
+// SetInactiveDays sets the InactiveDays field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAdditionalTriggersItemInactiveDays) SetInactiveDays(inactiveDays int) {
+	s.InactiveDays = inactiveDays
+	s.require(sequenceAdditionalTriggersItemInactiveDaysFieldInactiveDays)
+}
+
+// SetInactivityBaseline sets the InactivityBaseline field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAdditionalTriggersItemInactiveDays) SetInactivityBaseline(inactivityBaseline *SequenceAdditionalTriggersItemInactiveDaysInactivityBaseline) {
+	s.InactivityBaseline = inactivityBaseline
+	s.require(sequenceAdditionalTriggersItemInactiveDaysFieldInactivityBaseline)
+}
+
+// SetTriggerType sets the TriggerType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAdditionalTriggersItemInactiveDays) SetTriggerType(triggerType SequenceAdditionalTriggersItemInactiveDaysTriggerType) {
+	s.TriggerType = triggerType
+	s.require(sequenceAdditionalTriggersItemInactiveDaysFieldTriggerType)
+}
+
+func (s *SequenceAdditionalTriggersItemInactiveDays) UnmarshalJSON(data []byte) error {
+	type unmarshaler SequenceAdditionalTriggersItemInactiveDays
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SequenceAdditionalTriggersItemInactiveDays(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SequenceAdditionalTriggersItemInactiveDays) MarshalJSON() ([]byte, error) {
+	type embed SequenceAdditionalTriggersItemInactiveDays
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SequenceAdditionalTriggersItemInactiveDays) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+type SequenceAdditionalTriggersItemInactiveDaysInactivityBaseline string
+
+const (
+	SequenceAdditionalTriggersItemInactiveDaysInactivityBaselineSequenceCreatedAt   SequenceAdditionalTriggersItemInactiveDaysInactivityBaseline = "sequence_created_at"
+	SequenceAdditionalTriggersItemInactiveDaysInactivityBaselineSubscriberCreatedAt SequenceAdditionalTriggersItemInactiveDaysInactivityBaseline = "subscriber_created_at"
+)
+
+func NewSequenceAdditionalTriggersItemInactiveDaysInactivityBaselineFromString(s string) (SequenceAdditionalTriggersItemInactiveDaysInactivityBaseline, error) {
+	switch s {
+	case "sequence_created_at":
+		return SequenceAdditionalTriggersItemInactiveDaysInactivityBaselineSequenceCreatedAt, nil
+	case "subscriber_created_at":
+		return SequenceAdditionalTriggersItemInactiveDaysInactivityBaselineSubscriberCreatedAt, nil
+	}
+	var t SequenceAdditionalTriggersItemInactiveDaysInactivityBaseline
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SequenceAdditionalTriggersItemInactiveDaysInactivityBaseline) Ptr() *SequenceAdditionalTriggersItemInactiveDaysInactivityBaseline {
+	return &s
+}
+
+type SequenceAdditionalTriggersItemInactiveDaysTriggerType string
+
+const (
+	SequenceAdditionalTriggersItemInactiveDaysTriggerTypeInactivity SequenceAdditionalTriggersItemInactiveDaysTriggerType = "inactivity"
+)
+
+func NewSequenceAdditionalTriggersItemInactiveDaysTriggerTypeFromString(s string) (SequenceAdditionalTriggersItemInactiveDaysTriggerType, error) {
+	switch s {
+	case "inactivity":
+		return SequenceAdditionalTriggersItemInactiveDaysTriggerTypeInactivity, nil
+	}
+	var t SequenceAdditionalTriggersItemInactiveDaysTriggerType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SequenceAdditionalTriggersItemInactiveDaysTriggerType) Ptr() *SequenceAdditionalTriggersItemInactiveDaysTriggerType {
+	return &s
+}
+
+var (
+	sequenceAdditionalTriggersItemListIDFieldListID      = big.NewInt(1 << 0)
+	sequenceAdditionalTriggersItemListIDFieldListIDs     = big.NewInt(1 << 1)
+	sequenceAdditionalTriggersItemListIDFieldListName    = big.NewInt(1 << 2)
+	sequenceAdditionalTriggersItemListIDFieldListScope   = big.NewInt(1 << 3)
+	sequenceAdditionalTriggersItemListIDFieldTriggerType = big.NewInt(1 << 4)
+)
+
+type SequenceAdditionalTriggersItemListID struct {
+	ListID      *string                                         `json:"listId,omitempty" url:"listId,omitempty"`
+	ListIDs     []string                                        `json:"listIds,omitempty" url:"listIds,omitempty"`
+	ListName    *string                                         `json:"listName,omitempty" url:"listName,omitempty"`
+	ListScope   *SequenceAdditionalTriggersItemListIDListScope  `json:"listScope,omitempty" url:"listScope,omitempty"`
+	TriggerType SequenceAdditionalTriggersItemListIDTriggerType `json:"triggerType" url:"triggerType"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SequenceAdditionalTriggersItemListID) GetListID() *string {
+	if s == nil {
+		return nil
+	}
+	return s.ListID
+}
+
+func (s *SequenceAdditionalTriggersItemListID) GetListIDs() []string {
+	if s == nil {
+		return nil
+	}
+	return s.ListIDs
+}
+
+func (s *SequenceAdditionalTriggersItemListID) GetListName() *string {
+	if s == nil {
+		return nil
+	}
+	return s.ListName
+}
+
+func (s *SequenceAdditionalTriggersItemListID) GetListScope() *SequenceAdditionalTriggersItemListIDListScope {
+	if s == nil {
+		return nil
+	}
+	return s.ListScope
+}
+
+func (s *SequenceAdditionalTriggersItemListID) GetTriggerType() SequenceAdditionalTriggersItemListIDTriggerType {
+	if s == nil {
+		return ""
+	}
+	return s.TriggerType
+}
+
+func (s *SequenceAdditionalTriggersItemListID) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SequenceAdditionalTriggersItemListID) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetListID sets the ListID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAdditionalTriggersItemListID) SetListID(listID *string) {
+	s.ListID = listID
+	s.require(sequenceAdditionalTriggersItemListIDFieldListID)
+}
+
+// SetListIDs sets the ListIDs field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAdditionalTriggersItemListID) SetListIDs(listIDs []string) {
+	s.ListIDs = listIDs
+	s.require(sequenceAdditionalTriggersItemListIDFieldListIDs)
+}
+
+// SetListName sets the ListName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAdditionalTriggersItemListID) SetListName(listName *string) {
+	s.ListName = listName
+	s.require(sequenceAdditionalTriggersItemListIDFieldListName)
+}
+
+// SetListScope sets the ListScope field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAdditionalTriggersItemListID) SetListScope(listScope *SequenceAdditionalTriggersItemListIDListScope) {
+	s.ListScope = listScope
+	s.require(sequenceAdditionalTriggersItemListIDFieldListScope)
+}
+
+// SetTriggerType sets the TriggerType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAdditionalTriggersItemListID) SetTriggerType(triggerType SequenceAdditionalTriggersItemListIDTriggerType) {
+	s.TriggerType = triggerType
+	s.require(sequenceAdditionalTriggersItemListIDFieldTriggerType)
+}
+
+func (s *SequenceAdditionalTriggersItemListID) UnmarshalJSON(data []byte) error {
+	type unmarshaler SequenceAdditionalTriggersItemListID
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SequenceAdditionalTriggersItemListID(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SequenceAdditionalTriggersItemListID) MarshalJSON() ([]byte, error) {
+	type embed SequenceAdditionalTriggersItemListID
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SequenceAdditionalTriggersItemListID) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+type SequenceAdditionalTriggersItemListIDListScope string
+
+const (
+	SequenceAdditionalTriggersItemListIDListScopeAnyContact SequenceAdditionalTriggersItemListIDListScope = "any_contact"
+	SequenceAdditionalTriggersItemListIDListScopeAnyList    SequenceAdditionalTriggersItemListIDListScope = "any_list"
+)
+
+func NewSequenceAdditionalTriggersItemListIDListScopeFromString(s string) (SequenceAdditionalTriggersItemListIDListScope, error) {
+	switch s {
+	case "any_contact":
+		return SequenceAdditionalTriggersItemListIDListScopeAnyContact, nil
+	case "any_list":
+		return SequenceAdditionalTriggersItemListIDListScopeAnyList, nil
+	}
+	var t SequenceAdditionalTriggersItemListIDListScope
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SequenceAdditionalTriggersItemListIDListScope) Ptr() *SequenceAdditionalTriggersItemListIDListScope {
+	return &s
+}
+
+type SequenceAdditionalTriggersItemListIDTriggerType string
+
+const (
+	SequenceAdditionalTriggersItemListIDTriggerTypeContactAdded SequenceAdditionalTriggersItemListIDTriggerType = "contact_added"
+)
+
+func NewSequenceAdditionalTriggersItemListIDTriggerTypeFromString(s string) (SequenceAdditionalTriggersItemListIDTriggerType, error) {
+	switch s {
+	case "contact_added":
+		return SequenceAdditionalTriggersItemListIDTriggerTypeContactAdded, nil
+	}
+	var t SequenceAdditionalTriggersItemListIDTriggerType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SequenceAdditionalTriggersItemListIDTriggerType) Ptr() *SequenceAdditionalTriggersItemListIDTriggerType {
+	return &s
+}
+
+var (
+	sequenceAdditionalTriggersItemPropertyFiltersFieldEventName       = big.NewInt(1 << 0)
+	sequenceAdditionalTriggersItemPropertyFiltersFieldPropertyFilters = big.NewInt(1 << 1)
+	sequenceAdditionalTriggersItemPropertyFiltersFieldTriggerType     = big.NewInt(1 << 2)
+)
+
+type SequenceAdditionalTriggersItemPropertyFilters struct {
+	EventName       string                                                   `json:"eventName" url:"eventName"`
+	PropertyFilters []*SequenceTriggerPropertyFilter                         `json:"propertyFilters,omitempty" url:"propertyFilters,omitempty"`
+	TriggerType     SequenceAdditionalTriggersItemPropertyFiltersTriggerType `json:"triggerType" url:"triggerType"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SequenceAdditionalTriggersItemPropertyFilters) GetEventName() string {
+	if s == nil {
+		return ""
+	}
+	return s.EventName
+}
+
+func (s *SequenceAdditionalTriggersItemPropertyFilters) GetPropertyFilters() []*SequenceTriggerPropertyFilter {
+	if s == nil {
+		return nil
+	}
+	return s.PropertyFilters
+}
+
+func (s *SequenceAdditionalTriggersItemPropertyFilters) GetTriggerType() SequenceAdditionalTriggersItemPropertyFiltersTriggerType {
+	if s == nil {
+		return ""
+	}
+	return s.TriggerType
+}
+
+func (s *SequenceAdditionalTriggersItemPropertyFilters) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SequenceAdditionalTriggersItemPropertyFilters) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetEventName sets the EventName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAdditionalTriggersItemPropertyFilters) SetEventName(eventName string) {
+	s.EventName = eventName
+	s.require(sequenceAdditionalTriggersItemPropertyFiltersFieldEventName)
+}
+
+// SetPropertyFilters sets the PropertyFilters field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAdditionalTriggersItemPropertyFilters) SetPropertyFilters(propertyFilters []*SequenceTriggerPropertyFilter) {
+	s.PropertyFilters = propertyFilters
+	s.require(sequenceAdditionalTriggersItemPropertyFiltersFieldPropertyFilters)
+}
+
+// SetTriggerType sets the TriggerType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAdditionalTriggersItemPropertyFilters) SetTriggerType(triggerType SequenceAdditionalTriggersItemPropertyFiltersTriggerType) {
+	s.TriggerType = triggerType
+	s.require(sequenceAdditionalTriggersItemPropertyFiltersFieldTriggerType)
+}
+
+func (s *SequenceAdditionalTriggersItemPropertyFilters) UnmarshalJSON(data []byte) error {
+	type unmarshaler SequenceAdditionalTriggersItemPropertyFilters
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SequenceAdditionalTriggersItemPropertyFilters(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SequenceAdditionalTriggersItemPropertyFilters) MarshalJSON() ([]byte, error) {
+	type embed SequenceAdditionalTriggersItemPropertyFilters
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SequenceAdditionalTriggersItemPropertyFilters) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+type SequenceAdditionalTriggersItemPropertyFiltersTriggerType string
+
+const (
+	SequenceAdditionalTriggersItemPropertyFiltersTriggerTypeEventReceived SequenceAdditionalTriggersItemPropertyFiltersTriggerType = "event_received"
+)
+
+func NewSequenceAdditionalTriggersItemPropertyFiltersTriggerTypeFromString(s string) (SequenceAdditionalTriggersItemPropertyFiltersTriggerType, error) {
+	switch s {
+	case "event_received":
+		return SequenceAdditionalTriggersItemPropertyFiltersTriggerTypeEventReceived, nil
+	}
+	var t SequenceAdditionalTriggersItemPropertyFiltersTriggerType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SequenceAdditionalTriggersItemPropertyFiltersTriggerType) Ptr() *SequenceAdditionalTriggersItemPropertyFiltersTriggerType {
+	return &s
+}
+
+var (
+	sequenceAdditionalTriggersItemStopOnSegmentExitFieldSegmentID         = big.NewInt(1 << 0)
+	sequenceAdditionalTriggersItemStopOnSegmentExitFieldSegmentName       = big.NewInt(1 << 1)
+	sequenceAdditionalTriggersItemStopOnSegmentExitFieldStopOnSegmentExit = big.NewInt(1 << 2)
+	sequenceAdditionalTriggersItemStopOnSegmentExitFieldTriggerType       = big.NewInt(1 << 3)
+)
+
+type SequenceAdditionalTriggersItemStopOnSegmentExit struct {
+	SegmentID         string                                                     `json:"segmentId" url:"segmentId"`
+	SegmentName       *string                                                    `json:"segmentName,omitempty" url:"segmentName,omitempty"`
+	StopOnSegmentExit *bool                                                      `json:"stopOnSegmentExit,omitempty" url:"stopOnSegmentExit,omitempty"`
+	TriggerType       SequenceAdditionalTriggersItemStopOnSegmentExitTriggerType `json:"triggerType" url:"triggerType"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SequenceAdditionalTriggersItemStopOnSegmentExit) GetSegmentID() string {
+	if s == nil {
+		return ""
+	}
+	return s.SegmentID
+}
+
+func (s *SequenceAdditionalTriggersItemStopOnSegmentExit) GetSegmentName() *string {
+	if s == nil {
+		return nil
+	}
+	return s.SegmentName
+}
+
+func (s *SequenceAdditionalTriggersItemStopOnSegmentExit) GetStopOnSegmentExit() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.StopOnSegmentExit
+}
+
+func (s *SequenceAdditionalTriggersItemStopOnSegmentExit) GetTriggerType() SequenceAdditionalTriggersItemStopOnSegmentExitTriggerType {
+	if s == nil {
+		return ""
+	}
+	return s.TriggerType
+}
+
+func (s *SequenceAdditionalTriggersItemStopOnSegmentExit) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SequenceAdditionalTriggersItemStopOnSegmentExit) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetSegmentID sets the SegmentID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAdditionalTriggersItemStopOnSegmentExit) SetSegmentID(segmentID string) {
+	s.SegmentID = segmentID
+	s.require(sequenceAdditionalTriggersItemStopOnSegmentExitFieldSegmentID)
+}
+
+// SetSegmentName sets the SegmentName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAdditionalTriggersItemStopOnSegmentExit) SetSegmentName(segmentName *string) {
+	s.SegmentName = segmentName
+	s.require(sequenceAdditionalTriggersItemStopOnSegmentExitFieldSegmentName)
+}
+
+// SetStopOnSegmentExit sets the StopOnSegmentExit field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAdditionalTriggersItemStopOnSegmentExit) SetStopOnSegmentExit(stopOnSegmentExit *bool) {
+	s.StopOnSegmentExit = stopOnSegmentExit
+	s.require(sequenceAdditionalTriggersItemStopOnSegmentExitFieldStopOnSegmentExit)
+}
+
+// SetTriggerType sets the TriggerType field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAdditionalTriggersItemStopOnSegmentExit) SetTriggerType(triggerType SequenceAdditionalTriggersItemStopOnSegmentExitTriggerType) {
+	s.TriggerType = triggerType
+	s.require(sequenceAdditionalTriggersItemStopOnSegmentExitFieldTriggerType)
+}
+
+func (s *SequenceAdditionalTriggersItemStopOnSegmentExit) UnmarshalJSON(data []byte) error {
+	type unmarshaler SequenceAdditionalTriggersItemStopOnSegmentExit
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SequenceAdditionalTriggersItemStopOnSegmentExit(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SequenceAdditionalTriggersItemStopOnSegmentExit) MarshalJSON() ([]byte, error) {
+	type embed SequenceAdditionalTriggersItemStopOnSegmentExit
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SequenceAdditionalTriggersItemStopOnSegmentExit) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+type SequenceAdditionalTriggersItemStopOnSegmentExitTriggerType string
+
+const (
+	SequenceAdditionalTriggersItemStopOnSegmentExitTriggerTypeSegmentEntered SequenceAdditionalTriggersItemStopOnSegmentExitTriggerType = "segment_entered"
+)
+
+func NewSequenceAdditionalTriggersItemStopOnSegmentExitTriggerTypeFromString(s string) (SequenceAdditionalTriggersItemStopOnSegmentExitTriggerType, error) {
+	switch s {
+	case "segment_entered":
+		return SequenceAdditionalTriggersItemStopOnSegmentExitTriggerTypeSegmentEntered, nil
+	}
+	var t SequenceAdditionalTriggersItemStopOnSegmentExitTriggerType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SequenceAdditionalTriggersItemStopOnSegmentExitTriggerType) Ptr() *SequenceAdditionalTriggersItemStopOnSegmentExitTriggerType {
+	return &s
+}
+
+type SequenceAdditionalTriggersItemTagName struct {
+	SequenceAdditionalTriggersItemTagNameTagName  *SequenceAdditionalTriggersItemTagNameTagName
+	SequenceAdditionalTriggersItemTagNameTagNames *SequenceAdditionalTriggersItemTagNameTagNames
+
+	typ string
+}
+
+func (s *SequenceAdditionalTriggersItemTagName) GetSequenceAdditionalTriggersItemTagNameTagName() *SequenceAdditionalTriggersItemTagNameTagName {
+	if s == nil {
+		return nil
+	}
+	return s.SequenceAdditionalTriggersItemTagNameTagName
+}
+
+func (s *SequenceAdditionalTriggersItemTagName) GetSequenceAdditionalTriggersItemTagNameTagNames() *SequenceAdditionalTriggersItemTagNameTagNames {
+	if s == nil {
+		return nil
+	}
+	return s.SequenceAdditionalTriggersItemTagNameTagNames
+}
+
+func (s *SequenceAdditionalTriggersItemTagName) UnmarshalJSON(data []byte) error {
+	valueSequenceAdditionalTriggersItemTagNameTagName := new(SequenceAdditionalTriggersItemTagNameTagName)
+	if err := json.Unmarshal(data, &valueSequenceAdditionalTriggersItemTagNameTagName); err == nil {
+		s.typ = "SequenceAdditionalTriggersItemTagNameTagName"
+		s.SequenceAdditionalTriggersItemTagNameTagName = valueSequenceAdditionalTriggersItemTagNameTagName
+		return nil
+	}
+	valueSequenceAdditionalTriggersItemTagNameTagNames := new(SequenceAdditionalTriggersItemTagNameTagNames)
+	if err := json.Unmarshal(data, &valueSequenceAdditionalTriggersItemTagNameTagNames); err == nil {
+		s.typ = "SequenceAdditionalTriggersItemTagNameTagNames"
+		s.SequenceAdditionalTriggersItemTagNameTagNames = valueSequenceAdditionalTriggersItemTagNameTagNames
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, s)
+}
+
+func (s SequenceAdditionalTriggersItemTagName) MarshalJSON() ([]byte, error) {
+	if s.typ == "SequenceAdditionalTriggersItemTagNameTagName" || s.SequenceAdditionalTriggersItemTagNameTagName != nil {
+		return json.Marshal(s.SequenceAdditionalTriggersItemTagNameTagName)
+	}
+	if s.typ == "SequenceAdditionalTriggersItemTagNameTagNames" || s.SequenceAdditionalTriggersItemTagNameTagNames != nil {
+		return json.Marshal(s.SequenceAdditionalTriggersItemTagNameTagNames)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", s)
+}
+
+type SequenceAdditionalTriggersItemTagNameVisitor interface {
+	VisitSequenceAdditionalTriggersItemTagNameTagName(*SequenceAdditionalTriggersItemTagNameTagName) error
+	VisitSequenceAdditionalTriggersItemTagNameTagNames(*SequenceAdditionalTriggersItemTagNameTagNames) error
+}
+
+func (s *SequenceAdditionalTriggersItemTagName) Accept(visitor SequenceAdditionalTriggersItemTagNameVisitor) error {
+	if s.typ == "SequenceAdditionalTriggersItemTagNameTagName" || s.SequenceAdditionalTriggersItemTagNameTagName != nil {
+		return visitor.VisitSequenceAdditionalTriggersItemTagNameTagName(s.SequenceAdditionalTriggersItemTagNameTagName)
+	}
+	if s.typ == "SequenceAdditionalTriggersItemTagNameTagNames" || s.SequenceAdditionalTriggersItemTagNameTagNames != nil {
+		return visitor.VisitSequenceAdditionalTriggersItemTagNameTagNames(s.SequenceAdditionalTriggersItemTagNameTagNames)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", s)
+}
+
+var (
+	sequenceAdditionalTriggersItemTagNameTagNameFieldTagName = big.NewInt(1 << 0)
+)
+
+type SequenceAdditionalTriggersItemTagNameTagName struct {
+	TagName string `json:"tagName" url:"tagName"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SequenceAdditionalTriggersItemTagNameTagName) GetTagName() string {
+	if s == nil {
+		return ""
+	}
+	return s.TagName
+}
+
+func (s *SequenceAdditionalTriggersItemTagNameTagName) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SequenceAdditionalTriggersItemTagNameTagName) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetTagName sets the TagName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAdditionalTriggersItemTagNameTagName) SetTagName(tagName string) {
+	s.TagName = tagName
+	s.require(sequenceAdditionalTriggersItemTagNameTagNameFieldTagName)
+}
+
+func (s *SequenceAdditionalTriggersItemTagNameTagName) UnmarshalJSON(data []byte) error {
+	type unmarshaler SequenceAdditionalTriggersItemTagNameTagName
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SequenceAdditionalTriggersItemTagNameTagName(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SequenceAdditionalTriggersItemTagNameTagName) MarshalJSON() ([]byte, error) {
+	type embed SequenceAdditionalTriggersItemTagNameTagName
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SequenceAdditionalTriggersItemTagNameTagName) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	sequenceAdditionalTriggersItemTagNameTagNamesFieldTagNames = big.NewInt(1 << 0)
+)
+
+type SequenceAdditionalTriggersItemTagNameTagNames struct {
+	TagNames []string `json:"tagNames" url:"tagNames"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SequenceAdditionalTriggersItemTagNameTagNames) GetTagNames() []string {
+	if s == nil {
+		return nil
+	}
+	return s.TagNames
+}
+
+func (s *SequenceAdditionalTriggersItemTagNameTagNames) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SequenceAdditionalTriggersItemTagNameTagNames) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetTagNames sets the TagNames field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceAdditionalTriggersItemTagNameTagNames) SetTagNames(tagNames []string) {
+	s.TagNames = tagNames
+	s.require(sequenceAdditionalTriggersItemTagNameTagNamesFieldTagNames)
+}
+
+func (s *SequenceAdditionalTriggersItemTagNameTagNames) UnmarshalJSON(data []byte) error {
+	type unmarshaler SequenceAdditionalTriggersItemTagNameTagNames
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SequenceAdditionalTriggersItemTagNameTagNames(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SequenceAdditionalTriggersItemTagNameTagNames) MarshalJSON() ([]byte, error) {
+	type embed SequenceAdditionalTriggersItemTagNameTagNames
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SequenceAdditionalTriggersItemTagNameTagNames) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+type SequenceAdditionalTriggersItemTagNameTriggerType string
+
+const (
+	SequenceAdditionalTriggersItemTagNameTriggerTypeTagAdded SequenceAdditionalTriggersItemTagNameTriggerType = "tag_added"
+)
+
+func NewSequenceAdditionalTriggersItemTagNameTriggerTypeFromString(s string) (SequenceAdditionalTriggersItemTagNameTriggerType, error) {
+	switch s {
+	case "tag_added":
+		return SequenceAdditionalTriggersItemTagNameTriggerTypeTagAdded, nil
+	}
+	var t SequenceAdditionalTriggersItemTagNameTriggerType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SequenceAdditionalTriggersItemTagNameTriggerType) Ptr() *SequenceAdditionalTriggersItemTagNameTriggerType {
+	return &s
 }
 
 // Who to enroll. Same shape as campaign targetLists.
@@ -28938,7 +30590,7 @@ func (s SequenceStepInputType) Ptr() *SequenceStepInputType {
 	return &s
 }
 
-// Auto-stop condition, re-evaluated before every step including the first one. has_tag, added_to_list, entered_segment, field_changed, and event_received stop the run once the thing happens. event_received only counts events received after enrollment - the enrolling event and earlier history never satisfy the stop. does_not_have_tag and removed_from_list stop the run whenever the subscriber lacks that tag or list membership, so they act as a required-tag or required-list allowlist and cancel everyone else before any step sends. Guarded-out contacts still enroll and are then cancelled at the trigger node, so they appear as cancellations there rather than in the active or waiting enrollment counts. Clearing the guard does not retry them: they only receive the sequence if the trigger fires for them again, and on the one_time enrollment mode not even then.
+// Auto-stop condition, re-evaluated before every step including the first one. Use goal_met to stop when an email in this enrollment earns credit for automatic revenue or an active goal added to this sequence. Omit matchConfig or pass null. To clear the stop, use type none. has_tag, added_to_list, entered_segment, field_changed, and event_received stop the run once the thing happens. event_received only counts events received after enrollment - the enrolling event and earlier history never satisfy the stop. does_not_have_tag and removed_from_list stop the run whenever the subscriber lacks that tag or list membership, so they act as a required-tag or required-list allowlist and cancel everyone else before any step sends. Guarded-out contacts still enroll and are then cancelled at the trigger node, so they appear as cancellations there rather than in the active or waiting enrollment counts. Clearing the guard does not retry them: they only receive the sequence if the trigger fires for them again, and on the one_time enrollment mode not even then.
 var (
 	sequenceStopConditionFieldMatchConfig = big.NewInt(1 << 0)
 	sequenceStopConditionFieldType        = big.NewInt(1 << 1)
@@ -28949,7 +30601,7 @@ type SequenceStopCondition struct {
 	// Optional typed match rule. event_received uses event_property_filter propertyFilters (stop only when an event received after enrollment matches every filter, e.g. quota_used greater_than 1) or event_property rules (stop only when the stop event's field equals the same field captured on the enrolling event); field_changed uses a field_value comparison. Tag/list defaults use entry_audience to resolve the required tag or list per enrollment. Tag entry matching requires a tag_added trigger; list entry matching requires a contact_added trigger scoped to at least one specific list.
 	MatchConfig *SequenceStopConditionMatchConfig `json:"matchConfig,omitempty" url:"matchConfig,omitempty"`
 	Type        *SequenceStopConditionType        `json:"type,omitempty" url:"type,omitempty"`
-	// Tag name, list ID, segment ID, field path, or event name. For the does_not_have_tag and removed_from_list guards this is the tag or list a subscriber must have to keep receiving the sequence. Null with entry_audience matching means the tag or list that enrolled each contact is used.
+	// Tag name, list ID, segment ID, field path, or event name. For goal_met, omitted or null defaults to "any" (automatic revenue and all active sequence goals). Use "default-revenue" for revenue alone. On update, you can select an active custom goal ID on this sequence or retain the existing selection. Invalid selectors return 400. For the does_not_have_tag and removed_from_list guards this is the tag or list a subscriber must have to keep receiving the sequence. Null with entry_audience matching means the tag or list that enrolled each contact is used.
 	Value *string `json:"value,omitempty" url:"value,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -29909,6 +31561,7 @@ const (
 	SequenceStopConditionTypeAddedToList     SequenceStopConditionType = "added_to_list"
 	SequenceStopConditionTypeRemovedFromList SequenceStopConditionType = "removed_from_list"
 	SequenceStopConditionTypeEnteredSegment  SequenceStopConditionType = "entered_segment"
+	SequenceStopConditionTypeGoalMet         SequenceStopConditionType = "goal_met"
 	SequenceStopConditionTypeFieldChanged    SequenceStopConditionType = "field_changed"
 	SequenceStopConditionTypeEventReceived   SequenceStopConditionType = "event_received"
 )
@@ -29927,6 +31580,8 @@ func NewSequenceStopConditionTypeFromString(s string) (SequenceStopConditionType
 		return SequenceStopConditionTypeRemovedFromList, nil
 	case "entered_segment":
 		return SequenceStopConditionTypeEnteredSegment, nil
+	case "goal_met":
+		return SequenceStopConditionTypeGoalMet, nil
 	case "field_changed":
 		return SequenceStopConditionTypeFieldChanged, nil
 	case "event_received":
@@ -46487,66 +48142,68 @@ func (u *UndiscardDraftSequencesRequest) SetDraftID(draftID string) {
 var (
 	sequenceUpdateRequestFieldSequenceID              = big.NewInt(1 << 0)
 	sequenceUpdateRequestFieldActiveSubscribersOnly   = big.NewInt(1 << 1)
-	sequenceUpdateRequestFieldAudienceAutoEnroll      = big.NewInt(1 << 2)
-	sequenceUpdateRequestFieldBccEmails               = big.NewInt(1 << 3)
-	sequenceUpdateRequestFieldBranch                  = big.NewInt(1 << 4)
-	sequenceUpdateRequestFieldConfirmLiveChange       = big.NewInt(1 << 5)
-	sequenceUpdateRequestFieldConfirmStructuralChange = big.NewInt(1 << 6)
-	sequenceUpdateRequestFieldCustomIntegration       = big.NewInt(1 << 7)
-	sequenceUpdateRequestFieldDescription             = big.NewInt(1 << 8)
-	sequenceUpdateRequestFieldEmails                  = big.NewInt(1 << 9)
-	sequenceUpdateRequestFieldEnrollmentFieldPath     = big.NewInt(1 << 10)
-	sequenceUpdateRequestFieldEnrollmentMode          = big.NewInt(1 << 11)
-	sequenceUpdateRequestFieldEnrollmentPaused        = big.NewInt(1 << 12)
-	sequenceUpdateRequestFieldEventName               = big.NewInt(1 << 13)
-	sequenceUpdateRequestFieldFieldFromValue          = big.NewInt(1 << 14)
-	sequenceUpdateRequestFieldFieldName               = big.NewInt(1 << 15)
-	sequenceUpdateRequestFieldFieldOperator           = big.NewInt(1 << 16)
-	sequenceUpdateRequestFieldFieldValue              = big.NewInt(1 << 17)
-	sequenceUpdateRequestFieldFieldValues             = big.NewInt(1 << 18)
-	sequenceUpdateRequestFieldFrequencyCapEnabled     = big.NewInt(1 << 19)
-	sequenceUpdateRequestFieldFromEmail               = big.NewInt(1 << 20)
-	sequenceUpdateRequestFieldFromName                = big.NewInt(1 << 21)
-	sequenceUpdateRequestFieldGraphEdit               = big.NewInt(1 << 22)
-	sequenceUpdateRequestFieldInactiveDays            = big.NewInt(1 << 23)
-	sequenceUpdateRequestFieldInactivityBaseline      = big.NewInt(1 << 24)
-	sequenceUpdateRequestFieldInsertSteps             = big.NewInt(1 << 25)
-	sequenceUpdateRequestFieldIntegrationEventKey     = big.NewInt(1 << 26)
-	sequenceUpdateRequestFieldIntegrationSlug         = big.NewInt(1 << 27)
-	sequenceUpdateRequestFieldKeyDates                = big.NewInt(1 << 28)
-	sequenceUpdateRequestFieldLabels                  = big.NewInt(1 << 29)
-	sequenceUpdateRequestFieldListID                  = big.NewInt(1 << 30)
-	sequenceUpdateRequestFieldListIDs                 = big.NewInt(1 << 31)
-	sequenceUpdateRequestFieldListScope               = big.NewInt(1 << 32)
-	sequenceUpdateRequestFieldMinCount                = big.NewInt(1 << 33)
-	sequenceUpdateRequestFieldName                    = big.NewInt(1 << 34)
-	sequenceUpdateRequestFieldNodeUpdates             = big.NewInt(1 << 35)
-	sequenceUpdateRequestFieldPropertyFilters         = big.NewInt(1 << 36)
-	sequenceUpdateRequestFieldPublicName              = big.NewInt(1 << 37)
-	sequenceUpdateRequestFieldReplyProfileID          = big.NewInt(1 << 38)
-	sequenceUpdateRequestFieldReplyTo                 = big.NewInt(1 << 39)
-	sequenceUpdateRequestFieldReplyToName             = big.NewInt(1 << 40)
-	sequenceUpdateRequestFieldSegmentID               = big.NewInt(1 << 41)
-	sequenceUpdateRequestFieldSenderProfileID         = big.NewInt(1 << 42)
-	sequenceUpdateRequestFieldSendingWindow           = big.NewInt(1 << 43)
-	sequenceUpdateRequestFieldSendToNotSubscribed     = big.NewInt(1 << 44)
-	sequenceUpdateRequestFieldSmsSteps                = big.NewInt(1 << 45)
-	sequenceUpdateRequestFieldSteps                   = big.NewInt(1 << 46)
-	sequenceUpdateRequestFieldStopCondition           = big.NewInt(1 << 47)
-	sequenceUpdateRequestFieldStopOnSegmentExit       = big.NewInt(1 << 48)
-	sequenceUpdateRequestFieldSubscriberUpdateSteps   = big.NewInt(1 << 49)
-	sequenceUpdateRequestFieldTagName                 = big.NewInt(1 << 50)
-	sequenceUpdateRequestFieldTagNames                = big.NewInt(1 << 51)
-	sequenceUpdateRequestFieldTimeWindowDays          = big.NewInt(1 << 52)
-	sequenceUpdateRequestFieldTrigger                 = big.NewInt(1 << 53)
-	sequenceUpdateRequestFieldUserCancellable         = big.NewInt(1 << 54)
+	sequenceUpdateRequestFieldAdditionalTriggers      = big.NewInt(1 << 2)
+	sequenceUpdateRequestFieldAudienceAutoEnroll      = big.NewInt(1 << 3)
+	sequenceUpdateRequestFieldBccEmails               = big.NewInt(1 << 4)
+	sequenceUpdateRequestFieldBranch                  = big.NewInt(1 << 5)
+	sequenceUpdateRequestFieldConfirmLiveChange       = big.NewInt(1 << 6)
+	sequenceUpdateRequestFieldConfirmStructuralChange = big.NewInt(1 << 7)
+	sequenceUpdateRequestFieldCustomIntegration       = big.NewInt(1 << 8)
+	sequenceUpdateRequestFieldDescription             = big.NewInt(1 << 9)
+	sequenceUpdateRequestFieldEmails                  = big.NewInt(1 << 10)
+	sequenceUpdateRequestFieldEnrollmentFieldPath     = big.NewInt(1 << 11)
+	sequenceUpdateRequestFieldEnrollmentMode          = big.NewInt(1 << 12)
+	sequenceUpdateRequestFieldEnrollmentPaused        = big.NewInt(1 << 13)
+	sequenceUpdateRequestFieldEventName               = big.NewInt(1 << 14)
+	sequenceUpdateRequestFieldFieldFromValue          = big.NewInt(1 << 15)
+	sequenceUpdateRequestFieldFieldName               = big.NewInt(1 << 16)
+	sequenceUpdateRequestFieldFieldOperator           = big.NewInt(1 << 17)
+	sequenceUpdateRequestFieldFieldValue              = big.NewInt(1 << 18)
+	sequenceUpdateRequestFieldFieldValues             = big.NewInt(1 << 19)
+	sequenceUpdateRequestFieldFrequencyCapEnabled     = big.NewInt(1 << 20)
+	sequenceUpdateRequestFieldFromEmail               = big.NewInt(1 << 21)
+	sequenceUpdateRequestFieldFromName                = big.NewInt(1 << 22)
+	sequenceUpdateRequestFieldGraphEdit               = big.NewInt(1 << 23)
+	sequenceUpdateRequestFieldInactiveDays            = big.NewInt(1 << 24)
+	sequenceUpdateRequestFieldInactivityBaseline      = big.NewInt(1 << 25)
+	sequenceUpdateRequestFieldInsertSteps             = big.NewInt(1 << 26)
+	sequenceUpdateRequestFieldIntegrationEventKey     = big.NewInt(1 << 27)
+	sequenceUpdateRequestFieldIntegrationSlug         = big.NewInt(1 << 28)
+	sequenceUpdateRequestFieldKeyDates                = big.NewInt(1 << 29)
+	sequenceUpdateRequestFieldLabels                  = big.NewInt(1 << 30)
+	sequenceUpdateRequestFieldListID                  = big.NewInt(1 << 31)
+	sequenceUpdateRequestFieldListIDs                 = big.NewInt(1 << 32)
+	sequenceUpdateRequestFieldListScope               = big.NewInt(1 << 33)
+	sequenceUpdateRequestFieldMinCount                = big.NewInt(1 << 34)
+	sequenceUpdateRequestFieldName                    = big.NewInt(1 << 35)
+	sequenceUpdateRequestFieldNodeUpdates             = big.NewInt(1 << 36)
+	sequenceUpdateRequestFieldPropertyFilters         = big.NewInt(1 << 37)
+	sequenceUpdateRequestFieldPublicName              = big.NewInt(1 << 38)
+	sequenceUpdateRequestFieldReplyProfileID          = big.NewInt(1 << 39)
+	sequenceUpdateRequestFieldReplyTo                 = big.NewInt(1 << 40)
+	sequenceUpdateRequestFieldReplyToName             = big.NewInt(1 << 41)
+	sequenceUpdateRequestFieldSegmentID               = big.NewInt(1 << 42)
+	sequenceUpdateRequestFieldSenderProfileID         = big.NewInt(1 << 43)
+	sequenceUpdateRequestFieldSendingWindow           = big.NewInt(1 << 44)
+	sequenceUpdateRequestFieldSendToNotSubscribed     = big.NewInt(1 << 45)
+	sequenceUpdateRequestFieldSmsSteps                = big.NewInt(1 << 46)
+	sequenceUpdateRequestFieldSteps                   = big.NewInt(1 << 47)
+	sequenceUpdateRequestFieldStopCondition           = big.NewInt(1 << 48)
+	sequenceUpdateRequestFieldStopOnSegmentExit       = big.NewInt(1 << 49)
+	sequenceUpdateRequestFieldSubscriberUpdateSteps   = big.NewInt(1 << 50)
+	sequenceUpdateRequestFieldTagName                 = big.NewInt(1 << 51)
+	sequenceUpdateRequestFieldTagNames                = big.NewInt(1 << 52)
+	sequenceUpdateRequestFieldTimeWindowDays          = big.NewInt(1 << 53)
+	sequenceUpdateRequestFieldTrigger                 = big.NewInt(1 << 54)
+	sequenceUpdateRequestFieldUserCancellable         = big.NewInt(1 << 55)
 )
 
 type SequenceUpdateRequest struct {
 	// Sequence ID
 	SequenceID string `json:"-" url:"-"`
 	// Only enroll contacts whose status is `active`. Defaults to `false`: unsubscribed, bounced and not subscribed contacts still enter on tag, event, list and contact triggers so non-marketing steps run for them. Marketing emails are skipped at send time for unsubscribed and bounced contacts, and for not subscribed contacts unless `sendToNotSubscribed` is on. When `true`, none of them enter, including not subscribed contacts when `sendToNotSubscribed` is on. Pending double opt-in contacts still wait for confirmation.
-	ActiveSubscribersOnly *bool `json:"activeSubscribersOnly,omitempty" url:"-"`
+	ActiveSubscribersOnly *bool                       `json:"activeSubscribersOnly,omitempty" url:"-"`
+	AdditionalTriggers    *SequenceAdditionalTriggers `json:"additionalTriggers,omitempty" url:"-"`
 	// Keep enrolling later joiners of an audience until the last key date. Null clears it. Changing the trigger away from manual switches it off (endedReason "disabled").
 	AudienceAutoEnroll *SequenceAudienceAutoEnroll `json:"audienceAutoEnroll,omitempty" url:"-"`
 	// Email addresses that receive a blind copy of every email this sequence sends, such as a customer support inbox (max 10). Set to null to remove them.
@@ -46622,7 +48279,7 @@ type SequenceUpdateRequest struct {
 	// Existing sender profile ID. It already supplies both the From address and display name, so send it on its own and omit fromEmail and fromName. To keep this profile under a different display name, set fromName on the email steps instead, where it is a per-step override.
 	SenderProfileID *string                `json:"senderProfileId,omitempty" url:"-"`
 	SendingWindow   *SequenceSendingWindow `json:"sendingWindow,omitempty" url:"-"`
-	// Whether marketing emails in this sequence also go to contacts whose status is `not_subscribed` (never opted in, never opted out). Omit it to keep the current choice. Pass `null` to go back to the default for the trigger: `true` when the sequence starts on the `ecommerce.checkout_started` event, `false` otherwise. Unsubscribed and bounced contacts never receive marketing email. With `activeSubscribersOnly: true`, not subscribed contacts do not enter the sequence at all.
+	// Whether marketing emails in this sequence also go to contacts whose status is `not_subscribed` (never opted in, never opted out). Omit it to keep the current choice. Pass `null` to go back to the default for the trigger: `true` when the only trigger is the `ecommerce.checkout_started` event, `false` otherwise. Unsubscribed and bounced contacts never receive marketing email. With `activeSubscribersOnly: true`, not subscribed contacts do not enter the sequence at all.
 	SendToNotSubscribed *bool `json:"sendToNotSubscribed,omitempty" url:"-"`
 	// Content updates for existing SMS steps, targeted by action_sms nodeId. Content-only edits; use insertSteps to create new SMS steps.
 	SmsSteps []*SequenceSmsStepUpdateInput `json:"smsSteps,omitempty" url:"-"`
@@ -46666,6 +48323,13 @@ func (s *SequenceUpdateRequest) SetSequenceID(sequenceID string) {
 func (s *SequenceUpdateRequest) SetActiveSubscribersOnly(activeSubscribersOnly *bool) {
 	s.ActiveSubscribersOnly = activeSubscribersOnly
 	s.require(sequenceUpdateRequestFieldActiveSubscribersOnly)
+}
+
+// SetAdditionalTriggers sets the AdditionalTriggers field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceUpdateRequest) SetAdditionalTriggers(additionalTriggers *SequenceAdditionalTriggers) {
+	s.AdditionalTriggers = additionalTriggers
+	s.require(sequenceUpdateRequestFieldAdditionalTriggers)
 }
 
 // SetAudienceAutoEnroll sets the AudienceAutoEnroll field and marks it as non-optional;

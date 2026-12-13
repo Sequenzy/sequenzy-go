@@ -2602,7 +2602,7 @@ type UpdateCompaniesRequestEmailTheme struct {
 	Colors *UpdateCompaniesRequestEmailThemeColors `json:"colors,omitempty" url:"colors,omitempty"`
 	// Brand-derived. Send back the value a theme read returned so a copied theme renders the same; null removes it.
 	HeadingFontFromBrand *bool `json:"headingFontFromBrand,omitempty" url:"headingFontFromBrand,omitempty"`
-	// Layout settings. Every field is a number except contentAlign and contentWidthMode.
+	// Layout settings. Every field is a number except contentAlign, contentWidthMode and blockSpacingMode.
 	Layout   *UpdateCompaniesRequestEmailThemeLayout   `json:"layout,omitempty" url:"layout,omitempty"`
 	PresetID *UpdateCompaniesRequestEmailThemePresetID `json:"presetId,omitempty" url:"presetId,omitempty"`
 	// Brand-derived. Send back the value a theme read returned so a copied theme renders the same; null removes it.
@@ -3286,31 +3286,34 @@ func (u *UpdateCompaniesRequestEmailThemeColors) String() string {
 	return fmt.Sprintf("%#v", u)
 }
 
-// Layout settings. Every field is a number except contentAlign and contentWidthMode.
+// Layout settings. Every field is a number except contentAlign, contentWidthMode and blockSpacingMode.
 var (
 	updateCompaniesRequestEmailThemeLayoutFieldBaseRadius           = big.NewInt(1 << 0)
 	updateCompaniesRequestEmailThemeLayoutFieldBlockSpacing         = big.NewInt(1 << 1)
-	updateCompaniesRequestEmailThemeLayoutFieldBorderedBlockPadding = big.NewInt(1 << 2)
-	updateCompaniesRequestEmailThemeLayoutFieldButtonPaddingX       = big.NewInt(1 << 3)
-	updateCompaniesRequestEmailThemeLayoutFieldButtonPaddingY       = big.NewInt(1 << 4)
-	updateCompaniesRequestEmailThemeLayoutFieldButtonRadius         = big.NewInt(1 << 5)
-	updateCompaniesRequestEmailThemeLayoutFieldContainerPaddingX    = big.NewInt(1 << 6)
-	updateCompaniesRequestEmailThemeLayoutFieldContainerPaddingY    = big.NewInt(1 << 7)
-	updateCompaniesRequestEmailThemeLayoutFieldContentAlign         = big.NewInt(1 << 8)
-	updateCompaniesRequestEmailThemeLayoutFieldContentWidth         = big.NewInt(1 << 9)
-	updateCompaniesRequestEmailThemeLayoutFieldContentWidthMode     = big.NewInt(1 << 10)
-	updateCompaniesRequestEmailThemeLayoutFieldSectionPadding       = big.NewInt(1 << 11)
+	updateCompaniesRequestEmailThemeLayoutFieldBlockSpacingMode     = big.NewInt(1 << 2)
+	updateCompaniesRequestEmailThemeLayoutFieldBorderedBlockPadding = big.NewInt(1 << 3)
+	updateCompaniesRequestEmailThemeLayoutFieldButtonPaddingX       = big.NewInt(1 << 4)
+	updateCompaniesRequestEmailThemeLayoutFieldButtonPaddingY       = big.NewInt(1 << 5)
+	updateCompaniesRequestEmailThemeLayoutFieldButtonRadius         = big.NewInt(1 << 6)
+	updateCompaniesRequestEmailThemeLayoutFieldContainerPaddingX    = big.NewInt(1 << 7)
+	updateCompaniesRequestEmailThemeLayoutFieldContainerPaddingY    = big.NewInt(1 << 8)
+	updateCompaniesRequestEmailThemeLayoutFieldContentAlign         = big.NewInt(1 << 9)
+	updateCompaniesRequestEmailThemeLayoutFieldContentWidth         = big.NewInt(1 << 10)
+	updateCompaniesRequestEmailThemeLayoutFieldContentWidthMode     = big.NewInt(1 << 11)
+	updateCompaniesRequestEmailThemeLayoutFieldSectionPadding       = big.NewInt(1 << 12)
 )
 
 type UpdateCompaniesRequestEmailThemeLayout struct {
-	BaseRadius           *float64 `json:"baseRadius,omitempty" url:"baseRadius,omitempty"`
-	BlockSpacing         *float64 `json:"blockSpacing,omitempty" url:"blockSpacing,omitempty"`
-	BorderedBlockPadding *float64 `json:"borderedBlockPadding,omitempty" url:"borderedBlockPadding,omitempty"`
-	ButtonPaddingX       *float64 `json:"buttonPaddingX,omitempty" url:"buttonPaddingX,omitempty"`
-	ButtonPaddingY       *float64 `json:"buttonPaddingY,omitempty" url:"buttonPaddingY,omitempty"`
-	ButtonRadius         *float64 `json:"buttonRadius,omitempty" url:"buttonRadius,omitempty"`
-	ContainerPaddingX    *float64 `json:"containerPaddingX,omitempty" url:"containerPaddingX,omitempty"`
-	ContainerPaddingY    *float64 `json:"containerPaddingY,omitempty" url:"containerPaddingY,omitempty"`
+	BaseRadius   *float64 `json:"baseRadius,omitempty" url:"baseRadius,omitempty"`
+	BlockSpacing *float64 `json:"blockSpacing,omitempty" url:"blockSpacing,omitempty"`
+	// Preserve this value when copying a theme. Manual keeps your chosen gap in pixels. Auto spaces new body paragraphs one line apart.
+	BlockSpacingMode     *UpdateCompaniesRequestEmailThemeLayoutBlockSpacingMode `json:"blockSpacingMode,omitempty" url:"blockSpacingMode,omitempty"`
+	BorderedBlockPadding *float64                                                `json:"borderedBlockPadding,omitempty" url:"borderedBlockPadding,omitempty"`
+	ButtonPaddingX       *float64                                                `json:"buttonPaddingX,omitempty" url:"buttonPaddingX,omitempty"`
+	ButtonPaddingY       *float64                                                `json:"buttonPaddingY,omitempty" url:"buttonPaddingY,omitempty"`
+	ButtonRadius         *float64                                                `json:"buttonRadius,omitempty" url:"buttonRadius,omitempty"`
+	ContainerPaddingX    *float64                                                `json:"containerPaddingX,omitempty" url:"containerPaddingX,omitempty"`
+	ContainerPaddingY    *float64                                                `json:"containerPaddingY,omitempty" url:"containerPaddingY,omitempty"`
 	// Where the content column sits in a wide email client. center (default) or left (flush left, like a plain personal email). With left, buttons, the logo and footers line up on the left too unless set to right, or centered with styles.keepAlign. Phones show the column full width either way.
 	ContentAlign *UpdateCompaniesRequestEmailThemeLayoutContentAlign `json:"contentAlign,omitempty" url:"contentAlign,omitempty"`
 	ContentWidth *float64                                            `json:"contentWidth,omitempty" url:"contentWidth,omitempty"`
@@ -3337,6 +3340,13 @@ func (u *UpdateCompaniesRequestEmailThemeLayout) GetBlockSpacing() *float64 {
 		return nil
 	}
 	return u.BlockSpacing
+}
+
+func (u *UpdateCompaniesRequestEmailThemeLayout) GetBlockSpacingMode() *UpdateCompaniesRequestEmailThemeLayoutBlockSpacingMode {
+	if u == nil {
+		return nil
+	}
+	return u.BlockSpacingMode
 }
 
 func (u *UpdateCompaniesRequestEmailThemeLayout) GetBorderedBlockPadding() *float64 {
@@ -3435,6 +3445,13 @@ func (u *UpdateCompaniesRequestEmailThemeLayout) SetBaseRadius(baseRadius *float
 func (u *UpdateCompaniesRequestEmailThemeLayout) SetBlockSpacing(blockSpacing *float64) {
 	u.BlockSpacing = blockSpacing
 	u.require(updateCompaniesRequestEmailThemeLayoutFieldBlockSpacing)
+}
+
+// SetBlockSpacingMode sets the BlockSpacingMode field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateCompaniesRequestEmailThemeLayout) SetBlockSpacingMode(blockSpacingMode *UpdateCompaniesRequestEmailThemeLayoutBlockSpacingMode) {
+	u.BlockSpacingMode = blockSpacingMode
+	u.require(updateCompaniesRequestEmailThemeLayoutFieldBlockSpacingMode)
 }
 
 // SetBorderedBlockPadding sets the BorderedBlockPadding field and marks it as non-optional;
@@ -3547,6 +3564,29 @@ func (u *UpdateCompaniesRequestEmailThemeLayout) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", u)
+}
+
+// Preserve this value when copying a theme. Manual keeps your chosen gap in pixels. Auto spaces new body paragraphs one line apart.
+type UpdateCompaniesRequestEmailThemeLayoutBlockSpacingMode string
+
+const (
+	UpdateCompaniesRequestEmailThemeLayoutBlockSpacingModeAuto   UpdateCompaniesRequestEmailThemeLayoutBlockSpacingMode = "auto"
+	UpdateCompaniesRequestEmailThemeLayoutBlockSpacingModeManual UpdateCompaniesRequestEmailThemeLayoutBlockSpacingMode = "manual"
+)
+
+func NewUpdateCompaniesRequestEmailThemeLayoutBlockSpacingModeFromString(s string) (UpdateCompaniesRequestEmailThemeLayoutBlockSpacingMode, error) {
+	switch s {
+	case "auto":
+		return UpdateCompaniesRequestEmailThemeLayoutBlockSpacingModeAuto, nil
+	case "manual":
+		return UpdateCompaniesRequestEmailThemeLayoutBlockSpacingModeManual, nil
+	}
+	var t UpdateCompaniesRequestEmailThemeLayoutBlockSpacingMode
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UpdateCompaniesRequestEmailThemeLayoutBlockSpacingMode) Ptr() *UpdateCompaniesRequestEmailThemeLayoutBlockSpacingMode {
+	return &u
 }
 
 // Where the content column sits in a wide email client. center (default) or left (flush left, like a plain personal email). With left, buttons, the logo and footers line up on the left too unless set to right, or centered with styles.keepAlign. Phones show the column full width either way.
