@@ -8454,21 +8454,31 @@ func (g *GetPushImportPreflightResponse) String() string {
 }
 
 var (
-	getPushSettingsResponseFieldMessage = big.NewInt(1 << 0)
-	getPushSettingsResponseFieldPush    = big.NewInt(1 << 1)
-	getPushSettingsResponseFieldSuccess = big.NewInt(1 << 2)
+	getPushSettingsResponseFieldCompanyID = big.NewInt(1 << 0)
+	getPushSettingsResponseFieldMessage   = big.NewInt(1 << 1)
+	getPushSettingsResponseFieldPush      = big.NewInt(1 << 2)
+	getPushSettingsResponseFieldSuccess   = big.NewInt(1 << 3)
 )
 
 type GetPushSettingsResponse struct {
-	Message *string                      `json:"message,omitempty" url:"message,omitempty"`
-	Push    *GetPushSettingsResponsePush `json:"push,omitempty" url:"push,omitempty"`
-	Success *bool                        `json:"success,omitempty" url:"success,omitempty"`
+	// Workspace ID these push settings belong to.
+	CompanyID *string                      `json:"companyId,omitempty" url:"companyId,omitempty"`
+	Message   *string                      `json:"message,omitempty" url:"message,omitempty"`
+	Push      *GetPushSettingsResponsePush `json:"push,omitempty" url:"push,omitempty"`
+	Success   *bool                        `json:"success,omitempty" url:"success,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
 
 	extraProperties map[string]interface{}
 	rawJSON         json.RawMessage
+}
+
+func (g *GetPushSettingsResponse) GetCompanyID() *string {
+	if g == nil {
+		return nil
+	}
+	return g.CompanyID
 }
 
 func (g *GetPushSettingsResponse) GetMessage() *string {
@@ -8504,6 +8514,13 @@ func (g *GetPushSettingsResponse) require(field *big.Int) {
 		g.explicitFields = big.NewInt(0)
 	}
 	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetCompanyID sets the CompanyID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetPushSettingsResponse) SetCompanyID(companyID *string) {
+	g.CompanyID = companyID
+	g.require(getPushSettingsResponseFieldCompanyID)
 }
 
 // SetMessage sets the Message field and marks it as non-optional;
