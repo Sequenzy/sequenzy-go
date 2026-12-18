@@ -58,4 +58,9 @@ var ErrorCodes internal.ErrorCodes = internal.ErrorCodes{
 			APIError: apiError,
 		}
 	},
+	408: func(apiError *core.APIError) error {
+		return &RequestTimeoutError{
+			APIError: apiError,
+		}
+	},
 }

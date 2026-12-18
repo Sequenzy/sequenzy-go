@@ -12945,6 +12945,13 @@ func TestEnumCreateInboundWebhooksRequestOptInMode(t *testing.T) {
 		assert.Equal(t, CreateInboundWebhooksRequestOptInMode("confirmed"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_not_subscribed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateInboundWebhooksRequestOptInModeFromString("not_subscribed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateInboundWebhooksRequestOptInMode("not_subscribed"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewCreateInboundWebhooksRequestOptInModeFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -13015,6 +13022,13 @@ func TestEnumInboundWebhookSummaryOptInMode(t *testing.T) {
 		val, err := NewInboundWebhookSummaryOptInModeFromString("confirmed")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, InboundWebhookSummaryOptInMode("confirmed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_not_subscribed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewInboundWebhookSummaryOptInModeFromString("not_subscribed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, InboundWebhookSummaryOptInMode("not_subscribed"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
@@ -13428,6 +13442,13 @@ func TestEnumUpdateInboundWebhooksRequestOptInMode(t *testing.T) {
 		val, err := NewUpdateInboundWebhooksRequestOptInModeFromString("confirmed")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, UpdateInboundWebhooksRequestOptInMode("confirmed"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_not_subscribed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateInboundWebhooksRequestOptInModeFromString("not_subscribed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateInboundWebhooksRequestOptInMode("not_subscribed"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {

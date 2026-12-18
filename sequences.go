@@ -330,7 +330,7 @@ var (
 type ConfigureInboundWebhookSequencesRequest struct {
 	SequenceID   string                              `json:"-" url:"-"`
 	FieldMapping *SequenceInboundWebhookFieldMapping `json:"fieldMapping,omitempty" url:"-"`
-	// Double opt-in behavior for brand-new contacts created by this webhook (`default` follows workspace double opt-in; `confirmed` creates brand-new contacts as active immediately while keeping existing unsubscribed/bounced contacts suppressed).
+	// Opt-in behavior for brand-new contacts created by this webhook (`default` follows workspace double opt-in; `confirmed` subscribes brand-new contacts immediately; `not_subscribed` adds brand-new contacts as not_subscribed without confirmation emails or default lists; existing contacts keep their status).
 	OptInMode     *ConfigureInboundWebhookSequencesRequestOptInMode `json:"optInMode,omitempty" url:"-"`
 	SamplePayload map[string]any                                    `json:"samplePayload,omitempty" url:"-"`
 
@@ -9588,20 +9588,22 @@ var (
 	sequenceBranchPathStepInputFieldLocalizations    = big.NewInt(1 << 14)
 	sequenceBranchPathStepInputFieldName             = big.NewInt(1 << 15)
 	sequenceBranchPathStepInputFieldNodeType         = big.NewInt(1 << 16)
-	sequenceBranchPathStepInputFieldPlatforms        = big.NewInt(1 << 17)
-	sequenceBranchPathStepInputFieldPreviewText      = big.NewInt(1 << 18)
-	sequenceBranchPathStepInputFieldReplyProfileID   = big.NewInt(1 << 19)
-	sequenceBranchPathStepInputFieldReplyTo          = big.NewInt(1 << 20)
-	sequenceBranchPathStepInputFieldReplyToName      = big.NewInt(1 << 21)
-	sequenceBranchPathStepInputFieldSenderProfileID  = big.NewInt(1 << 22)
-	sequenceBranchPathStepInputFieldSubject          = big.NewInt(1 << 23)
-	sequenceBranchPathStepInputFieldText             = big.NewInt(1 << 24)
-	sequenceBranchPathStepInputFieldTitle            = big.NewInt(1 << 25)
-	sequenceBranchPathStepInputFieldType             = big.NewInt(1 << 26)
-	sequenceBranchPathStepInputFieldURL              = big.NewInt(1 << 27)
-	sequenceBranchPathStepInputFieldWaitUntil        = big.NewInt(1 << 28)
-	sequenceBranchPathStepInputFieldWaitUntilKeyDate = big.NewInt(1 << 29)
-	sequenceBranchPathStepInputFieldWaitUntilWeekday = big.NewInt(1 << 30)
+	sequenceBranchPathStepInputFieldNotifyAdmins     = big.NewInt(1 << 17)
+	sequenceBranchPathStepInputFieldPlatforms        = big.NewInt(1 << 18)
+	sequenceBranchPathStepInputFieldPreviewText      = big.NewInt(1 << 19)
+	sequenceBranchPathStepInputFieldRecipients       = big.NewInt(1 << 20)
+	sequenceBranchPathStepInputFieldReplyProfileID   = big.NewInt(1 << 21)
+	sequenceBranchPathStepInputFieldReplyTo          = big.NewInt(1 << 22)
+	sequenceBranchPathStepInputFieldReplyToName      = big.NewInt(1 << 23)
+	sequenceBranchPathStepInputFieldSenderProfileID  = big.NewInt(1 << 24)
+	sequenceBranchPathStepInputFieldSubject          = big.NewInt(1 << 25)
+	sequenceBranchPathStepInputFieldText             = big.NewInt(1 << 26)
+	sequenceBranchPathStepInputFieldTitle            = big.NewInt(1 << 27)
+	sequenceBranchPathStepInputFieldType             = big.NewInt(1 << 28)
+	sequenceBranchPathStepInputFieldURL              = big.NewInt(1 << 29)
+	sequenceBranchPathStepInputFieldWaitUntil        = big.NewInt(1 << 30)
+	sequenceBranchPathStepInputFieldWaitUntilKeyDate = big.NewInt(1 << 31)
+	sequenceBranchPathStepInputFieldWaitUntilWeekday = big.NewInt(1 << 32)
 )
 
 type SequenceBranchPathStepInput struct {
@@ -9637,10 +9639,14 @@ type SequenceBranchPathStepInput struct {
 	Name *string `json:"name,omitempty" url:"name,omitempty"`
 	// Advanced node type for non-email sequence path actions.
 	NodeType *SequenceBranchPathStepInputNodeType `json:"nodeType,omitempty" url:"nodeType,omitempty"`
+	// Notification steps only. Notify workspace owner and admins (defaults to true).
+	NotifyAdmins *bool `json:"notifyAdmins,omitempty" url:"notifyAdmins,omitempty"`
 	// Push steps only. Limit delivery to these platforms; omit for all.
 	Platforms []SequenceBranchPathStepInputPlatformsItem `json:"platforms,omitempty" url:"platforms,omitempty"`
 	// Email preview text.
 	PreviewText *string `json:"previewText,omitempty" url:"previewText,omitempty"`
+	// Notification steps only. Up to 10 explicit workspace member or same-domain teammate email addresses.
+	Recipients []string `json:"recipients,omitempty" url:"recipients,omitempty"`
 	// Email steps only. Reply profile for the new step. Omit to inherit from the preceding email step. Mutually exclusive with replyTo.
 	ReplyProfileID *string `json:"replyProfileId,omitempty" url:"replyProfileId,omitempty"`
 	// Email steps only. Reply-To address for the new step. Mutually exclusive with replyProfileId.
@@ -9649,13 +9655,13 @@ type SequenceBranchPathStepInput struct {
 	ReplyToName *string `json:"replyToName,omitempty" url:"replyToName,omitempty"`
 	// Email steps only. Sender profile for the new step. Omit to inherit the sender identity of the email step it is inserted after. Mutually exclusive with fromEmail.
 	SenderProfileID *string `json:"senderProfileId,omitempty" url:"senderProfileId,omitempty"`
-	// Email subject. Required for email steps.
+	// Email or notification subject. Required for email and send_notification steps.
 	Subject *string `json:"subject,omitempty" url:"subject,omitempty"`
 	// SMS steps only. Plain-text message body; merge tags like {{FIRST_NAME}} work.
 	Text *string `json:"text,omitempty" url:"text,omitempty"`
 	// Push steps only. Notification title; merge tags work.
 	Title *string `json:"title,omitempty" url:"title,omitempty"`
-	// Step type. Omit for email steps, use sms for a native SMS step, push for a push notification step, delay for a standalone wait, or wait_until to hold contacts until they match conditions.
+	// Step type. Omit for email steps, use sms for a native SMS step, push for a push notification step, send_notification to email workspace admins or same-domain teammates, delay for a standalone wait, or wait_until to hold contacts until they match conditions.
 	Type *SequenceBranchPathStepInputType `json:"type,omitempty" url:"type,omitempty"`
 	// Push steps only. Link opened on tap - an https URL or an app deep link.
 	URL              *string                        `json:"url,omitempty" url:"url,omitempty"`
@@ -9789,6 +9795,13 @@ func (s *SequenceBranchPathStepInput) GetNodeType() *SequenceBranchPathStepInput
 	return s.NodeType
 }
 
+func (s *SequenceBranchPathStepInput) GetNotifyAdmins() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.NotifyAdmins
+}
+
 func (s *SequenceBranchPathStepInput) GetPlatforms() []SequenceBranchPathStepInputPlatformsItem {
 	if s == nil {
 		return nil
@@ -9801,6 +9814,13 @@ func (s *SequenceBranchPathStepInput) GetPreviewText() *string {
 		return nil
 	}
 	return s.PreviewText
+}
+
+func (s *SequenceBranchPathStepInput) GetRecipients() []string {
+	if s == nil {
+		return nil
+	}
+	return s.Recipients
 }
 
 func (s *SequenceBranchPathStepInput) GetReplyProfileID() *string {
@@ -10020,6 +10040,13 @@ func (s *SequenceBranchPathStepInput) SetNodeType(nodeType *SequenceBranchPathSt
 	s.require(sequenceBranchPathStepInputFieldNodeType)
 }
 
+// SetNotifyAdmins sets the NotifyAdmins field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceBranchPathStepInput) SetNotifyAdmins(notifyAdmins *bool) {
+	s.NotifyAdmins = notifyAdmins
+	s.require(sequenceBranchPathStepInputFieldNotifyAdmins)
+}
+
 // SetPlatforms sets the Platforms field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (s *SequenceBranchPathStepInput) SetPlatforms(platforms []SequenceBranchPathStepInputPlatformsItem) {
@@ -10032,6 +10059,13 @@ func (s *SequenceBranchPathStepInput) SetPlatforms(platforms []SequenceBranchPat
 func (s *SequenceBranchPathStepInput) SetPreviewText(previewText *string) {
 	s.PreviewText = previewText
 	s.require(sequenceBranchPathStepInputFieldPreviewText)
+}
+
+// SetRecipients sets the Recipients field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceBranchPathStepInput) SetRecipients(recipients []string) {
+	s.Recipients = recipients
+	s.require(sequenceBranchPathStepInputFieldRecipients)
 }
 
 // SetReplyProfileID sets the ReplyProfileID field and marks it as non-optional;
@@ -10191,6 +10225,7 @@ const (
 	SequenceBranchPathStepInputNodeTypeActionEmail            SequenceBranchPathStepInputNodeType = "action_email"
 	SequenceBranchPathStepInputNodeTypeActionSms              SequenceBranchPathStepInputNodeType = "action_sms"
 	SequenceBranchPathStepInputNodeTypeActionPush             SequenceBranchPathStepInputNodeType = "action_push"
+	SequenceBranchPathStepInputNodeTypeActionNotify           SequenceBranchPathStepInputNodeType = "action_notify"
 	SequenceBranchPathStepInputNodeTypeActionCreateDiscount   SequenceBranchPathStepInputNodeType = "action_create_discount"
 	SequenceBranchPathStepInputNodeTypeActionAddTag           SequenceBranchPathStepInputNodeType = "action_add_tag"
 	SequenceBranchPathStepInputNodeTypeActionRemoveTag        SequenceBranchPathStepInputNodeType = "action_remove_tag"
@@ -10214,6 +10249,8 @@ func NewSequenceBranchPathStepInputNodeTypeFromString(s string) (SequenceBranchP
 		return SequenceBranchPathStepInputNodeTypeActionSms, nil
 	case "action_push":
 		return SequenceBranchPathStepInputNodeTypeActionPush, nil
+	case "action_notify":
+		return SequenceBranchPathStepInputNodeTypeActionNotify, nil
 	case "action_create_discount":
 		return SequenceBranchPathStepInputNodeTypeActionCreateDiscount, nil
 	case "action_add_tag":
@@ -10270,13 +10307,15 @@ func (s SequenceBranchPathStepInputPlatformsItem) Ptr() *SequenceBranchPathStepI
 	return &s
 }
 
-// Step type. Omit for email steps, use sms for a native SMS step, push for a push notification step, delay for a standalone wait, or wait_until to hold contacts until they match conditions.
+// Step type. Omit for email steps, use sms for a native SMS step, push for a push notification step, send_notification to email workspace admins or same-domain teammates, delay for a standalone wait, or wait_until to hold contacts until they match conditions.
 type SequenceBranchPathStepInputType string
 
 const (
 	SequenceBranchPathStepInputTypeEmail            SequenceBranchPathStepInputType = "email"
 	SequenceBranchPathStepInputTypeSms              SequenceBranchPathStepInputType = "sms"
 	SequenceBranchPathStepInputTypePush             SequenceBranchPathStepInputType = "push"
+	SequenceBranchPathStepInputTypeSendNotification SequenceBranchPathStepInputType = "send_notification"
+	SequenceBranchPathStepInputTypeNotify           SequenceBranchPathStepInputType = "notify"
 	SequenceBranchPathStepInputTypeDelay            SequenceBranchPathStepInputType = "delay"
 	SequenceBranchPathStepInputTypeCreateDiscount   SequenceBranchPathStepInputType = "create_discount"
 	SequenceBranchPathStepInputTypeDiscount         SequenceBranchPathStepInputType = "discount"
@@ -10295,6 +10334,10 @@ func NewSequenceBranchPathStepInputTypeFromString(s string) (SequenceBranchPathS
 		return SequenceBranchPathStepInputTypeSms, nil
 	case "push":
 		return SequenceBranchPathStepInputTypePush, nil
+	case "send_notification":
+		return SequenceBranchPathStepInputTypeSendNotification, nil
+	case "notify":
+		return SequenceBranchPathStepInputTypeNotify, nil
 	case "delay":
 		return SequenceBranchPathStepInputTypeDelay, nil
 	case "create_discount":
@@ -24552,7 +24595,7 @@ type SequenceInboundWebhook struct {
 	// Whether the field mapping finds an email in the last payload received, or in a sample saved through this endpoint. An example sample applied from the integration catalog on first setup is not checked. The endpoint answers 200 to every payload it can parse, but skips one without a valid email and creates no subscriber, so a mapping with status email_not_found means received webhooks are being skipped. Null when no mapping is saved.
 	MappingCheck *SequenceInboundWebhookMappingCheck `json:"mappingCheck,omitempty" url:"mappingCheck,omitempty"`
 	Name         *string                             `json:"name,omitempty" url:"name,omitempty"`
-	// Double opt-in behavior for brand-new contacts created by this webhook. Use `confirmed` to create new contacts as active immediately even when workspace double opt-in is enabled. Existing unsubscribed or bounced contacts stay suppressed.
+	// Opt-in behavior for brand-new contacts created by this webhook. `default` follows workspace double opt-in, `confirmed` subscribes new contacts immediately without double opt-in, and `not_subscribed` creates new contacts as not_subscribed without sending confirmation emails or joining default lists. Existing contacts keep their status.
 	OptInMode        *SequenceInboundWebhookOptInMode `json:"optInMode,omitempty" url:"optInMode,omitempty"`
 	SampleCapturedAt *time.Time                       `json:"sampleCapturedAt,omitempty" url:"sampleCapturedAt,omitempty"`
 	SamplePayload    map[string]any                   `json:"samplePayload,omitempty" url:"samplePayload,omitempty"`
@@ -25112,12 +25155,13 @@ func (s SequenceInboundWebhookMappingCheckStatus) Ptr() *SequenceInboundWebhookM
 	return &s
 }
 
-// Double opt-in behavior for brand-new contacts created by this webhook. Use `confirmed` to create new contacts as active immediately even when workspace double opt-in is enabled. Existing unsubscribed or bounced contacts stay suppressed.
+// Opt-in behavior for brand-new contacts created by this webhook. `default` follows workspace double opt-in, `confirmed` subscribes new contacts immediately without double opt-in, and `not_subscribed` creates new contacts as not_subscribed without sending confirmation emails or joining default lists. Existing contacts keep their status.
 type SequenceInboundWebhookOptInMode string
 
 const (
-	SequenceInboundWebhookOptInModeDefault   SequenceInboundWebhookOptInMode = "default"
-	SequenceInboundWebhookOptInModeConfirmed SequenceInboundWebhookOptInMode = "confirmed"
+	SequenceInboundWebhookOptInModeDefault       SequenceInboundWebhookOptInMode = "default"
+	SequenceInboundWebhookOptInModeConfirmed     SequenceInboundWebhookOptInMode = "confirmed"
+	SequenceInboundWebhookOptInModeNotSubscribed SequenceInboundWebhookOptInMode = "not_subscribed"
 )
 
 func NewSequenceInboundWebhookOptInModeFromString(s string) (SequenceInboundWebhookOptInMode, error) {
@@ -25126,6 +25170,8 @@ func NewSequenceInboundWebhookOptInModeFromString(s string) (SequenceInboundWebh
 		return SequenceInboundWebhookOptInModeDefault, nil
 	case "confirmed":
 		return SequenceInboundWebhookOptInModeConfirmed, nil
+	case "not_subscribed":
+		return SequenceInboundWebhookOptInModeNotSubscribed, nil
 	}
 	var t SequenceInboundWebhookOptInMode
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -29540,23 +29586,25 @@ var (
 	sequenceStepInputFieldMaxRedemptions    = big.NewInt(1 << 29)
 	sequenceStepInputFieldName              = big.NewInt(1 << 30)
 	sequenceStepInputFieldNodeType          = big.NewInt(1 << 31)
-	sequenceStepInputFieldPercentOff        = big.NewInt(1 << 32)
-	sequenceStepInputFieldPlanIDs           = big.NewInt(1 << 33)
-	sequenceStepInputFieldPlatforms         = big.NewInt(1 << 34)
-	sequenceStepInputFieldPreviewText       = big.NewInt(1 << 35)
-	sequenceStepInputFieldProvider          = big.NewInt(1 << 36)
-	sequenceStepInputFieldReplyProfileID    = big.NewInt(1 << 37)
-	sequenceStepInputFieldReplyTo           = big.NewInt(1 << 38)
-	sequenceStepInputFieldReplyToName       = big.NewInt(1 << 39)
-	sequenceStepInputFieldSenderProfileID   = big.NewInt(1 << 40)
-	sequenceStepInputFieldSubject           = big.NewInt(1 << 41)
-	sequenceStepInputFieldText              = big.NewInt(1 << 42)
-	sequenceStepInputFieldTitle             = big.NewInt(1 << 43)
-	sequenceStepInputFieldType              = big.NewInt(1 << 44)
-	sequenceStepInputFieldURL               = big.NewInt(1 << 45)
-	sequenceStepInputFieldWaitUntil         = big.NewInt(1 << 46)
-	sequenceStepInputFieldWaitUntilKeyDate  = big.NewInt(1 << 47)
-	sequenceStepInputFieldWaitUntilWeekday  = big.NewInt(1 << 48)
+	sequenceStepInputFieldNotifyAdmins      = big.NewInt(1 << 32)
+	sequenceStepInputFieldPercentOff        = big.NewInt(1 << 33)
+	sequenceStepInputFieldPlanIDs           = big.NewInt(1 << 34)
+	sequenceStepInputFieldPlatforms         = big.NewInt(1 << 35)
+	sequenceStepInputFieldPreviewText       = big.NewInt(1 << 36)
+	sequenceStepInputFieldProvider          = big.NewInt(1 << 37)
+	sequenceStepInputFieldRecipients        = big.NewInt(1 << 38)
+	sequenceStepInputFieldReplyProfileID    = big.NewInt(1 << 39)
+	sequenceStepInputFieldReplyTo           = big.NewInt(1 << 40)
+	sequenceStepInputFieldReplyToName       = big.NewInt(1 << 41)
+	sequenceStepInputFieldSenderProfileID   = big.NewInt(1 << 42)
+	sequenceStepInputFieldSubject           = big.NewInt(1 << 43)
+	sequenceStepInputFieldText              = big.NewInt(1 << 44)
+	sequenceStepInputFieldTitle             = big.NewInt(1 << 45)
+	sequenceStepInputFieldType              = big.NewInt(1 << 46)
+	sequenceStepInputFieldURL               = big.NewInt(1 << 47)
+	sequenceStepInputFieldWaitUntil         = big.NewInt(1 << 48)
+	sequenceStepInputFieldWaitUntilKeyDate  = big.NewInt(1 << 49)
+	sequenceStepInputFieldWaitUntilWeekday  = big.NewInt(1 << 50)
 )
 
 type SequenceStepInput struct {
@@ -29622,6 +29670,8 @@ type SequenceStepInput struct {
 	Name *string `json:"name,omitempty" url:"name,omitempty"`
 	// Internal node-type alias for clients that work with automation nodes. Use action_update_attributes with config for Update Subscriber steps.
 	NodeType *SequenceStepInputNodeType `json:"nodeType,omitempty" url:"nodeType,omitempty"`
+	// Notification steps only. Notify workspace owner and admins (defaults to true).
+	NotifyAdmins *bool `json:"notifyAdmins,omitempty" url:"notifyAdmins,omitempty"`
 	// Percent discount. Required when discountType is percent.
 	PercentOff *float64 `json:"percentOff,omitempty" url:"percentOff,omitempty"`
 	// Provider product IDs when appliesToAllPlans is false. Stripe uses IDs like prod_abc123; Shopify accepts numeric product IDs or gid://shopify/Product/... IDs.
@@ -29632,6 +29682,8 @@ type SequenceStepInput struct {
 	PreviewText *string `json:"previewText,omitempty" url:"previewText,omitempty"`
 	// Legacy top-level discount provider. Prefer discount.provider. Supports stripe and shopify.
 	Provider *SequenceStepInputProvider `json:"provider,omitempty" url:"provider,omitempty"`
+	// Notification steps only. Up to 10 explicit workspace member or same-domain teammate email addresses.
+	Recipients []string `json:"recipients,omitempty" url:"recipients,omitempty"`
 	// Existing reply profile override for this email step.
 	ReplyProfileID *string `json:"replyProfileId,omitempty" url:"replyProfileId,omitempty"`
 	// Reply-To address used to create a reply profile for this email step. Mutually exclusive with replyProfileId.
@@ -29640,13 +29692,13 @@ type SequenceStepInput struct {
 	ReplyToName *string `json:"replyToName,omitempty" url:"replyToName,omitempty"`
 	// Existing sender profile override for this email step.
 	SenderProfileID *string `json:"senderProfileId,omitempty" url:"senderProfileId,omitempty"`
-	// Email subject line for email steps.
+	// Email or notification subject line. Required for email and send_notification steps.
 	Subject *string `json:"subject,omitempty" url:"subject,omitempty"`
 	// SMS steps only. Plain-text message body; merge tags like {{FIRST_NAME}} work. Do not include opt-out text or a brand prefix - Sequenzy adds both automatically at send time.
 	Text *string `json:"text,omitempty" url:"text,omitempty"`
 	// Push steps only. Notification title; merge tags work.
 	Title *string `json:"title,omitempty" url:"title,omitempty"`
-	// Step type. Omit or use email for email content; use sms for a native SMS step; use push for a push notification step; use create_discount for a dynamic discount; use update_subscriber for an Update Subscriber action.
+	// Step type. Omit or use email for email content; use sms for a native SMS step; use push for a push notification step; use send_notification to email workspace admins or same-domain teammates; use create_discount for a dynamic discount; use update_subscriber for an Update Subscriber action.
 	Type *SequenceStepInputType `json:"type,omitempty" url:"type,omitempty"`
 	// Push steps only. Link opened on tap - an https URL or an app deep link.
 	URL              *string                        `json:"url,omitempty" url:"url,omitempty"`
@@ -29885,6 +29937,13 @@ func (s *SequenceStepInput) GetNodeType() *SequenceStepInputNodeType {
 	return s.NodeType
 }
 
+func (s *SequenceStepInput) GetNotifyAdmins() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.NotifyAdmins
+}
+
 func (s *SequenceStepInput) GetPercentOff() *float64 {
 	if s == nil {
 		return nil
@@ -29918,6 +29977,13 @@ func (s *SequenceStepInput) GetProvider() *SequenceStepInputProvider {
 		return nil
 	}
 	return s.Provider
+}
+
+func (s *SequenceStepInput) GetRecipients() []string {
+	if s == nil {
+		return nil
+	}
+	return s.Recipients
 }
 
 func (s *SequenceStepInput) GetReplyProfileID() *string {
@@ -30242,6 +30308,13 @@ func (s *SequenceStepInput) SetNodeType(nodeType *SequenceStepInputNodeType) {
 	s.require(sequenceStepInputFieldNodeType)
 }
 
+// SetNotifyAdmins sets the NotifyAdmins field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceStepInput) SetNotifyAdmins(notifyAdmins *bool) {
+	s.NotifyAdmins = notifyAdmins
+	s.require(sequenceStepInputFieldNotifyAdmins)
+}
+
 // SetPercentOff sets the PercentOff field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (s *SequenceStepInput) SetPercentOff(percentOff *float64) {
@@ -30275,6 +30348,13 @@ func (s *SequenceStepInput) SetPreviewText(previewText *string) {
 func (s *SequenceStepInput) SetProvider(provider *SequenceStepInputProvider) {
 	s.Provider = provider
 	s.require(sequenceStepInputFieldProvider)
+}
+
+// SetRecipients sets the Recipients field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceStepInput) SetRecipients(recipients []string) {
+	s.Recipients = recipients
+	s.require(sequenceStepInputFieldRecipients)
 }
 
 // SetReplyProfileID sets the ReplyProfileID field and marks it as non-optional;
@@ -30482,6 +30562,7 @@ const (
 	SequenceStepInputNodeTypeActionEmail            SequenceStepInputNodeType = "action_email"
 	SequenceStepInputNodeTypeActionSms              SequenceStepInputNodeType = "action_sms"
 	SequenceStepInputNodeTypeActionPush             SequenceStepInputNodeType = "action_push"
+	SequenceStepInputNodeTypeActionNotify           SequenceStepInputNodeType = "action_notify"
 	SequenceStepInputNodeTypeActionCreateDiscount   SequenceStepInputNodeType = "action_create_discount"
 	SequenceStepInputNodeTypeActionUpdateAttributes SequenceStepInputNodeType = "action_update_attributes"
 )
@@ -30494,6 +30575,8 @@ func NewSequenceStepInputNodeTypeFromString(s string) (SequenceStepInputNodeType
 		return SequenceStepInputNodeTypeActionSms, nil
 	case "action_push":
 		return SequenceStepInputNodeTypeActionPush, nil
+	case "action_notify":
+		return SequenceStepInputNodeTypeActionNotify, nil
 	case "action_create_discount":
 		return SequenceStepInputNodeTypeActionCreateDiscount, nil
 	case "action_update_attributes":
@@ -30555,13 +30638,15 @@ func (s SequenceStepInputProvider) Ptr() *SequenceStepInputProvider {
 	return &s
 }
 
-// Step type. Omit or use email for email content; use sms for a native SMS step; use push for a push notification step; use create_discount for a dynamic discount; use update_subscriber for an Update Subscriber action.
+// Step type. Omit or use email for email content; use sms for a native SMS step; use push for a push notification step; use send_notification to email workspace admins or same-domain teammates; use create_discount for a dynamic discount; use update_subscriber for an Update Subscriber action.
 type SequenceStepInputType string
 
 const (
 	SequenceStepInputTypeEmail            SequenceStepInputType = "email"
 	SequenceStepInputTypeSms              SequenceStepInputType = "sms"
 	SequenceStepInputTypePush             SequenceStepInputType = "push"
+	SequenceStepInputTypeSendNotification SequenceStepInputType = "send_notification"
+	SequenceStepInputTypeNotify           SequenceStepInputType = "notify"
 	SequenceStepInputTypeCreateDiscount   SequenceStepInputType = "create_discount"
 	SequenceStepInputTypeDiscount         SequenceStepInputType = "discount"
 	SequenceStepInputTypeUpdateSubscriber SequenceStepInputType = "update_subscriber"
@@ -30575,6 +30660,10 @@ func NewSequenceStepInputTypeFromString(s string) (SequenceStepInputType, error)
 		return SequenceStepInputTypeSms, nil
 	case "push":
 		return SequenceStepInputTypePush, nil
+	case "send_notification":
+		return SequenceStepInputTypeSendNotification, nil
+	case "notify":
+		return SequenceStepInputTypeNotify, nil
 	case "create_discount":
 		return SequenceStepInputTypeCreateDiscount, nil
 	case "discount":
@@ -36740,12 +36829,13 @@ func (c *CancelAudienceEnrollmentSequencesResponse) String() string {
 	return fmt.Sprintf("%#v", c)
 }
 
-// Double opt-in behavior for brand-new contacts created by this webhook (`default` follows workspace double opt-in; `confirmed` creates brand-new contacts as active immediately while keeping existing unsubscribed/bounced contacts suppressed).
+// Opt-in behavior for brand-new contacts created by this webhook (`default` follows workspace double opt-in; `confirmed` subscribes brand-new contacts immediately; `not_subscribed` adds brand-new contacts as not_subscribed without confirmation emails or default lists; existing contacts keep their status).
 type ConfigureInboundWebhookSequencesRequestOptInMode string
 
 const (
-	ConfigureInboundWebhookSequencesRequestOptInModeDefault   ConfigureInboundWebhookSequencesRequestOptInMode = "default"
-	ConfigureInboundWebhookSequencesRequestOptInModeConfirmed ConfigureInboundWebhookSequencesRequestOptInMode = "confirmed"
+	ConfigureInboundWebhookSequencesRequestOptInModeDefault       ConfigureInboundWebhookSequencesRequestOptInMode = "default"
+	ConfigureInboundWebhookSequencesRequestOptInModeConfirmed     ConfigureInboundWebhookSequencesRequestOptInMode = "confirmed"
+	ConfigureInboundWebhookSequencesRequestOptInModeNotSubscribed ConfigureInboundWebhookSequencesRequestOptInMode = "not_subscribed"
 )
 
 func NewConfigureInboundWebhookSequencesRequestOptInModeFromString(s string) (ConfigureInboundWebhookSequencesRequestOptInMode, error) {
@@ -36754,6 +36844,8 @@ func NewConfigureInboundWebhookSequencesRequestOptInModeFromString(s string) (Co
 		return ConfigureInboundWebhookSequencesRequestOptInModeDefault, nil
 	case "confirmed":
 		return ConfigureInboundWebhookSequencesRequestOptInModeConfirmed, nil
+	case "not_subscribed":
+		return ConfigureInboundWebhookSequencesRequestOptInModeNotSubscribed, nil
 	}
 	var t ConfigureInboundWebhookSequencesRequestOptInMode
 	return "", fmt.Errorf("%s is not a valid %T", s, t)

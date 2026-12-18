@@ -78,9 +78,9 @@ type ListEmailSendsRequest struct {
 	Page            *int    `json:"-" url:"page,omitempty"`
 	// Compatibility alias for `search`.
 	Q *string `json:"-" url:"q,omitempty"`
-	// Case-insensitive recipient email filter.
+	// Case-insensitive recipient email filter. Matches full email addresses exactly, `user@` prefixes by prefix, `@domain` by domain suffix, and other terms by substring.
 	Recipient *string `json:"-" url:"recipient,omitempty"`
-	// Case-insensitive subject/title or recipient search. `q` is accepted as an alias.
+	// Case-insensitive subject/title or recipient search. Full email addresses (`user@example.com`), email prefixes (`user@`), and `@domain` filters (`@example.com`) match `recipientEmail` directly; other terms search both subject and recipient email. `q` is accepted as an alias.
 	Search    *string                         `json:"-" url:"search,omitempty"`
 	SortField *ListEmailSendsRequestSortField `json:"-" url:"sortField,omitempty"`
 	SortOrder *ListEmailSendsRequestSortOrder `json:"-" url:"sortOrder,omitempty"`

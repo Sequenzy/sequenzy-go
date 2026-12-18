@@ -513,8 +513,8 @@ type SendTransactionalRequest struct {
 	Preview *string `json:"preview,omitempty" url:"-"`
 	// Existing reply profile ID. Mutually exclusive with replyTo and replyToName. Overrides the saved template and default reply identity.
 	ReplyProfileID *string `json:"replyProfileId,omitempty" url:"-"`
-	// Reply-to address as "Name <email>" or a bare email, optionally paired with replyToName. Mutually exclusive with replyProfileId. With reply tracking enabled, Sequenzy sends a trackable Reply-To and stores this address as its forwarding destination. Without a reply override, saved-template sends prefer the template reply profile; otherwise sends prefer the effective sending-domain default, then company default, then the first company reply profile.
-	ReplyTo *string `json:"replyTo,omitempty" url:"-"`
+	// Reply-to address, comma-separated list, or array of up to 5 addresses (255 characters total) formatted as "Name <email>", "\"Name, Inc\" <email>", or a bare email. Pair a single bare address with replyToName instead of embedding a display name. Invalid values return 400; an empty string is treated as omitted. Mutually exclusive with replyProfileId. With reply tracking enabled, Sequenzy sends a trackable Reply-To and stores these addresses as forwarding destinations. Without a reply override, saved-template sends prefer the template reply profile; otherwise sends prefer the effective sending-domain default, then company default, then the first company reply profile.
+	ReplyTo *SendTransactionalRequestReplyTo `json:"replyTo,omitempty" url:"-"`
 	// Display name for a bare replyTo address. Requires replyTo and is mutually exclusive with replyProfileId. Does not create a profile.
 	ReplyToName *string `json:"replyToName,omitempty" url:"-"`
 	// Existing verified sender profile ID. Mutually exclusive with fromEmail, fromName and from. Selects that identity and its sending route; does not create a profile.
@@ -647,7 +647,7 @@ func (s *SendTransactionalRequest) SetReplyProfileID(replyProfileID *string) {
 
 // SetReplyTo sets the ReplyTo field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (s *SendTransactionalRequest) SetReplyTo(replyTo *string) {
+func (s *SendTransactionalRequest) SetReplyTo(replyTo *SendTransactionalRequestReplyTo) {
 	s.ReplyTo = replyTo
 	s.require(sendTransactionalRequestFieldReplyTo)
 }
@@ -4156,6 +4156,69 @@ func NewSendTransactionalRequestEmailTypeFromString(s string) (SendTransactional
 
 func (s SendTransactionalRequestEmailType) Ptr() *SendTransactionalRequestEmailType {
 	return &s
+}
+
+// Reply-to address, comma-separated list, or array of up to 5 addresses (255 characters total) formatted as "Name <email>", "\"Name, Inc\" <email>", or a bare email. Pair a single bare address with replyToName instead of embedding a display name. Invalid values return 400; an empty string is treated as omitted. Mutually exclusive with replyProfileId. With reply tracking enabled, Sequenzy sends a trackable Reply-To and stores these addresses as forwarding destinations. Without a reply override, saved-template sends prefer the template reply profile; otherwise sends prefer the effective sending-domain default, then company default, then the first company reply profile.
+type SendTransactionalRequestReplyTo struct {
+	String     string
+	StringList []string
+
+	typ string
+}
+
+func (s *SendTransactionalRequestReplyTo) GetString() string {
+	if s == nil {
+		return ""
+	}
+	return s.String
+}
+
+func (s *SendTransactionalRequestReplyTo) GetStringList() []string {
+	if s == nil {
+		return nil
+	}
+	return s.StringList
+}
+
+func (s *SendTransactionalRequestReplyTo) UnmarshalJSON(data []byte) error {
+	var valueString string
+	if err := json.Unmarshal(data, &valueString); err == nil {
+		s.typ = "String"
+		s.String = valueString
+		return nil
+	}
+	var valueStringList []string
+	if err := json.Unmarshal(data, &valueStringList); err == nil {
+		s.typ = "StringList"
+		s.StringList = valueStringList
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, s)
+}
+
+func (s SendTransactionalRequestReplyTo) MarshalJSON() ([]byte, error) {
+	if s.typ == "String" || s.String != "" {
+		return json.Marshal(s.String)
+	}
+	if s.typ == "StringList" || s.StringList != nil {
+		return json.Marshal(s.StringList)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", s)
+}
+
+type SendTransactionalRequestReplyToVisitor interface {
+	VisitString(string) error
+	VisitStringList([]string) error
+}
+
+func (s *SendTransactionalRequestReplyTo) Accept(visitor SendTransactionalRequestReplyToVisitor) error {
+	if s.typ == "String" || s.String != "" {
+		return visitor.VisitString(s.String)
+	}
+	if s.typ == "StringList" || s.StringList != nil {
+		return visitor.VisitStringList(s.StringList)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", s)
 }
 
 // Recipient email address(es). Can be a single email string or an array of up to 50 emails.

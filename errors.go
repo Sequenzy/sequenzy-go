@@ -151,6 +151,30 @@ func (n *NotFoundError) Unwrap() error {
 	return n.APIError
 }
 
+// Search timed out after 5 seconds; narrow `days` or search by full email address
+type RequestTimeoutError struct {
+	*core.APIError
+	Body *Error
+}
+
+func (r *RequestTimeoutError) UnmarshalJSON(data []byte) error {
+	var body *Error
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	r.StatusCode = 408
+	r.Body = body
+	return nil
+}
+
+func (r *RequestTimeoutError) MarshalJSON() ([]byte, error) {
+	return json.Marshal(r.Body)
+}
+
+func (r *RequestTimeoutError) Unwrap() error {
+	return r.APIError
+}
+
 // Operation could not be created; retry with the same request key
 type ServiceUnavailableError struct {
 	*core.APIError

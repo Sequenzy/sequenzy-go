@@ -118,7 +118,7 @@ type CreateInboundWebhooksRequest struct {
 	IntegrationSlug     *string                             `json:"integrationSlug,omitempty" url:"-"`
 	IsEnabled           *bool                               `json:"isEnabled,omitempty" url:"-"`
 	Name                string                              `json:"name" url:"-"`
-	// Double opt-in behavior for brand-new contacts (`default` follows workspace double opt-in; `confirmed` creates brand-new contacts as active immediately while keeping existing unsubscribed/bounced contacts suppressed).
+	// Opt-in behavior for brand-new contacts (`default` follows workspace double opt-in; `confirmed` subscribes brand-new contacts immediately; `not_subscribed` adds brand-new contacts as not_subscribed without confirmation emails or default lists; existing contacts keep their status).
 	OptInMode     *CreateInboundWebhooksRequestOptInMode `json:"optInMode,omitempty" url:"-"`
 	SamplePayload map[string]any                         `json:"samplePayload,omitempty" url:"-"`
 
@@ -1066,7 +1066,7 @@ type InboundWebhookDetail struct {
 	LastReceivedAt      *time.Time                          `json:"lastReceivedAt,omitempty" url:"lastReceivedAt,omitempty"`
 	MappingCheck        map[string]any                      `json:"mappingCheck,omitempty" url:"mappingCheck,omitempty"`
 	Name                string                              `json:"name" url:"name"`
-	// Double opt-in behavior for brand-new contacts created by this webhook. Use `confirmed` to skip workspace double opt-in for brand-new contacts while leaving existing unsubscribed/bounced contacts suppressed.
+	// Opt-in behavior for brand-new contacts created by this webhook. `default` follows workspace double opt-in, `confirmed` skips workspace double opt-in, and `not_subscribed` records new contacts without subscribing them or sending confirmation emails. Existing contacts keep their status.
 	OptInMode        *InboundWebhookSummaryOptInMode `json:"optInMode,omitempty" url:"optInMode,omitempty"`
 	SampleCapturedAt *time.Time                      `json:"sampleCapturedAt,omitempty" url:"sampleCapturedAt,omitempty"`
 	// Masked prefix of the secret token; full URLs are only returned by write-scoped endpoints.
@@ -1473,7 +1473,7 @@ type InboundWebhookSummary struct {
 	LastReceivedAt      *time.Time                          `json:"lastReceivedAt,omitempty" url:"lastReceivedAt,omitempty"`
 	MappingCheck        map[string]any                      `json:"mappingCheck,omitempty" url:"mappingCheck,omitempty"`
 	Name                string                              `json:"name" url:"name"`
-	// Double opt-in behavior for brand-new contacts created by this webhook. Use `confirmed` to skip workspace double opt-in for brand-new contacts while leaving existing unsubscribed/bounced contacts suppressed.
+	// Opt-in behavior for brand-new contacts created by this webhook. `default` follows workspace double opt-in, `confirmed` skips workspace double opt-in, and `not_subscribed` records new contacts without subscribing them or sending confirmation emails. Existing contacts keep their status.
 	OptInMode        *InboundWebhookSummaryOptInMode `json:"optInMode,omitempty" url:"optInMode,omitempty"`
 	SampleCapturedAt *time.Time                      `json:"sampleCapturedAt,omitempty" url:"sampleCapturedAt,omitempty"`
 	// Masked prefix of the secret token; full URLs are only returned by write-scoped endpoints.
@@ -1788,12 +1788,13 @@ func (i *InboundWebhookSummary) String() string {
 	return fmt.Sprintf("%#v", i)
 }
 
-// Double opt-in behavior for brand-new contacts created by this webhook. Use `confirmed` to skip workspace double opt-in for brand-new contacts while leaving existing unsubscribed/bounced contacts suppressed.
+// Opt-in behavior for brand-new contacts created by this webhook. `default` follows workspace double opt-in, `confirmed` skips workspace double opt-in, and `not_subscribed` records new contacts without subscribing them or sending confirmation emails. Existing contacts keep their status.
 type InboundWebhookSummaryOptInMode string
 
 const (
-	InboundWebhookSummaryOptInModeDefault   InboundWebhookSummaryOptInMode = "default"
-	InboundWebhookSummaryOptInModeConfirmed InboundWebhookSummaryOptInMode = "confirmed"
+	InboundWebhookSummaryOptInModeDefault       InboundWebhookSummaryOptInMode = "default"
+	InboundWebhookSummaryOptInModeConfirmed     InboundWebhookSummaryOptInMode = "confirmed"
+	InboundWebhookSummaryOptInModeNotSubscribed InboundWebhookSummaryOptInMode = "not_subscribed"
 )
 
 func NewInboundWebhookSummaryOptInModeFromString(s string) (InboundWebhookSummaryOptInMode, error) {
@@ -1802,6 +1803,8 @@ func NewInboundWebhookSummaryOptInModeFromString(s string) (InboundWebhookSummar
 		return InboundWebhookSummaryOptInModeDefault, nil
 	case "confirmed":
 		return InboundWebhookSummaryOptInModeConfirmed, nil
+	case "not_subscribed":
+		return InboundWebhookSummaryOptInModeNotSubscribed, nil
 	}
 	var t InboundWebhookSummaryOptInMode
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -3098,12 +3101,13 @@ func (a *AddSigningSecretWebhooksResponse) String() string {
 	return fmt.Sprintf("%#v", a)
 }
 
-// Double opt-in behavior for brand-new contacts (`default` follows workspace double opt-in; `confirmed` creates brand-new contacts as active immediately while keeping existing unsubscribed/bounced contacts suppressed).
+// Opt-in behavior for brand-new contacts (`default` follows workspace double opt-in; `confirmed` subscribes brand-new contacts immediately; `not_subscribed` adds brand-new contacts as not_subscribed without confirmation emails or default lists; existing contacts keep their status).
 type CreateInboundWebhooksRequestOptInMode string
 
 const (
-	CreateInboundWebhooksRequestOptInModeDefault   CreateInboundWebhooksRequestOptInMode = "default"
-	CreateInboundWebhooksRequestOptInModeConfirmed CreateInboundWebhooksRequestOptInMode = "confirmed"
+	CreateInboundWebhooksRequestOptInModeDefault       CreateInboundWebhooksRequestOptInMode = "default"
+	CreateInboundWebhooksRequestOptInModeConfirmed     CreateInboundWebhooksRequestOptInMode = "confirmed"
+	CreateInboundWebhooksRequestOptInModeNotSubscribed CreateInboundWebhooksRequestOptInMode = "not_subscribed"
 )
 
 func NewCreateInboundWebhooksRequestOptInModeFromString(s string) (CreateInboundWebhooksRequestOptInMode, error) {
@@ -3112,6 +3116,8 @@ func NewCreateInboundWebhooksRequestOptInModeFromString(s string) (CreateInbound
 		return CreateInboundWebhooksRequestOptInModeDefault, nil
 	case "confirmed":
 		return CreateInboundWebhooksRequestOptInModeConfirmed, nil
+	case "not_subscribed":
+		return CreateInboundWebhooksRequestOptInModeNotSubscribed, nil
 	}
 	var t CreateInboundWebhooksRequestOptInMode
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -4845,12 +4851,13 @@ func (t *TestWebhooksResponse) String() string {
 	return fmt.Sprintf("%#v", t)
 }
 
-// Double opt-in behavior for brand-new contacts (`default` follows workspace double opt-in; `confirmed` creates brand-new contacts as active immediately while keeping existing unsubscribed/bounced contacts suppressed).
+// Opt-in behavior for brand-new contacts (`default` follows workspace double opt-in; `confirmed` subscribes brand-new contacts immediately; `not_subscribed` adds brand-new contacts as not_subscribed without confirmation emails or default lists; existing contacts keep their status).
 type UpdateInboundWebhooksRequestOptInMode string
 
 const (
-	UpdateInboundWebhooksRequestOptInModeDefault   UpdateInboundWebhooksRequestOptInMode = "default"
-	UpdateInboundWebhooksRequestOptInModeConfirmed UpdateInboundWebhooksRequestOptInMode = "confirmed"
+	UpdateInboundWebhooksRequestOptInModeDefault       UpdateInboundWebhooksRequestOptInMode = "default"
+	UpdateInboundWebhooksRequestOptInModeConfirmed     UpdateInboundWebhooksRequestOptInMode = "confirmed"
+	UpdateInboundWebhooksRequestOptInModeNotSubscribed UpdateInboundWebhooksRequestOptInMode = "not_subscribed"
 )
 
 func NewUpdateInboundWebhooksRequestOptInModeFromString(s string) (UpdateInboundWebhooksRequestOptInMode, error) {
@@ -4859,6 +4866,8 @@ func NewUpdateInboundWebhooksRequestOptInModeFromString(s string) (UpdateInbound
 		return UpdateInboundWebhooksRequestOptInModeDefault, nil
 	case "confirmed":
 		return UpdateInboundWebhooksRequestOptInModeConfirmed, nil
+	case "not_subscribed":
+		return UpdateInboundWebhooksRequestOptInModeNotSubscribed, nil
 	}
 	var t UpdateInboundWebhooksRequestOptInMode
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -5192,7 +5201,7 @@ type UpdateInboundWebhooksRequest struct {
 	FieldMapping       *SequenceInboundWebhookFieldMapping `json:"fieldMapping,omitempty" url:"-"`
 	IsEnabled          *bool                               `json:"isEnabled,omitempty" url:"-"`
 	Name               *string                             `json:"name,omitempty" url:"-"`
-	// Double opt-in behavior for brand-new contacts (`default` follows workspace double opt-in; `confirmed` creates brand-new contacts as active immediately while keeping existing unsubscribed/bounced contacts suppressed).
+	// Opt-in behavior for brand-new contacts (`default` follows workspace double opt-in; `confirmed` subscribes brand-new contacts immediately; `not_subscribed` adds brand-new contacts as not_subscribed without confirmation emails or default lists; existing contacts keep their status).
 	OptInMode     *UpdateInboundWebhooksRequestOptInMode `json:"optInMode,omitempty" url:"-"`
 	SamplePayload map[string]any                         `json:"samplePayload,omitempty" url:"-"`
 

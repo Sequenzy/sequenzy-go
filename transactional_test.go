@@ -1448,7 +1448,7 @@ func TestSettersSendTransactionalRequest(t *testing.T) {
 
 	t.Run("SetReplyTo", func(t *testing.T) {
 		obj := &SendTransactionalRequest{}
-		var fernTestValueReplyTo *string
+		var fernTestValueReplyTo *SendTransactionalRequestReplyTo
 		obj.SetReplyTo(fernTestValueReplyTo)
 		assert.Equal(t, fernTestValueReplyTo, obj.ReplyTo)
 		assert.NotNil(t, obj.explicitFields)
@@ -1975,7 +1975,7 @@ func TestSettersMarkExplicitSendTransactionalRequest(t *testing.T) {
 		t.Parallel()
 		// Arrange
 		obj := &SendTransactionalRequest{}
-		var fernTestValueReplyTo *string
+		var fernTestValueReplyTo *SendTransactionalRequestReplyTo
 
 		// Act
 		obj.SetReplyTo(fernTestValueReplyTo)
@@ -10300,6 +10300,65 @@ func TestGettersSendTransactionalRequestCc(t *testing.T) {
 	t.Run("GetStringList_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *SendTransactionalRequestCc
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetStringList() // Should return zero value
+	})
+
+}
+
+func TestGettersSendTransactionalRequestReplyTo(t *testing.T) {
+	t.Run("GetString", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SendTransactionalRequestReplyTo{}
+		var expected string
+		obj.String = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetString(), "getter should return the property value")
+	})
+
+	t.Run("GetString_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SendTransactionalRequestReplyTo
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetString() // Should return zero value
+	})
+
+	t.Run("GetStringList", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SendTransactionalRequestReplyTo{}
+		var expected []string
+		obj.StringList = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetStringList(), "getter should return the property value")
+	})
+
+	t.Run("GetStringList_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SendTransactionalRequestReplyTo{}
+		obj.StringList = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetStringList(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetStringList_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SendTransactionalRequestReplyTo
 		// Should not panic - getters should handle nil receiver gracefully
 		defer func() {
 			if r := recover(); r != nil {

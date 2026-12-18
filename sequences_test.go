@@ -24033,6 +24033,14 @@ func TestSettersSequenceBranchPathStepInput(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetNotifyAdmins", func(t *testing.T) {
+		obj := &SequenceBranchPathStepInput{}
+		var fernTestValueNotifyAdmins *bool
+		obj.SetNotifyAdmins(fernTestValueNotifyAdmins)
+		assert.Equal(t, fernTestValueNotifyAdmins, obj.NotifyAdmins)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetPlatforms", func(t *testing.T) {
 		obj := &SequenceBranchPathStepInput{}
 		var fernTestValuePlatforms []SequenceBranchPathStepInputPlatformsItem
@@ -24046,6 +24054,14 @@ func TestSettersSequenceBranchPathStepInput(t *testing.T) {
 		var fernTestValuePreviewText *string
 		obj.SetPreviewText(fernTestValuePreviewText)
 		assert.Equal(t, fernTestValuePreviewText, obj.PreviewText)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetRecipients", func(t *testing.T) {
+		obj := &SequenceBranchPathStepInput{}
+		var fernTestValueRecipients []string
+		obj.SetRecipients(fernTestValueRecipients)
+		assert.Equal(t, fernTestValueRecipients, obj.Recipients)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -24709,6 +24725,39 @@ func TestGettersSequenceBranchPathStepInput(t *testing.T) {
 		_ = obj.GetNodeType() // Should return zero value
 	})
 
+	t.Run("GetNotifyAdmins", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceBranchPathStepInput{}
+		var expected *bool
+		obj.NotifyAdmins = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetNotifyAdmins(), "getter should return the property value")
+	})
+
+	t.Run("GetNotifyAdmins_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceBranchPathStepInput{}
+		obj.NotifyAdmins = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetNotifyAdmins(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetNotifyAdmins_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceBranchPathStepInput
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetNotifyAdmins() // Should return zero value
+	})
+
 	t.Run("GetPlatforms", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -24773,6 +24822,39 @@ func TestGettersSequenceBranchPathStepInput(t *testing.T) {
 			}
 		}()
 		_ = obj.GetPreviewText() // Should return zero value
+	})
+
+	t.Run("GetRecipients", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceBranchPathStepInput{}
+		var expected []string
+		obj.Recipients = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetRecipients(), "getter should return the property value")
+	})
+
+	t.Run("GetRecipients_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceBranchPathStepInput{}
+		obj.Recipients = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRecipients(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetRecipients_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceBranchPathStepInput
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRecipients() // Should return zero value
 	})
 
 	t.Run("GetReplyProfileID", func(t *testing.T) {
@@ -25701,6 +25783,37 @@ func TestSettersMarkExplicitSequenceBranchPathStepInput(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetNotifyAdmins_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceBranchPathStepInput{}
+		var fernTestValueNotifyAdmins *bool
+
+		// Act
+		obj.SetNotifyAdmins(fernTestValueNotifyAdmins)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetPlatforms_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -25740,6 +25853,37 @@ func TestSettersMarkExplicitSequenceBranchPathStepInput(t *testing.T) {
 
 		// Act
 		obj.SetPreviewText(fernTestValuePreviewText)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetRecipients_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceBranchPathStepInput{}
+		var fernTestValueRecipients []string
+
+		// Act
+		obj.SetRecipients(fernTestValueRecipients)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -78008,6 +78152,14 @@ func TestSettersSequenceStepInput(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetNotifyAdmins", func(t *testing.T) {
+		obj := &SequenceStepInput{}
+		var fernTestValueNotifyAdmins *bool
+		obj.SetNotifyAdmins(fernTestValueNotifyAdmins)
+		assert.Equal(t, fernTestValueNotifyAdmins, obj.NotifyAdmins)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetPercentOff", func(t *testing.T) {
 		obj := &SequenceStepInput{}
 		var fernTestValuePercentOff *float64
@@ -78045,6 +78197,14 @@ func TestSettersSequenceStepInput(t *testing.T) {
 		var fernTestValueProvider *SequenceStepInputProvider
 		obj.SetProvider(fernTestValueProvider)
 		assert.Equal(t, fernTestValueProvider, obj.Provider)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetRecipients", func(t *testing.T) {
+		obj := &SequenceStepInput{}
+		var fernTestValueRecipients []string
+		obj.SetRecipients(fernTestValueRecipients)
+		assert.Equal(t, fernTestValueRecipients, obj.Recipients)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -79203,6 +79363,39 @@ func TestGettersSequenceStepInput(t *testing.T) {
 		_ = obj.GetNodeType() // Should return zero value
 	})
 
+	t.Run("GetNotifyAdmins", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceStepInput{}
+		var expected *bool
+		obj.NotifyAdmins = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetNotifyAdmins(), "getter should return the property value")
+	})
+
+	t.Run("GetNotifyAdmins_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceStepInput{}
+		obj.NotifyAdmins = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetNotifyAdmins(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetNotifyAdmins_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceStepInput
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetNotifyAdmins() // Should return zero value
+	})
+
 	t.Run("GetPercentOff", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -79366,6 +79559,39 @@ func TestGettersSequenceStepInput(t *testing.T) {
 			}
 		}()
 		_ = obj.GetProvider() // Should return zero value
+	})
+
+	t.Run("GetRecipients", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceStepInput{}
+		var expected []string
+		obj.Recipients = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetRecipients(), "getter should return the property value")
+	})
+
+	t.Run("GetRecipients_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceStepInput{}
+		obj.Recipients = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetRecipients(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetRecipients_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceStepInput
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetRecipients() // Should return zero value
 	})
 
 	t.Run("GetReplyProfileID", func(t *testing.T) {
@@ -80759,6 +80985,37 @@ func TestSettersMarkExplicitSequenceStepInput(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetNotifyAdmins_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceStepInput{}
+		var fernTestValueNotifyAdmins *bool
+
+		// Act
+		obj.SetNotifyAdmins(fernTestValueNotifyAdmins)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetPercentOff_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -80891,6 +81148,37 @@ func TestSettersMarkExplicitSequenceStepInput(t *testing.T) {
 
 		// Act
 		obj.SetProvider(fernTestValueProvider)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetRecipients_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceStepInput{}
+		var fernTestValueRecipients []string
+
+		// Act
+		obj.SetRecipients(fernTestValueRecipients)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -131828,6 +132116,13 @@ func TestEnumConfigureInboundWebhookSequencesRequestOptInMode(t *testing.T) {
 		assert.Equal(t, ConfigureInboundWebhookSequencesRequestOptInMode("confirmed"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_not_subscribed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewConfigureInboundWebhookSequencesRequestOptInModeFromString("not_subscribed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ConfigureInboundWebhookSequencesRequestOptInMode("not_subscribed"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewConfigureInboundWebhookSequencesRequestOptInModeFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -133906,6 +134201,13 @@ func TestEnumSequenceBranchPathStepInputNodeType(t *testing.T) {
 		assert.Equal(t, SequenceBranchPathStepInputNodeType("action_push"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_action_notify", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceBranchPathStepInputNodeTypeFromString("action_notify")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceBranchPathStepInputNodeType("action_notify"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_action_create_discount", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewSequenceBranchPathStepInputNodeTypeFromString("action_create_discount")
@@ -134053,6 +134355,20 @@ func TestEnumSequenceBranchPathStepInputType(t *testing.T) {
 		val, err := NewSequenceBranchPathStepInputTypeFromString("push")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, SequenceBranchPathStepInputType("push"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_send_notification", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceBranchPathStepInputTypeFromString("send_notification")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceBranchPathStepInputType("send_notification"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_notify", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceBranchPathStepInputTypeFromString("notify")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceBranchPathStepInputType("notify"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_delay", func(t *testing.T) {
@@ -135972,6 +136288,13 @@ func TestEnumSequenceInboundWebhookOptInMode(t *testing.T) {
 		assert.Equal(t, SequenceInboundWebhookOptInMode("confirmed"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_not_subscribed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceInboundWebhookOptInModeFromString("not_subscribed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceInboundWebhookOptInMode("not_subscribed"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewSequenceInboundWebhookOptInModeFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -136804,6 +137127,13 @@ func TestEnumSequenceStepInputNodeType(t *testing.T) {
 		assert.Equal(t, SequenceStepInputNodeType("action_push"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_action_notify", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceStepInputNodeTypeFromString("action_notify")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceStepInputNodeType("action_notify"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_action_create_discount", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewSequenceStepInputNodeTypeFromString("action_create_discount")
@@ -136917,6 +137247,20 @@ func TestEnumSequenceStepInputType(t *testing.T) {
 		val, err := NewSequenceStepInputTypeFromString("push")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, SequenceStepInputType("push"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_send_notification", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceStepInputTypeFromString("send_notification")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceStepInputType("send_notification"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_notify", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewSequenceStepInputTypeFromString("notify")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, SequenceStepInputType("notify"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_create_discount", func(t *testing.T) {
