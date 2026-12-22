@@ -462,13 +462,14 @@ var (
 	sendTransactionalRequestFieldReplyToName          = big.NewInt(1 << 15)
 	sendTransactionalRequestFieldSenderProfileID      = big.NewInt(1 << 16)
 	sendTransactionalRequestFieldSlug                 = big.NewInt(1 << 17)
-	sendTransactionalRequestFieldSubject              = big.NewInt(1 << 18)
-	sendTransactionalRequestFieldSubscriberExternalID = big.NewInt(1 << 19)
-	sendTransactionalRequestFieldTemplateID           = big.NewInt(1 << 20)
-	sendTransactionalRequestFieldTo                   = big.NewInt(1 << 21)
-	sendTransactionalRequestFieldTrackAs              = big.NewInt(1 << 22)
-	sendTransactionalRequestFieldTrackingSettings     = big.NewInt(1 << 23)
-	sendTransactionalRequestFieldVariables            = big.NewInt(1 << 24)
+	sendTransactionalRequestFieldStrictFrom           = big.NewInt(1 << 18)
+	sendTransactionalRequestFieldSubject              = big.NewInt(1 << 19)
+	sendTransactionalRequestFieldSubscriberExternalID = big.NewInt(1 << 20)
+	sendTransactionalRequestFieldTemplateID           = big.NewInt(1 << 21)
+	sendTransactionalRequestFieldTo                   = big.NewInt(1 << 22)
+	sendTransactionalRequestFieldTrackAs              = big.NewInt(1 << 23)
+	sendTransactionalRequestFieldTrackingSettings     = big.NewInt(1 << 24)
+	sendTransactionalRequestFieldVariables            = big.NewInt(1 << 25)
 )
 
 type SendTransactionalRequest struct {
@@ -493,7 +494,7 @@ type SendTransactionalRequest struct {
 	// Delivery policy. Marketing mode requires one recipient, creates or links a minimal subscriber, honors unsubscribe suppression, adds the standard footer, and emits RFC 8058 List-Unsubscribe and List-Unsubscribe-Post headers.
 	EmailType *SendTransactionalRequestEmailType `json:"emailType,omitempty" url:"-"`
 	// Custom from address. Format: "Name <email>" or just "email".
-	// The domain must be verified for your account. If not verified, this field is silently ignored.
+	// The domain must be verified for your account. By default, if not verified, this field is silently ignored; set `strictFrom: true` to reject with 400 instead.
 	// When the address exactly matches an existing sender identity (the display name disambiguates if
 	// several identities share the address), that identity - including its sending route - is used for
 	// the send; otherwise the template or company-default identity is kept and this field only changes
@@ -521,6 +522,8 @@ type SendTransactionalRequest struct {
 	SenderProfileID *string `json:"senderProfileId,omitempty" url:"-"`
 	// Canonical slug of the transactional email template to use (mutually exclusive with direct content).
 	Slug *string `json:"slug,omitempty" url:"-"`
+	// When true, rejects the request with 400 if `from` is missing, invalid, or its sending domain is not verified and ready to send, instead of silently falling back to the default sender. Also prevents delivery-time fallback to a shared domain if the custom domain fails after acceptance: the email waits and retries, or fails, instead of going out under another address. A dashboard retry keeps these rules for 7 days and for requests up to 4 MB; a later or larger retry, or a separate retry of one CC or BCC copy, is sent without strictFrom. Shared Sequenzy domains return 400. With a bare `from` address, the display name is the one saved for exactly that address in your sender profiles; the email has none when no single profile matches or when a sender on another root domain has the same name, unless `from` is on your workspace's website domain (a domain added without `fromName` copies the default sender's). Pass "Name <email>" to set it on the send. Without a `replyTo` or `replyProfileId`, the Reply-To never comes from another root domain by default: it is the domain's own reply address, or a template or workspace reply address on the same root domain as `from`, otherwise the `from` address. Replies are tracked only when you have a receiving domain on that root domain. Requires `from`.
+	StrictFrom *bool `json:"strictFrom,omitempty" url:"-"`
 	// Email subject (required if not using slug)
 	Subject *string `json:"subject,omitempty" url:"-"`
 	// Customer-owned subscriber ID for single-recipient sends. If it matches an existing subscriber, analytics and localization use that subscriber; the value is also stored on the send and emitted as external_id in outbound email webhooks even when no subscriber exists. Maximum length is 255 characters.
@@ -671,6 +674,13 @@ func (s *SendTransactionalRequest) SetSenderProfileID(senderProfileID *string) {
 func (s *SendTransactionalRequest) SetSlug(slug *string) {
 	s.Slug = slug
 	s.require(sendTransactionalRequestFieldSlug)
+}
+
+// SetStrictFrom sets the StrictFrom field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SendTransactionalRequest) SetStrictFrom(strictFrom *bool) {
+	s.StrictFrom = strictFrom
+	s.require(sendTransactionalRequestFieldStrictFrom)
 }
 
 // SetSubject sets the Subject field and marks it as non-optional;

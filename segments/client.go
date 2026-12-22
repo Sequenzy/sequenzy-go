@@ -94,7 +94,7 @@ func (c *Client) Delete(
 	return response.Body, nil
 }
 
-// Recalculates the active subscriber count from a saved segment's filters. Matches activeSubscriberCount from listSegments when underlying data is unchanged. Custom-attribute updates sync asynchronously and may take roughly 30–35 seconds or longer to appear, even after an import completes.
+// Recalculates the active subscriber count from a saved segment's filters. Matches activeSubscriberCount from listSegments when underlying data is unchanged. A segment without filters in a workspace with more than 10,000 contacts can report a count up to 15 seconds old; every other count is exact. Custom-attribute updates sync asynchronously and may take roughly 30–35 seconds or longer to appear, even after an import completes.
 //
 // Example:
 //
@@ -121,7 +121,7 @@ func (c *Client) GetCount(
 	return response.Body, nil
 }
 
-// Lists saved segments for the authenticated company. By default, subscriberCount and activeSubscriberCount are served from cached snapshots when available (marked approximate=true with countedAt) or returned as null with countUnavailable=true so listing never blocks on expensive segment scans. Pass includeCounts=true to compute live counts on a bounded concurrency and per-segment time budget; slow or failing segments degrade to null with countUnavailable=true instead of failing the request. Use GET /segments/{segmentId}/count for an exact single-segment count.
+// Lists saved segments for the authenticated company. By default, subscriberCount and activeSubscriberCount are served from cached snapshots when available (marked approximate=true with countedAt) or returned as null with countUnavailable=true so listing never blocks on expensive segment scans. Pass includeCounts=true to compute live counts on a bounded concurrency and per-segment time budget; slow or failing segments degrade to null with countUnavailable=true instead of failing the request. Use GET /segments/{segmentId}/count for an exact single-segment count. A segment without filters in a workspace with more than 10,000 contacts can report counts up to 15 seconds old; countedAt says when they were counted.
 //
 // Example:
 //

@@ -65,13 +65,12 @@ func (c *Client) Add(
 	return response.Body, nil
 }
 
-// Deprecated: tracking is company-wide; use PUT /tracking-domain. Sets <trackingPrefix>.<domain> as the company tracking domain when the company has none. Publish the returned tracking.cnameRecord; sending never waits for it, and links use the shared Sequenzy tracking domain until it verifies. Repeating the company's current tracking hostname is a no-op. A different value is accepted but changes nothing, and the response message says so; it never replaces the company setting.
+// Sets the reply address for emails sent from this domain. It is used when an email has no Reply-To of its own; replyTo null goes back to the workspace default. Changing the workspace default reply address keeps it, except on a domain that shares a root domain with the old or new default, on a domain whose own reply address is the old or new default, and in a workspace with a single custom root domain. Send replyTo, trackingPrefix or both. trackingPrefix is deprecated: tracking is company-wide; use PUT /tracking-domain. It sets <trackingPrefix>.<domain> as the company tracking domain when the company has none; otherwise it is accepted but changes nothing, and the response message says so. Requires websites:write.
 //
 // Example:
 //
 //	request := &sequenzygo.ConfigureSendingDomainTrackingRequest{
 //	    Domain: "domain",
-//	    TrackingPrefix: "trackingPrefix",
 //	}
 //	client.Websites.ConfigureSendingDomainTracking(
 //	    context.TODO(),
@@ -83,6 +82,33 @@ func (c *Client) ConfigureSendingDomainTracking(
 	opts ...option.RequestOption,
 ) (*sequenzygo.ConfigureSendingDomainTrackingResponse, error) {
 	response, err := c.WithRawResponse.ConfigureSendingDomainTracking(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Permanently removes a custom sending domain from the authenticated company, deleting its sender profiles and cleaning up owned tracking hostnames, unverified receiving domains on the same hostname, and the SES identity. Senders are not copied to a domain of another brand (another root domain). They are copied first when the remaining domain has the same root domain, when the removed domain has the default sender, or when removing the last custom domain, which restores a shared sending domain. Returns 400 for built-in shared domains and 409 if any sender profile on the domain is used by a live campaign, active sequence, or transactional email. Requires websites:delete and owner or admin access.
+//
+// Example:
+//
+//	request := &sequenzygo.DeleteWebsitesRequest{
+//	    Domain: "domain",
+//	}
+//	client.Websites.Delete(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) Delete(
+	ctx context.Context,
+	request *sequenzygo.DeleteWebsitesRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.DeleteWebsitesResponse, error) {
+	response, err := c.WithRawResponse.Delete(
 		ctx,
 		request,
 		opts...,

@@ -15,8 +15,10 @@ var (
 	addWebsitesRequestFieldFromLocalPart    = big.NewInt(1 << 1)
 	addWebsitesRequestFieldFromName         = big.NewInt(1 << 2)
 	addWebsitesRequestFieldMailFromPrefix   = big.NewInt(1 << 3)
-	addWebsitesRequestFieldSeparateTracking = big.NewInt(1 << 4)
-	addWebsitesRequestFieldTrackingPrefix   = big.NewInt(1 << 5)
+	addWebsitesRequestFieldReplyTo          = big.NewInt(1 << 4)
+	addWebsitesRequestFieldReplyToName      = big.NewInt(1 << 5)
+	addWebsitesRequestFieldSeparateTracking = big.NewInt(1 << 6)
+	addWebsitesRequestFieldTrackingPrefix   = big.NewInt(1 << 7)
 )
 
 type AddWebsitesRequest struct {
@@ -28,6 +30,10 @@ type AddWebsitesRequest struct {
 	FromName *string `json:"fromName,omitempty" url:"-"`
 	// Return-path (MAIL FROM) subdomain label. Defaults to rp. New domains also get a second return path, usually <label>2 (rp2 by default); publish the returned names. One DNS label of 1 to 63 letters, numbers or hyphens; inbound is reserved. Applies only when the domain is created; re-adding an existing domain returns its stored records.
 	MailFromPrefix *string `json:"mailFromPrefix,omitempty" url:"-"`
+	// Reply address for emails sent from this domain. Omit to use the workspace default. An invalid address returns 400 and the domain is not added. Applies only when the domain is created; change it with PATCH /websites/{domain}.
+	ReplyTo *string `json:"replyTo,omitempty" url:"-"`
+	// Display name of replyTo. Requires replyTo. Defaults to the part before the @. An address already saved as a reply profile keeps its saved name.
+	ReplyToName *string `json:"replyToName,omitempty" url:"-"`
 	// When true, creates a dedicated tracking domain for this sending domain even if another sending domain on the same root already has one.
 	SeparateTracking *bool `json:"separateTracking,omitempty" url:"-"`
 	// Label of the tracking domain created under the sending domain (<label>.<domain>, or <label>.<root> when it equals mailFromPrefix). Defaults to links. Domains on the same root reuse an existing same-root tracking domain unless separateTracking is true; domains on a new root get their own tracking domain automatically (unless the workspace requires custom tracking and already has a verified default). When the hostname is taken, the label followed by 2 to 5 is tried (for example links2); when none is free, the domain is added without a tracking domain. A label that would land on the bounce hostname returns 400. Change tracking domains later with PUT /tracking-domain.
@@ -72,6 +78,20 @@ func (a *AddWebsitesRequest) SetMailFromPrefix(mailFromPrefix *string) {
 	a.require(addWebsitesRequestFieldMailFromPrefix)
 }
 
+// SetReplyTo sets the ReplyTo field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AddWebsitesRequest) SetReplyTo(replyTo *string) {
+	a.ReplyTo = replyTo
+	a.require(addWebsitesRequestFieldReplyTo)
+}
+
+// SetReplyToName sets the ReplyToName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *AddWebsitesRequest) SetReplyToName(replyToName *string) {
+	a.ReplyToName = replyToName
+	a.require(addWebsitesRequestFieldReplyToName)
+}
+
 // SetSeparateTracking sets the SeparateTracking field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (a *AddWebsitesRequest) SetSeparateTracking(separateTracking *bool) {
@@ -109,14 +129,20 @@ func (a *AddWebsitesRequest) MarshalJSON() ([]byte, error) {
 
 var (
 	configureSendingDomainTrackingRequestFieldDomain         = big.NewInt(1 << 0)
-	configureSendingDomainTrackingRequestFieldTrackingPrefix = big.NewInt(1 << 1)
+	configureSendingDomainTrackingRequestFieldReplyTo        = big.NewInt(1 << 1)
+	configureSendingDomainTrackingRequestFieldReplyToName    = big.NewInt(1 << 2)
+	configureSendingDomainTrackingRequestFieldTrackingPrefix = big.NewInt(1 << 3)
 )
 
 type ConfigureSendingDomainTrackingRequest struct {
 	// Configured sending domain
 	Domain string `json:"-" url:"-"`
+	// Reply address for emails sent from this domain, or null to use the workspace default.
+	ReplyTo *string `json:"replyTo,omitempty" url:"-"`
+	// Display name of replyTo. Requires replyTo. Defaults to the part before the @. An address already saved as a reply profile keeps its saved name, and the response message says so.
+	ReplyToName *string `json:"replyToName,omitempty" url:"-"`
 	// Tracking subdomain label, for example links. One DNS label of 1 to 63 letters, numbers or hyphens; inbound is reserved.
-	TrackingPrefix string `json:"trackingPrefix" url:"-"`
+	TrackingPrefix *string `json:"trackingPrefix,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -136,9 +162,23 @@ func (c *ConfigureSendingDomainTrackingRequest) SetDomain(domain string) {
 	c.require(configureSendingDomainTrackingRequestFieldDomain)
 }
 
+// SetReplyTo sets the ReplyTo field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigureSendingDomainTrackingRequest) SetReplyTo(replyTo *string) {
+	c.ReplyTo = replyTo
+	c.require(configureSendingDomainTrackingRequestFieldReplyTo)
+}
+
+// SetReplyToName sets the ReplyToName field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *ConfigureSendingDomainTrackingRequest) SetReplyToName(replyToName *string) {
+	c.ReplyToName = replyToName
+	c.require(configureSendingDomainTrackingRequestFieldReplyToName)
+}
+
 // SetTrackingPrefix sets the TrackingPrefix field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
-func (c *ConfigureSendingDomainTrackingRequest) SetTrackingPrefix(trackingPrefix string) {
+func (c *ConfigureSendingDomainTrackingRequest) SetTrackingPrefix(trackingPrefix *string) {
 	c.TrackingPrefix = trackingPrefix
 	c.require(configureSendingDomainTrackingRequestFieldTrackingPrefix)
 }
@@ -162,6 +202,32 @@ func (c *ConfigureSendingDomainTrackingRequest) MarshalJSON() ([]byte, error) {
 	}
 	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
 	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	deleteWebsitesRequestFieldDomain = big.NewInt(1 << 0)
+)
+
+type DeleteWebsitesRequest struct {
+	// Configured custom sending domain to remove
+	Domain string `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (d *DeleteWebsitesRequest) require(field *big.Int) {
+	if d.explicitFields == nil {
+		d.explicitFields = big.NewInt(0)
+	}
+	d.explicitFields.Or(d.explicitFields, field)
+}
+
+// SetDomain sets the Domain field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteWebsitesRequest) SetDomain(domain string) {
+	d.Domain = domain
+	d.require(deleteWebsitesRequestFieldDomain)
 }
 
 var (
@@ -262,9 +328,10 @@ var (
 	websiteFieldNextVerificationAt = big.NewInt(1 << 11)
 	websiteFieldReadiness          = big.NewInt(1 << 12)
 	websiteFieldReadyToSend        = big.NewInt(1 << 13)
-	websiteFieldSpf                = big.NewInt(1 << 14)
-	websiteFieldStatus             = big.NewInt(1 << 15)
-	websiteFieldTracking           = big.NewInt(1 << 16)
+	websiteFieldReplyTo            = big.NewInt(1 << 14)
+	websiteFieldSpf                = big.NewInt(1 << 15)
+	websiteFieldStatus             = big.NewInt(1 << 16)
+	websiteFieldTracking           = big.NewInt(1 << 17)
 )
 
 type Website struct {
@@ -273,7 +340,7 @@ type Website struct {
 	CreatedAt     *time.Time            `json:"createdAt,omitempty" url:"createdAt,omitempty"`
 	// Normalized DKIM type, status, and diagnostics.
 	Dkim map[string]any `json:"dkim,omitempty" url:"dkim,omitempty"`
-	// The DNS records and their per-record verification status. Publish the DKIM record, DMARC when present, and the bounce records described by bounceRecords (returnPathCnameRecord when bounceRecords.style is cname, otherwise spfRecord and mxRecord; never both at the same name). Receiving mail is set up separately with receiving domains (/receiving-domains); the inbound* fields some older domains still return are deprecated. GET returns stored results; POST verify performs a fresh check.
+	// The DNS records and their per-record verification status. Publish every entry of records; the other fields hold the same records in older, per-record shapes and stay for compatibility. Receiving mail is set up separately with receiving domains (/receiving-domains); the inbound* fields some older domains still return are deprecated. GET returns stored results; POST verify performs a fresh check.
 	DNSRecords *WebsiteDNSRecords `json:"dnsRecords,omitempty" url:"dnsRecords,omitempty"`
 	// Upgrade of this domain to the current per-domain CNAME record set, without removing the domain. available: a verified domain on the previous record set, including an older SES-only domain that has a working DMARC record; start it with POST /websites/{domain}/dns-upgrade. in_progress: publish records next to your current records, which keep working until the switch; about an hour after every required record is visible on public DNS, the domain switches by itself. completed: shown for 30 days after the switch; delete oldRecords after deleteOldRecordsAfter. unavailable: everything else (already on the current records, not verified, verification paused, an older SES-only domain without a working DMARC record, a domain in the middle of an earlier records migration, a Sequenzy-managed domain, or a domain the upgrade has not been offered to yet).
 	DNSUpgrade *WebsiteDNSUpgrade `json:"dnsUpgrade,omitempty" url:"dnsUpgrade,omitempty"`
@@ -291,6 +358,8 @@ type Website struct {
 	Readiness *WebsiteReadiness `json:"readiness,omitempty" url:"readiness,omitempty"`
 	// Whether the domain is fully ready to send (DNS verified and activation finished).
 	ReadyToSend *bool `json:"readyToSend,omitempty" url:"readyToSend,omitempty"`
+	// The domain's own reply address, used when an email from this domain has no Reply-To of its own. Null when the domain uses the workspace default. Set it with PATCH /websites/{domain}.
+	ReplyTo *WebsiteReplyTo `json:"replyTo,omitempty" url:"replyTo,omitempty"`
 	// Normalized SPF status, expected record, and diagnostics.
 	Spf map[string]any `json:"spf,omitempty" url:"spf,omitempty"`
 	// Stored DNS verification status. A new domain starts as pending and is checked automatically; not_started appears only on domains added before that. This does not imply that a sending transport is ready.
@@ -401,6 +470,13 @@ func (w *Website) GetReadyToSend() *bool {
 		return nil
 	}
 	return w.ReadyToSend
+}
+
+func (w *Website) GetReplyTo() *WebsiteReplyTo {
+	if w == nil {
+		return nil
+	}
+	return w.ReplyTo
 }
 
 func (w *Website) GetSpf() map[string]any {
@@ -534,6 +610,13 @@ func (w *Website) SetReadiness(readiness *WebsiteReadiness) {
 func (w *Website) SetReadyToSend(readyToSend *bool) {
 	w.ReadyToSend = readyToSend
 	w.require(websiteFieldReadyToSend)
+}
+
+// SetReplyTo sets the ReplyTo field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *Website) SetReplyTo(replyTo *WebsiteReplyTo) {
+	w.ReplyTo = replyTo
+	w.require(websiteFieldReplyTo)
 }
 
 // SetSpf sets the Spf field and marks it as non-optional;
@@ -900,18 +983,19 @@ func (w WebsiteBounceRecordsStyle) Ptr() *WebsiteBounceRecordsStyle {
 	return &w
 }
 
-// The DNS records and their per-record verification status. Publish the DKIM record, DMARC when present, and the bounce records described by bounceRecords (returnPathCnameRecord when bounceRecords.style is cname, otherwise spfRecord and mxRecord; never both at the same name). Receiving mail is set up separately with receiving domains (/receiving-domains); the inbound* fields some older domains still return are deprecated. GET returns stored results; POST verify performs a fresh check.
+// The DNS records and their per-record verification status. Publish every entry of records; the other fields hold the same records in older, per-record shapes and stay for compatibility. Receiving mail is set up separately with receiving domains (/receiving-domains); the inbound* fields some older domains still return are deprecated. GET returns stored results; POST verify performs a fresh check.
 var (
 	websiteDNSRecordsFieldInboundRoutingError       = big.NewInt(1 << 0)
 	websiteDNSRecordsFieldInboundRoutingStatus      = big.NewInt(1 << 1)
 	websiteDNSRecordsFieldInboundVerificationRecord = big.NewInt(1 << 2)
 	websiteDNSRecordsFieldInboundVerificationStatus = big.NewInt(1 << 3)
 	websiteDNSRecordsFieldPlatformDNSRecords        = big.NewInt(1 << 4)
-	websiteDNSRecordsFieldReturnPathCnameDiagnostic = big.NewInt(1 << 5)
-	websiteDNSRecordsFieldReturnPathCnameRecord     = big.NewInt(1 << 6)
-	websiteDNSRecordsFieldReturnPathCnameStatus     = big.NewInt(1 << 7)
-	websiteDNSRecordsFieldTrackingRecord            = big.NewInt(1 << 8)
-	websiteDNSRecordsFieldTrackingStatus            = big.NewInt(1 << 9)
+	websiteDNSRecordsFieldRecords                   = big.NewInt(1 << 5)
+	websiteDNSRecordsFieldReturnPathCnameDiagnostic = big.NewInt(1 << 6)
+	websiteDNSRecordsFieldReturnPathCnameRecord     = big.NewInt(1 << 7)
+	websiteDNSRecordsFieldReturnPathCnameStatus     = big.NewInt(1 << 8)
+	websiteDNSRecordsFieldTrackingRecord            = big.NewInt(1 << 9)
+	websiteDNSRecordsFieldTrackingStatus            = big.NewInt(1 << 10)
 )
 
 type WebsiteDNSRecords struct {
@@ -923,8 +1007,10 @@ type WebsiteDNSRecords struct {
 	InboundVerificationRecord *WebsiteDNSRecordsInboundVerificationRecord `json:"inboundVerificationRecord,omitempty" url:"inboundVerificationRecord,omitempty"`
 	// Deprecated. Receiving is now set up with receiving domains (/receiving-domains). This field reflects a reply setup from before receiving domains, is only present on domains that had one, and is no longer used to route mail. It held the stored ownership status of the older inbound reply host.
 	InboundVerificationStatus *WebsiteDNSRecordsInboundVerificationStatus `json:"inboundVerificationStatus,omitempty" url:"inboundVerificationStatus,omitempty"`
-	// Present on domains added with the per-domain CNAME record set. Publish these CNAMEs instead of the DKIM TXT record in byodkimRecord (a TXT published there still verifies, but a key change then needs a DNS change). Branch on whether this field is present. Only entries with required true block verification. dkim_spare lets Sequenzy change the DKIM key without a DNS change from you; ses_return_path, once it resolves, aligns SPF with your domain on every email.
+	// Present on domains added with the per-domain CNAME record set. Does not include the first return path (returnPathCnameRecord); use records for the complete list. Publish these CNAMEs instead of the DKIM TXT record in byodkimRecord (a TXT published there still verifies, but a key change then needs a DNS change). Branch on whether this field is present. Only entries with required true block verification. dkim_spare lets Sequenzy change the DKIM key without a DNS change from you; ses_return_path, once it resolves, aligns SPF with your domain on every email.
 	PlatformDNSRecords []*WebsiteDNSRecordsPlatformDNSRecordsItem `json:"platformDnsRecords,omitempty" url:"platformDnsRecords,omitempty"`
+	// Every DNS record to publish for this domain, in one list and one shape whatever record set the domain is on. Show or export this list. Only entries with required true block verification. Empty for Sequenzy's shared domains. A tracking domain on another root domain is not listed; read tracking instead. During a DNS upgrade these are the current records; the new ones are in dnsUpgrade.
+	Records []*WebsiteDNSRecordsRecordsItem `json:"records,omitempty" url:"records,omitempty"`
 	// Why the bounce CNAME is not verified yet, when known.
 	ReturnPathCnameDiagnostic map[string]any `json:"returnPathCnameDiagnostic,omitempty" url:"returnPathCnameDiagnostic,omitempty"`
 	// The single bounce CNAME, present when bounceRecords.style is cname. It replaces spfRecord and mxRecord, which stay listed because verification checks them through the CNAME. Never publish it alongside them.
@@ -976,6 +1062,13 @@ func (w *WebsiteDNSRecords) GetPlatformDNSRecords() []*WebsiteDNSRecordsPlatform
 		return nil
 	}
 	return w.PlatformDNSRecords
+}
+
+func (w *WebsiteDNSRecords) GetRecords() []*WebsiteDNSRecordsRecordsItem {
+	if w == nil {
+		return nil
+	}
+	return w.Records
 }
 
 func (w *WebsiteDNSRecords) GetReturnPathCnameDiagnostic() map[string]any {
@@ -1060,6 +1153,13 @@ func (w *WebsiteDNSRecords) SetInboundVerificationStatus(inboundVerificationStat
 func (w *WebsiteDNSRecords) SetPlatformDNSRecords(platformDNSRecords []*WebsiteDNSRecordsPlatformDNSRecordsItem) {
 	w.PlatformDNSRecords = platformDNSRecords
 	w.require(websiteDNSRecordsFieldPlatformDNSRecords)
+}
+
+// SetRecords sets the Records field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebsiteDNSRecords) SetRecords(records []*WebsiteDNSRecordsRecordsItem) {
+	w.Records = records
+	w.require(websiteDNSRecordsFieldRecords)
 }
 
 // SetReturnPathCnameDiagnostic sets the ReturnPathCnameDiagnostic field and marks it as non-optional;
@@ -1544,6 +1644,291 @@ func NewWebsiteDNSRecordsPlatformDNSRecordsItemTypeFromString(s string) (Website
 }
 
 func (w WebsiteDNSRecordsPlatformDNSRecordsItemType) Ptr() *WebsiteDNSRecordsPlatformDNSRecordsItemType {
+	return &w
+}
+
+var (
+	websiteDNSRecordsRecordsItemFieldDiagnostic = big.NewInt(1 << 0)
+	websiteDNSRecordsRecordsItemFieldName       = big.NewInt(1 << 1)
+	websiteDNSRecordsRecordsItemFieldPriority   = big.NewInt(1 << 2)
+	websiteDNSRecordsRecordsItemFieldPurpose    = big.NewInt(1 << 3)
+	websiteDNSRecordsRecordsItemFieldRequired   = big.NewInt(1 << 4)
+	websiteDNSRecordsRecordsItemFieldStatus     = big.NewInt(1 << 5)
+	websiteDNSRecordsRecordsItemFieldType       = big.NewInt(1 << 6)
+	websiteDNSRecordsRecordsItemFieldValue      = big.NewInt(1 << 7)
+)
+
+type WebsiteDNSRecordsRecordsItem struct {
+	// Why the record is not verified yet, when known.
+	Diagnostic map[string]any `json:"diagnostic,omitempty" url:"diagnostic,omitempty"`
+	Name       string         `json:"name" url:"name"`
+	// Present on MX entries.
+	Priority *int `json:"priority,omitempty" url:"priority,omitempty"`
+	// return_path is the bounce subdomain (rp by default), one CNAME or, on older domains, an MX and a TXT entry. ses_return_path is the second one (rp2 by default).
+	Purpose  WebsiteDNSRecordsRecordsItemPurpose `json:"purpose" url:"purpose"`
+	Required bool                                `json:"required" url:"required"`
+	Status   WebsiteDNSRecordsRecordsItemStatus  `json:"status" url:"status"`
+	Type     WebsiteDNSRecordsRecordsItemType    `json:"type" url:"type"`
+	// For a verified dmarc entry, the policy you already published. Never add a second v=DMARC1 record.
+	Value string `json:"value" url:"value"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WebsiteDNSRecordsRecordsItem) GetDiagnostic() map[string]any {
+	if w == nil {
+		return nil
+	}
+	return w.Diagnostic
+}
+
+func (w *WebsiteDNSRecordsRecordsItem) GetName() string {
+	if w == nil {
+		return ""
+	}
+	return w.Name
+}
+
+func (w *WebsiteDNSRecordsRecordsItem) GetPriority() *int {
+	if w == nil {
+		return nil
+	}
+	return w.Priority
+}
+
+func (w *WebsiteDNSRecordsRecordsItem) GetPurpose() WebsiteDNSRecordsRecordsItemPurpose {
+	if w == nil {
+		return ""
+	}
+	return w.Purpose
+}
+
+func (w *WebsiteDNSRecordsRecordsItem) GetRequired() bool {
+	if w == nil {
+		return false
+	}
+	return w.Required
+}
+
+func (w *WebsiteDNSRecordsRecordsItem) GetStatus() WebsiteDNSRecordsRecordsItemStatus {
+	if w == nil {
+		return ""
+	}
+	return w.Status
+}
+
+func (w *WebsiteDNSRecordsRecordsItem) GetType() WebsiteDNSRecordsRecordsItemType {
+	if w == nil {
+		return ""
+	}
+	return w.Type
+}
+
+func (w *WebsiteDNSRecordsRecordsItem) GetValue() string {
+	if w == nil {
+		return ""
+	}
+	return w.Value
+}
+
+func (w *WebsiteDNSRecordsRecordsItem) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WebsiteDNSRecordsRecordsItem) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetDiagnostic sets the Diagnostic field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebsiteDNSRecordsRecordsItem) SetDiagnostic(diagnostic map[string]any) {
+	w.Diagnostic = diagnostic
+	w.require(websiteDNSRecordsRecordsItemFieldDiagnostic)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebsiteDNSRecordsRecordsItem) SetName(name string) {
+	w.Name = name
+	w.require(websiteDNSRecordsRecordsItemFieldName)
+}
+
+// SetPriority sets the Priority field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebsiteDNSRecordsRecordsItem) SetPriority(priority *int) {
+	w.Priority = priority
+	w.require(websiteDNSRecordsRecordsItemFieldPriority)
+}
+
+// SetPurpose sets the Purpose field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebsiteDNSRecordsRecordsItem) SetPurpose(purpose WebsiteDNSRecordsRecordsItemPurpose) {
+	w.Purpose = purpose
+	w.require(websiteDNSRecordsRecordsItemFieldPurpose)
+}
+
+// SetRequired sets the Required field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebsiteDNSRecordsRecordsItem) SetRequired(required bool) {
+	w.Required = required
+	w.require(websiteDNSRecordsRecordsItemFieldRequired)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebsiteDNSRecordsRecordsItem) SetStatus(status WebsiteDNSRecordsRecordsItemStatus) {
+	w.Status = status
+	w.require(websiteDNSRecordsRecordsItemFieldStatus)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebsiteDNSRecordsRecordsItem) SetType(type_ WebsiteDNSRecordsRecordsItemType) {
+	w.Type = type_
+	w.require(websiteDNSRecordsRecordsItemFieldType)
+}
+
+// SetValue sets the Value field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebsiteDNSRecordsRecordsItem) SetValue(value string) {
+	w.Value = value
+	w.require(websiteDNSRecordsRecordsItemFieldValue)
+}
+
+func (w *WebsiteDNSRecordsRecordsItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler WebsiteDNSRecordsRecordsItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*w = WebsiteDNSRecordsRecordsItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WebsiteDNSRecordsRecordsItem) MarshalJSON() ([]byte, error) {
+	type embed WebsiteDNSRecordsRecordsItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*w),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WebsiteDNSRecordsRecordsItem) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
+// return_path is the bounce subdomain (rp by default), one CNAME or, on older domains, an MX and a TXT entry. ses_return_path is the second one (rp2 by default).
+type WebsiteDNSRecordsRecordsItemPurpose string
+
+const (
+	WebsiteDNSRecordsRecordsItemPurposeDkim          WebsiteDNSRecordsRecordsItemPurpose = "dkim"
+	WebsiteDNSRecordsRecordsItemPurposeDkimSpare     WebsiteDNSRecordsRecordsItemPurpose = "dkim_spare"
+	WebsiteDNSRecordsRecordsItemPurposeReturnPath    WebsiteDNSRecordsRecordsItemPurpose = "return_path"
+	WebsiteDNSRecordsRecordsItemPurposeSesReturnPath WebsiteDNSRecordsRecordsItemPurpose = "ses_return_path"
+	WebsiteDNSRecordsRecordsItemPurposeDmarc         WebsiteDNSRecordsRecordsItemPurpose = "dmarc"
+	WebsiteDNSRecordsRecordsItemPurposeTracking      WebsiteDNSRecordsRecordsItemPurpose = "tracking"
+)
+
+func NewWebsiteDNSRecordsRecordsItemPurposeFromString(s string) (WebsiteDNSRecordsRecordsItemPurpose, error) {
+	switch s {
+	case "dkim":
+		return WebsiteDNSRecordsRecordsItemPurposeDkim, nil
+	case "dkim_spare":
+		return WebsiteDNSRecordsRecordsItemPurposeDkimSpare, nil
+	case "return_path":
+		return WebsiteDNSRecordsRecordsItemPurposeReturnPath, nil
+	case "ses_return_path":
+		return WebsiteDNSRecordsRecordsItemPurposeSesReturnPath, nil
+	case "dmarc":
+		return WebsiteDNSRecordsRecordsItemPurposeDmarc, nil
+	case "tracking":
+		return WebsiteDNSRecordsRecordsItemPurposeTracking, nil
+	}
+	var t WebsiteDNSRecordsRecordsItemPurpose
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (w WebsiteDNSRecordsRecordsItemPurpose) Ptr() *WebsiteDNSRecordsRecordsItemPurpose {
+	return &w
+}
+
+type WebsiteDNSRecordsRecordsItemStatus string
+
+const (
+	WebsiteDNSRecordsRecordsItemStatusPending       WebsiteDNSRecordsRecordsItemStatus = "pending"
+	WebsiteDNSRecordsRecordsItemStatusVerified      WebsiteDNSRecordsRecordsItemStatus = "verified"
+	WebsiteDNSRecordsRecordsItemStatusMisconfigured WebsiteDNSRecordsRecordsItemStatus = "misconfigured"
+)
+
+func NewWebsiteDNSRecordsRecordsItemStatusFromString(s string) (WebsiteDNSRecordsRecordsItemStatus, error) {
+	switch s {
+	case "pending":
+		return WebsiteDNSRecordsRecordsItemStatusPending, nil
+	case "verified":
+		return WebsiteDNSRecordsRecordsItemStatusVerified, nil
+	case "misconfigured":
+		return WebsiteDNSRecordsRecordsItemStatusMisconfigured, nil
+	}
+	var t WebsiteDNSRecordsRecordsItemStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (w WebsiteDNSRecordsRecordsItemStatus) Ptr() *WebsiteDNSRecordsRecordsItemStatus {
+	return &w
+}
+
+type WebsiteDNSRecordsRecordsItemType string
+
+const (
+	WebsiteDNSRecordsRecordsItemTypeCname WebsiteDNSRecordsRecordsItemType = "CNAME"
+	WebsiteDNSRecordsRecordsItemTypeTxt   WebsiteDNSRecordsRecordsItemType = "TXT"
+	WebsiteDNSRecordsRecordsItemTypeMx    WebsiteDNSRecordsRecordsItemType = "MX"
+)
+
+func NewWebsiteDNSRecordsRecordsItemTypeFromString(s string) (WebsiteDNSRecordsRecordsItemType, error) {
+	switch s {
+	case "CNAME":
+		return WebsiteDNSRecordsRecordsItemTypeCname, nil
+	case "TXT":
+		return WebsiteDNSRecordsRecordsItemTypeTxt, nil
+	case "MX":
+		return WebsiteDNSRecordsRecordsItemTypeMx, nil
+	}
+	var t WebsiteDNSRecordsRecordsItemType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (w WebsiteDNSRecordsRecordsItemType) Ptr() *WebsiteDNSRecordsRecordsItemType {
 	return &w
 }
 
@@ -2956,6 +3341,123 @@ func (w WebsiteReadinessStatus) Ptr() *WebsiteReadinessStatus {
 	return &w
 }
 
+// The domain's own reply address, used when an email from this domain has no Reply-To of its own. Null when the domain uses the workspace default. Set it with PATCH /websites/{domain}.
+var (
+	websiteReplyToFieldEmail          = big.NewInt(1 << 0)
+	websiteReplyToFieldName           = big.NewInt(1 << 1)
+	websiteReplyToFieldReplyProfileID = big.NewInt(1 << 2)
+)
+
+type WebsiteReplyTo struct {
+	Email          string  `json:"email" url:"email"`
+	Name           *string `json:"name,omitempty" url:"name,omitempty"`
+	ReplyProfileID string  `json:"replyProfileId" url:"replyProfileId"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WebsiteReplyTo) GetEmail() string {
+	if w == nil {
+		return ""
+	}
+	return w.Email
+}
+
+func (w *WebsiteReplyTo) GetName() *string {
+	if w == nil {
+		return nil
+	}
+	return w.Name
+}
+
+func (w *WebsiteReplyTo) GetReplyProfileID() string {
+	if w == nil {
+		return ""
+	}
+	return w.ReplyProfileID
+}
+
+func (w *WebsiteReplyTo) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WebsiteReplyTo) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetEmail sets the Email field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebsiteReplyTo) SetEmail(email string) {
+	w.Email = email
+	w.require(websiteReplyToFieldEmail)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebsiteReplyTo) SetName(name *string) {
+	w.Name = name
+	w.require(websiteReplyToFieldName)
+}
+
+// SetReplyProfileID sets the ReplyProfileID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WebsiteReplyTo) SetReplyProfileID(replyProfileID string) {
+	w.ReplyProfileID = replyProfileID
+	w.require(websiteReplyToFieldReplyProfileID)
+}
+
+func (w *WebsiteReplyTo) UnmarshalJSON(data []byte) error {
+	type unmarshaler WebsiteReplyTo
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*w = WebsiteReplyTo(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WebsiteReplyTo) MarshalJSON() ([]byte, error) {
+	type embed WebsiteReplyTo
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*w),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WebsiteReplyTo) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
 // Stored DNS verification status. A new domain starts as pending and is checked automatically; not_started appears only on domains added before that. This does not imply that a sending transport is ready.
 type WebsiteStatus string
 
@@ -3471,7 +3973,7 @@ var (
 )
 
 type ConfigureSendingDomainTrackingResponse struct {
-	// Present when nothing changed because the company already uses another tracking domain.
+	// Present when part of the request was not applied, such as a replyToName for an address that already has a saved name, or a trackingPrefix when the company already uses another tracking domain.
 	Message *string  `json:"message,omitempty" url:"message,omitempty"`
 	Success *bool    `json:"success,omitempty" url:"success,omitempty"`
 	Website *Website `json:"website,omitempty" url:"website,omitempty"`
@@ -3579,6 +4081,172 @@ func (c *ConfigureSendingDomainTrackingResponse) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	deleteWebsitesResponseFieldDefaultSenderProfileID = big.NewInt(1 << 0)
+	deleteWebsitesResponseFieldDeleted                = big.NewInt(1 << 1)
+	deleteWebsitesResponseFieldDomain                 = big.NewInt(1 << 2)
+	deleteWebsitesResponseFieldID                     = big.NewInt(1 << 3)
+	deleteWebsitesResponseFieldRestoredDomain         = big.NewInt(1 << 4)
+	deleteWebsitesResponseFieldSuccess                = big.NewInt(1 << 5)
+)
+
+type DeleteWebsitesResponse struct {
+	// Company default sender profile ID after removal.
+	DefaultSenderProfileID *string `json:"defaultSenderProfileId,omitempty" url:"defaultSenderProfileId,omitempty"`
+	Deleted                bool    `json:"deleted" url:"deleted"`
+	Domain                 string  `json:"domain" url:"domain"`
+	ID                     string  `json:"id" url:"id"`
+	// Shared sending domain restored when removing the last custom domain, or null.
+	RestoredDomain *string `json:"restoredDomain,omitempty" url:"restoredDomain,omitempty"`
+	Success        bool    `json:"success" url:"success"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (d *DeleteWebsitesResponse) GetDefaultSenderProfileID() *string {
+	if d == nil {
+		return nil
+	}
+	return d.DefaultSenderProfileID
+}
+
+func (d *DeleteWebsitesResponse) GetDeleted() bool {
+	if d == nil {
+		return false
+	}
+	return d.Deleted
+}
+
+func (d *DeleteWebsitesResponse) GetDomain() string {
+	if d == nil {
+		return ""
+	}
+	return d.Domain
+}
+
+func (d *DeleteWebsitesResponse) GetID() string {
+	if d == nil {
+		return ""
+	}
+	return d.ID
+}
+
+func (d *DeleteWebsitesResponse) GetRestoredDomain() *string {
+	if d == nil {
+		return nil
+	}
+	return d.RestoredDomain
+}
+
+func (d *DeleteWebsitesResponse) GetSuccess() bool {
+	if d == nil {
+		return false
+	}
+	return d.Success
+}
+
+func (d *DeleteWebsitesResponse) GetExtraProperties() map[string]interface{} {
+	if d == nil {
+		return nil
+	}
+	return d.extraProperties
+}
+
+func (d *DeleteWebsitesResponse) require(field *big.Int) {
+	if d.explicitFields == nil {
+		d.explicitFields = big.NewInt(0)
+	}
+	d.explicitFields.Or(d.explicitFields, field)
+}
+
+// SetDefaultSenderProfileID sets the DefaultSenderProfileID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteWebsitesResponse) SetDefaultSenderProfileID(defaultSenderProfileID *string) {
+	d.DefaultSenderProfileID = defaultSenderProfileID
+	d.require(deleteWebsitesResponseFieldDefaultSenderProfileID)
+}
+
+// SetDeleted sets the Deleted field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteWebsitesResponse) SetDeleted(deleted bool) {
+	d.Deleted = deleted
+	d.require(deleteWebsitesResponseFieldDeleted)
+}
+
+// SetDomain sets the Domain field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteWebsitesResponse) SetDomain(domain string) {
+	d.Domain = domain
+	d.require(deleteWebsitesResponseFieldDomain)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteWebsitesResponse) SetID(id string) {
+	d.ID = id
+	d.require(deleteWebsitesResponseFieldID)
+}
+
+// SetRestoredDomain sets the RestoredDomain field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteWebsitesResponse) SetRestoredDomain(restoredDomain *string) {
+	d.RestoredDomain = restoredDomain
+	d.require(deleteWebsitesResponseFieldRestoredDomain)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteWebsitesResponse) SetSuccess(success bool) {
+	d.Success = success
+	d.require(deleteWebsitesResponseFieldSuccess)
+}
+
+func (d *DeleteWebsitesResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler DeleteWebsitesResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*d = DeleteWebsitesResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *d)
+	if err != nil {
+		return err
+	}
+	d.extraProperties = extraProperties
+	d.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (d *DeleteWebsitesResponse) MarshalJSON() ([]byte, error) {
+	type embed DeleteWebsitesResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*d),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, d.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (d *DeleteWebsitesResponse) String() string {
+	if d == nil {
+		return "<nil>"
+	}
+	if len(d.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(d); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", d)
 }
 
 var (

@@ -115,8 +115,7 @@ func TestWebsitesConfigureSendingDomainTrackingWithWireMock(
 		option.WithAPIKey("test-token"),
 	)
 	request := &sequenzygo.ConfigureSendingDomainTrackingRequest{
-		Domain:         "domain",
-		TrackingPrefix: "trackingPrefix",
+		Domain: "domain",
 	}
 	_, invocationErr := client.Websites.ConfigureSendingDomainTracking(
 		context.TODO(),
@@ -128,6 +127,32 @@ func TestWebsitesConfigureSendingDomainTrackingWithWireMock(
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestWebsitesConfigureSendingDomainTrackingWithWireMock", "PATCH", "/websites/domain", nil, 1)
+}
+
+func TestWebsitesDeleteWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.DeleteWebsitesRequest{
+		Domain: "domain",
+	}
+	_, invocationErr := client.Websites.Delete(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestWebsitesDeleteWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestWebsitesDeleteWithWireMock", "DELETE", "/websites/domain", nil, 1)
 }
 
 func TestWebsitesGetWithWireMock(

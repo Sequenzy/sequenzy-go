@@ -122,7 +122,7 @@ func (c *Client) Delete(
 	return response.Body, nil
 }
 
-// Lists subscriber lists for the authenticated company. Each list includes subscriberCount (current members of any status) and activeSubscriberCount (current members with status=active). Members who unsubscribed from the list are not counted.
+// Lists subscriber lists for the authenticated company. Each list includes subscriberCount (current members of any status) and activeSubscriberCount (current members with status=active). Members who unsubscribed from the list are not counted. The counts are exact, except that when any list has more than 10,000 members they can be up to 15 seconds old.
 //
 // Example:
 //

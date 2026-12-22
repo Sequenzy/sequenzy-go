@@ -42,7 +42,7 @@ var (
 )
 
 type CreateWebhooksRequest struct {
-	// Omit to subscribe to default email and SMS lifecycle events plus subscriber.invalid, subscriber.created, and subscriber.unsubscribed. Add campaign.sent, email.opened, email.clicked, email.replied, email.received, subscriber.updated, subscriber.list_subscribed, subscriber.list_unsubscribed, sequence.finished, and sequence.failed explicitly for aggregate campaign completion, engagement, inbound reply, new inbox mail, profile sync, per-list consent sync, or sequence lifecycle events. SMS events (sms.sent, sms.delivered, sms.failed, sms.opted_out) are included in the defaults.
+	// Omit to subscribe to default email and SMS lifecycle events plus subscriber.invalid, subscriber.created, and subscriber.unsubscribed. Add campaign.sent, email.opened, email.clicked, email.replied, email.received, subscriber.updated, subscriber.list_subscribed, subscriber.list_unsubscribed, sequence.finished, sequence.failed, poll.answered, poll.commented, domain.verified, and domain.failed explicitly for aggregate campaign completion, engagement, inbound reply, new inbox mail, profile sync, per-list consent sync, sequence lifecycle, poll, or sending domain verification events. SMS events (sms.sent, sms.delivered, sms.failed, sms.opted_out) are included in the defaults.
 	Events []OutboundWebhookEventType `json:"events,omitempty" url:"-"`
 	Name   string                     `json:"name" url:"-"`
 	URL    string                     `json:"url" url:"-"`
@@ -2934,6 +2934,8 @@ const (
 	OutboundWebhookEventTypeSequenceFailed             OutboundWebhookEventType = "sequence.failed"
 	OutboundWebhookEventTypePollAnswered               OutboundWebhookEventType = "poll.answered"
 	OutboundWebhookEventTypePollCommented              OutboundWebhookEventType = "poll.commented"
+	OutboundWebhookEventTypeDomainVerified             OutboundWebhookEventType = "domain.verified"
+	OutboundWebhookEventTypeDomainFailed               OutboundWebhookEventType = "domain.failed"
 )
 
 func NewOutboundWebhookEventTypeFromString(s string) (OutboundWebhookEventType, error) {
@@ -2992,6 +2994,10 @@ func NewOutboundWebhookEventTypeFromString(s string) (OutboundWebhookEventType, 
 		return OutboundWebhookEventTypePollAnswered, nil
 	case "poll.commented":
 		return OutboundWebhookEventTypePollCommented, nil
+	case "domain.verified":
+		return OutboundWebhookEventTypeDomainVerified, nil
+	case "domain.failed":
+		return OutboundWebhookEventTypeDomainFailed, nil
 	}
 	var t OutboundWebhookEventType
 	return "", fmt.Errorf("%s is not a valid %T", s, t)

@@ -13415,6 +13415,20 @@ func TestEnumOutboundWebhookEventType(t *testing.T) {
 		assert.Equal(t, OutboundWebhookEventType("poll.commented"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_domain_verified", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewOutboundWebhookEventTypeFromString("domain.verified")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, OutboundWebhookEventType("domain.verified"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_domain_failed", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewOutboundWebhookEventTypeFromString("domain.failed")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, OutboundWebhookEventType("domain.failed"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewOutboundWebhookEventTypeFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)

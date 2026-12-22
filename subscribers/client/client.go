@@ -635,6 +635,8 @@ func (c *Client) ImportEvents(
 //
 // **Pulling a full audience:** every response includes `pagination.nextCursor` and `pagination.hasMore`. Follow `nextCursor` rather than incrementing `page`. Cursor pagination keeps results stable while subscribers are being created or deleted mid-pull (page numbers can skip or repeat rows as the underlying set shifts) and skips the total-count query, so `pagination.total` and `pagination.totalPages` are `null` on cursor requests. Combined with `limit=1000`, a 10,000-subscriber export takes ten requests instead of a hundred.
 //
+// **Total count:** `pagination.total` is exact, except that an unfiltered list in a workspace with more than 10,000 contacts may report a `total` (and `totalPages`) up to 15 seconds old. The returned contacts, `hasMore` and `nextCursor` are always current.
+//
 // Example:
 //
 //	request := &sequenzygo.ListSubscribersRequest{}

@@ -999,7 +999,7 @@ type ListSubscribersRequest struct {
 	Cursor *string `json:"-" url:"cursor,omitempty"`
 	// Legacy alias for a partial email search
 	Email *string `json:"-" url:"email,omitempty"`
-	// Pass `false` to skip the total-count query on page-numbered requests. Cursor requests always skip it.
+	// Pass `false` to skip the total-count query on page-numbered requests. Cursor requests always skip it. The returned `total` is exact, except that an unfiltered list in a workspace with more than 10,000 contacts may report a `total` (and `totalPages`) up to 15 seconds old. The contacts, `hasMore` and `nextCursor` are always current.
 	IncludeTotal *ListSubscribersRequestIncludeTotal `json:"-" url:"includeTotal,omitempty"`
 	// Number of items per page (max 1000)
 	Limit *int `json:"-" url:"limit,omitempty"`

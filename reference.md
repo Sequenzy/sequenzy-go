@@ -19377,7 +19377,7 @@ client.Lists.Delete(
 <dl>
 <dd>
 
-Lists subscriber lists for the authenticated company. Each list includes subscriberCount (current members of any status) and activeSubscriberCount (current members with status=active). Members who unsubscribed from the list are not counted.
+Lists subscriber lists for the authenticated company. Each list includes subscriberCount (current members of any status) and activeSubscriberCount (current members with status=active). Members who unsubscribed from the list are not counted. The counts are exact, except that when any list has more than 10,000 members they can be up to 15 seconds old.
 </dd>
 </dl>
 </dd>
@@ -25302,7 +25302,7 @@ client.Segments.Delete(
 <dl>
 <dd>
 
-Recalculates the active subscriber count from a saved segment's filters. Matches activeSubscriberCount from listSegments when underlying data is unchanged. Custom-attribute updates sync asynchronously and may take roughly 30–35 seconds or longer to appear, even after an import completes.
+Recalculates the active subscriber count from a saved segment's filters. Matches activeSubscriberCount from listSegments when underlying data is unchanged. A segment without filters in a workspace with more than 10,000 contacts can report a count up to 15 seconds old; every other count is exact. Custom-attribute updates sync asynchronously and may take roughly 30–35 seconds or longer to appear, even after an import completes.
 </dd>
 </dl>
 </dd>
@@ -25362,7 +25362,7 @@ client.Segments.GetCount(
 <dl>
 <dd>
 
-Lists saved segments for the authenticated company. By default, subscriberCount and activeSubscriberCount are served from cached snapshots when available (marked approximate=true with countedAt) or returned as null with countUnavailable=true so listing never blocks on expensive segment scans. Pass includeCounts=true to compute live counts on a bounded concurrency and per-segment time budget; slow or failing segments degrade to null with countUnavailable=true instead of failing the request. Use GET /segments/{segmentId}/count for an exact single-segment count.
+Lists saved segments for the authenticated company. By default, subscriberCount and activeSubscriberCount are served from cached snapshots when available (marked approximate=true with countedAt) or returned as null with countUnavailable=true so listing never blocks on expensive segment scans. Pass includeCounts=true to compute live counts on a bounded concurrency and per-segment time budget; slow or failing segments degrade to null with countUnavailable=true instead of failing the request. Use GET /segments/{segmentId}/count for an exact single-segment count. A segment without filters in a workspace with more than 10,000 contacts can report counts up to 15 seconds old; countedAt says when they were counted.
 </dd>
 </dl>
 </dd>
@@ -26713,6 +26713,14 @@ client.Sequences.Create(
 <dd>
 
 **sendToNotSubscribed:** `*bool` — Whether marketing emails in this sequence also go to contacts whose status is `not_subscribed` (never opted in, never opted out). Omit it or pass `null` to use the default for the trigger: `true` when the only trigger is the `ecommerce.checkout_started` event, `false` otherwise. Unsubscribed and bounced contacts never receive marketing email. With `activeSubscribersOnly: true`, not subscribed contacts do not enter the sequence at all.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**showSequenceUnsubscribeLink:** `*bool` — Include a separate "Unsubscribe from this sequence" link alongside the default unsubscribe link in footers of emails sent by this sequence (default `false`).
     
 </dd>
 </dl>
@@ -32146,6 +32154,14 @@ client.Sequences.Update(
 <dl>
 <dd>
 
+**showSequenceUnsubscribeLink:** `*bool` — Include a separate "Unsubscribe from this sequence" link alongside the default unsubscribe link in footers of emails sent by this sequence (default `false`).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **smsSteps:** `[]*sequenzygo.SequenceSmsStepUpdateInput` — Content updates for existing SMS steps, targeted by action_sms nodeId. Content-only edits; use insertSteps to create new SMS steps.
     
 </dd>
@@ -34524,6 +34540,8 @@ client.Subscribers.ImportEvents(
 Lists subscribers with stable pagination and optional filtering by status, free-text query, tags, list, segment, attribute, or email. Non-attribute results are ordered by createdAt descending with subscriber ID as a deterministic tie-breaker. Attribute-filtered results use ClickHouse-first cursor pagination ordered by subscriber ID ascending and do not include a total count.
 
 **Pulling a full audience:** every response includes `pagination.nextCursor` and `pagination.hasMore`. Follow `nextCursor` rather than incrementing `page`. Cursor pagination keeps results stable while subscribers are being created or deleted mid-pull (page numbers can skip or repeat rows as the underlying set shifts) and skips the total-count query, so `pagination.total` and `pagination.totalPages` are `null` on cursor requests. Combined with `limit=1000`, a 10,000-subscriber export takes ten requests instead of a hundred.
+
+**Total count:** `pagination.total` is exact, except that an unfiltered list in a workspace with more than 10,000 contacts may report a `total` (and `totalPages`) up to 15 seconds old. The returned contacts, `hasMore` and `nextCursor` are always current.
 </dd>
 </dl>
 </dd>
@@ -34589,7 +34607,7 @@ client.Subscribers.List(
 <dl>
 <dd>
 
-**includeTotal:** `*sequenzygo.ListSubscribersRequestIncludeTotal` — Pass `false` to skip the total-count query on page-numbered requests. Cursor requests always skip it.
+**includeTotal:** `*sequenzygo.ListSubscribersRequestIncludeTotal` — Pass `false` to skip the total-count query on page-numbered requests. Cursor requests always skip it. The returned `total` is exact, except that an unfiltered list in a workspace with more than 10,000 contacts may report a `total` (and `totalPages`) up to 15 seconds old. The contacts, `hasMore` and `nextCursor` are always current.
     
 </dd>
 </dl>
@@ -39429,7 +39447,7 @@ Maximum 10 attachments and 15MB total per email.
 **from:** `*string` 
 
 Custom from address. Format: "Name <email>" or just "email".
-The domain must be verified for your account. If not verified, this field is silently ignored.
+The domain must be verified for your account. By default, if not verified, this field is silently ignored; set `strictFrom: true` to reject with 400 instead.
 When the address exactly matches an existing sender identity (the display name disambiguates if
 several identities share the address), that identity - including its sending route - is used for
 the send; otherwise the template or company-default identity is kept and this field only changes
@@ -39515,6 +39533,14 @@ the visible From.
 <dd>
 
 **slug:** `*string` — Canonical slug of the transactional email template to use (mutually exclusive with direct content).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**strictFrom:** `*bool` — When true, rejects the request with 400 if `from` is missing, invalid, or its sending domain is not verified and ready to send, instead of silently falling back to the default sender. Also prevents delivery-time fallback to a shared domain if the custom domain fails after acceptance: the email waits and retries, or fails, instead of going out under another address. A dashboard retry keeps these rules for 7 days and for requests up to 4 MB; a later or larger retry, or a separate retry of one CC or BCC copy, is sent without strictFrom. Shared Sequenzy domains return 400. With a bare `from` address, the display name is the one saved for exactly that address in your sender profiles; the email has none when no single profile matches or when a sender on another root domain has the same name, unless `from` is on your workspace's website domain (a domain added without `fromName` copies the default sender's). Pass "Name <email>" to set it on the send. Without a `replyTo` or `replyProfileId`, the Reply-To never comes from another root domain by default: it is the domain's own reply address, or a template or workspace reply address on the same root domain as `from`, otherwise the `from` address. Replies are tracked only when you have a receiving domain on that root domain. Requires `from`.
     
 </dd>
 </dl>
@@ -40840,7 +40866,7 @@ client.Webhooks.Create(
 <dl>
 <dd>
 
-**events:** `[]*sequenzygo.OutboundWebhookEventType` — Omit to subscribe to default email and SMS lifecycle events plus subscriber.invalid, subscriber.created, and subscriber.unsubscribed. Add campaign.sent, email.opened, email.clicked, email.replied, email.received, subscriber.updated, subscriber.list_subscribed, subscriber.list_unsubscribed, sequence.finished, and sequence.failed explicitly for aggregate campaign completion, engagement, inbound reply, new inbox mail, profile sync, per-list consent sync, or sequence lifecycle events. SMS events (sms.sent, sms.delivered, sms.failed, sms.opted_out) are included in the defaults.
+**events:** `[]*sequenzygo.OutboundWebhookEventType` — Omit to subscribe to default email and SMS lifecycle events plus subscriber.invalid, subscriber.created, and subscriber.unsubscribed. Add campaign.sent, email.opened, email.clicked, email.replied, email.received, subscriber.updated, subscriber.list_subscribed, subscriber.list_unsubscribed, sequence.finished, sequence.failed, poll.answered, poll.commented, domain.verified, and domain.failed explicitly for aggregate campaign completion, engagement, inbound reply, new inbox mail, profile sync, per-list consent sync, sequence lifecycle, poll, or sending domain verification events. SMS events (sms.sent, sms.delivered, sms.failed, sms.opted_out) are included in the defaults.
     
 </dd>
 </dl>
@@ -42074,6 +42100,22 @@ client.Websites.Add(
 <dl>
 <dd>
 
+**replyTo:** `*string` — Reply address for emails sent from this domain. Omit to use the workspace default. An invalid address returns 400 and the domain is not added. Applies only when the domain is created; change it with PATCH /websites/{domain}.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**replyToName:** `*string` — Display name of replyTo. Requires replyTo. Defaults to the part before the @. An address already saved as a reply profile keeps its saved name.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **separateTracking:** `*bool` — When true, creates a dedicated tracking domain for this sending domain even if another sending domain on the same root already has one.
     
 </dd>
@@ -42106,7 +42148,7 @@ client.Websites.Add(
 <dl>
 <dd>
 
-Deprecated: tracking is company-wide; use PUT /tracking-domain. Sets <trackingPrefix>.<domain> as the company tracking domain when the company has none. Publish the returned tracking.cnameRecord; sending never waits for it, and links use the shared Sequenzy tracking domain until it verifies. Repeating the company's current tracking hostname is a no-op. A different value is accepted but changes nothing, and the response message says so; it never replaces the company setting.
+Sets the reply address for emails sent from this domain. It is used when an email has no Reply-To of its own; replyTo null goes back to the workspace default. Changing the workspace default reply address keeps it, except on a domain that shares a root domain with the old or new default, on a domain whose own reply address is the old or new default, and in a workspace with a single custom root domain. Send replyTo, trackingPrefix or both. trackingPrefix is deprecated: tracking is company-wide; use PUT /tracking-domain. It sets <trackingPrefix>.<domain> as the company tracking domain when the company has none; otherwise it is accepted but changes nothing, and the response message says so. Requires websites:write.
 </dd>
 </dl>
 </dd>
@@ -42123,7 +42165,6 @@ Deprecated: tracking is company-wide; use PUT /tracking-domain. Sets <trackingPr
 ```go
 request := &sequenzygo.ConfigureSendingDomainTrackingRequest{
     Domain: "domain",
-    TrackingPrefix: "trackingPrefix",
 }
 client.Websites.ConfigureSendingDomainTracking(
     context.TODO(),
@@ -42151,7 +42192,83 @@ client.Websites.ConfigureSendingDomainTracking(
 <dl>
 <dd>
 
-**trackingPrefix:** `string` — Tracking subdomain label, for example links. One DNS label of 1 to 63 letters, numbers or hyphens; inbound is reserved.
+**replyTo:** `*string` — Reply address for emails sent from this domain, or null to use the workspace default.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**replyToName:** `*string` — Display name of replyTo. Requires replyTo. Defaults to the part before the @. An address already saved as a reply profile keeps its saved name, and the response message says so.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**trackingPrefix:** `*string` — Tracking subdomain label, for example links. One DNS label of 1 to 63 letters, numbers or hyphens; inbound is reserved.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.Websites.Delete(Domain) -> *sequenzygo.DeleteWebsitesResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Permanently removes a custom sending domain from the authenticated company, deleting its sender profiles and cleaning up owned tracking hostnames, unverified receiving domains on the same hostname, and the SES identity. Senders are not copied to a domain of another brand (another root domain). They are copied first when the remaining domain has the same root domain, when the removed domain has the default sender, or when removing the last custom domain, which restores a shared sending domain. Returns 400 for built-in shared domains and 409 if any sender profile on the domain is used by a live campaign, active sequence, or transactional email. Requires websites:delete and owner or admin access.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```go
+request := &sequenzygo.DeleteWebsitesRequest{
+    Domain: "domain",
+}
+client.Websites.Delete(
+    context.TODO(),
+    request,
+)
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**domain:** `string` — Configured custom sending domain to remove
     
 </dd>
 </dl>
