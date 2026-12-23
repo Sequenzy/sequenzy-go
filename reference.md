@@ -19377,7 +19377,7 @@ client.Lists.Delete(
 <dl>
 <dd>
 
-Lists subscriber lists for the authenticated company. Each list includes subscriberCount (current members of any status) and activeSubscriberCount (current members with status=active). Members who unsubscribed from the list are not counted. The counts are exact, except that when any list has more than 10,000 members they can be up to 15 seconds old.
+Lists subscriber lists for the authenticated company. Each list includes subscriberCount (current members of any status) and activeSubscriberCount (current members with status=active). Members who unsubscribed from the list are not counted. Counts are exact, except in large accounts (a list above 10,000 members, or more than 100,000 contacts and list memberships in total), where they can be reused for 15 seconds, or up to 5 minutes when counting is slow. A slow or failed count never fails the request. The last known counts are returned with approximate=true, or null with countUnavailable=true.
 </dd>
 </dl>
 </dd>
@@ -39305,6 +39305,8 @@ Queues an email for sending. The default `emailType` is `transactional`. Set it 
 For callers that may retry, send a stable `Idempotency-Key` header. The same key and request returns the original `emailSendId` for 14 days without another delivery. Reusing a key with different request content returns 409.
 
 Repeated identical transactional content reaching many distinct recipients can trigger a junk/list-testing review. Sending continues while review is pending or unavailable. A substantiated verdict can reject later matching deliveries before sending; these become terminal `failed` sends with an `errorMessage` beginning `Transactional content rejected:`. Read GET /email-sends/{emailSendId} for the final outcome. Failed deliveries are not held or replayed automatically, and replaying the same Idempotency-Key returns the original acceptance response. Dashboard retries of rejected deliveries also fail without sending, even after the decision expires. Correct the content or contact support before deliberately submitting a new logical send. This check does not pause the company or ban the account.
+
+Until the account owner verifies their email, returns 403 `EMAIL_VERIFICATION_REQUIRED` unless the send uses direct content (no `slug`) and the owner's own address is the only recipient (no `cc` or `bcc`). Those sends share an allowance of five emails with test sends.
 
 You can either:
 - Provide a canonical `slug` (or compatibility alias `templateId`) to use a saved template

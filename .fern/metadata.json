@@ -7,7 +7,7 @@
       "path": "github.com/sequenzy/sequenzy-go"
     }
   },
-  "originGitCommit": "296aca30378505d3f6a2abf5ba2f1672034d7c6f",
+  "originGitCommit": "6b1bec44f6a49899581493ed8cbaa834cfb7906c",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
   "ciProvider": "github"

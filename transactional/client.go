@@ -212,6 +212,8 @@ func (c *Client) ListTransactionalConditionalBlockSubscribersAlias(
 //
 // Repeated identical transactional content reaching many distinct recipients can trigger a junk/list-testing review. Sending continues while review is pending or unavailable. A substantiated verdict can reject later matching deliveries before sending; these become terminal `failed` sends with an `errorMessage` beginning `Transactional content rejected:`. Read GET /email-sends/{emailSendId} for the final outcome. Failed deliveries are not held or replayed automatically, and replaying the same Idempotency-Key returns the original acceptance response. Dashboard retries of rejected deliveries also fail without sending, even after the decision expires. Correct the content or contact support before deliberately submitting a new logical send. This check does not pause the company or ban the account.
 //
+// Until the account owner verifies their email, returns 403 `EMAIL_VERIFICATION_REQUIRED` unless the send uses direct content (no `slug`) and the owner's own address is the only recipient (no `cc` or `bcc`). Those sends share an allowance of five emails with test sends.
+//
 // You can either:
 // - Provide a canonical `slug` (or compatibility alias `templateId`) to use a saved template
 // - Provide `subject` and canonical `body` (or compatibility alias `html`) to send custom content directly

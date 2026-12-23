@@ -276,28 +276,37 @@ func (r *RemoveSubscribersListsRequest) MarshalJSON() ([]byte, error) {
 var (
 	subscriberListFieldActiveSubscriberCount  = big.NewInt(1 << 0)
 	subscriberListFieldAllowMemberUnsubscribe = big.NewInt(1 << 1)
-	subscriberListFieldCreatedAt              = big.NewInt(1 << 2)
-	subscriberListFieldDescription            = big.NewInt(1 << 3)
-	subscriberListFieldID                     = big.NewInt(1 << 4)
-	subscriberListFieldIsPrivate              = big.NewInt(1 << 5)
-	subscriberListFieldName                   = big.NewInt(1 << 6)
-	subscriberListFieldSubscriberCount        = big.NewInt(1 << 7)
-	subscriberListFieldUnsubscribeListOnly    = big.NewInt(1 << 8)
+	subscriberListFieldApproximate            = big.NewInt(1 << 2)
+	subscriberListFieldCountedAt              = big.NewInt(1 << 3)
+	subscriberListFieldCountUnavailable       = big.NewInt(1 << 4)
+	subscriberListFieldCreatedAt              = big.NewInt(1 << 5)
+	subscriberListFieldDescription            = big.NewInt(1 << 6)
+	subscriberListFieldID                     = big.NewInt(1 << 7)
+	subscriberListFieldIsPrivate              = big.NewInt(1 << 8)
+	subscriberListFieldName                   = big.NewInt(1 << 9)
+	subscriberListFieldSubscriberCount        = big.NewInt(1 << 10)
+	subscriberListFieldUnsubscribeListOnly    = big.NewInt(1 << 11)
 )
 
 type SubscriberList struct {
-	// Current list members with status=active. May include phone-only contacts without an email address.
+	// Current list members with status=active, or null when the count is unknown. May include phone-only contacts without an email address.
 	ActiveSubscriberCount *int `json:"activeSubscriberCount,omitempty" url:"activeSubscriberCount,omitempty"`
 	// Whether current members of a private list can see its name and unsubscribe in preferences. Does not allow joining or rejoining. No effect on public lists.
-	AllowMemberUnsubscribe *bool      `json:"allowMemberUnsubscribe,omitempty" url:"allowMemberUnsubscribe,omitempty"`
-	CreatedAt              *time.Time `json:"createdAt,omitempty" url:"createdAt,omitempty"`
+	AllowMemberUnsubscribe *bool `json:"allowMemberUnsubscribe,omitempty" url:"allowMemberUnsubscribe,omitempty"`
+	// Present and true when the counts were not taken for this request. They are recent counts of a large account, or the last known ones because counting was slow or failed.
+	Approximate *bool `json:"approximate,omitempty" url:"approximate,omitempty"`
+	// When the returned counts were taken. Absent when they are unknown.
+	CountedAt *time.Time `json:"countedAt,omitempty" url:"countedAt,omitempty"`
+	// Present and true when the counts are unknown, because counting was slow or failed and there is no earlier count.
+	CountUnavailable *bool      `json:"countUnavailable,omitempty" url:"countUnavailable,omitempty"`
+	CreatedAt        *time.Time `json:"createdAt,omitempty" url:"createdAt,omitempty"`
 	// Internal workspace metadata returned only through authenticated list-management surfaces. Never shown in hosted or embedded subscriber preferences.
 	Description *string `json:"description,omitempty" url:"description,omitempty"`
 	ID          *string `json:"id,omitempty" url:"id,omitempty"`
 	// Whether the list is private. Private lists are hidden unless allowMemberUnsubscribe is enabled, in which case current members can see the name and opt out. Private lists cannot be joined through preferences. Descriptions remain internal; global unsubscribe still applies.
 	IsPrivate *bool   `json:"isPrivate,omitempty" url:"isPrivate,omitempty"`
 	Name      *string `json:"name,omitempty" url:"name,omitempty"`
-	// Current list members of any status. Memberships with unsubscribedAt set are excluded.
+	// Current list members of any status, or null when the count is unknown. Memberships with unsubscribedAt set are excluded. Null does not mean the list is empty.
 	SubscriberCount *int `json:"subscriberCount,omitempty" url:"subscriberCount,omitempty"`
 	// When true, unsubscribing from campaigns targeting this list or sequences triggered by joining this list removes only the targeted list(s) instead of unsubscribing the contact globally. Subscribers keep an option to unsubscribe from all emails on the preferences page.
 	UnsubscribeListOnly *bool `json:"unsubscribeListOnly,omitempty" url:"unsubscribeListOnly,omitempty"`
@@ -321,6 +330,27 @@ func (s *SubscriberList) GetAllowMemberUnsubscribe() *bool {
 		return nil
 	}
 	return s.AllowMemberUnsubscribe
+}
+
+func (s *SubscriberList) GetApproximate() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.Approximate
+}
+
+func (s *SubscriberList) GetCountedAt() *time.Time {
+	if s == nil {
+		return nil
+	}
+	return s.CountedAt
+}
+
+func (s *SubscriberList) GetCountUnavailable() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.CountUnavailable
 }
 
 func (s *SubscriberList) GetCreatedAt() *time.Time {
@@ -400,6 +430,27 @@ func (s *SubscriberList) SetAllowMemberUnsubscribe(allowMemberUnsubscribe *bool)
 	s.require(subscriberListFieldAllowMemberUnsubscribe)
 }
 
+// SetApproximate sets the Approximate field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SubscriberList) SetApproximate(approximate *bool) {
+	s.Approximate = approximate
+	s.require(subscriberListFieldApproximate)
+}
+
+// SetCountedAt sets the CountedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SubscriberList) SetCountedAt(countedAt *time.Time) {
+	s.CountedAt = countedAt
+	s.require(subscriberListFieldCountedAt)
+}
+
+// SetCountUnavailable sets the CountUnavailable field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SubscriberList) SetCountUnavailable(countUnavailable *bool) {
+	s.CountUnavailable = countUnavailable
+	s.require(subscriberListFieldCountUnavailable)
+}
+
 // SetCreatedAt sets the CreatedAt field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (s *SubscriberList) SetCreatedAt(createdAt *time.Time) {
@@ -453,6 +504,7 @@ func (s *SubscriberList) UnmarshalJSON(data []byte) error {
 	type embed SubscriberList
 	var unmarshaler = struct {
 		embed
+		CountedAt *internal.DateTime `json:"countedAt,omitempty"`
 		CreatedAt *internal.DateTime `json:"createdAt,omitempty"`
 	}{
 		embed: embed(*s),
@@ -461,6 +513,7 @@ func (s *SubscriberList) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	*s = SubscriberList(unmarshaler.embed)
+	s.CountedAt = unmarshaler.CountedAt.TimePtr()
 	s.CreatedAt = unmarshaler.CreatedAt.TimePtr()
 	extraProperties, err := internal.ExtractExtraProperties(data, *s)
 	if err != nil {
@@ -475,9 +528,11 @@ func (s *SubscriberList) MarshalJSON() ([]byte, error) {
 	type embed SubscriberList
 	var marshaler = struct {
 		embed
+		CountedAt *internal.DateTime `json:"countedAt,omitempty"`
 		CreatedAt *internal.DateTime `json:"createdAt,omitempty"`
 	}{
 		embed:     embed(*s),
+		CountedAt: internal.NewOptionalDateTime(s.CountedAt),
 		CreatedAt: internal.NewOptionalDateTime(s.CreatedAt),
 	}
 	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
