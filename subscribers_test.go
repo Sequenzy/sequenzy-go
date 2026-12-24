@@ -7474,6 +7474,14 @@ func TestSettersDetailedSubscriber(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetAnalyticsUnavailable", func(t *testing.T) {
+		obj := &DetailedSubscriber{}
+		var fernTestValueAnalyticsUnavailable *bool
+		obj.SetAnalyticsUnavailable(fernTestValueAnalyticsUnavailable)
+		assert.Equal(t, fernTestValueAnalyticsUnavailable, obj.AnalyticsUnavailable)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetEmailStats", func(t *testing.T) {
 		obj := &DetailedSubscriber{}
 		var fernTestValueEmailStats *SubscriberEmailStats
@@ -8068,6 +8076,39 @@ func TestGettersDetailedSubscriber(t *testing.T) {
 			}
 		}()
 		_ = obj.GetActivity() // Should return zero value
+	})
+
+	t.Run("GetAnalyticsUnavailable", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DetailedSubscriber{}
+		var expected *bool
+		obj.AnalyticsUnavailable = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetAnalyticsUnavailable(), "getter should return the property value")
+	})
+
+	t.Run("GetAnalyticsUnavailable_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DetailedSubscriber{}
+		obj.AnalyticsUnavailable = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetAnalyticsUnavailable(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetAnalyticsUnavailable_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *DetailedSubscriber
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetAnalyticsUnavailable() // Should return zero value
 	})
 
 	t.Run("GetEmailStats", func(t *testing.T) {
@@ -8709,6 +8750,37 @@ func TestSettersMarkExplicitDetailedSubscriber(t *testing.T) {
 
 		// Act
 		obj.SetActivity(fernTestValueActivity)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetAnalyticsUnavailable_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &DetailedSubscriber{}
+		var fernTestValueAnalyticsUnavailable *bool
+
+		// Act
+		obj.SetAnalyticsUnavailable(fernTestValueAnalyticsUnavailable)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)

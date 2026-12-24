@@ -1455,18 +1455,19 @@ func (t *TransactionalEmailDetails) String() string {
 }
 
 var (
-	transactionalEmailListItemFieldCreatedAt   = big.NewInt(1 << 0)
-	transactionalEmailListItemFieldEmailID     = big.NewInt(1 << 1)
-	transactionalEmailListItemFieldEnabled     = big.NewInt(1 << 2)
-	transactionalEmailListItemFieldID          = big.NewInt(1 << 3)
-	transactionalEmailListItemFieldLabels      = big.NewInt(1 << 4)
-	transactionalEmailListItemFieldManagedBy   = big.NewInt(1 << 5)
-	transactionalEmailListItemFieldName        = big.NewInt(1 << 6)
-	transactionalEmailListItemFieldSlug        = big.NewInt(1 << 7)
-	transactionalEmailListItemFieldUpdatedAt   = big.NewInt(1 << 8)
-	transactionalEmailListItemFieldEmailPreset = big.NewInt(1 << 9)
-	transactionalEmailListItemFieldStats       = big.NewInt(1 << 10)
-	transactionalEmailListItemFieldSubject     = big.NewInt(1 << 11)
+	transactionalEmailListItemFieldCreatedAt        = big.NewInt(1 << 0)
+	transactionalEmailListItemFieldEmailID          = big.NewInt(1 << 1)
+	transactionalEmailListItemFieldEnabled          = big.NewInt(1 << 2)
+	transactionalEmailListItemFieldID               = big.NewInt(1 << 3)
+	transactionalEmailListItemFieldLabels           = big.NewInt(1 << 4)
+	transactionalEmailListItemFieldManagedBy        = big.NewInt(1 << 5)
+	transactionalEmailListItemFieldName             = big.NewInt(1 << 6)
+	transactionalEmailListItemFieldSlug             = big.NewInt(1 << 7)
+	transactionalEmailListItemFieldUpdatedAt        = big.NewInt(1 << 8)
+	transactionalEmailListItemFieldEmailPreset      = big.NewInt(1 << 9)
+	transactionalEmailListItemFieldStats            = big.NewInt(1 << 10)
+	transactionalEmailListItemFieldStatsUnavailable = big.NewInt(1 << 11)
+	transactionalEmailListItemFieldSubject          = big.NewInt(1 << 12)
 )
 
 type TransactionalEmailListItem struct {
@@ -1483,7 +1484,9 @@ type TransactionalEmailListItem struct {
 	UpdatedAt   *time.Time                       `json:"updatedAt,omitempty" url:"updatedAt,omitempty"`
 	EmailPreset *EmailPreset                     `json:"emailPreset,omitempty" url:"emailPreset,omitempty"`
 	Stats       *TransactionalEmailListItemStats `json:"stats,omitempty" url:"stats,omitempty"`
-	Subject     *string                          `json:"subject,omitempty" url:"subject,omitempty"`
+	// Present and true when delivery metrics could not be read. Every value in `stats` is then 0 because it is unknown, and the list is sorted by creation date whatever `sort` asked for. Retry later.
+	StatsUnavailable *bool   `json:"statsUnavailable,omitempty" url:"statsUnavailable,omitempty"`
+	Subject          *string `json:"subject,omitempty" url:"subject,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -1567,6 +1570,13 @@ func (t *TransactionalEmailListItem) GetStats() *TransactionalEmailListItemStats
 		return nil
 	}
 	return t.Stats
+}
+
+func (t *TransactionalEmailListItem) GetStatsUnavailable() *bool {
+	if t == nil {
+		return nil
+	}
+	return t.StatsUnavailable
 }
 
 func (t *TransactionalEmailListItem) GetSubject() *string {
@@ -1665,6 +1675,13 @@ func (t *TransactionalEmailListItem) SetEmailPreset(emailPreset *EmailPreset) {
 func (t *TransactionalEmailListItem) SetStats(stats *TransactionalEmailListItemStats) {
 	t.Stats = stats
 	t.require(transactionalEmailListItemFieldStats)
+}
+
+// SetStatsUnavailable sets the StatsUnavailable field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TransactionalEmailListItem) SetStatsUnavailable(statsUnavailable *bool) {
+	t.StatsUnavailable = statsUnavailable
+	t.require(transactionalEmailListItemFieldStatsUnavailable)
 }
 
 // SetSubject sets the Subject field and marks it as non-optional;

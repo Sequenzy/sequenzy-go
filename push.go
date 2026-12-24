@@ -139,7 +139,7 @@ type CreatePushCampaignRequest struct {
 	Name          *string               `json:"name,omitempty" url:"-"`
 	// Limit delivery to these platforms. Omit or pass an empty array for every platform.
 	Platforms []CreatePushCampaignRequestPlatformsItem `json:"platforms,omitempty" url:"-"`
-	// Audience, same shape as campaign targetLists, for example {"type":"all"}, {"type":"lists","listIds":["..."]}, {"type":"segment","segmentId":"..."} or {"type":"rules","include":[...]}. Only contacts with an active push device receive the campaign.
+	// Audience, same shape as campaign targetLists, for example {"type":"all"}, {"type":"lists","listIds":["..."]}, {"type":"segment","segmentId":"..."} or {"type":"rules","include":[...]}. Only contacts with an active push device receive the campaign. Filters take the operators listed on the `operator` property of the `FilterLeaf` schema.
 	TargetLists map[string]any `json:"targetLists,omitempty" url:"-"`
 	// Notification title. Merge tags such as {{FIRST_NAME|there}} are supported.
 	Title *string `json:"title,omitempty" url:"-"`
@@ -622,7 +622,7 @@ type EstimatePushCampaignRecipientsRequest struct {
 	// Also return timingCoverage, which counts the eligible contacts that local-time delivery and send-time optimization can personalize.
 	IncludeTimingCoverage *bool                                                `json:"includeTimingCoverage,omitempty" url:"-"`
 	Platforms             []EstimatePushCampaignRecipientsRequestPlatformsItem `json:"platforms,omitempty" url:"-"`
-	// Audience, same shape as campaign targetLists.
+	// Audience, same shape as campaign targetLists. Filters take the operators listed on the `operator` property of the `FilterLeaf` schema.
 	TargetLists map[string]any `json:"targetLists" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -11594,7 +11594,7 @@ type UpdatePushCampaignRequest struct {
 	SendTimeOptimization *bool `json:"sendTimeOptimization,omitempty" url:"-"`
 	// Hours after the start in which optimized sends may land. Omit to keep the saved value, which is 12 if never set.
 	SendTimeWindowHours *int `json:"sendTimeWindowHours,omitempty" url:"-"`
-	// Audience, same shape as campaign targetLists.
+	// Audience, same shape as campaign targetLists. Filters take the operators listed on the `operator` property of the `FilterLeaf` schema.
 	TargetLists map[string]any `json:"targetLists,omitempty" url:"-"`
 	// Notification title. Merge tags such as {{FIRST_NAME|there}} are supported.
 	Title *string `json:"title,omitempty" url:"-"`

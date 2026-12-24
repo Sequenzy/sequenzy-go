@@ -25,7 +25,7 @@ type CreateInAppCampaignRequest struct {
 	Name    *string               `json:"name,omitempty" url:"-"`
 	// Order among messages waiting in the app at the same time; higher first. Defaults to medium, the same as sequence messages.
 	Priority *CreateInAppCampaignRequestPriority `json:"priority,omitempty" url:"-"`
-	// Audience, same shape as campaign targetLists, for example {"type":"all"}, {"type":"lists","listIds":["..."]}, {"type":"segment","segmentId":"..."} or {"type":"rules","include":[...],"exclude":[...]}. Email status does not matter. Each contact is checked when their app fetches its feed while the campaign is live.
+	// Audience, same shape as campaign targetLists, for example {"type":"all"}, {"type":"lists","listIds":["..."]}, {"type":"segment","segmentId":"..."} or {"type":"rules","include":[...],"exclude":[...]}. Email status does not matter. Each contact is checked when their app fetches its feed while the campaign is live. Filters take the operators listed on the `operator` property of the `FilterLeaf` schema.
 	TargetLists map[string]any `json:"targetLists,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -259,7 +259,7 @@ var (
 )
 
 type EstimateInAppCampaignRecipientsRequest struct {
-	// Audience, same shape as campaign targetLists.
+	// Audience, same shape as campaign targetLists. Filters take the operators listed on the `operator` property of the `FilterLeaf` schema.
 	TargetLists map[string]any `json:"targetLists" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -7843,7 +7843,7 @@ type UpdateInAppCampaignRequest struct {
 	Name    *string               `json:"name,omitempty" url:"-"`
 	// Order among messages waiting in the app at the same time; higher first. Defaults to medium, the same as sequence messages.
 	Priority *UpdateInAppCampaignRequestPriority `json:"priority,omitempty" url:"-"`
-	// Audience, same shape as campaign targetLists, for example {"type":"all"}, {"type":"lists","listIds":["..."]}, {"type":"segment","segmentId":"..."} or {"type":"rules","include":[...],"exclude":[...]}. Email status does not matter. Each contact is checked when their app fetches its feed while the campaign is live.
+	// Audience, same shape as campaign targetLists, for example {"type":"all"}, {"type":"lists","listIds":["..."]}, {"type":"segment","segmentId":"..."} or {"type":"rules","include":[...],"exclude":[...]}. Email status does not matter. Each contact is checked when their app fetches its feed while the campaign is live. Filters take the operators listed on the `operator` property of the `FilterLeaf` schema.
 	TargetLists map[string]any `json:"targetLists,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted

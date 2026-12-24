@@ -153,7 +153,7 @@ type CreateCampaignsRequest struct {
 	Style *string `json:"style,omitempty" url:"-"`
 	// Required with HTML, blocks, or templateId; optional with prompt, where it overrides the generated subject.
 	Subject *string `json:"subject,omitempty" url:"-"`
-	// Campaign audience saved on the draft. Omit to leave targeting unset and choose it when scheduling. The object is a union discriminated on type: {"type":"all"}, {"type":"lists","listIds":["list_123"]}, {"type":"segment","segmentId":"seg_123"}, {"type":"filtered","filters":[],"filterJoinOperator":"and"}, {"type":"rules","include":[],"includeJoinOperator":"or","exclude":[]} (set includeJoinOperator to "and" to intersect multiple include rules). Mutually exclusive with segmentId and listIds.
+	// Campaign audience saved on the draft. Omit to leave targeting unset and choose it when scheduling. The object is a union discriminated on type: {"type":"all"}, {"type":"lists","listIds":["list_123"]}, {"type":"segment","segmentId":"seg_123"}, {"type":"filtered","filters":[{"id":"f1","field":"tag","operator":"contains","value":"vip"}],"filterJoinOperator":"and"}, {"type":"rules","include":[],"includeJoinOperator":"or","exclude":[]} (set includeJoinOperator to "and" to intersect multiple include rules). Each filter takes one of the operators its field supports, as listed on the `operator` property of the `FilterLeaf` schema; any other pair is rejected with a 400 that names the valid ones. Mutually exclusive with segmentId and listIds.
 	TargetLists map[string]any `json:"targetLists,omitempty" url:"-"`
 	// Company-owned email template to copy into the campaign. Mutually exclusive with prompt, HTML, and blocks. The content snapshot of a code-managed transactional email (created by sends with `trackAs`) is rejected with 400, because it holds one recipient's real content.
 	TemplateID *string `json:"templateId,omitempty" url:"-"`
@@ -1903,7 +1903,7 @@ type ScheduleCampaignsRequest struct {
 	SendTimeWindowHours *int `json:"sendTimeWindowHours,omitempty" url:"-"`
 	// Spread delivery over this many hours. When set, spread delivery takes precedence over send-time optimization. With an A/B test, the spread sets one sending rate for the whole audience; the test sample and the winner are each spread over their share of the window, with the test duration in between. If the account has a minimum spread, a lower or missing value is raised to it and send-time optimization is turned off.
 	SpreadOverHours *float64 `json:"spreadOverHours,omitempty" url:"-"`
-	// Optional targeting object. Omit to reuse saved targeting - or, when none is saved, ALL active subscribers. The object is a union discriminated on type: {"type":"all"}, {"type":"lists","listIds":["list_123"]}, {"type":"segment","segmentId":"seg_123"}, {"type":"filtered","filters":[],"filterJoinOperator":"and"}, {"type":"rules","include":[],"includeJoinOperator":"or","exclude":[]} (set includeJoinOperator to "and" to intersect multiple include rules). Mutually exclusive with listIds.
+	// Optional targeting object. Omit to reuse saved targeting - or, when none is saved, ALL active subscribers. The object is a union discriminated on type: {"type":"all"}, {"type":"lists","listIds":["list_123"]}, {"type":"segment","segmentId":"seg_123"}, {"type":"filtered","filters":[{"id":"f1","field":"tag","operator":"contains","value":"vip"}],"filterJoinOperator":"and"}, {"type":"rules","include":[],"includeJoinOperator":"or","exclude":[]} (set includeJoinOperator to "and" to intersect multiple include rules). Each filter takes one of the operators its field supports, as listed on the `operator` property of the `FilterLeaf` schema; any other pair is rejected with a 400 that names the valid ones. Mutually exclusive with listIds.
 	TargetLists map[string]any `json:"targetLists,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -2040,7 +2040,7 @@ type SendCampaignsRequest struct {
 	SendTimeWindowHours *int `json:"sendTimeWindowHours,omitempty" url:"-"`
 	// Spread delivery linearly over 1-72 hours.
 	SpreadOverHours *float64 `json:"spreadOverHours,omitempty" url:"-"`
-	// Optional targeting object. Omit to reuse saved targeting or all active subscribers. Mutually exclusive with listIds.
+	// Optional targeting object. Omit to reuse saved targeting or all active subscribers. Mutually exclusive with listIds. Filters take the operators listed on the `operator` property of the `FilterLeaf` schema.
 	TargetLists map[string]any `json:"targetLists,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -15881,7 +15881,7 @@ type UpdateCampaignsRequest struct {
 	SendTimeWindowHours *int `json:"sendTimeWindowHours,omitempty" url:"-"`
 	// Updated email subject line
 	Subject *string `json:"subject,omitempty" url:"-"`
-	// Replacement campaign audience, using the same shapes as campaign create, e.g. {"type":"lists","listIds":["list_123"]}. Send null to clear saved targeting and choose the audience when scheduling; omit to leave it unchanged. Mutually exclusive with segmentId and listIds.
+	// Replacement campaign audience, using the same shapes as campaign create, e.g. {"type":"lists","listIds":["list_123"]}. Send null to clear saved targeting and choose the audience when scheduling; omit to leave it unchanged. Mutually exclusive with segmentId and listIds. Filters take the operators listed on the `operator` property of the `FilterLeaf` schema.
 	TargetLists map[string]any `json:"targetLists,omitempty" url:"-"`
 	// Campaign tracking code available to UTM templates as `{{campaign.trackingCode}}`. Send an empty string or null to clear it.
 	TrackingCode *string `json:"trackingCode,omitempty" url:"-"`

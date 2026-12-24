@@ -2996,27 +2996,28 @@ func (b BulkSubscriberUpdateResultStatus) Ptr() *BulkSubscriberUpdateResultStatu
 }
 
 var (
-	detailedSubscriberFieldCreatedAt           = big.NewInt(1 << 0)
-	detailedSubscriberFieldCustomAttributes    = big.NewInt(1 << 1)
-	detailedSubscriberFieldEmail               = big.NewInt(1 << 2)
-	detailedSubscriberFieldEmailProvider       = big.NewInt(1 << 3)
-	detailedSubscriberFieldExternalID          = big.NewInt(1 << 4)
-	detailedSubscriberFieldFirstName           = big.NewInt(1 << 5)
-	detailedSubscriberFieldID                  = big.NewInt(1 << 6)
-	detailedSubscriberFieldLastName            = big.NewInt(1 << 7)
-	detailedSubscriberFieldPhone               = big.NewInt(1 << 8)
-	detailedSubscriberFieldPhoneCountry        = big.NewInt(1 << 9)
-	detailedSubscriberFieldSmsStatus           = big.NewInt(1 << 10)
-	detailedSubscriberFieldStatus              = big.NewInt(1 << 11)
-	detailedSubscriberFieldTags                = big.NewInt(1 << 12)
-	detailedSubscriberFieldTimezone            = big.NewInt(1 << 13)
-	detailedSubscriberFieldUnsubscribedAt      = big.NewInt(1 << 14)
-	detailedSubscriberFieldUpdatedAt           = big.NewInt(1 << 15)
-	detailedSubscriberFieldActivity            = big.NewInt(1 << 16)
-	detailedSubscriberFieldEmailStats          = big.NewInt(1 << 17)
-	detailedSubscriberFieldLists               = big.NewInt(1 << 18)
-	detailedSubscriberFieldNotes               = big.NewInt(1 << 19)
-	detailedSubscriberFieldSequenceEnrollments = big.NewInt(1 << 20)
+	detailedSubscriberFieldCreatedAt            = big.NewInt(1 << 0)
+	detailedSubscriberFieldCustomAttributes     = big.NewInt(1 << 1)
+	detailedSubscriberFieldEmail                = big.NewInt(1 << 2)
+	detailedSubscriberFieldEmailProvider        = big.NewInt(1 << 3)
+	detailedSubscriberFieldExternalID           = big.NewInt(1 << 4)
+	detailedSubscriberFieldFirstName            = big.NewInt(1 << 5)
+	detailedSubscriberFieldID                   = big.NewInt(1 << 6)
+	detailedSubscriberFieldLastName             = big.NewInt(1 << 7)
+	detailedSubscriberFieldPhone                = big.NewInt(1 << 8)
+	detailedSubscriberFieldPhoneCountry         = big.NewInt(1 << 9)
+	detailedSubscriberFieldSmsStatus            = big.NewInt(1 << 10)
+	detailedSubscriberFieldStatus               = big.NewInt(1 << 11)
+	detailedSubscriberFieldTags                 = big.NewInt(1 << 12)
+	detailedSubscriberFieldTimezone             = big.NewInt(1 << 13)
+	detailedSubscriberFieldUnsubscribedAt       = big.NewInt(1 << 14)
+	detailedSubscriberFieldUpdatedAt            = big.NewInt(1 << 15)
+	detailedSubscriberFieldActivity             = big.NewInt(1 << 16)
+	detailedSubscriberFieldAnalyticsUnavailable = big.NewInt(1 << 17)
+	detailedSubscriberFieldEmailStats           = big.NewInt(1 << 18)
+	detailedSubscriberFieldLists                = big.NewInt(1 << 19)
+	detailedSubscriberFieldNotes                = big.NewInt(1 << 20)
+	detailedSubscriberFieldSequenceEnrollments  = big.NewInt(1 << 21)
 )
 
 type DetailedSubscriber struct {
@@ -3042,13 +3043,15 @@ type DetailedSubscriber struct {
 	// IANA timezone identifier used for recipient-local campaign delivery. Null when unknown.
 	Timezone *string `json:"timezone,omitempty" url:"timezone,omitempty"`
 	// When the contact opted out, derived from the list memberships the opt-out deactivated. Use this rather than `updatedAt` to date an opt-out - any later tag or attribute write moves `updatedAt`. Null unless the contact is currently unsubscribed, so leaving a single list does not set it, and null for contacts imported as already unsubscribed, where no date exists.
-	UnsubscribedAt      *time.Time                      `json:"unsubscribedAt,omitempty" url:"unsubscribedAt,omitempty"`
-	UpdatedAt           *time.Time                      `json:"updatedAt,omitempty" url:"updatedAt,omitempty"`
-	Activity            []*SubscriberActivityEvent      `json:"activity,omitempty" url:"activity,omitempty"`
-	EmailStats          *SubscriberEmailStats           `json:"emailStats,omitempty" url:"emailStats,omitempty"`
-	Lists               []*SubscriberListMembership     `json:"lists,omitempty" url:"lists,omitempty"`
-	Notes               []*SubscriberNote               `json:"notes,omitempty" url:"notes,omitempty"`
-	SequenceEnrollments []*SubscriberSequenceEnrollment `json:"sequenceEnrollments,omitempty" url:"sequenceEnrollments,omitempty"`
+	UnsubscribedAt *time.Time                 `json:"unsubscribedAt,omitempty" url:"unsubscribedAt,omitempty"`
+	UpdatedAt      *time.Time                 `json:"updatedAt,omitempty" url:"updatedAt,omitempty"`
+	Activity       []*SubscriberActivityEvent `json:"activity,omitempty" url:"activity,omitempty"`
+	// Present and true when email analytics could not be read. `emailStats` is then null and `activity` is empty because they are unknown, not because the contact has no history. Retry later.
+	AnalyticsUnavailable *bool                           `json:"analyticsUnavailable,omitempty" url:"analyticsUnavailable,omitempty"`
+	EmailStats           *SubscriberEmailStats           `json:"emailStats,omitempty" url:"emailStats,omitempty"`
+	Lists                []*SubscriberListMembership     `json:"lists,omitempty" url:"lists,omitempty"`
+	Notes                []*SubscriberNote               `json:"notes,omitempty" url:"notes,omitempty"`
+	SequenceEnrollments  []*SubscriberSequenceEnrollment `json:"sequenceEnrollments,omitempty" url:"sequenceEnrollments,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -3174,6 +3177,13 @@ func (d *DetailedSubscriber) GetActivity() []*SubscriberActivityEvent {
 		return nil
 	}
 	return d.Activity
+}
+
+func (d *DetailedSubscriber) GetAnalyticsUnavailable() *bool {
+	if d == nil {
+		return nil
+	}
+	return d.AnalyticsUnavailable
 }
 
 func (d *DetailedSubscriber) GetEmailStats() *SubscriberEmailStats {
@@ -3335,6 +3345,13 @@ func (d *DetailedSubscriber) SetUpdatedAt(updatedAt *time.Time) {
 func (d *DetailedSubscriber) SetActivity(activity []*SubscriberActivityEvent) {
 	d.Activity = activity
 	d.require(detailedSubscriberFieldActivity)
+}
+
+// SetAnalyticsUnavailable sets the AnalyticsUnavailable field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DetailedSubscriber) SetAnalyticsUnavailable(analyticsUnavailable *bool) {
+	d.AnalyticsUnavailable = analyticsUnavailable
+	d.require(detailedSubscriberFieldAnalyticsUnavailable)
 }
 
 // SetEmailStats sets the EmailStats field and marks it as non-optional;

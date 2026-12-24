@@ -7935,7 +7935,7 @@ func (s SequenceAdditionalTriggersItemTagNameTriggerType) Ptr() *SequenceAdditio
 	return &s
 }
 
-// Who to enroll. Same shape as campaign targetLists.
+// Who to enroll. Same shape as campaign targetLists. Filters take the operators listed on the `operator` property of the `FilterLeaf` schema.
 var (
 	sequenceAudienceFieldExclude               = big.NewInt(1 << 0)
 	sequenceAudienceFieldExcludedSubscriberIDs = big.NewInt(1 << 1)
