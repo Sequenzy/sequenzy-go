@@ -2416,7 +2416,7 @@ type CampaignDetail struct {
 	// Time of the rejection, or null if no rejection time was recorded or the campaign is not rejected.
 	RejectedAt        *time.Time                 `json:"rejectedAt,omitempty" url:"rejectedAt,omitempty"`
 	RejectionCategory *CampaignRejectionCategory `json:"rejectionCategory,omitempty" url:"rejectionCategory,omitempty"`
-	// Reviewer feedback when the campaign status is rejected. Stays null while a campaign is still in waiting_approval.
+	// Reviewer feedback when the campaign status is rejected. Stays null while a campaign is still in waiting_approval or waiting_reply.
 	RejectionComment *string    `json:"rejectionComment,omitempty" url:"rejectionComment,omitempty"`
 	ScheduledAt      *time.Time `json:"scheduledAt,omitempty" url:"scheduledAt,omitempty"`
 	// Stored IANA timezone that anchors the campaign's scheduled wall-clock time. Use sendInRecipientTimezone to determine whether recipient-timezone delivery is enabled; this value may remain set when that mode is disabled.
@@ -3867,7 +3867,7 @@ func (c CampaignGoalTriggerType) Ptr() *CampaignGoalTriggerType {
 	return &c
 }
 
-// Null unless rejected. Older comments are classified when recognized, otherwise other. Only fixable_content suggests revising a new draft.
+// Null unless rejected. Older comments are classified when recognized, otherwise other. Only fixable_content and no_reply suggest submitting a new draft. no_reply means we asked the workspace owner a question and got no answer within 7 days; answer it in the dashboard chat, then submit a new draft.
 type CampaignRejectionCategory string
 
 const (
@@ -3875,6 +3875,7 @@ const (
 	CampaignRejectionCategoryAudienceConsent   CampaignRejectionCategory = "audience_consent"
 	CampaignRejectionCategoryFixableContent    CampaignRejectionCategory = "fixable_content"
 	CampaignRejectionCategoryOther             CampaignRejectionCategory = "other"
+	CampaignRejectionCategoryNoReply           CampaignRejectionCategory = "no_reply"
 )
 
 func NewCampaignRejectionCategoryFromString(s string) (CampaignRejectionCategory, error) {
@@ -3887,6 +3888,8 @@ func NewCampaignRejectionCategoryFromString(s string) (CampaignRejectionCategory
 		return CampaignRejectionCategoryFixableContent, nil
 	case "other":
 		return CampaignRejectionCategoryOther, nil
+	case "no_reply":
+		return CampaignRejectionCategoryNoReply, nil
 	}
 	var t CampaignRejectionCategory
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -3896,13 +3899,14 @@ func (c CampaignRejectionCategory) Ptr() *CampaignRejectionCategory {
 	return &c
 }
 
-// Campaign status. `waiting_approval` means the campaign is held for safety review and is not sending; this is most common on new accounts and recently registered sending domains. See https://docs.sequenzy.com/concepts/campaigns#safety-review
+// Campaign status. `waiting_approval` means the campaign is held for safety review and is not sending; this is most common on new accounts and recently registered sending domains. `waiting_reply` is the same hold after a reviewer asked the workspace owner a question in the dashboard chat; review continues once they reply. See https://docs.sequenzy.com/concepts/campaigns#safety-review
 type CampaignStatus string
 
 const (
 	CampaignStatusDraft           CampaignStatus = "draft"
 	CampaignStatusScheduled       CampaignStatus = "scheduled"
 	CampaignStatusWaitingApproval CampaignStatus = "waiting_approval"
+	CampaignStatusWaitingReply    CampaignStatus = "waiting_reply"
 	CampaignStatusRejected        CampaignStatus = "rejected"
 	CampaignStatusSending         CampaignStatus = "sending"
 	CampaignStatusPaused          CampaignStatus = "paused"
@@ -3918,6 +3922,8 @@ func NewCampaignStatusFromString(s string) (CampaignStatus, error) {
 		return CampaignStatusScheduled, nil
 	case "waiting_approval":
 		return CampaignStatusWaitingApproval, nil
+	case "waiting_reply":
+		return CampaignStatusWaitingReply, nil
 	case "rejected":
 		return CampaignStatusRejected, nil
 	case "sending":
@@ -3988,7 +3994,7 @@ type CampaignSummary struct {
 	// Time of the rejection, or null if no rejection time was recorded or the campaign is not rejected.
 	RejectedAt        *time.Time                 `json:"rejectedAt,omitempty" url:"rejectedAt,omitempty"`
 	RejectionCategory *CampaignRejectionCategory `json:"rejectionCategory,omitempty" url:"rejectionCategory,omitempty"`
-	// Reviewer feedback when the campaign status is rejected. Stays null while a campaign is still in waiting_approval.
+	// Reviewer feedback when the campaign status is rejected. Stays null while a campaign is still in waiting_approval or waiting_reply.
 	RejectionComment *string    `json:"rejectionComment,omitempty" url:"rejectionComment,omitempty"`
 	ScheduledAt      *time.Time `json:"scheduledAt,omitempty" url:"scheduledAt,omitempty"`
 	// Stored IANA timezone that anchors the campaign's scheduled wall-clock time. Use sendInRecipientTimezone to determine whether recipient-timezone delivery is enabled; this value may remain set when that mode is disabled.
@@ -9092,7 +9098,7 @@ type DuplicateCampaignsResponseCampaign struct {
 	// Time of the rejection, or null if no rejection time was recorded or the campaign is not rejected.
 	RejectedAt        *time.Time                 `json:"rejectedAt,omitempty" url:"rejectedAt,omitempty"`
 	RejectionCategory *CampaignRejectionCategory `json:"rejectionCategory,omitempty" url:"rejectionCategory,omitempty"`
-	// Reviewer feedback when the campaign status is rejected. Stays null while a campaign is still in waiting_approval.
+	// Reviewer feedback when the campaign status is rejected. Stays null while a campaign is still in waiting_approval or waiting_reply.
 	RejectionComment *string    `json:"rejectionComment,omitempty" url:"rejectionComment,omitempty"`
 	ReplyProfileID   *string    `json:"replyProfileId,omitempty" url:"replyProfileId,omitempty"`
 	ReplyToEmail     *string    `json:"replyToEmail,omitempty" url:"replyToEmail,omitempty"`
@@ -10901,6 +10907,7 @@ const (
 	ListCampaignsRequestStatusCancelled       ListCampaignsRequestStatus = "cancelled"
 	ListCampaignsRequestStatusPaused          ListCampaignsRequestStatus = "paused"
 	ListCampaignsRequestStatusWaitingApproval ListCampaignsRequestStatus = "waiting_approval"
+	ListCampaignsRequestStatusWaitingReply    ListCampaignsRequestStatus = "waiting_reply"
 	ListCampaignsRequestStatusRejected        ListCampaignsRequestStatus = "rejected"
 )
 
@@ -10920,6 +10927,8 @@ func NewListCampaignsRequestStatusFromString(s string) (ListCampaignsRequestStat
 		return ListCampaignsRequestStatusPaused, nil
 	case "waiting_approval":
 		return ListCampaignsRequestStatusWaitingApproval, nil
+	case "waiting_reply":
+		return ListCampaignsRequestStatusWaitingReply, nil
 	case "rejected":
 		return ListCampaignsRequestStatusRejected, nil
 	}
@@ -12576,7 +12585,7 @@ type ResendToNonOpenersCampaignsResponseCampaign struct {
 	// Time of the rejection, or null if no rejection time was recorded or the campaign is not rejected.
 	RejectedAt        *time.Time                 `json:"rejectedAt,omitempty" url:"rejectedAt,omitempty"`
 	RejectionCategory *CampaignRejectionCategory `json:"rejectionCategory,omitempty" url:"rejectionCategory,omitempty"`
-	// Reviewer feedback when the campaign status is rejected. Stays null while a campaign is still in waiting_approval.
+	// Reviewer feedback when the campaign status is rejected. Stays null while a campaign is still in waiting_approval or waiting_reply.
 	RejectionComment *string    `json:"rejectionComment,omitempty" url:"rejectionComment,omitempty"`
 	ReplyProfileID   *string    `json:"replyProfileId,omitempty" url:"replyProfileId,omitempty"`
 	ReplyToEmail     *string    `json:"replyToEmail,omitempty" url:"replyToEmail,omitempty"`

@@ -6723,7 +6723,7 @@ client.AudienceSyncs.Update(
 <dl>
 <dd>
 
-Cancels a sending, paused, scheduled, waiting_approval, or rejected campaign and removes any pending send jobs.
+Cancels a sending, paused, scheduled, waiting_approval, waiting_reply, or rejected campaign and removes any pending send jobs.
 </dd>
 </dl>
 </dd>
@@ -8021,7 +8021,7 @@ client.Campaigns.GenerateVariationSectionOptions(
 <dl>
 <dd>
 
-Returns one campaign with its email blocks, campaign data, reply-to profile, and schedule timestamps. Poll this to follow a campaign held in waiting_approval: on approval the status returns to scheduled (or sending, if the scheduled time already passed), and on rejection it becomes rejected with reviewer feedback in rejectionComment.
+Returns one campaign with its email blocks, campaign data, reply-to profile, and schedule timestamps. Poll this to follow a campaign held in waiting_approval: on approval the status returns to scheduled (or sending, if the scheduled time already passed), and on rejection it becomes rejected with reviewer feedback in rejectionComment. It moves to waiting_reply while a reviewer waits for the workspace owner to answer a question in the dashboard chat.
 </dd>
 </dl>
 </dd>

@@ -15056,9 +15056,10 @@ var (
 	sequenceDetailsFieldEnrichedCount                = big.NewInt(1 << 44)
 	sequenceDetailsFieldEnrichmentStatus             = big.NewInt(1 << 45)
 	sequenceDetailsFieldGraphRevision                = big.NewInt(1 << 46)
-	sequenceDetailsFieldNodes                        = big.NewInt(1 << 47)
-	sequenceDetailsFieldStopCondition                = big.NewInt(1 << 48)
-	sequenceDetailsFieldSubscriberUpdateCount        = big.NewInt(1 << 49)
+	sequenceDetailsFieldImportReview                 = big.NewInt(1 << 47)
+	sequenceDetailsFieldNodes                        = big.NewInt(1 << 48)
+	sequenceDetailsFieldStopCondition                = big.NewInt(1 << 49)
+	sequenceDetailsFieldSubscriberUpdateCount        = big.NewInt(1 << 50)
 )
 
 type SequenceDetails struct {
@@ -15125,10 +15126,12 @@ type SequenceDetails struct {
 	EnrichedCount    *float64                         `json:"enrichedCount,omitempty" url:"enrichedCount,omitempty"`
 	EnrichmentStatus *SequenceDetailsEnrichmentStatus `json:"enrichmentStatus,omitempty" url:"enrichmentStatus,omitempty"`
 	// Revision token for optimistic graph edits. Supply this as graphEdit.expectedRevision.
-	GraphRevision         *string                `json:"graphRevision,omitempty" url:"graphRevision,omitempty"`
-	Nodes                 []*SequenceNode        `json:"nodes,omitempty" url:"nodes,omitempty"`
-	StopCondition         *SequenceStopCondition `json:"stopCondition,omitempty" url:"stopCondition,omitempty"`
-	SubscriberUpdateCount *float64               `json:"subscriberUpdateCount,omitempty" url:"subscriberUpdateCount,omitempty"`
+	GraphRevision *string `json:"graphRevision,omitempty" url:"graphRevision,omitempty"`
+	// Contacts whose sequence email waits for a short Sequenzy review. Only emails of new accounts are reviewed.
+	ImportReview          *SequenceDetailsImportReview `json:"importReview,omitempty" url:"importReview,omitempty"`
+	Nodes                 []*SequenceNode              `json:"nodes,omitempty" url:"nodes,omitempty"`
+	StopCondition         *SequenceStopCondition       `json:"stopCondition,omitempty" url:"stopCondition,omitempty"`
+	SubscriberUpdateCount *float64                     `json:"subscriberUpdateCount,omitempty" url:"subscriberUpdateCount,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -15464,6 +15467,13 @@ func (s *SequenceDetails) GetGraphRevision() *string {
 		return nil
 	}
 	return s.GraphRevision
+}
+
+func (s *SequenceDetails) GetImportReview() *SequenceDetailsImportReview {
+	if s == nil {
+		return nil
+	}
+	return s.ImportReview
 }
 
 func (s *SequenceDetails) GetNodes() []*SequenceNode {
@@ -15830,6 +15840,13 @@ func (s *SequenceDetails) SetGraphRevision(graphRevision *string) {
 	s.require(sequenceDetailsFieldGraphRevision)
 }
 
+// SetImportReview sets the ImportReview field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceDetails) SetImportReview(importReview *SequenceDetailsImportReview) {
+	s.ImportReview = importReview
+	s.require(sequenceDetailsFieldImportReview)
+}
+
 // SetNodes sets the Nodes field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (s *SequenceDetails) SetNodes(nodes []*SequenceNode) {
@@ -15932,6 +15949,109 @@ func NewSequenceDetailsEnrichmentStatusFromString(s string) (SequenceDetailsEnri
 
 func (s SequenceDetailsEnrichmentStatus) Ptr() *SequenceDetailsEnrichmentStatus {
 	return &s
+}
+
+// Contacts whose sequence email waits for a short Sequenzy review. Only emails of new accounts are reviewed.
+var (
+	sequenceDetailsImportReviewFieldDeclined = big.NewInt(1 << 0)
+	sequenceDetailsImportReviewFieldInReview = big.NewInt(1 << 1)
+)
+
+type SequenceDetailsImportReview struct {
+	// The email was not approved. Changing the email starts a new review.
+	Declined int `json:"declined" url:"declined"`
+	// Waiting for the review. They continue automatically once the email is approved.
+	InReview int `json:"inReview" url:"inReview"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SequenceDetailsImportReview) GetDeclined() int {
+	if s == nil {
+		return 0
+	}
+	return s.Declined
+}
+
+func (s *SequenceDetailsImportReview) GetInReview() int {
+	if s == nil {
+		return 0
+	}
+	return s.InReview
+}
+
+func (s *SequenceDetailsImportReview) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SequenceDetailsImportReview) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetDeclined sets the Declined field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceDetailsImportReview) SetDeclined(declined int) {
+	s.Declined = declined
+	s.require(sequenceDetailsImportReviewFieldDeclined)
+}
+
+// SetInReview sets the InReview field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceDetailsImportReview) SetInReview(inReview int) {
+	s.InReview = inReview
+	s.require(sequenceDetailsImportReviewFieldInReview)
+}
+
+func (s *SequenceDetailsImportReview) UnmarshalJSON(data []byte) error {
+	type unmarshaler SequenceDetailsImportReview
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SequenceDetailsImportReview(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SequenceDetailsImportReview) MarshalJSON() ([]byte, error) {
+	type embed SequenceDetailsImportReview
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SequenceDetailsImportReview) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
 }
 
 // Discount configuration for dynamic create_discount steps.

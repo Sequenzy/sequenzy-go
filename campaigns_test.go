@@ -45452,6 +45452,13 @@ func TestEnumCampaignRejectionCategory(t *testing.T) {
 		assert.Equal(t, CampaignRejectionCategory("other"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_no_reply", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCampaignRejectionCategoryFromString("no_reply")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CampaignRejectionCategory("no_reply"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewCampaignRejectionCategoryFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -45486,6 +45493,13 @@ func TestEnumCampaignStatus(t *testing.T) {
 		val, err := NewCampaignStatusFromString("waiting_approval")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, CampaignStatus("waiting_approval"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_waiting_reply", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCampaignStatusFromString("waiting_reply")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CampaignStatus("waiting_reply"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_rejected", func(t *testing.T) {
@@ -46335,6 +46349,13 @@ func TestEnumListCampaignsRequestStatus(t *testing.T) {
 		val, err := NewListCampaignsRequestStatusFromString("waiting_approval")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, ListCampaignsRequestStatus("waiting_approval"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_waiting_reply", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewListCampaignsRequestStatusFromString("waiting_reply")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ListCampaignsRequestStatus("waiting_reply"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_rejected", func(t *testing.T) {

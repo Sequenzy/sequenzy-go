@@ -38599,6 +38599,14 @@ func TestSettersSequenceDetails(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetImportReview", func(t *testing.T) {
+		obj := &SequenceDetails{}
+		var fernTestValueImportReview *SequenceDetailsImportReview
+		obj.SetImportReview(fernTestValueImportReview)
+		assert.Equal(t, fernTestValueImportReview, obj.ImportReview)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetNodes", func(t *testing.T) {
 		obj := &SequenceDetails{}
 		var fernTestValueNodes []*SequenceNode
@@ -40177,6 +40185,39 @@ func TestGettersSequenceDetails(t *testing.T) {
 		_ = obj.GetGraphRevision() // Should return zero value
 	})
 
+	t.Run("GetImportReview", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceDetails{}
+		var expected *SequenceDetailsImportReview
+		obj.ImportReview = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetImportReview(), "getter should return the property value")
+	})
+
+	t.Run("GetImportReview_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceDetails{}
+		obj.ImportReview = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetImportReview(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetImportReview_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceDetails
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetImportReview() // Should return zero value
+	})
+
 	t.Run("GetNodes", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -41736,6 +41777,37 @@ func TestSettersMarkExplicitSequenceDetails(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetImportReview_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceDetails{}
+		var fernTestValueImportReview *SequenceDetailsImportReview
+
+		// Act
+		obj.SetImportReview(fernTestValueImportReview)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetNodes_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -41806,6 +41878,139 @@ func TestSettersMarkExplicitSequenceDetails(t *testing.T) {
 
 		// Act
 		obj.SetSubscriberUpdateCount(fernTestValueSubscriberUpdateCount)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersSequenceDetailsImportReview(t *testing.T) {
+	t.Run("SetDeclined", func(t *testing.T) {
+		obj := &SequenceDetailsImportReview{}
+		var fernTestValueDeclined int
+		obj.SetDeclined(fernTestValueDeclined)
+		assert.Equal(t, fernTestValueDeclined, obj.Declined)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetInReview", func(t *testing.T) {
+		obj := &SequenceDetailsImportReview{}
+		var fernTestValueInReview int
+		obj.SetInReview(fernTestValueInReview)
+		assert.Equal(t, fernTestValueInReview, obj.InReview)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersSequenceDetailsImportReview(t *testing.T) {
+	t.Run("GetDeclined", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceDetailsImportReview{}
+		var expected int
+		obj.Declined = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetDeclined(), "getter should return the property value")
+	})
+
+	t.Run("GetDeclined_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceDetailsImportReview
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetDeclined() // Should return zero value
+	})
+
+	t.Run("GetInReview", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceDetailsImportReview{}
+		var expected int
+		obj.InReview = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetInReview(), "getter should return the property value")
+	})
+
+	t.Run("GetInReview_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceDetailsImportReview
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetInReview() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitSequenceDetailsImportReview(t *testing.T) {
+	t.Run("SetDeclined_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceDetailsImportReview{}
+		var fernTestValueDeclined int
+
+		// Act
+		obj.SetDeclined(fernTestValueDeclined)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetInReview_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceDetailsImportReview{}
+		var fernTestValueInReview int
+
+		// Act
+		obj.SetInReview(fernTestValueInReview)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -126150,6 +126355,39 @@ func TestJSONMarshalingSequenceDetails(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingSequenceDetailsImportReview(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceDetailsImportReview{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled SequenceDetailsImportReview
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj SequenceDetailsImportReview
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj SequenceDetailsImportReview
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingSequenceDiscountInput(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -130974,6 +131212,22 @@ func TestStringSequenceDetails(t *testing.T) {
 	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *SequenceDetails
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringSequenceDetailsImportReview(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &SequenceDetailsImportReview{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceDetailsImportReview
 		result := obj.String()
 		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
 	})
@@ -141791,6 +142045,29 @@ func TestExtraPropertiesSequenceDetails(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *SequenceDetails
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesSequenceDetailsImportReview(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &SequenceDetailsImportReview{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceDetailsImportReview
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})
