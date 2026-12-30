@@ -37,6 +37,32 @@ func (c *CancelInvitationTeamRequest) SetInvitationID(invitationID string) {
 }
 
 var (
+	getWorkspaceSSORequestFieldCompanyID = big.NewInt(1 << 0)
+)
+
+type GetWorkspaceSSORequest struct {
+	// Explicit target workspace.
+	CompanyID string `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (g *GetWorkspaceSSORequest) require(field *big.Int) {
+	if g.explicitFields == nil {
+		g.explicitFields = big.NewInt(0)
+	}
+	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetCompanyID sets the CompanyID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetWorkspaceSSORequest) SetCompanyID(companyID string) {
+	g.CompanyID = companyID
+	g.require(getWorkspaceSSORequestFieldCompanyID)
+}
+
+var (
 	inviteTeamRequestFieldCanManageBilling = big.NewInt(1 << 0)
 	inviteTeamRequestFieldEmail            = big.NewInt(1 << 1)
 	inviteTeamRequestFieldRole             = big.NewInt(1 << 2)
@@ -693,6 +719,2574 @@ func (t *TeamMemberUser) String() string {
 	return fmt.Sprintf("%#v", t)
 }
 
+type WorkspaceSSOChange struct {
+	WorkspaceSSOChangeZero   *WorkspaceSSOChangeZero
+	WorkspaceSSOChangeOne    *WorkspaceSSOChangeOne
+	WorkspaceSSOChangeAction *WorkspaceSSOChangeAction
+
+	typ string
+}
+
+func (w *WorkspaceSSOChange) GetWorkspaceSSOChangeZero() *WorkspaceSSOChangeZero {
+	if w == nil {
+		return nil
+	}
+	return w.WorkspaceSSOChangeZero
+}
+
+func (w *WorkspaceSSOChange) GetWorkspaceSSOChangeOne() *WorkspaceSSOChangeOne {
+	if w == nil {
+		return nil
+	}
+	return w.WorkspaceSSOChangeOne
+}
+
+func (w *WorkspaceSSOChange) GetWorkspaceSSOChangeAction() *WorkspaceSSOChangeAction {
+	if w == nil {
+		return nil
+	}
+	return w.WorkspaceSSOChangeAction
+}
+
+func (w *WorkspaceSSOChange) UnmarshalJSON(data []byte) error {
+	valueWorkspaceSSOChangeZero := new(WorkspaceSSOChangeZero)
+	if err := json.Unmarshal(data, &valueWorkspaceSSOChangeZero); err == nil {
+		w.typ = "WorkspaceSSOChangeZero"
+		w.WorkspaceSSOChangeZero = valueWorkspaceSSOChangeZero
+		return nil
+	}
+	valueWorkspaceSSOChangeOne := new(WorkspaceSSOChangeOne)
+	if err := json.Unmarshal(data, &valueWorkspaceSSOChangeOne); err == nil {
+		w.typ = "WorkspaceSSOChangeOne"
+		w.WorkspaceSSOChangeOne = valueWorkspaceSSOChangeOne
+		return nil
+	}
+	valueWorkspaceSSOChangeAction := new(WorkspaceSSOChangeAction)
+	if err := json.Unmarshal(data, &valueWorkspaceSSOChangeAction); err == nil {
+		w.typ = "WorkspaceSSOChangeAction"
+		w.WorkspaceSSOChangeAction = valueWorkspaceSSOChangeAction
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, w)
+}
+
+func (w WorkspaceSSOChange) MarshalJSON() ([]byte, error) {
+	if w.typ == "WorkspaceSSOChangeZero" || w.WorkspaceSSOChangeZero != nil {
+		return json.Marshal(w.WorkspaceSSOChangeZero)
+	}
+	if w.typ == "WorkspaceSSOChangeOne" || w.WorkspaceSSOChangeOne != nil {
+		return json.Marshal(w.WorkspaceSSOChangeOne)
+	}
+	if w.typ == "WorkspaceSSOChangeAction" || w.WorkspaceSSOChangeAction != nil {
+		return json.Marshal(w.WorkspaceSSOChangeAction)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", w)
+}
+
+type WorkspaceSSOChangeVisitor interface {
+	VisitWorkspaceSSOChangeZero(*WorkspaceSSOChangeZero) error
+	VisitWorkspaceSSOChangeOne(*WorkspaceSSOChangeOne) error
+	VisitWorkspaceSSOChangeAction(*WorkspaceSSOChangeAction) error
+}
+
+func (w *WorkspaceSSOChange) Accept(visitor WorkspaceSSOChangeVisitor) error {
+	if w.typ == "WorkspaceSSOChangeZero" || w.WorkspaceSSOChangeZero != nil {
+		return visitor.VisitWorkspaceSSOChangeZero(w.WorkspaceSSOChangeZero)
+	}
+	if w.typ == "WorkspaceSSOChangeOne" || w.WorkspaceSSOChangeOne != nil {
+		return visitor.VisitWorkspaceSSOChangeOne(w.WorkspaceSSOChangeOne)
+	}
+	if w.typ == "WorkspaceSSOChangeAction" || w.WorkspaceSSOChangeAction != nil {
+		return visitor.VisitWorkspaceSSOChangeAction(w.WorkspaceSSOChangeAction)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", w)
+}
+
+var (
+	workspaceSSOChangeActionFieldAction   = big.NewInt(1 << 0)
+	workspaceSSOChangeActionFieldRevision = big.NewInt(1 << 1)
+)
+
+type WorkspaceSSOChangeAction struct {
+	// Owner only. Require a tested provider or make it optional before removal. Promote a tested replacement or discard it with cancelRotation.
+	Action   WorkspaceSSOChangeActionAction `json:"action" url:"action"`
+	Revision string                         `json:"revision" url:"revision"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WorkspaceSSOChangeAction) GetAction() WorkspaceSSOChangeActionAction {
+	if w == nil {
+		return ""
+	}
+	return w.Action
+}
+
+func (w *WorkspaceSSOChangeAction) GetRevision() string {
+	if w == nil {
+		return ""
+	}
+	return w.Revision
+}
+
+func (w *WorkspaceSSOChangeAction) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WorkspaceSSOChangeAction) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetAction sets the Action field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOChangeAction) SetAction(action WorkspaceSSOChangeActionAction) {
+	w.Action = action
+	w.require(workspaceSSOChangeActionFieldAction)
+}
+
+// SetRevision sets the Revision field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOChangeAction) SetRevision(revision string) {
+	w.Revision = revision
+	w.require(workspaceSSOChangeActionFieldRevision)
+}
+
+func (w *WorkspaceSSOChangeAction) UnmarshalJSON(data []byte) error {
+	type unmarshaler WorkspaceSSOChangeAction
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*w = WorkspaceSSOChangeAction(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WorkspaceSSOChangeAction) MarshalJSON() ([]byte, error) {
+	type embed WorkspaceSSOChangeAction
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*w),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WorkspaceSSOChangeAction) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
+// Owner only. Require a tested provider or make it optional before removal. Promote a tested replacement or discard it with cancelRotation.
+type WorkspaceSSOChangeActionAction string
+
+const (
+	WorkspaceSSOChangeActionActionEnforce        WorkspaceSSOChangeActionAction = "enforce"
+	WorkspaceSSOChangeActionActionDisable        WorkspaceSSOChangeActionAction = "disable"
+	WorkspaceSSOChangeActionActionRemove         WorkspaceSSOChangeActionAction = "remove"
+	WorkspaceSSOChangeActionActionPromote        WorkspaceSSOChangeActionAction = "promote"
+	WorkspaceSSOChangeActionActionCancelRotation WorkspaceSSOChangeActionAction = "cancelRotation"
+)
+
+func NewWorkspaceSSOChangeActionActionFromString(s string) (WorkspaceSSOChangeActionAction, error) {
+	switch s {
+	case "enforce":
+		return WorkspaceSSOChangeActionActionEnforce, nil
+	case "disable":
+		return WorkspaceSSOChangeActionActionDisable, nil
+	case "remove":
+		return WorkspaceSSOChangeActionActionRemove, nil
+	case "promote":
+		return WorkspaceSSOChangeActionActionPromote, nil
+	case "cancelRotation":
+		return WorkspaceSSOChangeActionActionCancelRotation, nil
+	}
+	var t WorkspaceSSOChangeActionAction
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (w WorkspaceSSOChangeActionAction) Ptr() *WorkspaceSSOChangeActionAction {
+	return &w
+}
+
+var (
+	workspaceSSOChangeOneFieldAction   = big.NewInt(1 << 0)
+	workspaceSSOChangeOneFieldProvider = big.NewInt(1 << 1)
+	workspaceSSOChangeOneFieldRevision = big.NewInt(1 << 2)
+)
+
+type WorkspaceSSOChangeOne struct {
+	// Owner only. Stage a credential on a tested provider. Both valid SAML keys work immediately. OIDC keeps the primary secret until promotion.
+	Action   WorkspaceSSOChangeOneAction    `json:"action" url:"action"`
+	Provider *WorkspaceSSOChangeOneProvider `json:"provider" url:"provider"`
+	Revision string                         `json:"revision" url:"revision"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WorkspaceSSOChangeOne) GetAction() WorkspaceSSOChangeOneAction {
+	if w == nil {
+		return ""
+	}
+	return w.Action
+}
+
+func (w *WorkspaceSSOChangeOne) GetProvider() *WorkspaceSSOChangeOneProvider {
+	if w == nil {
+		return nil
+	}
+	return w.Provider
+}
+
+func (w *WorkspaceSSOChangeOne) GetRevision() string {
+	if w == nil {
+		return ""
+	}
+	return w.Revision
+}
+
+func (w *WorkspaceSSOChangeOne) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WorkspaceSSOChangeOne) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetAction sets the Action field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOChangeOne) SetAction(action WorkspaceSSOChangeOneAction) {
+	w.Action = action
+	w.require(workspaceSSOChangeOneFieldAction)
+}
+
+// SetProvider sets the Provider field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOChangeOne) SetProvider(provider *WorkspaceSSOChangeOneProvider) {
+	w.Provider = provider
+	w.require(workspaceSSOChangeOneFieldProvider)
+}
+
+// SetRevision sets the Revision field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOChangeOne) SetRevision(revision string) {
+	w.Revision = revision
+	w.require(workspaceSSOChangeOneFieldRevision)
+}
+
+func (w *WorkspaceSSOChangeOne) UnmarshalJSON(data []byte) error {
+	type unmarshaler WorkspaceSSOChangeOne
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*w = WorkspaceSSOChangeOne(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WorkspaceSSOChangeOne) MarshalJSON() ([]byte, error) {
+	type embed WorkspaceSSOChangeOne
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*w),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WorkspaceSSOChangeOne) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
+// Owner only. Stage a credential on a tested provider. Both valid SAML keys work immediately. OIDC keeps the primary secret until promotion.
+type WorkspaceSSOChangeOneAction string
+
+const (
+	WorkspaceSSOChangeOneActionRotate WorkspaceSSOChangeOneAction = "rotate"
+)
+
+func NewWorkspaceSSOChangeOneActionFromString(s string) (WorkspaceSSOChangeOneAction, error) {
+	switch s {
+	case "rotate":
+		return WorkspaceSSOChangeOneActionRotate, nil
+	}
+	var t WorkspaceSSOChangeOneAction
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (w WorkspaceSSOChangeOneAction) Ptr() *WorkspaceSSOChangeOneAction {
+	return &w
+}
+
+type WorkspaceSSOChangeOneProvider struct {
+	WorkspaceSSOMetadata                      *WorkspaceSSOMetadata
+	WorkspaceSSOChangeOneProviderCertificate  *WorkspaceSSOChangeOneProviderCertificate
+	WorkspaceSSOChangeOneProviderClientSecret *WorkspaceSSOChangeOneProviderClientSecret
+
+	typ string
+}
+
+func (w *WorkspaceSSOChangeOneProvider) GetWorkspaceSSOMetadata() *WorkspaceSSOMetadata {
+	if w == nil {
+		return nil
+	}
+	return w.WorkspaceSSOMetadata
+}
+
+func (w *WorkspaceSSOChangeOneProvider) GetWorkspaceSSOChangeOneProviderCertificate() *WorkspaceSSOChangeOneProviderCertificate {
+	if w == nil {
+		return nil
+	}
+	return w.WorkspaceSSOChangeOneProviderCertificate
+}
+
+func (w *WorkspaceSSOChangeOneProvider) GetWorkspaceSSOChangeOneProviderClientSecret() *WorkspaceSSOChangeOneProviderClientSecret {
+	if w == nil {
+		return nil
+	}
+	return w.WorkspaceSSOChangeOneProviderClientSecret
+}
+
+func (w *WorkspaceSSOChangeOneProvider) UnmarshalJSON(data []byte) error {
+	valueWorkspaceSSOMetadata := new(WorkspaceSSOMetadata)
+	if err := json.Unmarshal(data, &valueWorkspaceSSOMetadata); err == nil {
+		w.typ = "WorkspaceSSOMetadata"
+		w.WorkspaceSSOMetadata = valueWorkspaceSSOMetadata
+		return nil
+	}
+	valueWorkspaceSSOChangeOneProviderCertificate := new(WorkspaceSSOChangeOneProviderCertificate)
+	if err := json.Unmarshal(data, &valueWorkspaceSSOChangeOneProviderCertificate); err == nil {
+		w.typ = "WorkspaceSSOChangeOneProviderCertificate"
+		w.WorkspaceSSOChangeOneProviderCertificate = valueWorkspaceSSOChangeOneProviderCertificate
+		return nil
+	}
+	valueWorkspaceSSOChangeOneProviderClientSecret := new(WorkspaceSSOChangeOneProviderClientSecret)
+	if err := json.Unmarshal(data, &valueWorkspaceSSOChangeOneProviderClientSecret); err == nil {
+		w.typ = "WorkspaceSSOChangeOneProviderClientSecret"
+		w.WorkspaceSSOChangeOneProviderClientSecret = valueWorkspaceSSOChangeOneProviderClientSecret
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, w)
+}
+
+func (w WorkspaceSSOChangeOneProvider) MarshalJSON() ([]byte, error) {
+	if w.typ == "WorkspaceSSOMetadata" || w.WorkspaceSSOMetadata != nil {
+		return json.Marshal(w.WorkspaceSSOMetadata)
+	}
+	if w.typ == "WorkspaceSSOChangeOneProviderCertificate" || w.WorkspaceSSOChangeOneProviderCertificate != nil {
+		return json.Marshal(w.WorkspaceSSOChangeOneProviderCertificate)
+	}
+	if w.typ == "WorkspaceSSOChangeOneProviderClientSecret" || w.WorkspaceSSOChangeOneProviderClientSecret != nil {
+		return json.Marshal(w.WorkspaceSSOChangeOneProviderClientSecret)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", w)
+}
+
+type WorkspaceSSOChangeOneProviderVisitor interface {
+	VisitWorkspaceSSOMetadata(*WorkspaceSSOMetadata) error
+	VisitWorkspaceSSOChangeOneProviderCertificate(*WorkspaceSSOChangeOneProviderCertificate) error
+	VisitWorkspaceSSOChangeOneProviderClientSecret(*WorkspaceSSOChangeOneProviderClientSecret) error
+}
+
+func (w *WorkspaceSSOChangeOneProvider) Accept(visitor WorkspaceSSOChangeOneProviderVisitor) error {
+	if w.typ == "WorkspaceSSOMetadata" || w.WorkspaceSSOMetadata != nil {
+		return visitor.VisitWorkspaceSSOMetadata(w.WorkspaceSSOMetadata)
+	}
+	if w.typ == "WorkspaceSSOChangeOneProviderCertificate" || w.WorkspaceSSOChangeOneProviderCertificate != nil {
+		return visitor.VisitWorkspaceSSOChangeOneProviderCertificate(w.WorkspaceSSOChangeOneProviderCertificate)
+	}
+	if w.typ == "WorkspaceSSOChangeOneProviderClientSecret" || w.WorkspaceSSOChangeOneProviderClientSecret != nil {
+		return visitor.VisitWorkspaceSSOChangeOneProviderClientSecret(w.WorkspaceSSOChangeOneProviderClientSecret)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", w)
+}
+
+var (
+	workspaceSSOChangeOneProviderCertificateFieldCertificate = big.NewInt(1 << 0)
+	workspaceSSOChangeOneProviderCertificateFieldProtocol    = big.NewInt(1 << 1)
+)
+
+type WorkspaceSSOChangeOneProviderCertificate struct {
+	// New unexpired public signing certificate in PEM format.
+	Certificate string                                           `json:"certificate" url:"certificate"`
+	Protocol    WorkspaceSSOChangeOneProviderCertificateProtocol `json:"protocol" url:"protocol"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WorkspaceSSOChangeOneProviderCertificate) GetCertificate() string {
+	if w == nil {
+		return ""
+	}
+	return w.Certificate
+}
+
+func (w *WorkspaceSSOChangeOneProviderCertificate) GetProtocol() WorkspaceSSOChangeOneProviderCertificateProtocol {
+	if w == nil {
+		return ""
+	}
+	return w.Protocol
+}
+
+func (w *WorkspaceSSOChangeOneProviderCertificate) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WorkspaceSSOChangeOneProviderCertificate) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetCertificate sets the Certificate field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOChangeOneProviderCertificate) SetCertificate(certificate string) {
+	w.Certificate = certificate
+	w.require(workspaceSSOChangeOneProviderCertificateFieldCertificate)
+}
+
+// SetProtocol sets the Protocol field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOChangeOneProviderCertificate) SetProtocol(protocol WorkspaceSSOChangeOneProviderCertificateProtocol) {
+	w.Protocol = protocol
+	w.require(workspaceSSOChangeOneProviderCertificateFieldProtocol)
+}
+
+func (w *WorkspaceSSOChangeOneProviderCertificate) UnmarshalJSON(data []byte) error {
+	type unmarshaler WorkspaceSSOChangeOneProviderCertificate
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*w = WorkspaceSSOChangeOneProviderCertificate(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WorkspaceSSOChangeOneProviderCertificate) MarshalJSON() ([]byte, error) {
+	type embed WorkspaceSSOChangeOneProviderCertificate
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*w),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WorkspaceSSOChangeOneProviderCertificate) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
+type WorkspaceSSOChangeOneProviderCertificateProtocol string
+
+const (
+	WorkspaceSSOChangeOneProviderCertificateProtocolSAML WorkspaceSSOChangeOneProviderCertificateProtocol = "saml"
+)
+
+func NewWorkspaceSSOChangeOneProviderCertificateProtocolFromString(s string) (WorkspaceSSOChangeOneProviderCertificateProtocol, error) {
+	switch s {
+	case "saml":
+		return WorkspaceSSOChangeOneProviderCertificateProtocolSAML, nil
+	}
+	var t WorkspaceSSOChangeOneProviderCertificateProtocol
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (w WorkspaceSSOChangeOneProviderCertificateProtocol) Ptr() *WorkspaceSSOChangeOneProviderCertificateProtocol {
+	return &w
+}
+
+var (
+	workspaceSSOChangeOneProviderClientSecretFieldClientSecret = big.NewInt(1 << 0)
+	workspaceSSOChangeOneProviderClientSecretFieldProtocol     = big.NewInt(1 << 1)
+)
+
+type WorkspaceSSOChangeOneProviderClientSecret struct {
+	ClientSecret string                                            `json:"clientSecret" url:"clientSecret"`
+	Protocol     WorkspaceSSOChangeOneProviderClientSecretProtocol `json:"protocol" url:"protocol"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WorkspaceSSOChangeOneProviderClientSecret) GetClientSecret() string {
+	if w == nil {
+		return ""
+	}
+	return w.ClientSecret
+}
+
+func (w *WorkspaceSSOChangeOneProviderClientSecret) GetProtocol() WorkspaceSSOChangeOneProviderClientSecretProtocol {
+	if w == nil {
+		return ""
+	}
+	return w.Protocol
+}
+
+func (w *WorkspaceSSOChangeOneProviderClientSecret) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WorkspaceSSOChangeOneProviderClientSecret) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetClientSecret sets the ClientSecret field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOChangeOneProviderClientSecret) SetClientSecret(clientSecret string) {
+	w.ClientSecret = clientSecret
+	w.require(workspaceSSOChangeOneProviderClientSecretFieldClientSecret)
+}
+
+// SetProtocol sets the Protocol field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOChangeOneProviderClientSecret) SetProtocol(protocol WorkspaceSSOChangeOneProviderClientSecretProtocol) {
+	w.Protocol = protocol
+	w.require(workspaceSSOChangeOneProviderClientSecretFieldProtocol)
+}
+
+func (w *WorkspaceSSOChangeOneProviderClientSecret) UnmarshalJSON(data []byte) error {
+	type unmarshaler WorkspaceSSOChangeOneProviderClientSecret
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*w = WorkspaceSSOChangeOneProviderClientSecret(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WorkspaceSSOChangeOneProviderClientSecret) MarshalJSON() ([]byte, error) {
+	type embed WorkspaceSSOChangeOneProviderClientSecret
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*w),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WorkspaceSSOChangeOneProviderClientSecret) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
+type WorkspaceSSOChangeOneProviderClientSecretProtocol string
+
+const (
+	WorkspaceSSOChangeOneProviderClientSecretProtocolOidc WorkspaceSSOChangeOneProviderClientSecretProtocol = "oidc"
+)
+
+func NewWorkspaceSSOChangeOneProviderClientSecretProtocolFromString(s string) (WorkspaceSSOChangeOneProviderClientSecretProtocol, error) {
+	switch s {
+	case "oidc":
+		return WorkspaceSSOChangeOneProviderClientSecretProtocolOidc, nil
+	}
+	var t WorkspaceSSOChangeOneProviderClientSecretProtocol
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (w WorkspaceSSOChangeOneProviderClientSecretProtocol) Ptr() *WorkspaceSSOChangeOneProviderClientSecretProtocol {
+	return &w
+}
+
+var (
+	workspaceSSOChangeZeroFieldAction   = big.NewInt(1 << 0)
+	workspaceSSOChangeZeroFieldProvider = big.NewInt(1 << 1)
+	workspaceSSOChangeZeroFieldRevision = big.NewInt(1 << 2)
+)
+
+type WorkspaceSSOChangeZero struct {
+	Action   WorkspaceSSOChangeZeroAction    `json:"action" url:"action"`
+	Provider *WorkspaceSSOChangeZeroProvider `json:"provider" url:"provider"`
+	// Use null for initial setup or the current revision for replacement.
+	Revision *string `json:"revision,omitempty" url:"revision,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WorkspaceSSOChangeZero) GetAction() WorkspaceSSOChangeZeroAction {
+	if w == nil {
+		return ""
+	}
+	return w.Action
+}
+
+func (w *WorkspaceSSOChangeZero) GetProvider() *WorkspaceSSOChangeZeroProvider {
+	if w == nil {
+		return nil
+	}
+	return w.Provider
+}
+
+func (w *WorkspaceSSOChangeZero) GetRevision() *string {
+	if w == nil {
+		return nil
+	}
+	return w.Revision
+}
+
+func (w *WorkspaceSSOChangeZero) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WorkspaceSSOChangeZero) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetAction sets the Action field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOChangeZero) SetAction(action WorkspaceSSOChangeZeroAction) {
+	w.Action = action
+	w.require(workspaceSSOChangeZeroFieldAction)
+}
+
+// SetProvider sets the Provider field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOChangeZero) SetProvider(provider *WorkspaceSSOChangeZeroProvider) {
+	w.Provider = provider
+	w.require(workspaceSSOChangeZeroFieldProvider)
+}
+
+// SetRevision sets the Revision field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOChangeZero) SetRevision(revision *string) {
+	w.Revision = revision
+	w.require(workspaceSSOChangeZeroFieldRevision)
+}
+
+func (w *WorkspaceSSOChangeZero) UnmarshalJSON(data []byte) error {
+	type unmarshaler WorkspaceSSOChangeZero
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*w = WorkspaceSSOChangeZero(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WorkspaceSSOChangeZero) MarshalJSON() ([]byte, error) {
+	type embed WorkspaceSSOChangeZero
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*w),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WorkspaceSSOChangeZero) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
+type WorkspaceSSOChangeZeroAction string
+
+const (
+	WorkspaceSSOChangeZeroActionConfigure WorkspaceSSOChangeZeroAction = "configure"
+)
+
+func NewWorkspaceSSOChangeZeroActionFromString(s string) (WorkspaceSSOChangeZeroAction, error) {
+	switch s {
+	case "configure":
+		return WorkspaceSSOChangeZeroActionConfigure, nil
+	}
+	var t WorkspaceSSOChangeZeroAction
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (w WorkspaceSSOChangeZeroAction) Ptr() *WorkspaceSSOChangeZeroAction {
+	return &w
+}
+
+type WorkspaceSSOChangeZeroProvider struct {
+	WorkspaceSSOMetadata                      *WorkspaceSSOMetadata
+	WorkspaceSSOChangeZeroProviderClientAuth  *WorkspaceSSOChangeZeroProviderClientAuth
+	WorkspaceSSOChangeZeroProviderCertificate *WorkspaceSSOChangeZeroProviderCertificate
+
+	typ string
+}
+
+func (w *WorkspaceSSOChangeZeroProvider) GetWorkspaceSSOMetadata() *WorkspaceSSOMetadata {
+	if w == nil {
+		return nil
+	}
+	return w.WorkspaceSSOMetadata
+}
+
+func (w *WorkspaceSSOChangeZeroProvider) GetWorkspaceSSOChangeZeroProviderClientAuth() *WorkspaceSSOChangeZeroProviderClientAuth {
+	if w == nil {
+		return nil
+	}
+	return w.WorkspaceSSOChangeZeroProviderClientAuth
+}
+
+func (w *WorkspaceSSOChangeZeroProvider) GetWorkspaceSSOChangeZeroProviderCertificate() *WorkspaceSSOChangeZeroProviderCertificate {
+	if w == nil {
+		return nil
+	}
+	return w.WorkspaceSSOChangeZeroProviderCertificate
+}
+
+func (w *WorkspaceSSOChangeZeroProvider) UnmarshalJSON(data []byte) error {
+	valueWorkspaceSSOMetadata := new(WorkspaceSSOMetadata)
+	if err := json.Unmarshal(data, &valueWorkspaceSSOMetadata); err == nil {
+		w.typ = "WorkspaceSSOMetadata"
+		w.WorkspaceSSOMetadata = valueWorkspaceSSOMetadata
+		return nil
+	}
+	valueWorkspaceSSOChangeZeroProviderClientAuth := new(WorkspaceSSOChangeZeroProviderClientAuth)
+	if err := json.Unmarshal(data, &valueWorkspaceSSOChangeZeroProviderClientAuth); err == nil {
+		w.typ = "WorkspaceSSOChangeZeroProviderClientAuth"
+		w.WorkspaceSSOChangeZeroProviderClientAuth = valueWorkspaceSSOChangeZeroProviderClientAuth
+		return nil
+	}
+	valueWorkspaceSSOChangeZeroProviderCertificate := new(WorkspaceSSOChangeZeroProviderCertificate)
+	if err := json.Unmarshal(data, &valueWorkspaceSSOChangeZeroProviderCertificate); err == nil {
+		w.typ = "WorkspaceSSOChangeZeroProviderCertificate"
+		w.WorkspaceSSOChangeZeroProviderCertificate = valueWorkspaceSSOChangeZeroProviderCertificate
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, w)
+}
+
+func (w WorkspaceSSOChangeZeroProvider) MarshalJSON() ([]byte, error) {
+	if w.typ == "WorkspaceSSOMetadata" || w.WorkspaceSSOMetadata != nil {
+		return json.Marshal(w.WorkspaceSSOMetadata)
+	}
+	if w.typ == "WorkspaceSSOChangeZeroProviderClientAuth" || w.WorkspaceSSOChangeZeroProviderClientAuth != nil {
+		return json.Marshal(w.WorkspaceSSOChangeZeroProviderClientAuth)
+	}
+	if w.typ == "WorkspaceSSOChangeZeroProviderCertificate" || w.WorkspaceSSOChangeZeroProviderCertificate != nil {
+		return json.Marshal(w.WorkspaceSSOChangeZeroProviderCertificate)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", w)
+}
+
+type WorkspaceSSOChangeZeroProviderVisitor interface {
+	VisitWorkspaceSSOMetadata(*WorkspaceSSOMetadata) error
+	VisitWorkspaceSSOChangeZeroProviderClientAuth(*WorkspaceSSOChangeZeroProviderClientAuth) error
+	VisitWorkspaceSSOChangeZeroProviderCertificate(*WorkspaceSSOChangeZeroProviderCertificate) error
+}
+
+func (w *WorkspaceSSOChangeZeroProvider) Accept(visitor WorkspaceSSOChangeZeroProviderVisitor) error {
+	if w.typ == "WorkspaceSSOMetadata" || w.WorkspaceSSOMetadata != nil {
+		return visitor.VisitWorkspaceSSOMetadata(w.WorkspaceSSOMetadata)
+	}
+	if w.typ == "WorkspaceSSOChangeZeroProviderClientAuth" || w.WorkspaceSSOChangeZeroProviderClientAuth != nil {
+		return visitor.VisitWorkspaceSSOChangeZeroProviderClientAuth(w.WorkspaceSSOChangeZeroProviderClientAuth)
+	}
+	if w.typ == "WorkspaceSSOChangeZeroProviderCertificate" || w.WorkspaceSSOChangeZeroProviderCertificate != nil {
+		return visitor.VisitWorkspaceSSOChangeZeroProviderCertificate(w.WorkspaceSSOChangeZeroProviderCertificate)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", w)
+}
+
+var (
+	workspaceSSOChangeZeroProviderCertificateFieldCertificate = big.NewInt(1 << 0)
+	workspaceSSOChangeZeroProviderCertificateFieldEntryPoint  = big.NewInt(1 << 1)
+	workspaceSSOChangeZeroProviderCertificateFieldIssuer      = big.NewInt(1 << 2)
+	workspaceSSOChangeZeroProviderCertificateFieldProtocol    = big.NewInt(1 << 3)
+)
+
+type WorkspaceSSOChangeZeroProviderCertificate struct {
+	// One current PEM signing certificate.
+	Certificate string `json:"certificate" url:"certificate"`
+	// Public HTTPS sign-in URL with optional public tenant parameters. Omit fragments and reserved SAML binding fields.
+	EntryPoint string `json:"entryPoint" url:"entryPoint"`
+	// Provider entity ID.
+	Issuer   string                                            `json:"issuer" url:"issuer"`
+	Protocol WorkspaceSSOChangeZeroProviderCertificateProtocol `json:"protocol" url:"protocol"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WorkspaceSSOChangeZeroProviderCertificate) GetCertificate() string {
+	if w == nil {
+		return ""
+	}
+	return w.Certificate
+}
+
+func (w *WorkspaceSSOChangeZeroProviderCertificate) GetEntryPoint() string {
+	if w == nil {
+		return ""
+	}
+	return w.EntryPoint
+}
+
+func (w *WorkspaceSSOChangeZeroProviderCertificate) GetIssuer() string {
+	if w == nil {
+		return ""
+	}
+	return w.Issuer
+}
+
+func (w *WorkspaceSSOChangeZeroProviderCertificate) GetProtocol() WorkspaceSSOChangeZeroProviderCertificateProtocol {
+	if w == nil {
+		return ""
+	}
+	return w.Protocol
+}
+
+func (w *WorkspaceSSOChangeZeroProviderCertificate) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WorkspaceSSOChangeZeroProviderCertificate) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetCertificate sets the Certificate field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOChangeZeroProviderCertificate) SetCertificate(certificate string) {
+	w.Certificate = certificate
+	w.require(workspaceSSOChangeZeroProviderCertificateFieldCertificate)
+}
+
+// SetEntryPoint sets the EntryPoint field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOChangeZeroProviderCertificate) SetEntryPoint(entryPoint string) {
+	w.EntryPoint = entryPoint
+	w.require(workspaceSSOChangeZeroProviderCertificateFieldEntryPoint)
+}
+
+// SetIssuer sets the Issuer field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOChangeZeroProviderCertificate) SetIssuer(issuer string) {
+	w.Issuer = issuer
+	w.require(workspaceSSOChangeZeroProviderCertificateFieldIssuer)
+}
+
+// SetProtocol sets the Protocol field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOChangeZeroProviderCertificate) SetProtocol(protocol WorkspaceSSOChangeZeroProviderCertificateProtocol) {
+	w.Protocol = protocol
+	w.require(workspaceSSOChangeZeroProviderCertificateFieldProtocol)
+}
+
+func (w *WorkspaceSSOChangeZeroProviderCertificate) UnmarshalJSON(data []byte) error {
+	type unmarshaler WorkspaceSSOChangeZeroProviderCertificate
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*w = WorkspaceSSOChangeZeroProviderCertificate(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WorkspaceSSOChangeZeroProviderCertificate) MarshalJSON() ([]byte, error) {
+	type embed WorkspaceSSOChangeZeroProviderCertificate
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*w),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WorkspaceSSOChangeZeroProviderCertificate) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
+type WorkspaceSSOChangeZeroProviderCertificateProtocol string
+
+const (
+	WorkspaceSSOChangeZeroProviderCertificateProtocolSAML WorkspaceSSOChangeZeroProviderCertificateProtocol = "saml"
+)
+
+func NewWorkspaceSSOChangeZeroProviderCertificateProtocolFromString(s string) (WorkspaceSSOChangeZeroProviderCertificateProtocol, error) {
+	switch s {
+	case "saml":
+		return WorkspaceSSOChangeZeroProviderCertificateProtocolSAML, nil
+	}
+	var t WorkspaceSSOChangeZeroProviderCertificateProtocol
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (w WorkspaceSSOChangeZeroProviderCertificateProtocol) Ptr() *WorkspaceSSOChangeZeroProviderCertificateProtocol {
+	return &w
+}
+
+var (
+	workspaceSSOChangeZeroProviderClientAuthFieldClientAuth   = big.NewInt(1 << 0)
+	workspaceSSOChangeZeroProviderClientAuthFieldClientID     = big.NewInt(1 << 1)
+	workspaceSSOChangeZeroProviderClientAuthFieldClientSecret = big.NewInt(1 << 2)
+	workspaceSSOChangeZeroProviderClientAuthFieldIssuer       = big.NewInt(1 << 3)
+	workspaceSSOChangeZeroProviderClientAuthFieldProtocol     = big.NewInt(1 << 4)
+)
+
+type WorkspaceSSOChangeZeroProviderClientAuth struct {
+	// Omit to prefer POST when advertised and otherwise use Basic if supported or unspecified.
+	ClientAuth   *WorkspaceSSOChangeZeroProviderClientAuthClientAuth `json:"clientAuth,omitempty" url:"clientAuth,omitempty"`
+	ClientID     string                                              `json:"clientId" url:"clientId"`
+	ClientSecret string                                              `json:"clientSecret" url:"clientSecret"`
+	// Public HTTPS issuer without query or fragment.
+	Issuer   string                                           `json:"issuer" url:"issuer"`
+	Protocol WorkspaceSSOChangeZeroProviderClientAuthProtocol `json:"protocol" url:"protocol"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WorkspaceSSOChangeZeroProviderClientAuth) GetClientAuth() *WorkspaceSSOChangeZeroProviderClientAuthClientAuth {
+	if w == nil {
+		return nil
+	}
+	return w.ClientAuth
+}
+
+func (w *WorkspaceSSOChangeZeroProviderClientAuth) GetClientID() string {
+	if w == nil {
+		return ""
+	}
+	return w.ClientID
+}
+
+func (w *WorkspaceSSOChangeZeroProviderClientAuth) GetClientSecret() string {
+	if w == nil {
+		return ""
+	}
+	return w.ClientSecret
+}
+
+func (w *WorkspaceSSOChangeZeroProviderClientAuth) GetIssuer() string {
+	if w == nil {
+		return ""
+	}
+	return w.Issuer
+}
+
+func (w *WorkspaceSSOChangeZeroProviderClientAuth) GetProtocol() WorkspaceSSOChangeZeroProviderClientAuthProtocol {
+	if w == nil {
+		return ""
+	}
+	return w.Protocol
+}
+
+func (w *WorkspaceSSOChangeZeroProviderClientAuth) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WorkspaceSSOChangeZeroProviderClientAuth) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetClientAuth sets the ClientAuth field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOChangeZeroProviderClientAuth) SetClientAuth(clientAuth *WorkspaceSSOChangeZeroProviderClientAuthClientAuth) {
+	w.ClientAuth = clientAuth
+	w.require(workspaceSSOChangeZeroProviderClientAuthFieldClientAuth)
+}
+
+// SetClientID sets the ClientID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOChangeZeroProviderClientAuth) SetClientID(clientID string) {
+	w.ClientID = clientID
+	w.require(workspaceSSOChangeZeroProviderClientAuthFieldClientID)
+}
+
+// SetClientSecret sets the ClientSecret field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOChangeZeroProviderClientAuth) SetClientSecret(clientSecret string) {
+	w.ClientSecret = clientSecret
+	w.require(workspaceSSOChangeZeroProviderClientAuthFieldClientSecret)
+}
+
+// SetIssuer sets the Issuer field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOChangeZeroProviderClientAuth) SetIssuer(issuer string) {
+	w.Issuer = issuer
+	w.require(workspaceSSOChangeZeroProviderClientAuthFieldIssuer)
+}
+
+// SetProtocol sets the Protocol field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOChangeZeroProviderClientAuth) SetProtocol(protocol WorkspaceSSOChangeZeroProviderClientAuthProtocol) {
+	w.Protocol = protocol
+	w.require(workspaceSSOChangeZeroProviderClientAuthFieldProtocol)
+}
+
+func (w *WorkspaceSSOChangeZeroProviderClientAuth) UnmarshalJSON(data []byte) error {
+	type unmarshaler WorkspaceSSOChangeZeroProviderClientAuth
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*w = WorkspaceSSOChangeZeroProviderClientAuth(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WorkspaceSSOChangeZeroProviderClientAuth) MarshalJSON() ([]byte, error) {
+	type embed WorkspaceSSOChangeZeroProviderClientAuth
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*w),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WorkspaceSSOChangeZeroProviderClientAuth) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
+// Omit to prefer POST when advertised and otherwise use Basic if supported or unspecified.
+type WorkspaceSSOChangeZeroProviderClientAuthClientAuth string
+
+const (
+	WorkspaceSSOChangeZeroProviderClientAuthClientAuthClientSecretBasic WorkspaceSSOChangeZeroProviderClientAuthClientAuth = "client_secret_basic"
+	WorkspaceSSOChangeZeroProviderClientAuthClientAuthClientSecretPost  WorkspaceSSOChangeZeroProviderClientAuthClientAuth = "client_secret_post"
+)
+
+func NewWorkspaceSSOChangeZeroProviderClientAuthClientAuthFromString(s string) (WorkspaceSSOChangeZeroProviderClientAuthClientAuth, error) {
+	switch s {
+	case "client_secret_basic":
+		return WorkspaceSSOChangeZeroProviderClientAuthClientAuthClientSecretBasic, nil
+	case "client_secret_post":
+		return WorkspaceSSOChangeZeroProviderClientAuthClientAuthClientSecretPost, nil
+	}
+	var t WorkspaceSSOChangeZeroProviderClientAuthClientAuth
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (w WorkspaceSSOChangeZeroProviderClientAuthClientAuth) Ptr() *WorkspaceSSOChangeZeroProviderClientAuthClientAuth {
+	return &w
+}
+
+type WorkspaceSSOChangeZeroProviderClientAuthProtocol string
+
+const (
+	WorkspaceSSOChangeZeroProviderClientAuthProtocolOidc WorkspaceSSOChangeZeroProviderClientAuthProtocol = "oidc"
+)
+
+func NewWorkspaceSSOChangeZeroProviderClientAuthProtocolFromString(s string) (WorkspaceSSOChangeZeroProviderClientAuthProtocol, error) {
+	switch s {
+	case "oidc":
+		return WorkspaceSSOChangeZeroProviderClientAuthProtocolOidc, nil
+	}
+	var t WorkspaceSSOChangeZeroProviderClientAuthProtocol
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (w WorkspaceSSOChangeZeroProviderClientAuthProtocol) Ptr() *WorkspaceSSOChangeZeroProviderClientAuthProtocol {
+	return &w
+}
+
+// Import a single SAML IdP from trusted XML up to 256 KiB or from a public HTTPS URL without redirects. Import runs once.
+type WorkspaceSSOMetadata struct {
+	WorkspaceSSOMetadataMetadataURL *WorkspaceSSOMetadataMetadataURL
+	WorkspaceSSOMetadataMetadataXML *WorkspaceSSOMetadataMetadataXML
+
+	typ string
+}
+
+func (w *WorkspaceSSOMetadata) GetWorkspaceSSOMetadataMetadataURL() *WorkspaceSSOMetadataMetadataURL {
+	if w == nil {
+		return nil
+	}
+	return w.WorkspaceSSOMetadataMetadataURL
+}
+
+func (w *WorkspaceSSOMetadata) GetWorkspaceSSOMetadataMetadataXML() *WorkspaceSSOMetadataMetadataXML {
+	if w == nil {
+		return nil
+	}
+	return w.WorkspaceSSOMetadataMetadataXML
+}
+
+func (w *WorkspaceSSOMetadata) UnmarshalJSON(data []byte) error {
+	valueWorkspaceSSOMetadataMetadataURL := new(WorkspaceSSOMetadataMetadataURL)
+	if err := json.Unmarshal(data, &valueWorkspaceSSOMetadataMetadataURL); err == nil {
+		w.typ = "WorkspaceSSOMetadataMetadataURL"
+		w.WorkspaceSSOMetadataMetadataURL = valueWorkspaceSSOMetadataMetadataURL
+		return nil
+	}
+	valueWorkspaceSSOMetadataMetadataXML := new(WorkspaceSSOMetadataMetadataXML)
+	if err := json.Unmarshal(data, &valueWorkspaceSSOMetadataMetadataXML); err == nil {
+		w.typ = "WorkspaceSSOMetadataMetadataXML"
+		w.WorkspaceSSOMetadataMetadataXML = valueWorkspaceSSOMetadataMetadataXML
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, w)
+}
+
+func (w WorkspaceSSOMetadata) MarshalJSON() ([]byte, error) {
+	if w.typ == "WorkspaceSSOMetadataMetadataURL" || w.WorkspaceSSOMetadataMetadataURL != nil {
+		return json.Marshal(w.WorkspaceSSOMetadataMetadataURL)
+	}
+	if w.typ == "WorkspaceSSOMetadataMetadataXML" || w.WorkspaceSSOMetadataMetadataXML != nil {
+		return json.Marshal(w.WorkspaceSSOMetadataMetadataXML)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", w)
+}
+
+type WorkspaceSSOMetadataVisitor interface {
+	VisitWorkspaceSSOMetadataMetadataURL(*WorkspaceSSOMetadataMetadataURL) error
+	VisitWorkspaceSSOMetadataMetadataXML(*WorkspaceSSOMetadataMetadataXML) error
+}
+
+func (w *WorkspaceSSOMetadata) Accept(visitor WorkspaceSSOMetadataVisitor) error {
+	if w.typ == "WorkspaceSSOMetadataMetadataURL" || w.WorkspaceSSOMetadataMetadataURL != nil {
+		return visitor.VisitWorkspaceSSOMetadataMetadataURL(w.WorkspaceSSOMetadataMetadataURL)
+	}
+	if w.typ == "WorkspaceSSOMetadataMetadataXML" || w.WorkspaceSSOMetadataMetadataXML != nil {
+		return visitor.VisitWorkspaceSSOMetadataMetadataXML(w.WorkspaceSSOMetadataMetadataXML)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", w)
+}
+
+var (
+	workspaceSSOMetadataMetadataURLFieldMetadataURL = big.NewInt(1 << 0)
+	workspaceSSOMetadataMetadataURLFieldProtocol    = big.NewInt(1 << 1)
+)
+
+type WorkspaceSSOMetadataMetadataURL struct {
+	MetadataURL string                                  `json:"metadataUrl" url:"metadataUrl"`
+	Protocol    WorkspaceSSOMetadataMetadataURLProtocol `json:"protocol" url:"protocol"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WorkspaceSSOMetadataMetadataURL) GetMetadataURL() string {
+	if w == nil {
+		return ""
+	}
+	return w.MetadataURL
+}
+
+func (w *WorkspaceSSOMetadataMetadataURL) GetProtocol() WorkspaceSSOMetadataMetadataURLProtocol {
+	if w == nil {
+		return ""
+	}
+	return w.Protocol
+}
+
+func (w *WorkspaceSSOMetadataMetadataURL) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WorkspaceSSOMetadataMetadataURL) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetMetadataURL sets the MetadataURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOMetadataMetadataURL) SetMetadataURL(metadataURL string) {
+	w.MetadataURL = metadataURL
+	w.require(workspaceSSOMetadataMetadataURLFieldMetadataURL)
+}
+
+// SetProtocol sets the Protocol field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOMetadataMetadataURL) SetProtocol(protocol WorkspaceSSOMetadataMetadataURLProtocol) {
+	w.Protocol = protocol
+	w.require(workspaceSSOMetadataMetadataURLFieldProtocol)
+}
+
+func (w *WorkspaceSSOMetadataMetadataURL) UnmarshalJSON(data []byte) error {
+	type unmarshaler WorkspaceSSOMetadataMetadataURL
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*w = WorkspaceSSOMetadataMetadataURL(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WorkspaceSSOMetadataMetadataURL) MarshalJSON() ([]byte, error) {
+	type embed WorkspaceSSOMetadataMetadataURL
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*w),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WorkspaceSSOMetadataMetadataURL) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
+type WorkspaceSSOMetadataMetadataURLProtocol string
+
+const (
+	WorkspaceSSOMetadataMetadataURLProtocolSAML WorkspaceSSOMetadataMetadataURLProtocol = "saml"
+)
+
+func NewWorkspaceSSOMetadataMetadataURLProtocolFromString(s string) (WorkspaceSSOMetadataMetadataURLProtocol, error) {
+	switch s {
+	case "saml":
+		return WorkspaceSSOMetadataMetadataURLProtocolSAML, nil
+	}
+	var t WorkspaceSSOMetadataMetadataURLProtocol
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (w WorkspaceSSOMetadataMetadataURLProtocol) Ptr() *WorkspaceSSOMetadataMetadataURLProtocol {
+	return &w
+}
+
+var (
+	workspaceSSOMetadataMetadataXMLFieldMetadataXML = big.NewInt(1 << 0)
+	workspaceSSOMetadataMetadataXMLFieldProtocol    = big.NewInt(1 << 1)
+)
+
+type WorkspaceSSOMetadataMetadataXML struct {
+	MetadataXML string                                  `json:"metadataXml" url:"metadataXml"`
+	Protocol    WorkspaceSSOMetadataMetadataXMLProtocol `json:"protocol" url:"protocol"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WorkspaceSSOMetadataMetadataXML) GetMetadataXML() string {
+	if w == nil {
+		return ""
+	}
+	return w.MetadataXML
+}
+
+func (w *WorkspaceSSOMetadataMetadataXML) GetProtocol() WorkspaceSSOMetadataMetadataXMLProtocol {
+	if w == nil {
+		return ""
+	}
+	return w.Protocol
+}
+
+func (w *WorkspaceSSOMetadataMetadataXML) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WorkspaceSSOMetadataMetadataXML) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetMetadataXML sets the MetadataXML field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOMetadataMetadataXML) SetMetadataXML(metadataXML string) {
+	w.MetadataXML = metadataXML
+	w.require(workspaceSSOMetadataMetadataXMLFieldMetadataXML)
+}
+
+// SetProtocol sets the Protocol field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOMetadataMetadataXML) SetProtocol(protocol WorkspaceSSOMetadataMetadataXMLProtocol) {
+	w.Protocol = protocol
+	w.require(workspaceSSOMetadataMetadataXMLFieldProtocol)
+}
+
+func (w *WorkspaceSSOMetadataMetadataXML) UnmarshalJSON(data []byte) error {
+	type unmarshaler WorkspaceSSOMetadataMetadataXML
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*w = WorkspaceSSOMetadataMetadataXML(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WorkspaceSSOMetadataMetadataXML) MarshalJSON() ([]byte, error) {
+	type embed WorkspaceSSOMetadataMetadataXML
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*w),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WorkspaceSSOMetadataMetadataXML) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
+type WorkspaceSSOMetadataMetadataXMLProtocol string
+
+const (
+	WorkspaceSSOMetadataMetadataXMLProtocolSAML WorkspaceSSOMetadataMetadataXMLProtocol = "saml"
+)
+
+func NewWorkspaceSSOMetadataMetadataXMLProtocolFromString(s string) (WorkspaceSSOMetadataMetadataXMLProtocol, error) {
+	switch s {
+	case "saml":
+		return WorkspaceSSOMetadataMetadataXMLProtocolSAML, nil
+	}
+	var t WorkspaceSSOMetadataMetadataXMLProtocol
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (w WorkspaceSSOMetadataMetadataXMLProtocol) Ptr() *WorkspaceSSOMetadataMetadataXMLProtocol {
+	return &w
+}
+
+var (
+	workspaceSSOResultFieldSSO     = big.NewInt(1 << 0)
+	workspaceSSOResultFieldSuccess = big.NewInt(1 << 1)
+)
+
+type WorkspaceSSOResult struct {
+	SSO     *WorkspaceSSOResultSSO `json:"sso" url:"sso"`
+	Success bool                   `json:"success" url:"success"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WorkspaceSSOResult) GetSSO() *WorkspaceSSOResultSSO {
+	if w == nil {
+		return nil
+	}
+	return w.SSO
+}
+
+func (w *WorkspaceSSOResult) GetSuccess() bool {
+	if w == nil {
+		return false
+	}
+	return w.Success
+}
+
+func (w *WorkspaceSSOResult) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WorkspaceSSOResult) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetSSO sets the SSO field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOResult) SetSSO(sso *WorkspaceSSOResultSSO) {
+	w.SSO = sso
+	w.require(workspaceSSOResultFieldSSO)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOResult) SetSuccess(success bool) {
+	w.Success = success
+	w.require(workspaceSSOResultFieldSuccess)
+}
+
+func (w *WorkspaceSSOResult) UnmarshalJSON(data []byte) error {
+	type unmarshaler WorkspaceSSOResult
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*w = WorkspaceSSOResult(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WorkspaceSSOResult) MarshalJSON() ([]byte, error) {
+	type embed WorkspaceSSOResult
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*w),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WorkspaceSSOResult) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
+var (
+	workspaceSSOResultSSOFieldCallbackURL = big.NewInt(1 << 0)
+	workspaceSSOResultSSOFieldEnforced    = big.NewInt(1 << 1)
+	workspaceSSOResultSSOFieldEntityID    = big.NewInt(1 << 2)
+	workspaceSSOResultSSOFieldOwner       = big.NewInt(1 << 3)
+	workspaceSSOResultSSOFieldProvider    = big.NewInt(1 << 4)
+	workspaceSSOResultSSOFieldRevision    = big.NewInt(1 << 5)
+	workspaceSSOResultSSOFieldRotation    = big.NewInt(1 << 6)
+	workspaceSSOResultSSOFieldSettingsURL = big.NewInt(1 << 7)
+	workspaceSSOResultSSOFieldSignInURL   = big.NewInt(1 << 8)
+	workspaceSSOResultSSOFieldTestedAt    = big.NewInt(1 << 9)
+	workspaceSSOResultSSOFieldTestURL     = big.NewInt(1 << 10)
+)
+
+type WorkspaceSSOResultSSO struct {
+	// Redirect URI or assertion consumer URL.
+	CallbackURL string `json:"callbackUrl" url:"callbackUrl"`
+	Enforced    bool   `json:"enforced" url:"enforced"`
+	// SAML audience and metadata URL.
+	EntityID string `json:"entityId" url:"entityId"`
+	// Whether the caller owns the workspace.
+	Owner bool `json:"owner" url:"owner"`
+	// Null when unconfigured or unavailable. Credentials are never returned.
+	Provider *WorkspaceSSOResultSSOProvider `json:"provider,omitempty" url:"provider,omitempty"`
+	// Current configuration revision or null when unset.
+	Revision *string `json:"revision,omitempty" url:"revision,omitempty"`
+	// Pending replacement or null. A successful test checks the replacement alone.
+	Rotation    *WorkspaceSSOResultSSORotation `json:"rotation,omitempty" url:"rotation,omitempty"`
+	SettingsURL string                         `json:"settingsUrl" url:"settingsUrl"`
+	// Member link for a tested provider.
+	SignInURL string `json:"signInUrl" url:"signInUrl"`
+	// Last successful test or null.
+	TestedAt *time.Time `json:"testedAt,omitempty" url:"testedAt,omitempty"`
+	// Complete the test in the admin's browser.
+	TestURL string `json:"testUrl" url:"testUrl"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WorkspaceSSOResultSSO) GetCallbackURL() string {
+	if w == nil {
+		return ""
+	}
+	return w.CallbackURL
+}
+
+func (w *WorkspaceSSOResultSSO) GetEnforced() bool {
+	if w == nil {
+		return false
+	}
+	return w.Enforced
+}
+
+func (w *WorkspaceSSOResultSSO) GetEntityID() string {
+	if w == nil {
+		return ""
+	}
+	return w.EntityID
+}
+
+func (w *WorkspaceSSOResultSSO) GetOwner() bool {
+	if w == nil {
+		return false
+	}
+	return w.Owner
+}
+
+func (w *WorkspaceSSOResultSSO) GetProvider() *WorkspaceSSOResultSSOProvider {
+	if w == nil {
+		return nil
+	}
+	return w.Provider
+}
+
+func (w *WorkspaceSSOResultSSO) GetRevision() *string {
+	if w == nil {
+		return nil
+	}
+	return w.Revision
+}
+
+func (w *WorkspaceSSOResultSSO) GetRotation() *WorkspaceSSOResultSSORotation {
+	if w == nil {
+		return nil
+	}
+	return w.Rotation
+}
+
+func (w *WorkspaceSSOResultSSO) GetSettingsURL() string {
+	if w == nil {
+		return ""
+	}
+	return w.SettingsURL
+}
+
+func (w *WorkspaceSSOResultSSO) GetSignInURL() string {
+	if w == nil {
+		return ""
+	}
+	return w.SignInURL
+}
+
+func (w *WorkspaceSSOResultSSO) GetTestedAt() *time.Time {
+	if w == nil {
+		return nil
+	}
+	return w.TestedAt
+}
+
+func (w *WorkspaceSSOResultSSO) GetTestURL() string {
+	if w == nil {
+		return ""
+	}
+	return w.TestURL
+}
+
+func (w *WorkspaceSSOResultSSO) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WorkspaceSSOResultSSO) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetCallbackURL sets the CallbackURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOResultSSO) SetCallbackURL(callbackURL string) {
+	w.CallbackURL = callbackURL
+	w.require(workspaceSSOResultSSOFieldCallbackURL)
+}
+
+// SetEnforced sets the Enforced field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOResultSSO) SetEnforced(enforced bool) {
+	w.Enforced = enforced
+	w.require(workspaceSSOResultSSOFieldEnforced)
+}
+
+// SetEntityID sets the EntityID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOResultSSO) SetEntityID(entityID string) {
+	w.EntityID = entityID
+	w.require(workspaceSSOResultSSOFieldEntityID)
+}
+
+// SetOwner sets the Owner field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOResultSSO) SetOwner(owner bool) {
+	w.Owner = owner
+	w.require(workspaceSSOResultSSOFieldOwner)
+}
+
+// SetProvider sets the Provider field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOResultSSO) SetProvider(provider *WorkspaceSSOResultSSOProvider) {
+	w.Provider = provider
+	w.require(workspaceSSOResultSSOFieldProvider)
+}
+
+// SetRevision sets the Revision field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOResultSSO) SetRevision(revision *string) {
+	w.Revision = revision
+	w.require(workspaceSSOResultSSOFieldRevision)
+}
+
+// SetRotation sets the Rotation field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOResultSSO) SetRotation(rotation *WorkspaceSSOResultSSORotation) {
+	w.Rotation = rotation
+	w.require(workspaceSSOResultSSOFieldRotation)
+}
+
+// SetSettingsURL sets the SettingsURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOResultSSO) SetSettingsURL(settingsURL string) {
+	w.SettingsURL = settingsURL
+	w.require(workspaceSSOResultSSOFieldSettingsURL)
+}
+
+// SetSignInURL sets the SignInURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOResultSSO) SetSignInURL(signInURL string) {
+	w.SignInURL = signInURL
+	w.require(workspaceSSOResultSSOFieldSignInURL)
+}
+
+// SetTestedAt sets the TestedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOResultSSO) SetTestedAt(testedAt *time.Time) {
+	w.TestedAt = testedAt
+	w.require(workspaceSSOResultSSOFieldTestedAt)
+}
+
+// SetTestURL sets the TestURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOResultSSO) SetTestURL(testURL string) {
+	w.TestURL = testURL
+	w.require(workspaceSSOResultSSOFieldTestURL)
+}
+
+func (w *WorkspaceSSOResultSSO) UnmarshalJSON(data []byte) error {
+	type embed WorkspaceSSOResultSSO
+	var unmarshaler = struct {
+		embed
+		TestedAt *internal.DateTime `json:"testedAt,omitempty"`
+	}{
+		embed: embed(*w),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*w = WorkspaceSSOResultSSO(unmarshaler.embed)
+	w.TestedAt = unmarshaler.TestedAt.TimePtr()
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WorkspaceSSOResultSSO) MarshalJSON() ([]byte, error) {
+	type embed WorkspaceSSOResultSSO
+	var marshaler = struct {
+		embed
+		TestedAt *internal.DateTime `json:"testedAt,omitempty"`
+	}{
+		embed:    embed(*w),
+		TestedAt: internal.NewOptionalDateTime(w.TestedAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WorkspaceSSOResultSSO) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
+// Null when unconfigured or unavailable. Credentials are never returned.
+type WorkspaceSSOResultSSOProvider struct {
+	WorkspaceSSOResultSSOProviderClientAuth *WorkspaceSSOResultSSOProviderClientAuth
+	WorkspaceSSOResultSSOProviderCurrent    *WorkspaceSSOResultSSOProviderCurrent
+
+	typ string
+}
+
+func (w *WorkspaceSSOResultSSOProvider) GetWorkspaceSSOResultSSOProviderClientAuth() *WorkspaceSSOResultSSOProviderClientAuth {
+	if w == nil {
+		return nil
+	}
+	return w.WorkspaceSSOResultSSOProviderClientAuth
+}
+
+func (w *WorkspaceSSOResultSSOProvider) GetWorkspaceSSOResultSSOProviderCurrent() *WorkspaceSSOResultSSOProviderCurrent {
+	if w == nil {
+		return nil
+	}
+	return w.WorkspaceSSOResultSSOProviderCurrent
+}
+
+func (w *WorkspaceSSOResultSSOProvider) UnmarshalJSON(data []byte) error {
+	valueWorkspaceSSOResultSSOProviderClientAuth := new(WorkspaceSSOResultSSOProviderClientAuth)
+	if err := json.Unmarshal(data, &valueWorkspaceSSOResultSSOProviderClientAuth); err == nil {
+		w.typ = "WorkspaceSSOResultSSOProviderClientAuth"
+		w.WorkspaceSSOResultSSOProviderClientAuth = valueWorkspaceSSOResultSSOProviderClientAuth
+		return nil
+	}
+	valueWorkspaceSSOResultSSOProviderCurrent := new(WorkspaceSSOResultSSOProviderCurrent)
+	if err := json.Unmarshal(data, &valueWorkspaceSSOResultSSOProviderCurrent); err == nil {
+		w.typ = "WorkspaceSSOResultSSOProviderCurrent"
+		w.WorkspaceSSOResultSSOProviderCurrent = valueWorkspaceSSOResultSSOProviderCurrent
+		return nil
+	}
+	return fmt.Errorf("%s cannot be deserialized as a %T", data, w)
+}
+
+func (w WorkspaceSSOResultSSOProvider) MarshalJSON() ([]byte, error) {
+	if w.typ == "WorkspaceSSOResultSSOProviderClientAuth" || w.WorkspaceSSOResultSSOProviderClientAuth != nil {
+		return json.Marshal(w.WorkspaceSSOResultSSOProviderClientAuth)
+	}
+	if w.typ == "WorkspaceSSOResultSSOProviderCurrent" || w.WorkspaceSSOResultSSOProviderCurrent != nil {
+		return json.Marshal(w.WorkspaceSSOResultSSOProviderCurrent)
+	}
+	return nil, fmt.Errorf("type %T does not include a non-empty union type", w)
+}
+
+type WorkspaceSSOResultSSOProviderVisitor interface {
+	VisitWorkspaceSSOResultSSOProviderClientAuth(*WorkspaceSSOResultSSOProviderClientAuth) error
+	VisitWorkspaceSSOResultSSOProviderCurrent(*WorkspaceSSOResultSSOProviderCurrent) error
+}
+
+func (w *WorkspaceSSOResultSSOProvider) Accept(visitor WorkspaceSSOResultSSOProviderVisitor) error {
+	if w.typ == "WorkspaceSSOResultSSOProviderClientAuth" || w.WorkspaceSSOResultSSOProviderClientAuth != nil {
+		return visitor.VisitWorkspaceSSOResultSSOProviderClientAuth(w.WorkspaceSSOResultSSOProviderClientAuth)
+	}
+	if w.typ == "WorkspaceSSOResultSSOProviderCurrent" || w.WorkspaceSSOResultSSOProviderCurrent != nil {
+		return visitor.VisitWorkspaceSSOResultSSOProviderCurrent(w.WorkspaceSSOResultSSOProviderCurrent)
+	}
+	return fmt.Errorf("type %T does not include a non-empty union type", w)
+}
+
+var (
+	workspaceSSOResultSSOProviderClientAuthFieldClientAuth = big.NewInt(1 << 0)
+	workspaceSSOResultSSOProviderClientAuthFieldClientID   = big.NewInt(1 << 1)
+	workspaceSSOResultSSOProviderClientAuthFieldIssuer     = big.NewInt(1 << 2)
+	workspaceSSOResultSSOProviderClientAuthFieldProtocol   = big.NewInt(1 << 3)
+)
+
+type WorkspaceSSOResultSSOProviderClientAuth struct {
+	// Omitted for discovery.
+	ClientAuth *WorkspaceSSOResultSSOProviderClientAuthClientAuth `json:"clientAuth,omitempty" url:"clientAuth,omitempty"`
+	ClientID   string                                             `json:"clientId" url:"clientId"`
+	Issuer     string                                             `json:"issuer" url:"issuer"`
+	Protocol   WorkspaceSSOResultSSOProviderClientAuthProtocol    `json:"protocol" url:"protocol"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WorkspaceSSOResultSSOProviderClientAuth) GetClientAuth() *WorkspaceSSOResultSSOProviderClientAuthClientAuth {
+	if w == nil {
+		return nil
+	}
+	return w.ClientAuth
+}
+
+func (w *WorkspaceSSOResultSSOProviderClientAuth) GetClientID() string {
+	if w == nil {
+		return ""
+	}
+	return w.ClientID
+}
+
+func (w *WorkspaceSSOResultSSOProviderClientAuth) GetIssuer() string {
+	if w == nil {
+		return ""
+	}
+	return w.Issuer
+}
+
+func (w *WorkspaceSSOResultSSOProviderClientAuth) GetProtocol() WorkspaceSSOResultSSOProviderClientAuthProtocol {
+	if w == nil {
+		return ""
+	}
+	return w.Protocol
+}
+
+func (w *WorkspaceSSOResultSSOProviderClientAuth) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WorkspaceSSOResultSSOProviderClientAuth) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetClientAuth sets the ClientAuth field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOResultSSOProviderClientAuth) SetClientAuth(clientAuth *WorkspaceSSOResultSSOProviderClientAuthClientAuth) {
+	w.ClientAuth = clientAuth
+	w.require(workspaceSSOResultSSOProviderClientAuthFieldClientAuth)
+}
+
+// SetClientID sets the ClientID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOResultSSOProviderClientAuth) SetClientID(clientID string) {
+	w.ClientID = clientID
+	w.require(workspaceSSOResultSSOProviderClientAuthFieldClientID)
+}
+
+// SetIssuer sets the Issuer field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOResultSSOProviderClientAuth) SetIssuer(issuer string) {
+	w.Issuer = issuer
+	w.require(workspaceSSOResultSSOProviderClientAuthFieldIssuer)
+}
+
+// SetProtocol sets the Protocol field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOResultSSOProviderClientAuth) SetProtocol(protocol WorkspaceSSOResultSSOProviderClientAuthProtocol) {
+	w.Protocol = protocol
+	w.require(workspaceSSOResultSSOProviderClientAuthFieldProtocol)
+}
+
+func (w *WorkspaceSSOResultSSOProviderClientAuth) UnmarshalJSON(data []byte) error {
+	type unmarshaler WorkspaceSSOResultSSOProviderClientAuth
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*w = WorkspaceSSOResultSSOProviderClientAuth(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WorkspaceSSOResultSSOProviderClientAuth) MarshalJSON() ([]byte, error) {
+	type embed WorkspaceSSOResultSSOProviderClientAuth
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*w),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WorkspaceSSOResultSSOProviderClientAuth) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
+// Omitted for discovery.
+type WorkspaceSSOResultSSOProviderClientAuthClientAuth string
+
+const (
+	WorkspaceSSOResultSSOProviderClientAuthClientAuthClientSecretBasic WorkspaceSSOResultSSOProviderClientAuthClientAuth = "client_secret_basic"
+	WorkspaceSSOResultSSOProviderClientAuthClientAuthClientSecretPost  WorkspaceSSOResultSSOProviderClientAuthClientAuth = "client_secret_post"
+)
+
+func NewWorkspaceSSOResultSSOProviderClientAuthClientAuthFromString(s string) (WorkspaceSSOResultSSOProviderClientAuthClientAuth, error) {
+	switch s {
+	case "client_secret_basic":
+		return WorkspaceSSOResultSSOProviderClientAuthClientAuthClientSecretBasic, nil
+	case "client_secret_post":
+		return WorkspaceSSOResultSSOProviderClientAuthClientAuthClientSecretPost, nil
+	}
+	var t WorkspaceSSOResultSSOProviderClientAuthClientAuth
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (w WorkspaceSSOResultSSOProviderClientAuthClientAuth) Ptr() *WorkspaceSSOResultSSOProviderClientAuthClientAuth {
+	return &w
+}
+
+type WorkspaceSSOResultSSOProviderClientAuthProtocol string
+
+const (
+	WorkspaceSSOResultSSOProviderClientAuthProtocolOidc WorkspaceSSOResultSSOProviderClientAuthProtocol = "oidc"
+)
+
+func NewWorkspaceSSOResultSSOProviderClientAuthProtocolFromString(s string) (WorkspaceSSOResultSSOProviderClientAuthProtocol, error) {
+	switch s {
+	case "oidc":
+		return WorkspaceSSOResultSSOProviderClientAuthProtocolOidc, nil
+	}
+	var t WorkspaceSSOResultSSOProviderClientAuthProtocol
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (w WorkspaceSSOResultSSOProviderClientAuthProtocol) Ptr() *WorkspaceSSOResultSSOProviderClientAuthProtocol {
+	return &w
+}
+
+var (
+	workspaceSSOResultSSOProviderCurrentFieldCurrent     = big.NewInt(1 << 0)
+	workspaceSSOResultSSOProviderCurrentFieldEntryPoint  = big.NewInt(1 << 1)
+	workspaceSSOResultSSOProviderCurrentFieldExpiresAt   = big.NewInt(1 << 2)
+	workspaceSSOResultSSOProviderCurrentFieldFingerprint = big.NewInt(1 << 3)
+	workspaceSSOResultSSOProviderCurrentFieldIssuer      = big.NewInt(1 << 4)
+	workspaceSSOResultSSOProviderCurrentFieldProtocol    = big.NewInt(1 << 5)
+)
+
+type WorkspaceSSOResultSSOProviderCurrent struct {
+	// Within the certificate validity period.
+	Current    bool   `json:"current" url:"current"`
+	EntryPoint string `json:"entryPoint" url:"entryPoint"`
+	// Expiry of the signing certificate.
+	ExpiresAt time.Time `json:"expiresAt" url:"expiresAt"`
+	// SHA-256 fingerprint.
+	Fingerprint string                                       `json:"fingerprint" url:"fingerprint"`
+	Issuer      string                                       `json:"issuer" url:"issuer"`
+	Protocol    WorkspaceSSOResultSSOProviderCurrentProtocol `json:"protocol" url:"protocol"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WorkspaceSSOResultSSOProviderCurrent) GetCurrent() bool {
+	if w == nil {
+		return false
+	}
+	return w.Current
+}
+
+func (w *WorkspaceSSOResultSSOProviderCurrent) GetEntryPoint() string {
+	if w == nil {
+		return ""
+	}
+	return w.EntryPoint
+}
+
+func (w *WorkspaceSSOResultSSOProviderCurrent) GetExpiresAt() time.Time {
+	if w == nil {
+		return time.Time{}
+	}
+	return w.ExpiresAt
+}
+
+func (w *WorkspaceSSOResultSSOProviderCurrent) GetFingerprint() string {
+	if w == nil {
+		return ""
+	}
+	return w.Fingerprint
+}
+
+func (w *WorkspaceSSOResultSSOProviderCurrent) GetIssuer() string {
+	if w == nil {
+		return ""
+	}
+	return w.Issuer
+}
+
+func (w *WorkspaceSSOResultSSOProviderCurrent) GetProtocol() WorkspaceSSOResultSSOProviderCurrentProtocol {
+	if w == nil {
+		return ""
+	}
+	return w.Protocol
+}
+
+func (w *WorkspaceSSOResultSSOProviderCurrent) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WorkspaceSSOResultSSOProviderCurrent) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetCurrent sets the Current field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOResultSSOProviderCurrent) SetCurrent(current bool) {
+	w.Current = current
+	w.require(workspaceSSOResultSSOProviderCurrentFieldCurrent)
+}
+
+// SetEntryPoint sets the EntryPoint field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOResultSSOProviderCurrent) SetEntryPoint(entryPoint string) {
+	w.EntryPoint = entryPoint
+	w.require(workspaceSSOResultSSOProviderCurrentFieldEntryPoint)
+}
+
+// SetExpiresAt sets the ExpiresAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOResultSSOProviderCurrent) SetExpiresAt(expiresAt time.Time) {
+	w.ExpiresAt = expiresAt
+	w.require(workspaceSSOResultSSOProviderCurrentFieldExpiresAt)
+}
+
+// SetFingerprint sets the Fingerprint field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOResultSSOProviderCurrent) SetFingerprint(fingerprint string) {
+	w.Fingerprint = fingerprint
+	w.require(workspaceSSOResultSSOProviderCurrentFieldFingerprint)
+}
+
+// SetIssuer sets the Issuer field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOResultSSOProviderCurrent) SetIssuer(issuer string) {
+	w.Issuer = issuer
+	w.require(workspaceSSOResultSSOProviderCurrentFieldIssuer)
+}
+
+// SetProtocol sets the Protocol field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOResultSSOProviderCurrent) SetProtocol(protocol WorkspaceSSOResultSSOProviderCurrentProtocol) {
+	w.Protocol = protocol
+	w.require(workspaceSSOResultSSOProviderCurrentFieldProtocol)
+}
+
+func (w *WorkspaceSSOResultSSOProviderCurrent) UnmarshalJSON(data []byte) error {
+	type embed WorkspaceSSOResultSSOProviderCurrent
+	var unmarshaler = struct {
+		embed
+		ExpiresAt *internal.DateTime `json:"expiresAt"`
+	}{
+		embed: embed(*w),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*w = WorkspaceSSOResultSSOProviderCurrent(unmarshaler.embed)
+	w.ExpiresAt = unmarshaler.ExpiresAt.Time()
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WorkspaceSSOResultSSOProviderCurrent) MarshalJSON() ([]byte, error) {
+	type embed WorkspaceSSOResultSSOProviderCurrent
+	var marshaler = struct {
+		embed
+		ExpiresAt *internal.DateTime `json:"expiresAt"`
+	}{
+		embed:     embed(*w),
+		ExpiresAt: internal.NewDateTime(w.ExpiresAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WorkspaceSSOResultSSOProviderCurrent) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
+type WorkspaceSSOResultSSOProviderCurrentProtocol string
+
+const (
+	WorkspaceSSOResultSSOProviderCurrentProtocolSAML WorkspaceSSOResultSSOProviderCurrentProtocol = "saml"
+)
+
+func NewWorkspaceSSOResultSSOProviderCurrentProtocolFromString(s string) (WorkspaceSSOResultSSOProviderCurrentProtocol, error) {
+	switch s {
+	case "saml":
+		return WorkspaceSSOResultSSOProviderCurrentProtocolSAML, nil
+	}
+	var t WorkspaceSSOResultSSOProviderCurrentProtocol
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (w WorkspaceSSOResultSSOProviderCurrentProtocol) Ptr() *WorkspaceSSOResultSSOProviderCurrentProtocol {
+	return &w
+}
+
+var (
+	workspaceSSOResultSSORotationFieldCertificate = big.NewInt(1 << 0)
+	workspaceSSOResultSSORotationFieldTestedAt    = big.NewInt(1 << 1)
+)
+
+type WorkspaceSSOResultSSORotation struct {
+	// Null for OIDC.
+	Certificate *WorkspaceSSOResultSSORotationCertificate `json:"certificate,omitempty" url:"certificate,omitempty"`
+	TestedAt    *time.Time                                `json:"testedAt,omitempty" url:"testedAt,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WorkspaceSSOResultSSORotation) GetCertificate() *WorkspaceSSOResultSSORotationCertificate {
+	if w == nil {
+		return nil
+	}
+	return w.Certificate
+}
+
+func (w *WorkspaceSSOResultSSORotation) GetTestedAt() *time.Time {
+	if w == nil {
+		return nil
+	}
+	return w.TestedAt
+}
+
+func (w *WorkspaceSSOResultSSORotation) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WorkspaceSSOResultSSORotation) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetCertificate sets the Certificate field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOResultSSORotation) SetCertificate(certificate *WorkspaceSSOResultSSORotationCertificate) {
+	w.Certificate = certificate
+	w.require(workspaceSSOResultSSORotationFieldCertificate)
+}
+
+// SetTestedAt sets the TestedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOResultSSORotation) SetTestedAt(testedAt *time.Time) {
+	w.TestedAt = testedAt
+	w.require(workspaceSSOResultSSORotationFieldTestedAt)
+}
+
+func (w *WorkspaceSSOResultSSORotation) UnmarshalJSON(data []byte) error {
+	type embed WorkspaceSSOResultSSORotation
+	var unmarshaler = struct {
+		embed
+		TestedAt *internal.DateTime `json:"testedAt,omitempty"`
+	}{
+		embed: embed(*w),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*w = WorkspaceSSOResultSSORotation(unmarshaler.embed)
+	w.TestedAt = unmarshaler.TestedAt.TimePtr()
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WorkspaceSSOResultSSORotation) MarshalJSON() ([]byte, error) {
+	type embed WorkspaceSSOResultSSORotation
+	var marshaler = struct {
+		embed
+		TestedAt *internal.DateTime `json:"testedAt,omitempty"`
+	}{
+		embed:    embed(*w),
+		TestedAt: internal.NewOptionalDateTime(w.TestedAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WorkspaceSSOResultSSORotation) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
+var (
+	workspaceSSOResultSSORotationCertificateFieldCurrent     = big.NewInt(1 << 0)
+	workspaceSSOResultSSORotationCertificateFieldExpiresAt   = big.NewInt(1 << 1)
+	workspaceSSOResultSSORotationCertificateFieldFingerprint = big.NewInt(1 << 2)
+)
+
+type WorkspaceSSOResultSSORotationCertificate struct {
+	Current   bool      `json:"current" url:"current"`
+	ExpiresAt time.Time `json:"expiresAt" url:"expiresAt"`
+	// SHA-256 fingerprint.
+	Fingerprint string `json:"fingerprint" url:"fingerprint"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WorkspaceSSOResultSSORotationCertificate) GetCurrent() bool {
+	if w == nil {
+		return false
+	}
+	return w.Current
+}
+
+func (w *WorkspaceSSOResultSSORotationCertificate) GetExpiresAt() time.Time {
+	if w == nil {
+		return time.Time{}
+	}
+	return w.ExpiresAt
+}
+
+func (w *WorkspaceSSOResultSSORotationCertificate) GetFingerprint() string {
+	if w == nil {
+		return ""
+	}
+	return w.Fingerprint
+}
+
+func (w *WorkspaceSSOResultSSORotationCertificate) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WorkspaceSSOResultSSORotationCertificate) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetCurrent sets the Current field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOResultSSORotationCertificate) SetCurrent(current bool) {
+	w.Current = current
+	w.require(workspaceSSOResultSSORotationCertificateFieldCurrent)
+}
+
+// SetExpiresAt sets the ExpiresAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOResultSSORotationCertificate) SetExpiresAt(expiresAt time.Time) {
+	w.ExpiresAt = expiresAt
+	w.require(workspaceSSOResultSSORotationCertificateFieldExpiresAt)
+}
+
+// SetFingerprint sets the Fingerprint field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WorkspaceSSOResultSSORotationCertificate) SetFingerprint(fingerprint string) {
+	w.Fingerprint = fingerprint
+	w.require(workspaceSSOResultSSORotationCertificateFieldFingerprint)
+}
+
+func (w *WorkspaceSSOResultSSORotationCertificate) UnmarshalJSON(data []byte) error {
+	type embed WorkspaceSSOResultSSORotationCertificate
+	var unmarshaler = struct {
+		embed
+		ExpiresAt *internal.DateTime `json:"expiresAt"`
+	}{
+		embed: embed(*w),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*w = WorkspaceSSOResultSSORotationCertificate(unmarshaler.embed)
+	w.ExpiresAt = unmarshaler.ExpiresAt.Time()
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WorkspaceSSOResultSSORotationCertificate) MarshalJSON() ([]byte, error) {
+	type embed WorkspaceSSOResultSSORotationCertificate
+	var marshaler = struct {
+		embed
+		ExpiresAt *internal.DateTime `json:"expiresAt"`
+	}{
+		embed:     embed(*w),
+		ExpiresAt: internal.NewDateTime(w.ExpiresAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WorkspaceSSOResultSSORotationCertificate) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
 var (
 	cancelInvitationTeamResponseFieldSuccess = big.NewInt(1 << 0)
 )
@@ -1240,4 +3834,44 @@ func (l *ListTeamResponse) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", l)
+}
+
+var (
+	updateWorkspaceSSORequestFieldCompanyID = big.NewInt(1 << 0)
+)
+
+type UpdateWorkspaceSSORequest struct {
+	// Explicit target workspace.
+	CompanyID string              `json:"-" url:"-"`
+	Body      *WorkspaceSSOChange `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (u *UpdateWorkspaceSSORequest) require(field *big.Int) {
+	if u.explicitFields == nil {
+		u.explicitFields = big.NewInt(0)
+	}
+	u.explicitFields.Or(u.explicitFields, field)
+}
+
+// SetCompanyID sets the CompanyID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateWorkspaceSSORequest) SetCompanyID(companyID string) {
+	u.CompanyID = companyID
+	u.require(updateWorkspaceSSORequestFieldCompanyID)
+}
+
+func (u *UpdateWorkspaceSSORequest) UnmarshalJSON(data []byte) error {
+	body := new(WorkspaceSSOChange)
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	u.Body = body
+	return nil
+}
+
+func (u *UpdateWorkspaceSSORequest) MarshalJSON() ([]byte, error) {
+	return json.Marshal(u.Body)
 }

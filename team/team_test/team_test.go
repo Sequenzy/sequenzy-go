@@ -103,6 +103,32 @@ func TestTeamCancelInvitationWithWireMock(
 	VerifyRequestCount(t, "TestTeamCancelInvitationWithWireMock", "DELETE", "/team/invitations/invitationId", nil, 1)
 }
 
+func TestTeamGetWorkspaceSSOWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.GetWorkspaceSSORequest{
+		CompanyID: "X-Company-Id",
+	}
+	_, invocationErr := client.Team.GetWorkspaceSSO(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestTeamGetWorkspaceSSOWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestTeamGetWorkspaceSSOWithWireMock", "GET", "/team/sso", nil, 1)
+}
+
 func TestTeamInviteWithWireMock(
 	t *testing.T,
 ) {
@@ -150,4 +176,43 @@ func TestTeamListWithWireMock(
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestTeamListWithWireMock", "GET", "/team", nil, 1)
+}
+
+func TestTeamUpdateWorkspaceSSOWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.UpdateWorkspaceSSORequest{
+		CompanyID: "X-Company-Id",
+		Body: &sequenzygo.WorkspaceSSOChange{
+			WorkspaceSSOChangeZero: &sequenzygo.WorkspaceSSOChangeZero{
+				Action: sequenzygo.WorkspaceSSOChangeZeroActionConfigure,
+				Provider: &sequenzygo.WorkspaceSSOChangeZeroProvider{
+					WorkspaceSSOMetadata: &sequenzygo.WorkspaceSSOMetadata{
+						WorkspaceSSOMetadataMetadataURL: &sequenzygo.WorkspaceSSOMetadataMetadataURL{
+							MetadataURL: "metadataUrl",
+							Protocol:    sequenzygo.WorkspaceSSOMetadataMetadataURLProtocolSAML,
+						},
+					},
+				},
+			},
+		},
+	}
+	_, invocationErr := client.Team.UpdateWorkspaceSSO(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestTeamUpdateWorkspaceSSOWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestTeamUpdateWorkspaceSSOWithWireMock", "POST", "/team/sso", nil, 1)
 }

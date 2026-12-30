@@ -15971,6 +15971,38 @@
       }
     },
     {
+      "id": "d206fed9-d1a7-41fe-bd40-7b10338100b6",
+      "name": "Read workspace single sign-on - default",
+      "request": {
+        "urlPathTemplate": "/team/sso",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"sso\": {\n    \"callbackUrl\": \"callbackUrl\",\n    \"enforced\": true,\n    \"entityId\": \"entityId\",\n    \"owner\": true,\n    \"provider\": {\n      \"clientAuth\": \"client_secret_basic\",\n      \"clientId\": \"clientId\",\n      \"issuer\": \"issuer\",\n      \"protocol\": \"oidc\"\n    },\n    \"revision\": \"revision\",\n    \"rotation\": {\n      \"certificate\": {\n        \"current\": true,\n        \"expiresAt\": \"2024-01-15T09:30:00Z\",\n        \"fingerprint\": \"fingerprint\"\n      },\n      \"testedAt\": \"2024-01-15T09:30:00Z\"\n    },\n    \"settingsUrl\": \"settingsUrl\",\n    \"signInUrl\": \"signInUrl\",\n    \"testedAt\": \"2024-01-15T09:30:00Z\",\n    \"testUrl\": \"testUrl\"\n  },\n  \"success\": true\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "d206fed9-d1a7-41fe-bd40-7b10338100b6",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
       "id": "5213e3c6-9036-4ac1-8572-22c1cd6b1ec2",
       "name": "Invite a team member - default",
       "request": {
@@ -16032,6 +16064,37 @@
         }
       },
       "postServeActions": []
+    },
+    {
+      "id": "e1a50235-85db-4837-84cc-68f3804d906d",
+      "name": "Update workspace single sign-on - default",
+      "request": {
+        "urlPathTemplate": "/team/sso",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"sso\": {\n    \"callbackUrl\": \"callbackUrl\",\n    \"enforced\": true,\n    \"entityId\": \"entityId\",\n    \"owner\": true,\n    \"provider\": {\n      \"clientAuth\": \"client_secret_basic\",\n      \"clientId\": \"clientId\",\n      \"issuer\": \"issuer\",\n      \"protocol\": \"oidc\"\n    },\n    \"revision\": \"revision\",\n    \"rotation\": {\n      \"certificate\": {\n        \"current\": true,\n        \"expiresAt\": \"2024-01-15T09:30:00Z\",\n        \"fingerprint\": \"fingerprint\"\n      },\n      \"testedAt\": \"2024-01-15T09:30:00Z\"\n    },\n    \"settingsUrl\": \"settingsUrl\",\n    \"signInUrl\": \"signInUrl\",\n    \"testedAt\": \"2024-01-15T09:30:00Z\",\n    \"testUrl\": \"testUrl\"\n  },\n  \"success\": true\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "e1a50235-85db-4837-84cc-68f3804d906d",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
     },
     {
       "id": "fdf2ea46-7b6d-4721-b7a6-b9f09641ef40",
@@ -19328,6 +19391,6 @@
     }
   ],
   "meta": {
-    "total": 558
+    "total": 560
   }
 }

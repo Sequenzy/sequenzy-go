@@ -27451,6 +27451,13 @@ func TestEnumConnectIntegrationsRequestProvider(t *testing.T) {
 		assert.Equal(t, ConnectIntegrationsRequestProvider("revenuecat"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_waffo", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewConnectIntegrationsRequestProviderFromString("waffo")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, ConnectIntegrationsRequestProvider("waffo"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_superwall", func(t *testing.T) {
 		t.Parallel()
 		val, err := NewConnectIntegrationsRequestProviderFromString("superwall")
@@ -27620,6 +27627,13 @@ func TestEnumDisconnectIntegrationsResponseProvider(t *testing.T) {
 		val, err := NewDisconnectIntegrationsResponseProviderFromString("salesforce")
 		assert.NoError(t, err, "valid enum value should not return error")
 		assert.Equal(t, DisconnectIntegrationsResponseProvider("salesforce"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_waffo", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewDisconnectIntegrationsResponseProviderFromString("waffo")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, DisconnectIntegrationsResponseProvider("waffo"), val, "enum value should match expected wire value")
 	})
 
 	t.Run("NewFromString_Invalid", func(t *testing.T) {

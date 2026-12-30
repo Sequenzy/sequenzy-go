@@ -65,6 +65,33 @@ func (c *Client) CancelInvitation(
 	return response.Body, nil
 }
 
+// Requires a verified admin or owner personal key with team:read. Member personal keys are blocked when SSO is required. Returns browser setup links and redacted status.
+//
+// Example:
+//
+//	request := &sequenzygo.GetWorkspaceSSORequest{
+//	    CompanyID: "X-Company-Id",
+//	}
+//	client.Team.GetWorkspaceSSO(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) GetWorkspaceSSO(
+	ctx context.Context,
+	request *sequenzygo.GetWorkspaceSSORequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.WorkspaceSSOResult, error) {
+	response, err := c.WithRawResponse.GetWorkspaceSSO(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Adds an existing Sequenzy user with a confirmed email to the team directly, or emails an invitation to anyone else. Requires owner or admin access.
 //
 // Example:
@@ -106,6 +133,46 @@ func (c *Client) List(
 ) (*sequenzygo.ListTeamResponse, error) {
 	response, err := c.WithRawResponse.List(
 		ctx,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Requires a verified admin or owner personal key with team:manage. Member personal keys are blocked when SSO is required. Replacing a provider clears tests and identity links. Only the owner can rotate credentials, enforce a tested provider, disable enforcement or remove the provider. Each rotation step changes the revision and clears pending sign-ins while retaining grants and links. Disabling rotates the revision and clears pending sign-ins and grants.
+//
+// Example:
+//
+//	request := &sequenzygo.UpdateWorkspaceSSORequest{
+//	    CompanyID: "X-Company-Id",
+//	    Body: &sequenzygo.WorkspaceSSOChange{
+//	        WorkspaceSSOChangeZero: &sequenzygo.WorkspaceSSOChangeZero{
+//	            Action: sequenzygo.WorkspaceSSOChangeZeroActionConfigure,
+//	            Provider: &sequenzygo.WorkspaceSSOChangeZeroProvider{
+//	                WorkspaceSSOMetadata: &sequenzygo.WorkspaceSSOMetadata{
+//	                    WorkspaceSSOMetadataMetadataURL: &sequenzygo.WorkspaceSSOMetadataMetadataURL{
+//	                        MetadataURL: "metadataUrl",
+//	                        Protocol: sequenzygo.WorkspaceSSOMetadataMetadataURLProtocolSAML,
+//	                    },
+//	                },
+//	            },
+//	        },
+//	    },
+//	}
+//	client.Team.UpdateWorkspaceSSO(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) UpdateWorkspaceSSO(
+	ctx context.Context,
+	request *sequenzygo.UpdateWorkspaceSSORequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.WorkspaceSSOResult, error) {
+	response, err := c.WithRawResponse.UpdateWorkspaceSSO(
+		ctx,
+		request,
 		opts...,
 	)
 	if err != nil {
