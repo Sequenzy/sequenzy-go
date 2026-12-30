@@ -494,7 +494,8 @@ type SendTransactionalRequest struct {
 	// Delivery policy. Marketing mode requires one recipient, creates or links a minimal subscriber, honors unsubscribe suppression, adds the standard footer, and emits RFC 8058 List-Unsubscribe and List-Unsubscribe-Post headers.
 	EmailType *SendTransactionalRequestEmailType `json:"emailType,omitempty" url:"-"`
 	// Custom from address. Format: "Name <email>" or just "email".
-	// The domain must be verified for your account. By default, if not verified, this field is silently ignored; set `strictFrom: true` to reject with 400 instead.
+	// Use a valid address of up to 254 characters (up to 64 before `@`) and a display name of up to 255 characters.
+	// If either is invalid or the domain is unverified, Sequenzy uses the template or default sender. Set `strictFrom: true` to reject with 400 instead.
 	// When the address exactly matches an existing sender identity (the display name disambiguates if
 	// several identities share the address), that identity - including its sending route - is used for
 	// the send; otherwise the template or company-default identity is kept and this field only changes

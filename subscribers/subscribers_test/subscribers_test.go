@@ -582,6 +582,54 @@ func TestSubscribersGetImportWithWireMock(
 	VerifyRequestCount(t, "TestSubscribersGetImportWithWireMock", "GET", "/subscribers/imports/importId", nil, 1)
 }
 
+func TestSubscribersGetLeadScoreWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.GetLeadScoreRequest{
+		ID: "id",
+	}
+	_, invocationErr := client.Subscribers.GetLeadScore(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestSubscribersGetLeadScoreWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestSubscribersGetLeadScoreWithWireMock", "GET", "/lead-scoring/subscribers/id", nil, 1)
+}
+
+func TestSubscribersGetLeadScoringWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	_, invocationErr := client.Subscribers.GetLeadScoring(
+		context.TODO(),
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestSubscribersGetLeadScoringWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestSubscribersGetLeadScoringWithWireMock", "GET", "/lead-scoring", nil, 1)
+}
+
 func TestSubscribersGetOperationWithWireMock(
 	t *testing.T,
 ) {
@@ -685,6 +733,52 @@ func TestSubscribersListAttributesWithWireMock(
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestSubscribersListAttributesWithWireMock", "GET", "/subscribers/attributes", nil, 1)
+}
+
+func TestSubscribersListLeadDestinationsWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	_, invocationErr := client.Subscribers.ListLeadDestinations(
+		context.TODO(),
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestSubscribersListLeadDestinationsWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestSubscribersListLeadDestinationsWithWireMock", "GET", "/lead-scoring/destinations", nil, 1)
+}
+
+func TestSubscribersListLeadScoreChangesWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.ListLeadScoreChangesRequest{}
+	_, invocationErr := client.Subscribers.ListLeadScoreChanges(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestSubscribersListLeadScoreChangesWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestSubscribersListLeadScoreChangesWithWireMock", "GET", "/lead-scoring/changes", nil, 1)
 }
 
 func TestSubscribersListNotesWithWireMock(
@@ -888,4 +982,47 @@ func TestSubscribersUpdateByExternalIDPathWithWireMock(
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestSubscribersUpdateByExternalIDPathWithWireMock", "PATCH", "/subscribers/external/externalId", nil, 1)
+}
+
+func TestSubscribersUpdateLeadScoringWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.UpdateLeadScoringRequest{
+		Config: &sequenzygo.LeadScoringConfig{
+			Enabled: true,
+			Rules: []*sequenzygo.LeadScoringConfigRulesItem{
+				&sequenzygo.LeadScoringConfigRulesItem{
+					Event: &sequenzygo.LeadScoringConfigRulesItemEvent{
+						Name:   "name",
+						Points: 1,
+					},
+				},
+			},
+			Thresholds: []*sequenzygo.LeadScoringConfigThresholdsItem{
+				&sequenzygo.LeadScoringConfigThresholdsItem{
+					Name:  "name",
+					Score: 1,
+				},
+			},
+		},
+		Revision: 1,
+	}
+	_, invocationErr := client.Subscribers.UpdateLeadScoring(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestSubscribersUpdateLeadScoringWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestSubscribersUpdateLeadScoringWithWireMock", "POST", "/lead-scoring", nil, 1)
 }

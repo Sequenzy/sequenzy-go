@@ -135,6 +135,58 @@ func TestConversationsBulkUpdateStatusWithWireMock(
 	VerifyRequestCount(t, "TestConversationsBulkUpdateStatusWithWireMock", "POST", "/conversations/bulk/status", nil, 1)
 }
 
+func TestConversationsCreateInboxWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.CreateInboxRequest{
+		Name: "hotel",
+	}
+	_, invocationErr := client.Conversations.CreateInbox(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestConversationsCreateInboxWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestConversationsCreateInboxWithWireMock", "POST", "/conversations/inboxes", nil, 1)
+}
+
+func TestConversationsDeleteInboxWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.DeleteInboxRequest{
+		Inbox: "inbox",
+	}
+	_, invocationErr := client.Conversations.DeleteInbox(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestConversationsDeleteInboxWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestConversationsDeleteInboxWithWireMock", "DELETE", "/conversations/inboxes/inbox", nil, 1)
+}
+
 func TestConversationsForwardMessageWithWireMock(
 	t *testing.T,
 ) {
@@ -233,6 +285,28 @@ func TestConversationsListWithWireMock(
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestConversationsListWithWireMock", "GET", "/conversations", nil, 1)
+}
+
+func TestConversationsListInboxesWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	_, invocationErr := client.Conversations.ListInboxes(
+		context.TODO(),
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestConversationsListInboxesWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestConversationsListInboxesWithWireMock", "GET", "/conversations/inboxes", nil, 1)
 }
 
 func TestConversationsListRecipientsWithWireMock(

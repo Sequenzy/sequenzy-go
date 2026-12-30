@@ -98,6 +98,60 @@ func (c *Client) BulkUpdateStatus(
 	return response.Body, nil
 }
 
+// Creates an address that receives email. On a verified receiving domain it is name@domain, and repeating the request returns the same inbox with created false. On inbound.sequenzy.com it gets a random ending and every request creates a new address.
+//
+// Example:
+//
+//	request := &sequenzygo.CreateInboxRequest{
+//	    Name: "hotel",
+//	}
+//	client.Conversations.CreateInbox(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) CreateInbox(
+	ctx context.Context,
+	request *sequenzygo.CreateInboxRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.CreateInboxResponse, error) {
+	response, err := c.WithRawResponse.CreateInbox(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Deletes an inbox. New mail to its address is dropped; conversations already received stay.
+//
+// Example:
+//
+//	request := &sequenzygo.DeleteInboxRequest{
+//	    Inbox: "inbox",
+//	}
+//	client.Conversations.DeleteInbox(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) DeleteInbox(
+	ctx context.Context,
+	request *sequenzygo.DeleteInboxRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.DeleteInboxResponse, error) {
+	response, err := c.WithRawResponse.DeleteInbox(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Emails a copy of one received or sent message, with its stored attachments up to 15 MB in total (files left out are listed in the forwarded email), to another address. The forward is recorded in the conversation as a system message whose deliveryStatus moves from pending to sent or failed. It does not change the conversation's status, unread state, or last activity. Notes cannot be forwarded.
 //
 // Example:
@@ -192,6 +246,27 @@ func (c *Client) List(
 	response, err := c.WithRawResponse.List(
 		ctx,
 		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Lists the inboxes the company created to receive email and the domains a new one can use, default first. Use an inbox address as the recipient filter of List conversations.
+//
+// Example:
+//
+//	client.Conversations.ListInboxes(
+//	    context.TODO(),
+//	)
+func (c *Client) ListInboxes(
+	ctx context.Context,
+	opts ...option.RequestOption,
+) (*sequenzygo.ListInboxesResponse, error) {
+	response, err := c.WithRawResponse.ListInboxes(
+		ctx,
 		opts...,
 	)
 	if err != nil {

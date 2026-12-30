@@ -4458,6 +4458,73 @@
       }
     },
     {
+      "id": "fc0133d9-1a87-40f7-9fe4-a892e683936e",
+      "name": "Create inbox - default",
+      "request": {
+        "urlPathTemplate": "/conversations/inboxes",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"created\": true,\n  \"inbox\": {\n    \"address\": \"hotel@acme.com\",\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"domain\": \"acme.com\",\n    \"id\": \"id\",\n    \"status\": \"active\"\n  },\n  \"success\": true\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "fc0133d9-1a87-40f7-9fe4-a892e683936e",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "5a2e186c-3268-4604-9d68-67b011836eb3",
+      "name": "Delete inbox - default",
+      "request": {
+        "urlPathTemplate": "/conversations/inboxes/{inbox}",
+        "method": "DELETE",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "inbox": {
+            "equalTo": "inbox"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"inbox\": {\n    \"address\": \"hotel@acme.com\",\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"domain\": \"acme.com\",\n    \"id\": \"id\",\n    \"status\": \"active\"\n  },\n  \"success\": true\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "5a2e186c-3268-4604-9d68-67b011836eb3",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "3f00ff91-1531-4ffd-8188-32b241a85bad",
       "name": "Forward conversation message - default",
       "request": {
@@ -4584,6 +4651,38 @@
         }
       },
       "uuid": "d33104ab-2ac4-466d-bfc7-e9a26810a1da",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "7d5b36f8-0948-475c-9944-a5dc85033bf5",
+      "name": "List inboxes - default",
+      "request": {
+        "urlPathTemplate": "/conversations/inboxes",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"domains\": [\n    \"acme.com\",\n    \"inbound.sequenzy.com\"\n  ],\n  \"inboxes\": [\n    {\n      \"address\": \"hotel@acme.com\",\n      \"createdAt\": \"2024-01-15T09:30:00Z\",\n      \"domain\": \"acme.com\",\n      \"id\": \"id\",\n      \"status\": \"active\"\n    }\n  ],\n  \"success\": true\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "7d5b36f8-0948-475c-9944-a5dc85033bf5",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -7381,6 +7480,42 @@
       }
     },
     {
+      "id": "59bb6e78-0d24-46f2-b2cc-7812469bc5fe",
+      "name": "Get Salesforce settings - default",
+      "request": {
+        "urlPathTemplate": "/integrations/{id}/salesforce",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"campaigns\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\"\n    }\n  ],\n  \"config\": {\n    \"campaignId\": \"campaignId\",\n    \"campaignWrites\": true,\n    \"clickTasks\": true,\n    \"contactOptInField\": \"contactOptInField\",\n    \"enabled\": true,\n    \"leadOptInField\": \"leadOptInField\",\n    \"mappings\": [\n      {\n        \"attribute\": \"attribute\",\n        \"direction\": \"pull\",\n        \"field\": \"field\",\n        \"object\": \"Lead\"\n      }\n    ],\n    \"membersOnly\": true,\n    \"scope\": \"leads\",\n    \"stageEvents\": true\n  },\n  \"error\": \"error\",\n  \"errors\": 1,\n  \"integrationId\": \"integrationId\",\n  \"lastSyncAt\": \"2024-01-15T09:30:00Z\",\n  \"nextAttemptAt\": \"2024-01-15T09:30:00Z\",\n  \"optInFields\": [\n    {\n      \"label\": \"label\",\n      \"name\": \"name\",\n      \"object\": \"Lead\"\n    }\n  ],\n  \"orgId\": \"orgId\",\n  \"phase\": \"Lead\",\n  \"provider\": \"salesforce\",\n  \"revision\": \"revision\",\n  \"skipped\": 1,\n  \"status\": \"status\",\n  \"synced\": 1\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "59bb6e78-0d24-46f2-b2cc-7812469bc5fe",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "ebe92407-5258-418c-9f62-f85b8dc6b31c",
       "name": "List integrations - default",
       "request": {
@@ -7605,6 +7740,42 @@
         }
       },
       "uuid": "67309e96-c40c-4cf4-b8ef-5d42db79c181",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "44ecb3fe-56a2-44a1-9c49-92068640e6b8",
+      "name": "Update Salesforce settings - default",
+      "request": {
+        "urlPathTemplate": "/integrations/{id}/salesforce",
+        "method": "PATCH",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"campaigns\": [\n    {\n      \"id\": \"id\",\n      \"name\": \"name\"\n    }\n  ],\n  \"config\": {\n    \"campaignId\": \"campaignId\",\n    \"campaignWrites\": true,\n    \"clickTasks\": true,\n    \"contactOptInField\": \"contactOptInField\",\n    \"enabled\": true,\n    \"leadOptInField\": \"leadOptInField\",\n    \"mappings\": [\n      {\n        \"attribute\": \"attribute\",\n        \"direction\": \"pull\",\n        \"field\": \"field\",\n        \"object\": \"Lead\"\n      }\n    ],\n    \"membersOnly\": true,\n    \"scope\": \"leads\",\n    \"stageEvents\": true\n  },\n  \"error\": \"error\",\n  \"errors\": 1,\n  \"integrationId\": \"integrationId\",\n  \"lastSyncAt\": \"2024-01-15T09:30:00Z\",\n  \"nextAttemptAt\": \"2024-01-15T09:30:00Z\",\n  \"optInFields\": [\n    {\n      \"label\": \"label\",\n      \"name\": \"name\",\n      \"object\": \"Lead\"\n    }\n  ],\n  \"orgId\": \"orgId\",\n  \"phase\": \"Lead\",\n  \"provider\": \"salesforce\",\n  \"revision\": \"revision\",\n  \"skipped\": 1,\n  \"status\": \"status\",\n  \"synced\": 1\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "44ecb3fe-56a2-44a1-9c49-92068640e6b8",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -8681,6 +8852,37 @@
       }
     },
     {
+      "id": "2a023d75-63ed-44b2-822f-f81edd86dd69",
+      "name": "Discover Adobe Marketo Engage - default",
+      "request": {
+        "urlPathTemplate": "/migrations/marketo",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"id\": \"run_123\",\n    \"status\": \"discovering\"\n  },\n  \"success\": true\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "2a023d75-63ed-44b2-822f-f81edd86dd69",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
       "id": "2db0c617-24b2-48f4-be58-da7a69aa7103",
       "name": "Discover migration source - default",
       "request": {
@@ -8771,7 +8973,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"data\": {\n    \"approvedPlan\": {},\n    \"discovery\": {\n      \"provider\": \"kit\",\n      \"resources\": [\n        {\n          \"count\": 3470,\n          \"id\": \"subscribers\",\n          \"type\": \"subscribers\"\n        },\n        {\n          \"count\": 108,\n          \"id\": \"campaigns\",\n          \"type\": \"campaigns\"\n        },\n        {\n          \"count\": 42,\n          \"id\": \"automations\",\n          \"type\": \"automations\"\n        }\n      ]\n    },\n    \"id\": \"run_123\",\n    \"progress\": {},\n    \"report\": {\n      \"draftCampaignsCreated\": 0,\n      \"draftSequencesCreated\": 0,\n      \"draftTransactionalEmailsCreated\": 0,\n      \"subscribersQueued\": 0\n    },\n    \"status\": \"awaiting_approval\"\n  },\n  \"success\": true\n}",
+        "body": "{\n  \"data\": {\n    \"approvedPlan\": {},\n    \"discovery\": {\n      \"provider\": \"kit\",\n      \"resources\": [\n        {\n          \"count\": 3470,\n          \"id\": \"subscribers\",\n          \"type\": \"subscribers\"\n        },\n        {\n          \"count\": 108,\n          \"id\": \"campaigns\",\n          \"type\": \"campaigns\"\n        },\n        {\n          \"count\": 42,\n          \"id\": \"automations\",\n          \"type\": \"automations\"\n        }\n      ]\n    },\n    \"id\": \"run_123\",\n    \"progress\": {},\n    \"report\": {\n      \"draftCampaignsCreated\": 0,\n      \"draftSequencesCreated\": 0,\n      \"draftTransactionalEmailsCreated\": 0,\n      \"subscribersQueued\": 0\n    },\n    \"status\": \"awaiting_approval\",\n    \"updatedAt\": {}\n  },\n  \"success\": true\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -11281,7 +11483,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"sequence\": {\n    \"acceptsNewEnrollments\": true,\n    \"activeSubscribersOnly\": true,\n    \"audienceAutoEnroll\": {\n      \"audience\": {\n        \"includedSubscriberIds\": [\n          \"sub_abc123\",\n          \"sub_def456\"\n        ],\n        \"listIds\": [\n          \"list_abc123\"\n        ],\n        \"segmentId\": \"seg_abc123\",\n        \"type\": \"all\"\n      },\n      \"enabled\": true,\n      \"enabledAt\": \"2024-01-15T09:30:00Z\",\n      \"endedAt\": \"2024-01-15T09:30:00Z\",\n      \"endedReason\": \"countdown_ended\",\n      \"lastSyncedAt\": \"2024-01-15T09:30:00Z\",\n      \"startsAt\": \"2024-01-15T09:30:00Z\"\n    },\n    \"bccEmails\": [\n      \"cs-team@example.com\"\n    ],\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"description\": \"description\",\n    \"effectiveStatus\": \"draft\",\n    \"effectiveStatusSummary\": \"effectiveStatusSummary\",\n    \"enrollmentPaused\": true,\n    \"frequencyCapEnabled\": true,\n    \"fromEmail\": \"fromEmail\",\n    \"fromName\": \"fromName\",\n    \"id\": \"seq_abc123\",\n    \"key\": \"key\",\n    \"keyDates\": {\n      \"dates\": [\n        {\n          \"at\": \"2024-01-15T09:30:00Z\",\n          \"key\": \"black_friday_starts\",\n          \"label\": \"Black Friday starts\"\n        }\n      ],\n      \"timezone\": \"America/New_York\"\n    },\n    \"labelIds\": [\n      \"labelIds\"\n    ],\n    \"labels\": [\n      \"labels\"\n    ],\n    \"managedBy\": \"dashboard\",\n    \"name\": \"Welcome Sequence\",\n    \"pausedAt\": \"2024-01-15T09:30:00Z\",\n    \"pausedByUser\": {\n      \"email\": \"email\",\n      \"id\": \"id\",\n      \"name\": \"name\"\n    },\n    \"pausedByUserId\": \"pausedByUserId\",\n    \"pauseReason\": \"pauseReason\",\n    \"pauseSource\": \"pauseSource\",\n    \"processesExistingEnrollments\": true,\n    \"publicName\": \"Getting Started\",\n    \"recurringEnrollment\": {\n      \"audience\": {\n        \"includedSubscriberIds\": [\n          \"sub_abc123\",\n          \"sub_def456\"\n        ],\n        \"listIds\": [\n          \"list_abc123\"\n        ],\n        \"segmentId\": \"seg_abc123\",\n        \"type\": \"all\"\n      },\n      \"enabled\": true,\n      \"enabledAt\": \"2024-01-15T09:30:00Z\",\n      \"endsAt\": \"2024-01-15T09:30:00Z\",\n      \"lastRunAt\": \"2024-01-15T09:30:00Z\",\n      \"lastRunId\": \"lastRunId\",\n      \"lastSkippedAt\": \"2024-01-15T09:30:00Z\",\n      \"lastSkipReason\": \"not_accepting\",\n      \"nextRunAt\": \"2024-01-15T09:30:00Z\",\n      \"schedule\": {\n        \"frequency\": \"daily\",\n        \"monthDays\": [\n          1,\n          \"last\"\n        ],\n        \"time\": \"10:00\",\n        \"timezone\": \"Europe/London\",\n        \"weekdays\": [\n          1\n        ]\n      }\n    },\n    \"replyProfileId\": \"replyProfileId\",\n    \"replyToEmail\": \"replyToEmail\",\n    \"replyToName\": \"replyToName\",\n    \"senderProfileId\": \"senderProfileId\",\n    \"sendingWindow\": {\n      \"days\": [\n        \"monday\",\n        \"tuesday\",\n        \"wednesday\",\n        \"thursday\",\n        \"friday\"\n      ],\n      \"enabled\": true,\n      \"endTime\": \"20:00\",\n      \"startTime\": \"08:00\",\n      \"timezone\": \"Europe/Kiev\"\n    },\n    \"sendToNotSubscribed\": true,\n    \"showSequenceUnsubscribeLink\": true,\n    \"status\": \"draft\",\n    \"trigger\": \"trigger_list\",\n    \"triggerConfig\": {\n      \"key\": \"value\"\n    },\n    \"updatedAt\": \"2024-01-15T09:30:00Z\",\n    \"userCancellable\": true\n  },\n  \"success\": true\n}",
+        "body": "{\n  \"sequence\": {\n    \"acceptsNewEnrollments\": true,\n    \"activeSubscribersOnly\": true,\n    \"audienceAutoEnroll\": {\n      \"audience\": {\n        \"includedSubscriberIds\": [\n          \"sub_abc123\",\n          \"sub_def456\"\n        ],\n        \"listIds\": [\n          \"list_abc123\"\n        ],\n        \"segmentId\": \"seg_abc123\",\n        \"type\": \"all\"\n      },\n      \"enabled\": true,\n      \"enabledAt\": \"2024-01-15T09:30:00Z\",\n      \"endedAt\": \"2024-01-15T09:30:00Z\",\n      \"endedReason\": \"countdown_ended\",\n      \"lastSyncedAt\": \"2024-01-15T09:30:00Z\",\n      \"startsAt\": \"2024-01-15T09:30:00Z\"\n    },\n    \"bccEmails\": [\n      \"cs-team@example.com\"\n    ],\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"description\": \"description\",\n    \"effectiveStatus\": \"draft\",\n    \"effectiveStatusSummary\": \"effectiveStatusSummary\",\n    \"enrollmentPaused\": true,\n    \"frequencyCapEnabled\": true,\n    \"fromEmail\": \"fromEmail\",\n    \"fromName\": \"fromName\",\n    \"id\": \"seq_abc123\",\n    \"key\": \"key\",\n    \"keyDates\": {\n      \"dates\": [\n        {\n          \"at\": \"2024-01-15T09:30:00Z\",\n          \"key\": \"black_friday_starts\",\n          \"label\": \"Black Friday starts\"\n        }\n      ],\n      \"timezone\": \"America/New_York\"\n    },\n    \"labelIds\": [\n      \"labelIds\"\n    ],\n    \"labels\": [\n      \"labels\"\n    ],\n    \"managedBy\": \"dashboard\",\n    \"name\": \"Welcome Sequence\",\n    \"pausedAt\": \"2024-01-15T09:30:00Z\",\n    \"pausedByUser\": {\n      \"email\": \"email\",\n      \"id\": \"id\",\n      \"name\": \"name\"\n    },\n    \"pausedByUserId\": \"pausedByUserId\",\n    \"pauseReason\": \"pauseReason\",\n    \"pauseSource\": \"pauseSource\",\n    \"processesExistingEnrollments\": true,\n    \"publicName\": \"Getting Started\",\n    \"recurringEnrollment\": {\n      \"audience\": {\n        \"includedSubscriberIds\": [\n          \"sub_abc123\",\n          \"sub_def456\"\n        ],\n        \"listIds\": [\n          \"list_abc123\"\n        ],\n        \"segmentId\": \"seg_abc123\",\n        \"type\": \"all\"\n      },\n      \"enabled\": true,\n      \"enabledAt\": \"2024-01-15T09:30:00Z\",\n      \"endsAt\": \"2024-01-15T09:30:00Z\",\n      \"lastRunAt\": \"2024-01-15T09:30:00Z\",\n      \"lastRunId\": \"lastRunId\",\n      \"lastSkippedAt\": \"2024-01-15T09:30:00Z\",\n      \"lastSkipReason\": \"not_accepting\",\n      \"nextRunAt\": \"2024-01-15T09:30:00Z\",\n      \"schedule\": {\n        \"frequency\": \"daily\",\n        \"monthDays\": [\n          1,\n          \"last\"\n        ],\n        \"time\": \"10:00\",\n        \"timezone\": \"Europe/London\",\n        \"weekdays\": [\n          1\n        ]\n      }\n    },\n    \"replyProfileId\": \"replyProfileId\",\n    \"replyToEmail\": \"replyToEmail\",\n    \"replyToName\": \"replyToName\",\n    \"senderProfileId\": \"senderProfileId\",\n    \"sendingWindow\": {\n      \"days\": [\n        \"monday\",\n        \"tuesday\",\n        \"wednesday\",\n        \"thursday\",\n        \"friday\"\n      ],\n      \"enabled\": true,\n      \"endTime\": \"20:00\",\n      \"startTime\": \"08:00\",\n      \"timezone\": \"Europe/Kiev\"\n    },\n    \"sendToNotSubscribed\": true,\n    \"sequenceUnsubscribeRedirectUrl\": \"sequenceUnsubscribeRedirectUrl\",\n    \"showSequenceUnsubscribeLink\": true,\n    \"status\": \"draft\",\n    \"trigger\": \"trigger_list\",\n    \"triggerConfig\": {\n      \"key\": \"value\"\n    },\n    \"updatedAt\": \"2024-01-15T09:30:00Z\",\n    \"userCancellable\": true\n  },\n  \"success\": true\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -11860,7 +12062,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"edges\": [\n    {\n      \"condition\": {\n        \"branchId\": \"branch-0\"\n      },\n      \"sourceNodeId\": \"node_trigger\",\n      \"targetNodeId\": \"node_welcome_email\"\n    }\n  ],\n  \"nodes\": [\n    {\n      \"automationId\": \"seq_abc123\",\n      \"config\": {\n        \"key\": \"value\"\n      },\n      \"id\": \"node_abc123\",\n      \"nodeType\": \"action_email\",\n      \"position\": {\n        \"x\": 300,\n        \"y\": 150\n      },\n      \"structuralStepNumber\": 1,\n      \"updatedAt\": \"2024-01-15T09:30:00Z\",\n      \"updateHints\": {\n        \"tool\": \"update_sequence_node\"\n      }\n    }\n  ],\n  \"sequence\": {\n    \"acceptsNewEnrollments\": true,\n    \"activeSubscribersOnly\": true,\n    \"audienceAutoEnroll\": {\n      \"audience\": {\n        \"includedSubscriberIds\": [\n          \"sub_abc123\",\n          \"sub_def456\"\n        ],\n        \"listIds\": [\n          \"list_abc123\"\n        ],\n        \"segmentId\": \"seg_abc123\",\n        \"type\": \"all\"\n      },\n      \"enabled\": true,\n      \"enabledAt\": \"2024-01-15T09:30:00Z\",\n      \"endedAt\": \"2024-01-15T09:30:00Z\",\n      \"endedReason\": \"countdown_ended\",\n      \"lastSyncedAt\": \"2024-01-15T09:30:00Z\",\n      \"startsAt\": \"2024-01-15T09:30:00Z\"\n    },\n    \"bccEmails\": [\n      \"cs-team@example.com\"\n    ],\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"description\": \"description\",\n    \"effectiveStatus\": \"draft\",\n    \"effectiveStatusSummary\": \"effectiveStatusSummary\",\n    \"enrollmentPaused\": true,\n    \"frequencyCapEnabled\": true,\n    \"fromEmail\": \"fromEmail\",\n    \"fromName\": \"fromName\",\n    \"id\": \"seq_abc123\",\n    \"key\": \"key\",\n    \"keyDates\": {\n      \"dates\": [\n        {\n          \"at\": \"2024-01-15T09:30:00Z\",\n          \"key\": \"black_friday_starts\",\n          \"label\": \"Black Friday starts\"\n        }\n      ],\n      \"timezone\": \"America/New_York\"\n    },\n    \"labelIds\": [\n      \"labelIds\"\n    ],\n    \"labels\": [\n      \"labels\"\n    ],\n    \"managedBy\": \"dashboard\",\n    \"name\": \"Welcome Sequence\",\n    \"pausedAt\": \"2024-01-15T09:30:00Z\",\n    \"pausedByUser\": {\n      \"email\": \"email\",\n      \"id\": \"id\",\n      \"name\": \"name\"\n    },\n    \"pausedByUserId\": \"pausedByUserId\",\n    \"pauseReason\": \"pauseReason\",\n    \"pauseSource\": \"pauseSource\",\n    \"processesExistingEnrollments\": true,\n    \"publicName\": \"Getting Started\",\n    \"recurringEnrollment\": {\n      \"audience\": {\n        \"includedSubscriberIds\": [\n          \"sub_abc123\",\n          \"sub_def456\"\n        ],\n        \"listIds\": [\n          \"list_abc123\"\n        ],\n        \"segmentId\": \"seg_abc123\",\n        \"type\": \"all\"\n      },\n      \"enabled\": true,\n      \"enabledAt\": \"2024-01-15T09:30:00Z\",\n      \"endsAt\": \"2024-01-15T09:30:00Z\",\n      \"lastRunAt\": \"2024-01-15T09:30:00Z\",\n      \"lastRunId\": \"lastRunId\",\n      \"lastSkippedAt\": \"2024-01-15T09:30:00Z\",\n      \"lastSkipReason\": \"not_accepting\",\n      \"nextRunAt\": \"2024-01-15T09:30:00Z\",\n      \"schedule\": {\n        \"frequency\": \"daily\",\n        \"monthDays\": [\n          1,\n          \"last\"\n        ],\n        \"time\": \"10:00\",\n        \"timezone\": \"Europe/London\",\n        \"weekdays\": [\n          1\n        ]\n      }\n    },\n    \"replyProfileId\": \"replyProfileId\",\n    \"replyToEmail\": \"replyToEmail\",\n    \"replyToName\": \"replyToName\",\n    \"senderProfileId\": \"senderProfileId\",\n    \"sendingWindow\": {\n      \"days\": [\n        \"monday\",\n        \"tuesday\",\n        \"wednesday\",\n        \"thursday\",\n        \"friday\"\n      ],\n      \"enabled\": true,\n      \"endTime\": \"20:00\",\n      \"startTime\": \"08:00\",\n      \"timezone\": \"Europe/Kiev\"\n    },\n    \"sendToNotSubscribed\": true,\n    \"showSequenceUnsubscribeLink\": true,\n    \"status\": \"draft\",\n    \"trigger\": \"trigger_list\",\n    \"triggerConfig\": {\n      \"key\": \"value\"\n    },\n    \"updatedAt\": \"2024-01-15T09:30:00Z\",\n    \"userCancellable\": true\n  },\n  \"success\": true\n}",
+        "body": "{\n  \"edges\": [\n    {\n      \"condition\": {\n        \"branchId\": \"branch-0\"\n      },\n      \"sourceNodeId\": \"node_trigger\",\n      \"targetNodeId\": \"node_welcome_email\"\n    }\n  ],\n  \"nodes\": [\n    {\n      \"automationId\": \"seq_abc123\",\n      \"config\": {\n        \"key\": \"value\"\n      },\n      \"id\": \"node_abc123\",\n      \"nodeType\": \"action_email\",\n      \"position\": {\n        \"x\": 300,\n        \"y\": 150\n      },\n      \"structuralStepNumber\": 1,\n      \"updatedAt\": \"2024-01-15T09:30:00Z\",\n      \"updateHints\": {\n        \"tool\": \"update_sequence_node\"\n      }\n    }\n  ],\n  \"sequence\": {\n    \"acceptsNewEnrollments\": true,\n    \"activeSubscribersOnly\": true,\n    \"audienceAutoEnroll\": {\n      \"audience\": {\n        \"includedSubscriberIds\": [\n          \"sub_abc123\",\n          \"sub_def456\"\n        ],\n        \"listIds\": [\n          \"list_abc123\"\n        ],\n        \"segmentId\": \"seg_abc123\",\n        \"type\": \"all\"\n      },\n      \"enabled\": true,\n      \"enabledAt\": \"2024-01-15T09:30:00Z\",\n      \"endedAt\": \"2024-01-15T09:30:00Z\",\n      \"endedReason\": \"countdown_ended\",\n      \"lastSyncedAt\": \"2024-01-15T09:30:00Z\",\n      \"startsAt\": \"2024-01-15T09:30:00Z\"\n    },\n    \"bccEmails\": [\n      \"cs-team@example.com\"\n    ],\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"description\": \"description\",\n    \"effectiveStatus\": \"draft\",\n    \"effectiveStatusSummary\": \"effectiveStatusSummary\",\n    \"enrollmentPaused\": true,\n    \"frequencyCapEnabled\": true,\n    \"fromEmail\": \"fromEmail\",\n    \"fromName\": \"fromName\",\n    \"id\": \"seq_abc123\",\n    \"key\": \"key\",\n    \"keyDates\": {\n      \"dates\": [\n        {\n          \"at\": \"2024-01-15T09:30:00Z\",\n          \"key\": \"black_friday_starts\",\n          \"label\": \"Black Friday starts\"\n        }\n      ],\n      \"timezone\": \"America/New_York\"\n    },\n    \"labelIds\": [\n      \"labelIds\"\n    ],\n    \"labels\": [\n      \"labels\"\n    ],\n    \"managedBy\": \"dashboard\",\n    \"name\": \"Welcome Sequence\",\n    \"pausedAt\": \"2024-01-15T09:30:00Z\",\n    \"pausedByUser\": {\n      \"email\": \"email\",\n      \"id\": \"id\",\n      \"name\": \"name\"\n    },\n    \"pausedByUserId\": \"pausedByUserId\",\n    \"pauseReason\": \"pauseReason\",\n    \"pauseSource\": \"pauseSource\",\n    \"processesExistingEnrollments\": true,\n    \"publicName\": \"Getting Started\",\n    \"recurringEnrollment\": {\n      \"audience\": {\n        \"includedSubscriberIds\": [\n          \"sub_abc123\",\n          \"sub_def456\"\n        ],\n        \"listIds\": [\n          \"list_abc123\"\n        ],\n        \"segmentId\": \"seg_abc123\",\n        \"type\": \"all\"\n      },\n      \"enabled\": true,\n      \"enabledAt\": \"2024-01-15T09:30:00Z\",\n      \"endsAt\": \"2024-01-15T09:30:00Z\",\n      \"lastRunAt\": \"2024-01-15T09:30:00Z\",\n      \"lastRunId\": \"lastRunId\",\n      \"lastSkippedAt\": \"2024-01-15T09:30:00Z\",\n      \"lastSkipReason\": \"not_accepting\",\n      \"nextRunAt\": \"2024-01-15T09:30:00Z\",\n      \"schedule\": {\n        \"frequency\": \"daily\",\n        \"monthDays\": [\n          1,\n          \"last\"\n        ],\n        \"time\": \"10:00\",\n        \"timezone\": \"Europe/London\",\n        \"weekdays\": [\n          1\n        ]\n      }\n    },\n    \"replyProfileId\": \"replyProfileId\",\n    \"replyToEmail\": \"replyToEmail\",\n    \"replyToName\": \"replyToName\",\n    \"senderProfileId\": \"senderProfileId\",\n    \"sendingWindow\": {\n      \"days\": [\n        \"monday\",\n        \"tuesday\",\n        \"wednesday\",\n        \"thursday\",\n        \"friday\"\n      ],\n      \"enabled\": true,\n      \"endTime\": \"20:00\",\n      \"startTime\": \"08:00\",\n      \"timezone\": \"Europe/Kiev\"\n    },\n    \"sendToNotSubscribed\": true,\n    \"sequenceUnsubscribeRedirectUrl\": \"sequenceUnsubscribeRedirectUrl\",\n    \"showSequenceUnsubscribeLink\": true,\n    \"status\": \"draft\",\n    \"trigger\": \"trigger_list\",\n    \"triggerConfig\": {\n      \"key\": \"value\"\n    },\n    \"updatedAt\": \"2024-01-15T09:30:00Z\",\n    \"userCancellable\": true\n  },\n  \"success\": true\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -12146,7 +12348,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"sequence\": {\n    \"abTestCount\": 1,\n    \"acceptsNewEnrollments\": true,\n    \"activeSubscribersOnly\": true,\n    \"audienceAutoEnroll\": {\n      \"audience\": {\n        \"includedSubscriberIds\": [\n          \"sub_abc123\",\n          \"sub_def456\"\n        ],\n        \"listIds\": [\n          \"list_abc123\"\n        ],\n        \"segmentId\": \"seg_abc123\",\n        \"type\": \"all\"\n      },\n      \"enabled\": true,\n      \"enabledAt\": \"2024-01-15T09:30:00Z\",\n      \"endedAt\": \"2024-01-15T09:30:00Z\",\n      \"endedReason\": \"countdown_ended\",\n      \"lastSyncedAt\": \"2024-01-15T09:30:00Z\",\n      \"startsAt\": \"2024-01-15T09:30:00Z\"\n    },\n    \"bccEmails\": [\n      \"cs-team@example.com\"\n    ],\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"description\": \"description\",\n    \"discountCount\": 1,\n    \"edges\": [\n      {\n        \"condition\": {\n          \"branchId\": \"branch-0\"\n        },\n        \"sourceNodeId\": \"node_trigger\",\n        \"targetNodeId\": \"node_welcome_email\"\n      }\n    ],\n    \"effectiveStatus\": \"draft\",\n    \"effectiveStatusSummary\": \"effectiveStatusSummary\",\n    \"emailCount\": 2,\n    \"emails\": [\n      {\n        \"abTest\": {\n          \"contentEditing\": {\n            \"note\": \"note\",\n            \"readTool\": \"get_ab_test\",\n            \"requiredScopes\": [\n              \"ab_tests:read\",\n              \"ab_tests:write\",\n              \"sequences:write\"\n            ],\n            \"writeTool\": \"update_ab_test_variant\"\n          },\n          \"id\": \"ab_abc123\",\n          \"status\": \"testing\",\n          \"variantCount\": 2,\n          \"variants\": [\n            {\n              \"blockCount\": 4,\n              \"blocks\": [\n                {\n                  \"conditions\": [\n                    {\n                      \"field\": \"variable\",\n                      \"id\": \"c1\",\n                      \"operator\": \"is\",\n                      \"value\": \"plan:pro\"\n                    }\n                  ],\n                  \"content\": \"<h1>Hello</h1>\",\n                  \"id\": \"block_123\",\n                  \"styles\": {\n                    \"backgroundColor\": \"#f8fafc\",\n                    \"backgroundOpacity\": 80,\n                    \"borderColor\": \"#cbd5e1\",\n                    \"borderRadius\": 12,\n                    \"borderWidth\": 1,\n                    \"textColor\": \"#111827\"\n                  },\n                  \"type\": \"text\"\n                }\n              ],\n              \"emailId\": \"email_variant_b\",\n              \"subject\": \"Your pick is waiting\",\n              \"variantId\": \"var_b\",\n              \"variantLabel\": \"B\"\n            }\n          ],\n          \"winnerCriteria\": \"click_rate\"\n        },\n        \"attachments\": [\n          {\n            \"filename\": \"guide.pdf\",\n            \"path\": \"https://example.com/files/guide.pdf\"\n          }\n        ],\n        \"blocks\": [\n          {\n            \"conditions\": [\n              {\n                \"field\": \"variable\",\n                \"id\": \"c1\",\n                \"operator\": \"is\",\n                \"value\": \"plan:pro\"\n              }\n            ],\n            \"content\": \"<h1>Hello</h1>\",\n            \"id\": \"block_123\",\n            \"styles\": {\n              \"backgroundColor\": \"#f8fafc\",\n              \"backgroundOpacity\": 80,\n              \"borderColor\": \"#cbd5e1\",\n              \"borderRadius\": 12,\n              \"borderWidth\": 1,\n              \"textColor\": \"#111827\"\n            },\n            \"type\": \"text\"\n          }\n        ],\n        \"delayDescription\": \"Wait 3 days\",\n        \"delayDisplay\": \"3 days\",\n        \"delayMs\": 259200000,\n        \"delayNodeId\": \"node_delay_abc123\",\n        \"emailId\": \"email_abc123\",\n        \"name\": \"Welcome Sequence - Email 1\",\n        \"nodeId\": \"node_abc123\",\n        \"previewText\": \"Start here\",\n        \"stepNumber\": 1,\n        \"structuralStepNumber\": 1,\n        \"subject\": \"Welcome to Acme\",\n        \"waitUntil\": {\n          \"days\": 1,\n          \"field\": \"renews_at\",\n          \"hours\": 2,\n          \"minutes\": 30,\n          \"offset\": {\n            \"days\": 1,\n            \"hours\": 2,\n            \"minutes\": 30\n          },\n          \"untilDateField\": \"subscription.renews_at\"\n        },\n        \"waitUntilKeyDate\": {\n          \"days\": 7,\n          \"hours\": 0,\n          \"key\": \"black_friday_starts\",\n          \"minutes\": 0,\n          \"offset\": {\n            \"days\": 1,\n            \"hours\": 2,\n            \"minutes\": 30\n          },\n          \"untilKeyDate\": \"black_friday_starts\"\n        },\n        \"waitUntilWeekday\": {\n          \"day\": \"sunday\",\n          \"days\": [\n            \"sunday\"\n          ],\n          \"endTime\": \"12:00\",\n          \"minimumWait\": {\n            \"days\": 6\n          },\n          \"startTime\": \"09:00\",\n          \"timezone\": \"America/Los_Angeles\",\n          \"untilEndTime\": \"12:00\",\n          \"untilStartTime\": \"09:00\",\n          \"untilTimezone\": \"America/Los_Angeles\"\n        }\n      }\n    ],\n    \"enrichedCount\": 2,\n    \"enrichmentStatus\": \"pending\",\n    \"enrollmentPaused\": true,\n    \"frequencyCapEnabled\": true,\n    \"fromEmail\": \"fromEmail\",\n    \"fromName\": \"fromName\",\n    \"graphRevision\": \"75afbbfe05c1a96dc4f167eecc80b14113a3b76b47fb1b193492ddcd2b1d3e21\",\n    \"id\": \"seq_abc123\",\n    \"importReview\": {\n      \"declined\": 1,\n      \"inReview\": 1\n    },\n    \"key\": \"key\",\n    \"keyDates\": {\n      \"dates\": [\n        {\n          \"at\": \"2024-01-15T09:30:00Z\",\n          \"key\": \"black_friday_starts\",\n          \"label\": \"Black Friday starts\"\n        }\n      ],\n      \"timezone\": \"America/New_York\"\n    },\n    \"labelIds\": [\n      \"labelIds\"\n    ],\n    \"labels\": [\n      \"labels\"\n    ],\n    \"managedBy\": \"dashboard\",\n    \"name\": \"Welcome Sequence\",\n    \"nodes\": [\n      {\n        \"automationId\": \"seq_abc123\",\n        \"id\": \"node_abc123\",\n        \"nodeType\": \"action_email\",\n        \"position\": {\n          \"x\": 300,\n          \"y\": 150\n        },\n        \"structuralStepNumber\": 1,\n        \"updateHints\": {\n          \"tool\": \"update_sequence_node\"\n        }\n      }\n    ],\n    \"pausedAt\": \"2024-01-15T09:30:00Z\",\n    \"pausedByUser\": {\n      \"email\": \"email\",\n      \"id\": \"id\",\n      \"name\": \"name\"\n    },\n    \"pausedByUserId\": \"pausedByUserId\",\n    \"pauseReason\": \"pauseReason\",\n    \"pauseSource\": \"pauseSource\",\n    \"processesExistingEnrollments\": true,\n    \"publicName\": \"Getting Started\",\n    \"recurringEnrollment\": {\n      \"audience\": {\n        \"includedSubscriberIds\": [\n          \"sub_abc123\",\n          \"sub_def456\"\n        ],\n        \"listIds\": [\n          \"list_abc123\"\n        ],\n        \"segmentId\": \"seg_abc123\",\n        \"type\": \"all\"\n      },\n      \"enabled\": true,\n      \"enabledAt\": \"2024-01-15T09:30:00Z\",\n      \"endsAt\": \"2024-01-15T09:30:00Z\",\n      \"lastRunAt\": \"2024-01-15T09:30:00Z\",\n      \"lastRunId\": \"lastRunId\",\n      \"lastSkippedAt\": \"2024-01-15T09:30:00Z\",\n      \"lastSkipReason\": \"not_accepting\",\n      \"nextRunAt\": \"2024-01-15T09:30:00Z\",\n      \"schedule\": {\n        \"frequency\": \"daily\",\n        \"monthDays\": [\n          1,\n          \"last\"\n        ],\n        \"time\": \"10:00\",\n        \"timezone\": \"Europe/London\",\n        \"weekdays\": [\n          1\n        ]\n      }\n    },\n    \"replyProfileId\": \"replyProfileId\",\n    \"replyToEmail\": \"replyToEmail\",\n    \"replyToName\": \"replyToName\",\n    \"senderProfileId\": \"senderProfileId\",\n    \"sendingWindow\": {\n      \"days\": [\n        \"monday\",\n        \"tuesday\",\n        \"wednesday\",\n        \"thursday\",\n        \"friday\"\n      ],\n      \"enabled\": true,\n      \"endTime\": \"20:00\",\n      \"startTime\": \"08:00\",\n      \"timezone\": \"Europe/Kiev\"\n    },\n    \"sendToNotSubscribed\": true,\n    \"showSequenceUnsubscribeLink\": true,\n    \"status\": \"draft\",\n    \"stopCondition\": {\n      \"matchConfig\": {\n        \"mode\": \"event_property_filter\",\n        \"propertyFilters\": [\n          {\n            \"operator\": \"exists\",\n            \"path\": \"quota_used\"\n          }\n        ]\n      },\n      \"type\": \"none\",\n      \"value\": \"saas.purchase\"\n    },\n    \"subscriberUpdateCount\": 1,\n    \"trigger\": \"trigger_list\",\n    \"triggerConfig\": {\n      \"key\": \"value\"\n    },\n    \"updatedAt\": \"2024-01-15T09:30:00Z\",\n    \"userCancellable\": true\n  },\n  \"success\": true\n}",
+        "body": "{\n  \"sequence\": {\n    \"abTestCount\": 1,\n    \"acceptsNewEnrollments\": true,\n    \"activeSubscribersOnly\": true,\n    \"audienceAutoEnroll\": {\n      \"audience\": {\n        \"includedSubscriberIds\": [\n          \"sub_abc123\",\n          \"sub_def456\"\n        ],\n        \"listIds\": [\n          \"list_abc123\"\n        ],\n        \"segmentId\": \"seg_abc123\",\n        \"type\": \"all\"\n      },\n      \"enabled\": true,\n      \"enabledAt\": \"2024-01-15T09:30:00Z\",\n      \"endedAt\": \"2024-01-15T09:30:00Z\",\n      \"endedReason\": \"countdown_ended\",\n      \"lastSyncedAt\": \"2024-01-15T09:30:00Z\",\n      \"startsAt\": \"2024-01-15T09:30:00Z\"\n    },\n    \"bccEmails\": [\n      \"cs-team@example.com\"\n    ],\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"description\": \"description\",\n    \"discountCount\": 1,\n    \"edges\": [\n      {\n        \"condition\": {\n          \"branchId\": \"branch-0\"\n        },\n        \"sourceNodeId\": \"node_trigger\",\n        \"targetNodeId\": \"node_welcome_email\"\n      }\n    ],\n    \"effectiveStatus\": \"draft\",\n    \"effectiveStatusSummary\": \"effectiveStatusSummary\",\n    \"emailCount\": 2,\n    \"emails\": [\n      {\n        \"abTest\": {\n          \"contentEditing\": {\n            \"note\": \"note\",\n            \"readTool\": \"get_ab_test\",\n            \"requiredScopes\": [\n              \"ab_tests:read\",\n              \"ab_tests:write\",\n              \"sequences:write\"\n            ],\n            \"writeTool\": \"update_ab_test_variant\"\n          },\n          \"id\": \"ab_abc123\",\n          \"status\": \"testing\",\n          \"variantCount\": 2,\n          \"variants\": [\n            {\n              \"blockCount\": 4,\n              \"blocks\": [\n                {\n                  \"conditions\": [\n                    {\n                      \"field\": \"variable\",\n                      \"id\": \"c1\",\n                      \"operator\": \"is\",\n                      \"value\": \"plan:pro\"\n                    }\n                  ],\n                  \"content\": \"<h1>Hello</h1>\",\n                  \"id\": \"block_123\",\n                  \"styles\": {\n                    \"backgroundColor\": \"#f8fafc\",\n                    \"backgroundOpacity\": 80,\n                    \"borderColor\": \"#cbd5e1\",\n                    \"borderRadius\": 12,\n                    \"borderWidth\": 1,\n                    \"textColor\": \"#111827\"\n                  },\n                  \"type\": \"text\"\n                }\n              ],\n              \"emailId\": \"email_variant_b\",\n              \"subject\": \"Your pick is waiting\",\n              \"variantId\": \"var_b\",\n              \"variantLabel\": \"B\"\n            }\n          ],\n          \"winnerCriteria\": \"click_rate\"\n        },\n        \"attachments\": [\n          {\n            \"filename\": \"guide.pdf\",\n            \"path\": \"https://example.com/files/guide.pdf\"\n          }\n        ],\n        \"blocks\": [\n          {\n            \"conditions\": [\n              {\n                \"field\": \"variable\",\n                \"id\": \"c1\",\n                \"operator\": \"is\",\n                \"value\": \"plan:pro\"\n              }\n            ],\n            \"content\": \"<h1>Hello</h1>\",\n            \"id\": \"block_123\",\n            \"styles\": {\n              \"backgroundColor\": \"#f8fafc\",\n              \"backgroundOpacity\": 80,\n              \"borderColor\": \"#cbd5e1\",\n              \"borderRadius\": 12,\n              \"borderWidth\": 1,\n              \"textColor\": \"#111827\"\n            },\n            \"type\": \"text\"\n          }\n        ],\n        \"delayDescription\": \"Wait 3 days\",\n        \"delayDisplay\": \"3 days\",\n        \"delayMs\": 259200000,\n        \"delayNodeId\": \"node_delay_abc123\",\n        \"emailId\": \"email_abc123\",\n        \"name\": \"Welcome Sequence - Email 1\",\n        \"nodeId\": \"node_abc123\",\n        \"previewText\": \"Start here\",\n        \"stepNumber\": 1,\n        \"structuralStepNumber\": 1,\n        \"subject\": \"Welcome to Acme\",\n        \"waitUntil\": {\n          \"days\": 1,\n          \"field\": \"renews_at\",\n          \"hours\": 2,\n          \"minutes\": 30,\n          \"offset\": {\n            \"days\": 1,\n            \"hours\": 2,\n            \"minutes\": 30\n          },\n          \"untilDateField\": \"subscription.renews_at\"\n        },\n        \"waitUntilKeyDate\": {\n          \"days\": 7,\n          \"hours\": 0,\n          \"key\": \"black_friday_starts\",\n          \"minutes\": 0,\n          \"offset\": {\n            \"days\": 1,\n            \"hours\": 2,\n            \"minutes\": 30\n          },\n          \"untilKeyDate\": \"black_friday_starts\"\n        },\n        \"waitUntilWeekday\": {\n          \"day\": \"sunday\",\n          \"days\": [\n            \"sunday\"\n          ],\n          \"endTime\": \"12:00\",\n          \"minimumWait\": {\n            \"days\": 6\n          },\n          \"startTime\": \"09:00\",\n          \"timezone\": \"America/Los_Angeles\",\n          \"untilEndTime\": \"12:00\",\n          \"untilStartTime\": \"09:00\",\n          \"untilTimezone\": \"America/Los_Angeles\"\n        }\n      }\n    ],\n    \"enrichedCount\": 2,\n    \"enrichmentStatus\": \"pending\",\n    \"enrollmentPaused\": true,\n    \"frequencyCapEnabled\": true,\n    \"fromEmail\": \"fromEmail\",\n    \"fromName\": \"fromName\",\n    \"graphRevision\": \"75afbbfe05c1a96dc4f167eecc80b14113a3b76b47fb1b193492ddcd2b1d3e21\",\n    \"id\": \"seq_abc123\",\n    \"importReview\": {\n      \"declined\": 1,\n      \"inReview\": 1\n    },\n    \"key\": \"key\",\n    \"keyDates\": {\n      \"dates\": [\n        {\n          \"at\": \"2024-01-15T09:30:00Z\",\n          \"key\": \"black_friday_starts\",\n          \"label\": \"Black Friday starts\"\n        }\n      ],\n      \"timezone\": \"America/New_York\"\n    },\n    \"labelIds\": [\n      \"labelIds\"\n    ],\n    \"labels\": [\n      \"labels\"\n    ],\n    \"managedBy\": \"dashboard\",\n    \"name\": \"Welcome Sequence\",\n    \"nodes\": [\n      {\n        \"automationId\": \"seq_abc123\",\n        \"id\": \"node_abc123\",\n        \"nodeType\": \"action_email\",\n        \"position\": {\n          \"x\": 300,\n          \"y\": 150\n        },\n        \"structuralStepNumber\": 1,\n        \"updateHints\": {\n          \"tool\": \"update_sequence_node\"\n        }\n      }\n    ],\n    \"pausedAt\": \"2024-01-15T09:30:00Z\",\n    \"pausedByUser\": {\n      \"email\": \"email\",\n      \"id\": \"id\",\n      \"name\": \"name\"\n    },\n    \"pausedByUserId\": \"pausedByUserId\",\n    \"pauseReason\": \"pauseReason\",\n    \"pauseSource\": \"pauseSource\",\n    \"processesExistingEnrollments\": true,\n    \"publicName\": \"Getting Started\",\n    \"recurringEnrollment\": {\n      \"audience\": {\n        \"includedSubscriberIds\": [\n          \"sub_abc123\",\n          \"sub_def456\"\n        ],\n        \"listIds\": [\n          \"list_abc123\"\n        ],\n        \"segmentId\": \"seg_abc123\",\n        \"type\": \"all\"\n      },\n      \"enabled\": true,\n      \"enabledAt\": \"2024-01-15T09:30:00Z\",\n      \"endsAt\": \"2024-01-15T09:30:00Z\",\n      \"lastRunAt\": \"2024-01-15T09:30:00Z\",\n      \"lastRunId\": \"lastRunId\",\n      \"lastSkippedAt\": \"2024-01-15T09:30:00Z\",\n      \"lastSkipReason\": \"not_accepting\",\n      \"nextRunAt\": \"2024-01-15T09:30:00Z\",\n      \"schedule\": {\n        \"frequency\": \"daily\",\n        \"monthDays\": [\n          1,\n          \"last\"\n        ],\n        \"time\": \"10:00\",\n        \"timezone\": \"Europe/London\",\n        \"weekdays\": [\n          1\n        ]\n      }\n    },\n    \"replyProfileId\": \"replyProfileId\",\n    \"replyToEmail\": \"replyToEmail\",\n    \"replyToName\": \"replyToName\",\n    \"senderProfileId\": \"senderProfileId\",\n    \"sendingWindow\": {\n      \"days\": [\n        \"monday\",\n        \"tuesday\",\n        \"wednesday\",\n        \"thursday\",\n        \"friday\"\n      ],\n      \"enabled\": true,\n      \"endTime\": \"20:00\",\n      \"startTime\": \"08:00\",\n      \"timezone\": \"Europe/Kiev\"\n    },\n    \"sendToNotSubscribed\": true,\n    \"sequenceUnsubscribeRedirectUrl\": \"sequenceUnsubscribeRedirectUrl\",\n    \"showSequenceUnsubscribeLink\": true,\n    \"status\": \"draft\",\n    \"stopCondition\": {\n      \"matchConfig\": {\n        \"mode\": \"event_property_filter\",\n        \"propertyFilters\": [\n          {\n            \"operator\": \"exists\",\n            \"path\": \"quota_used\"\n          }\n        ]\n      },\n      \"type\": \"none\",\n      \"value\": \"saas.purchase\"\n    },\n    \"subscriberUpdateCount\": 1,\n    \"trigger\": \"trigger_list\",\n    \"triggerConfig\": {\n      \"key\": \"value\"\n    },\n    \"updatedAt\": \"2024-01-15T09:30:00Z\",\n    \"userCancellable\": true\n  },\n  \"success\": true\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -12257,7 +12459,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"definition\": {\n    \"connections\": [\n      {\n        \"from\": \"from\",\n        \"to\": \"to\"\n      }\n    ],\n    \"description\": \"description\",\n    \"id\": \"id\",\n    \"key\": \"key\",\n    \"managedBy\": \"code\",\n    \"name\": \"name\",\n    \"settings\": {\n      \"activeSubscribersOnly\": true,\n      \"bccEmails\": [\n        \"bccEmails\"\n      ],\n      \"enrollmentFieldPath\": \"enrollmentFieldPath\",\n      \"enrollmentMode\": \"unlimited\",\n      \"frequencyCapEnabled\": true,\n      \"publicName\": \"publicName\",\n      \"replyProfileId\": \"replyProfileId\",\n      \"senderProfileId\": \"senderProfileId\",\n      \"sendingWindow\": {\n        \"key\": \"value\"\n      },\n      \"sendToNotSubscribed\": true,\n      \"showSequenceUnsubscribeLink\": true,\n      \"stopCondition\": {\n        \"type\": \"type\"\n      },\n      \"userCancellable\": true\n    },\n    \"status\": \"status\",\n    \"steps\": [\n      {\n        \"key\": \"key\"\n      }\n    ],\n    \"trigger\": {\n      \"config\": {\n        \"key\": \"value\"\n      },\n      \"event\": \"event\",\n      \"key\": \"key\",\n      \"label\": \"label\",\n      \"list\": \"list\",\n      \"manual\": true,\n      \"segment\": \"segment\",\n      \"tag\": \"tag\",\n      \"type\": \"type\",\n      \"where\": [\n        {\n          \"key\": \"value\"\n        }\n      ]\n    }\n  },\n  \"format\": \"readable\",\n  \"success\": true\n}",
+        "body": "{\n  \"definition\": {\n    \"connections\": [\n      {\n        \"from\": \"from\",\n        \"to\": \"to\"\n      }\n    ],\n    \"description\": \"description\",\n    \"id\": \"id\",\n    \"key\": \"key\",\n    \"managedBy\": \"code\",\n    \"name\": \"name\",\n    \"settings\": {\n      \"activeSubscribersOnly\": true,\n      \"bccEmails\": [\n        \"bccEmails\"\n      ],\n      \"enrollmentFieldPath\": \"enrollmentFieldPath\",\n      \"enrollmentMode\": \"unlimited\",\n      \"frequencyCapEnabled\": true,\n      \"publicName\": \"publicName\",\n      \"replyProfileId\": \"replyProfileId\",\n      \"senderProfileId\": \"senderProfileId\",\n      \"sendingWindow\": {\n        \"key\": \"value\"\n      },\n      \"sendToNotSubscribed\": true,\n      \"sequenceUnsubscribeRedirectUrl\": \"sequenceUnsubscribeRedirectUrl\",\n      \"showSequenceUnsubscribeLink\": true,\n      \"stopCondition\": {\n        \"type\": \"type\"\n      },\n      \"userCancellable\": true\n    },\n    \"status\": \"status\",\n    \"steps\": [\n      {\n        \"key\": \"key\"\n      }\n    ],\n    \"trigger\": {\n      \"config\": {\n        \"key\": \"value\"\n      },\n      \"event\": \"event\",\n      \"key\": \"key\",\n      \"label\": \"label\",\n      \"list\": \"list\",\n      \"manual\": true,\n      \"segment\": \"segment\",\n      \"tag\": \"tag\",\n      \"type\": \"type\",\n      \"where\": [\n        {\n          \"key\": \"value\"\n        }\n      ]\n    }\n  },\n  \"format\": \"readable\",\n  \"success\": true\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -12293,7 +12495,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"definition\": {\n    \"connections\": [\n      {\n        \"from\": \"from\",\n        \"to\": \"to\"\n      }\n    ],\n    \"description\": \"description\",\n    \"id\": \"id\",\n    \"key\": \"key\",\n    \"managedBy\": \"code\",\n    \"name\": \"name\",\n    \"settings\": {\n      \"activeSubscribersOnly\": true,\n      \"bccEmails\": [\n        \"bccEmails\"\n      ],\n      \"enrollmentFieldPath\": \"enrollmentFieldPath\",\n      \"enrollmentMode\": \"unlimited\",\n      \"frequencyCapEnabled\": true,\n      \"publicName\": \"publicName\",\n      \"replyProfileId\": \"replyProfileId\",\n      \"senderProfileId\": \"senderProfileId\",\n      \"sendingWindow\": {\n        \"key\": \"value\"\n      },\n      \"sendToNotSubscribed\": true,\n      \"showSequenceUnsubscribeLink\": true,\n      \"stopCondition\": {\n        \"type\": \"type\"\n      },\n      \"userCancellable\": true\n    },\n    \"status\": \"status\",\n    \"steps\": [\n      {\n        \"key\": \"key\"\n      }\n    ],\n    \"trigger\": {\n      \"config\": {\n        \"key\": \"value\"\n      },\n      \"event\": \"event\",\n      \"key\": \"key\",\n      \"label\": \"label\",\n      \"list\": \"list\",\n      \"manual\": true,\n      \"segment\": \"segment\",\n      \"tag\": \"tag\",\n      \"type\": \"type\",\n      \"where\": [\n        {\n          \"key\": \"value\"\n        }\n      ]\n    }\n  },\n  \"format\": \"readable\",\n  \"success\": true\n}",
+        "body": "{\n  \"definition\": {\n    \"connections\": [\n      {\n        \"from\": \"from\",\n        \"to\": \"to\"\n      }\n    ],\n    \"description\": \"description\",\n    \"id\": \"id\",\n    \"key\": \"key\",\n    \"managedBy\": \"code\",\n    \"name\": \"name\",\n    \"settings\": {\n      \"activeSubscribersOnly\": true,\n      \"bccEmails\": [\n        \"bccEmails\"\n      ],\n      \"enrollmentFieldPath\": \"enrollmentFieldPath\",\n      \"enrollmentMode\": \"unlimited\",\n      \"frequencyCapEnabled\": true,\n      \"publicName\": \"publicName\",\n      \"replyProfileId\": \"replyProfileId\",\n      \"senderProfileId\": \"senderProfileId\",\n      \"sendingWindow\": {\n        \"key\": \"value\"\n      },\n      \"sendToNotSubscribed\": true,\n      \"sequenceUnsubscribeRedirectUrl\": \"sequenceUnsubscribeRedirectUrl\",\n      \"showSequenceUnsubscribeLink\": true,\n      \"stopCondition\": {\n        \"type\": \"type\"\n      },\n      \"userCancellable\": true\n    },\n    \"status\": \"status\",\n    \"steps\": [\n      {\n        \"key\": \"key\"\n      }\n    ],\n    \"trigger\": {\n      \"config\": {\n        \"key\": \"value\"\n      },\n      \"event\": \"event\",\n      \"key\": \"key\",\n      \"label\": \"label\",\n      \"list\": \"list\",\n      \"manual\": true,\n      \"segment\": \"segment\",\n      \"tag\": \"tag\",\n      \"type\": \"type\",\n      \"where\": [\n        {\n          \"key\": \"value\"\n        }\n      ]\n    }\n  },\n  \"format\": \"readable\",\n  \"success\": true\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -12702,7 +12904,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"pagination\": {\n    \"count\": 1,\n    \"hasMore\": true,\n    \"limit\": 1,\n    \"offset\": 1,\n    \"page\": 1,\n    \"total\": 1,\n    \"totalPages\": 3\n  },\n  \"sequences\": [\n    {\n      \"acceptsNewEnrollments\": true,\n      \"activeSubscribersOnly\": true,\n      \"audienceAutoEnroll\": {\n        \"audience\": {\n          \"includedSubscriberIds\": [\n            \"sub_abc123\",\n            \"sub_def456\"\n          ],\n          \"listIds\": [\n            \"list_abc123\"\n          ],\n          \"segmentId\": \"seg_abc123\",\n          \"type\": \"all\"\n        },\n        \"enabled\": true\n      },\n      \"bccEmails\": [\n        \"cs-team@example.com\"\n      ],\n      \"createdAt\": \"2024-01-15T09:30:00Z\",\n      \"description\": \"description\",\n      \"effectiveStatus\": \"draft\",\n      \"effectiveStatusSummary\": \"effectiveStatusSummary\",\n      \"emailCount\": 5,\n      \"enrollmentPaused\": true,\n      \"frequencyCapEnabled\": true,\n      \"fromEmail\": \"fromEmail\",\n      \"fromName\": \"fromName\",\n      \"id\": \"seq_abc123\",\n      \"key\": \"key\",\n      \"keyDates\": {\n        \"dates\": [\n          {\n            \"at\": \"2024-01-15T09:30:00Z\",\n            \"key\": \"black_friday_starts\",\n            \"label\": \"Black Friday starts\"\n          }\n        ],\n        \"timezone\": \"America/New_York\"\n      },\n      \"labelIds\": [\n        \"labelIds\"\n      ],\n      \"labels\": [\n        \"labels\"\n      ],\n      \"managedBy\": \"dashboard\",\n      \"name\": \"Welcome Sequence\",\n      \"pausedAt\": \"2024-01-15T09:30:00Z\",\n      \"pausedByUserId\": \"pausedByUserId\",\n      \"pauseReason\": \"pauseReason\",\n      \"pauseSource\": \"pauseSource\",\n      \"processesExistingEnrollments\": true,\n      \"publicName\": \"Getting Started\",\n      \"recurringEnrollment\": {\n        \"audience\": {\n          \"includedSubscriberIds\": [\n            \"sub_abc123\",\n            \"sub_def456\"\n          ],\n          \"listIds\": [\n            \"list_abc123\"\n          ],\n          \"segmentId\": \"seg_abc123\",\n          \"type\": \"all\"\n        },\n        \"enabled\": true,\n        \"schedule\": {\n          \"frequency\": \"daily\",\n          \"monthDays\": [\n            1,\n            \"last\"\n          ],\n          \"time\": \"10:00\",\n          \"timezone\": \"Europe/London\",\n          \"weekdays\": [\n            1\n          ]\n        }\n      },\n      \"replyProfileId\": \"replyProfileId\",\n      \"replyToEmail\": \"replyToEmail\",\n      \"replyToName\": \"replyToName\",\n      \"senderProfileId\": \"senderProfileId\",\n      \"sendingWindow\": {\n        \"days\": [\n          \"monday\",\n          \"tuesday\",\n          \"wednesday\",\n          \"thursday\",\n          \"friday\"\n        ],\n        \"enabled\": true,\n        \"endTime\": \"20:00\",\n        \"startTime\": \"08:00\",\n        \"timezone\": \"Europe/Kiev\"\n      },\n      \"sendToNotSubscribed\": true,\n      \"showSequenceUnsubscribeLink\": true,\n      \"status\": \"draft\",\n      \"trigger\": \"trigger_list\",\n      \"triggerConfig\": {\n        \"key\": \"value\"\n      },\n      \"updatedAt\": \"2024-01-15T09:30:00Z\",\n      \"userCancellable\": true\n    }\n  ],\n  \"success\": true\n}",
+        "body": "{\n  \"pagination\": {\n    \"count\": 1,\n    \"hasMore\": true,\n    \"limit\": 1,\n    \"offset\": 1,\n    \"page\": 1,\n    \"total\": 1,\n    \"totalPages\": 3\n  },\n  \"sequences\": [\n    {\n      \"acceptsNewEnrollments\": true,\n      \"activeSubscribersOnly\": true,\n      \"audienceAutoEnroll\": {\n        \"audience\": {\n          \"includedSubscriberIds\": [\n            \"sub_abc123\",\n            \"sub_def456\"\n          ],\n          \"listIds\": [\n            \"list_abc123\"\n          ],\n          \"segmentId\": \"seg_abc123\",\n          \"type\": \"all\"\n        },\n        \"enabled\": true\n      },\n      \"bccEmails\": [\n        \"cs-team@example.com\"\n      ],\n      \"createdAt\": \"2024-01-15T09:30:00Z\",\n      \"description\": \"description\",\n      \"effectiveStatus\": \"draft\",\n      \"effectiveStatusSummary\": \"effectiveStatusSummary\",\n      \"emailCount\": 5,\n      \"enrollmentPaused\": true,\n      \"frequencyCapEnabled\": true,\n      \"fromEmail\": \"fromEmail\",\n      \"fromName\": \"fromName\",\n      \"id\": \"seq_abc123\",\n      \"key\": \"key\",\n      \"keyDates\": {\n        \"dates\": [\n          {\n            \"at\": \"2024-01-15T09:30:00Z\",\n            \"key\": \"black_friday_starts\",\n            \"label\": \"Black Friday starts\"\n          }\n        ],\n        \"timezone\": \"America/New_York\"\n      },\n      \"labelIds\": [\n        \"labelIds\"\n      ],\n      \"labels\": [\n        \"labels\"\n      ],\n      \"managedBy\": \"dashboard\",\n      \"name\": \"Welcome Sequence\",\n      \"pausedAt\": \"2024-01-15T09:30:00Z\",\n      \"pausedByUserId\": \"pausedByUserId\",\n      \"pauseReason\": \"pauseReason\",\n      \"pauseSource\": \"pauseSource\",\n      \"processesExistingEnrollments\": true,\n      \"publicName\": \"Getting Started\",\n      \"recurringEnrollment\": {\n        \"audience\": {\n          \"includedSubscriberIds\": [\n            \"sub_abc123\",\n            \"sub_def456\"\n          ],\n          \"listIds\": [\n            \"list_abc123\"\n          ],\n          \"segmentId\": \"seg_abc123\",\n          \"type\": \"all\"\n        },\n        \"enabled\": true,\n        \"schedule\": {\n          \"frequency\": \"daily\",\n          \"monthDays\": [\n            1,\n            \"last\"\n          ],\n          \"time\": \"10:00\",\n          \"timezone\": \"Europe/London\",\n          \"weekdays\": [\n            1\n          ]\n        }\n      },\n      \"replyProfileId\": \"replyProfileId\",\n      \"replyToEmail\": \"replyToEmail\",\n      \"replyToName\": \"replyToName\",\n      \"senderProfileId\": \"senderProfileId\",\n      \"sendingWindow\": {\n        \"days\": [\n          \"monday\",\n          \"tuesday\",\n          \"wednesday\",\n          \"thursday\",\n          \"friday\"\n        ],\n        \"enabled\": true,\n        \"endTime\": \"20:00\",\n        \"startTime\": \"08:00\",\n        \"timezone\": \"Europe/Kiev\"\n      },\n      \"sendToNotSubscribed\": true,\n      \"sequenceUnsubscribeRedirectUrl\": \"sequenceUnsubscribeRedirectUrl\",\n      \"showSequenceUnsubscribeLink\": true,\n      \"status\": \"draft\",\n      \"trigger\": \"trigger_list\",\n      \"triggerConfig\": {\n        \"key\": \"value\"\n      },\n      \"updatedAt\": \"2024-01-15T09:30:00Z\",\n      \"userCancellable\": true\n    }\n  ],\n  \"success\": true\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -13634,7 +13836,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"sequence\": {\n    \"acceptsNewEnrollments\": true,\n    \"activeSubscribersOnly\": true,\n    \"audienceAutoEnroll\": {\n      \"audience\": {\n        \"includedSubscriberIds\": [\n          \"sub_abc123\",\n          \"sub_def456\"\n        ],\n        \"listIds\": [\n          \"list_abc123\"\n        ],\n        \"segmentId\": \"seg_abc123\",\n        \"type\": \"all\"\n      },\n      \"enabled\": true,\n      \"enabledAt\": \"2024-01-15T09:30:00Z\",\n      \"endedAt\": \"2024-01-15T09:30:00Z\",\n      \"endedReason\": \"countdown_ended\",\n      \"lastSyncedAt\": \"2024-01-15T09:30:00Z\",\n      \"startsAt\": \"2024-01-15T09:30:00Z\"\n    },\n    \"bccEmails\": [\n      \"cs-team@example.com\"\n    ],\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"description\": \"description\",\n    \"effectiveStatus\": \"draft\",\n    \"effectiveStatusSummary\": \"effectiveStatusSummary\",\n    \"enrollmentPaused\": true,\n    \"frequencyCapEnabled\": true,\n    \"fromEmail\": \"fromEmail\",\n    \"fromName\": \"fromName\",\n    \"id\": \"seq_abc123\",\n    \"key\": \"key\",\n    \"keyDates\": {\n      \"dates\": [\n        {\n          \"at\": \"2024-01-15T09:30:00Z\",\n          \"key\": \"black_friday_starts\",\n          \"label\": \"Black Friday starts\"\n        }\n      ],\n      \"timezone\": \"America/New_York\"\n    },\n    \"labelIds\": [\n      \"labelIds\"\n    ],\n    \"labels\": [\n      \"labels\"\n    ],\n    \"managedBy\": \"dashboard\",\n    \"name\": \"Welcome Sequence\",\n    \"pausedAt\": \"2024-01-15T09:30:00Z\",\n    \"pausedByUser\": {\n      \"email\": \"email\",\n      \"id\": \"id\",\n      \"name\": \"name\"\n    },\n    \"pausedByUserId\": \"pausedByUserId\",\n    \"pauseReason\": \"pauseReason\",\n    \"pauseSource\": \"pauseSource\",\n    \"processesExistingEnrollments\": true,\n    \"publicName\": \"Getting Started\",\n    \"recurringEnrollment\": {\n      \"audience\": {\n        \"includedSubscriberIds\": [\n          \"sub_abc123\",\n          \"sub_def456\"\n        ],\n        \"listIds\": [\n          \"list_abc123\"\n        ],\n        \"segmentId\": \"seg_abc123\",\n        \"type\": \"all\"\n      },\n      \"enabled\": true,\n      \"enabledAt\": \"2024-01-15T09:30:00Z\",\n      \"endsAt\": \"2024-01-15T09:30:00Z\",\n      \"lastRunAt\": \"2024-01-15T09:30:00Z\",\n      \"lastRunId\": \"lastRunId\",\n      \"lastSkippedAt\": \"2024-01-15T09:30:00Z\",\n      \"lastSkipReason\": \"not_accepting\",\n      \"nextRunAt\": \"2024-01-15T09:30:00Z\",\n      \"schedule\": {\n        \"frequency\": \"daily\",\n        \"monthDays\": [\n          1,\n          \"last\"\n        ],\n        \"time\": \"10:00\",\n        \"timezone\": \"Europe/London\",\n        \"weekdays\": [\n          1\n        ]\n      }\n    },\n    \"replyProfileId\": \"replyProfileId\",\n    \"replyToEmail\": \"replyToEmail\",\n    \"replyToName\": \"replyToName\",\n    \"senderProfileId\": \"senderProfileId\",\n    \"sendingWindow\": {\n      \"days\": [\n        \"monday\",\n        \"tuesday\",\n        \"wednesday\",\n        \"thursday\",\n        \"friday\"\n      ],\n      \"enabled\": true,\n      \"endTime\": \"20:00\",\n      \"startTime\": \"08:00\",\n      \"timezone\": \"Europe/Kiev\"\n    },\n    \"sendToNotSubscribed\": true,\n    \"showSequenceUnsubscribeLink\": true,\n    \"status\": \"draft\",\n    \"trigger\": \"trigger_list\",\n    \"triggerConfig\": {\n      \"key\": \"value\"\n    },\n    \"updatedAt\": \"2024-01-15T09:30:00Z\",\n    \"userCancellable\": true\n  },\n  \"success\": true\n}",
+        "body": "{\n  \"sequence\": {\n    \"acceptsNewEnrollments\": true,\n    \"activeSubscribersOnly\": true,\n    \"audienceAutoEnroll\": {\n      \"audience\": {\n        \"includedSubscriberIds\": [\n          \"sub_abc123\",\n          \"sub_def456\"\n        ],\n        \"listIds\": [\n          \"list_abc123\"\n        ],\n        \"segmentId\": \"seg_abc123\",\n        \"type\": \"all\"\n      },\n      \"enabled\": true,\n      \"enabledAt\": \"2024-01-15T09:30:00Z\",\n      \"endedAt\": \"2024-01-15T09:30:00Z\",\n      \"endedReason\": \"countdown_ended\",\n      \"lastSyncedAt\": \"2024-01-15T09:30:00Z\",\n      \"startsAt\": \"2024-01-15T09:30:00Z\"\n    },\n    \"bccEmails\": [\n      \"cs-team@example.com\"\n    ],\n    \"createdAt\": \"2024-01-15T09:30:00Z\",\n    \"description\": \"description\",\n    \"effectiveStatus\": \"draft\",\n    \"effectiveStatusSummary\": \"effectiveStatusSummary\",\n    \"enrollmentPaused\": true,\n    \"frequencyCapEnabled\": true,\n    \"fromEmail\": \"fromEmail\",\n    \"fromName\": \"fromName\",\n    \"id\": \"seq_abc123\",\n    \"key\": \"key\",\n    \"keyDates\": {\n      \"dates\": [\n        {\n          \"at\": \"2024-01-15T09:30:00Z\",\n          \"key\": \"black_friday_starts\",\n          \"label\": \"Black Friday starts\"\n        }\n      ],\n      \"timezone\": \"America/New_York\"\n    },\n    \"labelIds\": [\n      \"labelIds\"\n    ],\n    \"labels\": [\n      \"labels\"\n    ],\n    \"managedBy\": \"dashboard\",\n    \"name\": \"Welcome Sequence\",\n    \"pausedAt\": \"2024-01-15T09:30:00Z\",\n    \"pausedByUser\": {\n      \"email\": \"email\",\n      \"id\": \"id\",\n      \"name\": \"name\"\n    },\n    \"pausedByUserId\": \"pausedByUserId\",\n    \"pauseReason\": \"pauseReason\",\n    \"pauseSource\": \"pauseSource\",\n    \"processesExistingEnrollments\": true,\n    \"publicName\": \"Getting Started\",\n    \"recurringEnrollment\": {\n      \"audience\": {\n        \"includedSubscriberIds\": [\n          \"sub_abc123\",\n          \"sub_def456\"\n        ],\n        \"listIds\": [\n          \"list_abc123\"\n        ],\n        \"segmentId\": \"seg_abc123\",\n        \"type\": \"all\"\n      },\n      \"enabled\": true,\n      \"enabledAt\": \"2024-01-15T09:30:00Z\",\n      \"endsAt\": \"2024-01-15T09:30:00Z\",\n      \"lastRunAt\": \"2024-01-15T09:30:00Z\",\n      \"lastRunId\": \"lastRunId\",\n      \"lastSkippedAt\": \"2024-01-15T09:30:00Z\",\n      \"lastSkipReason\": \"not_accepting\",\n      \"nextRunAt\": \"2024-01-15T09:30:00Z\",\n      \"schedule\": {\n        \"frequency\": \"daily\",\n        \"monthDays\": [\n          1,\n          \"last\"\n        ],\n        \"time\": \"10:00\",\n        \"timezone\": \"Europe/London\",\n        \"weekdays\": [\n          1\n        ]\n      }\n    },\n    \"replyProfileId\": \"replyProfileId\",\n    \"replyToEmail\": \"replyToEmail\",\n    \"replyToName\": \"replyToName\",\n    \"senderProfileId\": \"senderProfileId\",\n    \"sendingWindow\": {\n      \"days\": [\n        \"monday\",\n        \"tuesday\",\n        \"wednesday\",\n        \"thursday\",\n        \"friday\"\n      ],\n      \"enabled\": true,\n      \"endTime\": \"20:00\",\n      \"startTime\": \"08:00\",\n      \"timezone\": \"Europe/Kiev\"\n    },\n    \"sendToNotSubscribed\": true,\n    \"sequenceUnsubscribeRedirectUrl\": \"sequenceUnsubscribeRedirectUrl\",\n    \"showSequenceUnsubscribeLink\": true,\n    \"status\": \"draft\",\n    \"trigger\": \"trigger_list\",\n    \"triggerConfig\": {\n      \"key\": \"value\"\n    },\n    \"updatedAt\": \"2024-01-15T09:30:00Z\",\n    \"userCancellable\": true\n  },\n  \"success\": true\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -14692,6 +14894,74 @@
       }
     },
     {
+      "id": "073a4afb-de24-4306-98ee-8d0fa50ede3a",
+      "name": "Read a contact’s lead score - default",
+      "request": {
+        "urlPathTemplate": "/lead-scoring/subscribers/{id}",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        },
+        "pathParameters": {
+          "id": {
+            "equalTo": "id"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"decayAt\": \"2024-01-15T09:30:00Z\",\n    \"enabled\": true,\n    \"history\": [\n      {\n        \"changedAt\": \"2024-01-15T09:30:00Z\",\n        \"cursor\": 1,\n        \"entered\": [\n          \"entered\"\n        ],\n        \"exited\": [\n          \"exited\"\n        ],\n        \"live\": true,\n        \"previousScore\": 1,\n        \"qualified\": [\n          \"qualified\"\n        ],\n        \"reasons\": [\n          {\n            \"label\": \"label\",\n            \"points\": 1\n          }\n        ],\n        \"revision\": 1,\n        \"score\": 1,\n        \"subscriberId\": \"subscriberId\"\n      }\n    ],\n    \"lastActivity\": \"2024-01-15T09:30:00Z\",\n    \"profile\": [\n      {\n        \"label\": \"label\",\n        \"points\": 1\n      }\n    ],\n    \"qualified\": [\n      \"qualified\"\n    ],\n    \"refreshing\": true,\n    \"score\": 1,\n    \"stalled\": true,\n    \"subscriberId\": \"subscriberId\"\n  },\n  \"success\": true\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "073a4afb-de24-4306-98ee-8d0fa50ede3a",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "e8135aeb-0ac1-4256-8b45-21878d8cdf59",
+      "name": "Read lead scoring rules - default",
+      "request": {
+        "urlPathTemplate": "/lead-scoring",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"config\": {\n      \"decay\": {\n        \"days\": 1,\n        \"points\": 1\n      },\n      \"enabled\": true,\n      \"rules\": [\n        {\n          \"name\": \"name\",\n          \"points\": 1,\n          \"type\": \"event\"\n        }\n      ],\n      \"thresholds\": [\n        {\n          \"name\": \"name\",\n          \"notifyUserId\": null,\n          \"score\": 1,\n          \"sequenceId\": null\n        }\n      ]\n    },\n    \"preset\": {\n      \"decay\": {\n        \"days\": 1,\n        \"points\": 1\n      },\n      \"enabled\": true,\n      \"rules\": [\n        {\n          \"name\": \"name\",\n          \"points\": 1,\n          \"type\": \"event\"\n        }\n      ],\n      \"thresholds\": [\n        {\n          \"name\": \"name\",\n          \"notifyUserId\": null,\n          \"score\": 1,\n          \"sequenceId\": null\n        }\n      ]\n    },\n    \"refreshing\": true,\n    \"revision\": 1,\n    \"stalled\": true\n  },\n  \"success\": true\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "e8135aeb-0ac1-4256-8b45-21878d8cdf59",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
       "id": "88b64584-1f15-4a8e-92a0-a170d8d18072",
       "name": "Get a subscriber operation - default",
       "request": {
@@ -14810,6 +15080,70 @@
         }
       },
       "uuid": "1318a824-dd5b-460f-903a-d869105e3d9d",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "59b290d7-0dcf-4cea-ac71-229bb95e14c4",
+      "name": "List qualification destinations - default",
+      "request": {
+        "urlPathTemplate": "/lead-scoring/destinations",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"members\": [\n      {\n        \"id\": \"id\",\n        \"name\": \"name\"\n      }\n    ],\n    \"sequences\": [\n      {\n        \"id\": \"id\",\n        \"name\": \"name\"\n      }\n    ]\n  },\n  \"success\": true\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "59b290d7-0dcf-4cea-ac71-229bb95e14c4",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      },
+      "postServeActions": []
+    },
+    {
+      "id": "8548cc35-874f-4123-995f-2d4b3fd80667",
+      "name": "List lead score changes - default",
+      "request": {
+        "urlPathTemplate": "/lead-scoring/changes",
+        "method": "GET",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"items\": [\n      {\n        \"changedAt\": \"2024-01-15T09:30:00Z\",\n        \"cursor\": 1,\n        \"entered\": [\n          \"entered\"\n        ],\n        \"exited\": [\n          \"exited\"\n        ],\n        \"live\": true,\n        \"previousScore\": 1,\n        \"qualified\": [\n          \"qualified\"\n        ],\n        \"reasons\": [\n          {\n            \"label\": \"label\",\n            \"points\": 1\n          }\n        ],\n        \"revision\": 1,\n        \"score\": 1,\n        \"subscriberId\": \"subscriberId\"\n      }\n    ],\n    \"nextCursor\": 1\n  },\n  \"success\": true\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "8548cc35-874f-4123-995f-2d4b3fd80667",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -15086,6 +15420,37 @@
         }
       },
       "uuid": "076fe8b1-a7d3-4da2-a522-f6841f8741f3",
+      "persistent": true,
+      "priority": 3,
+      "metadata": {
+        "mocklab": {
+          "created": {
+            "at": "2020-01-01T00:00:00.000Z",
+            "via": "SYSTEM"
+          }
+        }
+      }
+    },
+    {
+      "id": "cbfb56f8-a3d3-4906-a9db-191da3aea922",
+      "name": "Replace lead scoring rules - default",
+      "request": {
+        "urlPathTemplate": "/lead-scoring",
+        "method": "POST",
+        "headers": {
+          "Authorization": {
+            "matches": "Bearer .+"
+          }
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": "{\n  \"data\": {\n    \"config\": {\n      \"decay\": {\n        \"days\": 1,\n        \"points\": 1\n      },\n      \"enabled\": true,\n      \"rules\": [\n        {\n          \"name\": \"name\",\n          \"points\": 1,\n          \"type\": \"event\"\n        }\n      ],\n      \"thresholds\": [\n        {\n          \"name\": \"name\",\n          \"notifyUserId\": null,\n          \"score\": 1,\n          \"sequenceId\": null\n        }\n      ]\n    },\n    \"preset\": {\n      \"decay\": {\n        \"days\": 1,\n        \"points\": 1\n      },\n      \"enabled\": true,\n      \"rules\": [\n        {\n          \"name\": \"name\",\n          \"points\": 1,\n          \"type\": \"event\"\n        }\n      ],\n      \"thresholds\": [\n        {\n          \"name\": \"name\",\n          \"notifyUserId\": null,\n          \"score\": 1,\n          \"sequenceId\": null\n        }\n      ]\n    },\n    \"refreshing\": true,\n    \"revision\": 1,\n    \"stalled\": true\n  },\n  \"success\": true\n}",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "uuid": "cbfb56f8-a3d3-4906-a9db-191da3aea922",
       "persistent": true,
       "priority": 3,
       "metadata": {
@@ -16353,7 +16718,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"autoUtm\": {\n    \"enabled\": true,\n    \"settings\": {\n      \"key\": \"value\"\n    }\n  },\n  \"consent\": {\n    \"doubleOptInEmailId\": \"doubleOptInEmailId\",\n    \"doubleOptInEnabled\": true,\n    \"doubleOptInRedirectUrl\": \"doubleOptInRedirectUrl\"\n  },\n  \"replyTracking\": {\n    \"forwardReplies\": true,\n    \"inboundEmailEnabled\": true,\n    \"inboundReplyDomainMode\": \"sequenzy\",\n    \"transactionalReplyTrackingEnabled\": true\n  },\n  \"success\": true,\n  \"tracking\": {\n    \"clickTrackingEnabled\": true,\n    \"defaultAttributionWindowHours\": 1,\n    \"emailContentStorageEnabled\": true,\n    \"openTrackingEnabled\": true,\n    \"strictBotFilteringEnabled\": true,\n    \"transactionalClickTrackingEnabled\": true,\n    \"transactionalOpenTrackingEnabled\": true,\n    \"unsubscribeTrackingEnabled\": true\n  },\n  \"trackingDomain\": {\n    \"domain\": \"domain\",\n    \"error\": \"error\",\n    \"lastCheckedAt\": \"2024-01-15T09:30:00Z\",\n    \"sslStatus\": \"sslStatus\",\n    \"status\": \"status\",\n    \"verifiedAt\": \"2024-01-15T09:30:00Z\"\n  }\n}",
+        "body": "{\n  \"autoUtm\": {\n    \"enabled\": true,\n    \"settings\": {\n      \"key\": \"value\"\n    }\n  },\n  \"consent\": {\n    \"blockedSignupCountries\": [\n      \"blockedSignupCountries\"\n    ],\n    \"blockedSignupDomains\": [\n      \"blockedSignupDomains\"\n    ],\n    \"doubleOptInEmailId\": \"doubleOptInEmailId\",\n    \"doubleOptInEnabled\": true,\n    \"doubleOptInRedirectUrl\": \"doubleOptInRedirectUrl\"\n  },\n  \"replyTracking\": {\n    \"forwardReplies\": true,\n    \"inboundEmailEnabled\": true,\n    \"inboundReplyDomainMode\": \"sequenzy\",\n    \"transactionalReplyTrackingEnabled\": true\n  },\n  \"success\": true,\n  \"tracking\": {\n    \"clickTrackingEnabled\": true,\n    \"defaultAttributionWindowHours\": 1,\n    \"emailContentStorageEnabled\": true,\n    \"openTrackingEnabled\": true,\n    \"strictBotFilteringEnabled\": true,\n    \"transactionalClickTrackingEnabled\": true,\n    \"transactionalOpenTrackingEnabled\": true,\n    \"unsubscribeTrackingEnabled\": true\n  },\n  \"trackingDomain\": {\n    \"domain\": \"domain\",\n    \"error\": \"error\",\n    \"lastCheckedAt\": \"2024-01-15T09:30:00Z\",\n    \"sslStatus\": \"sslStatus\",\n    \"status\": \"status\",\n    \"verifiedAt\": \"2024-01-15T09:30:00Z\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -16385,7 +16750,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"autoUtm\": {\n    \"enabled\": true,\n    \"settings\": {\n      \"key\": \"value\"\n    }\n  },\n  \"consent\": {\n    \"doubleOptInEmailId\": \"doubleOptInEmailId\",\n    \"doubleOptInEnabled\": true,\n    \"doubleOptInRedirectUrl\": \"doubleOptInRedirectUrl\"\n  },\n  \"message\": \"message\",\n  \"replyTracking\": {\n    \"forwardReplies\": true,\n    \"inboundEmailEnabled\": true,\n    \"inboundReplyDomainMode\": \"sequenzy\",\n    \"transactionalReplyTrackingEnabled\": true\n  },\n  \"success\": true,\n  \"tracking\": {\n    \"clickTrackingEnabled\": true,\n    \"defaultAttributionWindowHours\": 1,\n    \"emailContentStorageEnabled\": true,\n    \"openTrackingEnabled\": true,\n    \"strictBotFilteringEnabled\": true,\n    \"transactionalClickTrackingEnabled\": true,\n    \"transactionalOpenTrackingEnabled\": true,\n    \"unsubscribeTrackingEnabled\": true\n  },\n  \"trackingDomain\": {\n    \"domain\": \"domain\",\n    \"error\": \"error\",\n    \"lastCheckedAt\": \"2024-01-15T09:30:00Z\",\n    \"sslStatus\": \"sslStatus\",\n    \"status\": \"status\",\n    \"verifiedAt\": \"2024-01-15T09:30:00Z\"\n  }\n}",
+        "body": "{\n  \"autoUtm\": {\n    \"enabled\": true,\n    \"settings\": {\n      \"key\": \"value\"\n    }\n  },\n  \"consent\": {\n    \"blockedSignupCountries\": [\n      \"blockedSignupCountries\"\n    ],\n    \"blockedSignupDomains\": [\n      \"blockedSignupDomains\"\n    ],\n    \"doubleOptInEmailId\": \"doubleOptInEmailId\",\n    \"doubleOptInEnabled\": true,\n    \"doubleOptInRedirectUrl\": \"doubleOptInRedirectUrl\"\n  },\n  \"message\": \"message\",\n  \"replyTracking\": {\n    \"forwardReplies\": true,\n    \"inboundEmailEnabled\": true,\n    \"inboundReplyDomainMode\": \"sequenzy\",\n    \"transactionalReplyTrackingEnabled\": true\n  },\n  \"success\": true,\n  \"tracking\": {\n    \"clickTrackingEnabled\": true,\n    \"defaultAttributionWindowHours\": 1,\n    \"emailContentStorageEnabled\": true,\n    \"openTrackingEnabled\": true,\n    \"strictBotFilteringEnabled\": true,\n    \"transactionalClickTrackingEnabled\": true,\n    \"transactionalOpenTrackingEnabled\": true,\n    \"unsubscribeTrackingEnabled\": true\n  },\n  \"trackingDomain\": {\n    \"domain\": \"domain\",\n    \"error\": \"error\",\n    \"lastCheckedAt\": \"2024-01-15T09:30:00Z\",\n    \"sslStatus\": \"sslStatus\",\n    \"status\": \"status\",\n    \"verifiedAt\": \"2024-01-15T09:30:00Z\"\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -18963,6 +19328,6 @@
     }
   ],
   "meta": {
-    "total": 547
+    "total": 558
   }
 }

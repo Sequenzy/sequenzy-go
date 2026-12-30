@@ -45,7 +45,7 @@ var (
 type InviteTeamRequest struct {
 	// Whether the member can manage billing. Only the company owner can grant this.
 	CanManageBilling *bool `json:"canManageBilling,omitempty" url:"-"`
-	// Email address to invite.
+	// Email address to invite. The 254-character limit applies after trimming surrounding whitespace.
 	Email string `json:"email" url:"-"`
 	// Role for the new member. Marketers create, edit, and send campaigns and sequences and manage subscribers but cannot access transactional emails, settings, billing, or the team. Restricted members can open direct campaign links only.
 	Role InviteTeamRequestRole `json:"role" url:"-"`

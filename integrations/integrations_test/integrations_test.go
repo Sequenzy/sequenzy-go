@@ -233,6 +233,32 @@ func TestIntegrationsGetPixelWithWireMock(
 	VerifyRequestCount(t, "TestIntegrationsGetPixelWithWireMock", "GET", "/integrations/id/pixel", nil, 1)
 }
 
+func TestIntegrationsGetSalesforceSettingsWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.GetSalesforceSettingsRequest{
+		ID: "id",
+	}
+	_, invocationErr := client.Integrations.GetSalesforceSettings(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestIntegrationsGetSalesforceSettingsWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestIntegrationsGetSalesforceSettingsWithWireMock", "GET", "/integrations/id/salesforce", nil, 1)
+}
+
 func TestIntegrationsListWithWireMock(
 	t *testing.T,
 ) {
@@ -403,6 +429,37 @@ func TestIntegrationsUpdateAttioSettingsWithWireMock(
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
 	VerifyRequestCount(t, "TestIntegrationsUpdateAttioSettingsWithWireMock", "PATCH", "/integrations/id/attio", nil, 1)
+}
+
+func TestIntegrationsUpdateSalesforceSettingsWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.UpdateSalesforceSettingsRequest{
+		ID: "id",
+		Config: &sequenzygo.SalesforceConfig{
+			Enabled: true,
+			Scope:   sequenzygo.SalesforceConfigScopeLeads,
+		},
+		Revision: "revision",
+	}
+	_, invocationErr := client.Integrations.UpdateSalesforceSettings(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestIntegrationsUpdateSalesforceSettingsWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestIntegrationsUpdateSalesforceSettingsWithWireMock", "PATCH", "/integrations/id/salesforce", nil, 1)
 }
 
 func TestIntegrationsUpdateSyncWithWireMock(

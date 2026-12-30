@@ -7,18 +7,23 @@ import (
 	fmt "fmt"
 	internal "github.com/sequenzy/sequenzy-go/internal"
 	big "math/big"
+	time "time"
 )
 
 var (
 	approvePlanMigrationsRequestFieldRunID           = big.NewInt(1 << 0)
 	approvePlanMigrationsRequestFieldResourceIDs     = big.NewInt(1 << 1)
 	approvePlanMigrationsRequestFieldResourceOptions = big.NewInt(1 << 2)
+	approvePlanMigrationsRequestFieldReviewedAt      = big.NewInt(1 << 3)
 )
 
 type ApprovePlanMigrationsRequest struct {
-	RunID           string                    `json:"-" url:"-"`
-	ResourceIDs     []string                  `json:"resourceIds" url:"-"`
+	RunID       string   `json:"-" url:"-"`
+	ResourceIDs []string `json:"resourceIds" url:"-"`
+	// For Marketo, use selectedIds arrays of previewed child IDs keyed only by selected groups. Omit to select all previewed children. Include every list and field used by your automations. People always includes suppressions.
 	ResourceOptions map[string]map[string]any `json:"resourceOptions,omitempty" url:"-"`
+	// Required for Marketo. Use updatedAt of the reviewed run. Refresh and review again on mismatch. Starting with reviewedAt requires an approved plan or explicit resourceIds.
+	ReviewedAt *time.Time `json:"reviewedAt,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -52,6 +57,13 @@ func (a *ApprovePlanMigrationsRequest) SetResourceOptions(resourceOptions map[st
 	a.require(approvePlanMigrationsRequestFieldResourceOptions)
 }
 
+// SetReviewedAt sets the ReviewedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (a *ApprovePlanMigrationsRequest) SetReviewedAt(reviewedAt *time.Time) {
+	a.ReviewedAt = reviewedAt
+	a.require(approvePlanMigrationsRequestFieldReviewedAt)
+}
+
 func (a *ApprovePlanMigrationsRequest) UnmarshalJSON(data []byte) error {
 	type unmarshaler ApprovePlanMigrationsRequest
 	var body unmarshaler
@@ -66,8 +78,10 @@ func (a *ApprovePlanMigrationsRequest) MarshalJSON() ([]byte, error) {
 	type embed ApprovePlanMigrationsRequest
 	var marshaler = struct {
 		embed
+		ReviewedAt *internal.DateTime `json:"reviewedAt,omitempty"`
 	}{
-		embed: embed(*a),
+		embed:      embed(*a),
+		ReviewedAt: internal.NewOptionalDateTime(a.ReviewedAt),
 	}
 	explicitMarshaler := internal.HandleExplicitFields(marshaler, a.explicitFields)
 	return json.Marshal(explicitMarshaler)
@@ -109,7 +123,7 @@ type ConnectSourceMigrationsRequest struct {
 	RunID string `json:"-" url:"-"`
 	// Provider API credential.
 	Credential string `json:"credential" url:"-"`
-	// Provider adapter ID. Supported values include `active-campaign`, `brevo`, `constant-contact`, `customer-io`, `drip`, `hubspot`, `kit`, `klaviyo`, `loops`, `mailchimp`, `mailerlite`, `mailjet`, `omnisend`, `resend`, and `sendgrid`.
+	// Provider adapter ID. Supported values include `active-campaign`, `brevo`, `constant-contact`, `customer-io`, `drip`, `hubspot`, `kit`, `klaviyo`, `loops`, `mailchimp`, `mailerlite`, `mailjet`, `marketo`, `omnisend`, `resend`, and `sendgrid`.
 	Provider string `json:"provider" url:"-"`
 	// Optional display label for manual providers.
 	ProviderLabel *string `json:"providerLabel,omitempty" url:"-"`
@@ -171,6 +185,53 @@ func (c *ConnectSourceMigrationsRequest) MarshalJSON() ([]byte, error) {
 		embed: embed(*c),
 	}
 	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	discoverMarketoMigrationsRequestFieldCredential = big.NewInt(1 << 0)
+)
+
+type DiscoverMarketoMigrationsRequest struct {
+	// MUNCHKIN_ID|CLIENT_ID|CLIENT_SECRET with optional |WORKSPACE_ID,WORKSPACE_ID suffix for Email Designer. Omit the suffix for classic only.
+	Credential string `json:"credential" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (d *DiscoverMarketoMigrationsRequest) require(field *big.Int) {
+	if d.explicitFields == nil {
+		d.explicitFields = big.NewInt(0)
+	}
+	d.explicitFields.Or(d.explicitFields, field)
+}
+
+// SetCredential sets the Credential field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DiscoverMarketoMigrationsRequest) SetCredential(credential string) {
+	d.Credential = credential
+	d.require(discoverMarketoMigrationsRequestFieldCredential)
+}
+
+func (d *DiscoverMarketoMigrationsRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler DiscoverMarketoMigrationsRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*d = DiscoverMarketoMigrationsRequest(body)
+	return nil
+}
+
+func (d *DiscoverMarketoMigrationsRequest) MarshalJSON() ([]byte, error) {
+	type embed DiscoverMarketoMigrationsRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*d),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, d.explicitFields)
 	return json.Marshal(explicitMarshaler)
 }
 
@@ -253,12 +314,16 @@ var (
 	startMigrationsRequestFieldRunID           = big.NewInt(1 << 0)
 	startMigrationsRequestFieldResourceIDs     = big.NewInt(1 << 1)
 	startMigrationsRequestFieldResourceOptions = big.NewInt(1 << 2)
+	startMigrationsRequestFieldReviewedAt      = big.NewInt(1 << 3)
 )
 
 type StartMigrationsRequest struct {
-	RunID           string                    `json:"-" url:"-"`
-	ResourceIDs     []string                  `json:"resourceIds,omitempty" url:"-"`
+	RunID       string   `json:"-" url:"-"`
+	ResourceIDs []string `json:"resourceIds,omitempty" url:"-"`
+	// For Marketo, use selectedIds arrays of previewed child IDs keyed only by selected groups. Omit to select all previewed children. Include every list and field used by your automations. People always includes suppressions.
 	ResourceOptions map[string]map[string]any `json:"resourceOptions,omitempty" url:"-"`
+	// Required for Marketo. Use updatedAt of the reviewed run. Refresh and review again on mismatch. Starting with reviewedAt requires an approved plan or explicit resourceIds.
+	ReviewedAt *time.Time `json:"reviewedAt,omitempty" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -292,6 +357,13 @@ func (s *StartMigrationsRequest) SetResourceOptions(resourceOptions map[string]m
 	s.require(startMigrationsRequestFieldResourceOptions)
 }
 
+// SetReviewedAt sets the ReviewedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *StartMigrationsRequest) SetReviewedAt(reviewedAt *time.Time) {
+	s.ReviewedAt = reviewedAt
+	s.require(startMigrationsRequestFieldReviewedAt)
+}
+
 func (s *StartMigrationsRequest) UnmarshalJSON(data []byte) error {
 	type unmarshaler StartMigrationsRequest
 	var body unmarshaler
@@ -306,8 +378,10 @@ func (s *StartMigrationsRequest) MarshalJSON() ([]byte, error) {
 	type embed StartMigrationsRequest
 	var marshaler = struct {
 		embed
+		ReviewedAt *internal.DateTime `json:"reviewedAt,omitempty"`
 	}{
-		embed: embed(*s),
+		embed:      embed(*s),
+		ReviewedAt: internal.NewOptionalDateTime(s.ReviewedAt),
 	}
 	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
 	return json.Marshal(explicitMarshaler)
@@ -611,6 +685,225 @@ func (c *ConnectSourceMigrationsResponse) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	discoverMarketoMigrationsResponseFieldData    = big.NewInt(1 << 0)
+	discoverMarketoMigrationsResponseFieldSuccess = big.NewInt(1 << 1)
+)
+
+type DiscoverMarketoMigrationsResponse struct {
+	Data    *DiscoverMarketoMigrationsResponseData `json:"data" url:"data"`
+	Success bool                                   `json:"success" url:"success"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (d *DiscoverMarketoMigrationsResponse) GetData() *DiscoverMarketoMigrationsResponseData {
+	if d == nil {
+		return nil
+	}
+	return d.Data
+}
+
+func (d *DiscoverMarketoMigrationsResponse) GetSuccess() bool {
+	if d == nil {
+		return false
+	}
+	return d.Success
+}
+
+func (d *DiscoverMarketoMigrationsResponse) GetExtraProperties() map[string]interface{} {
+	if d == nil {
+		return nil
+	}
+	return d.extraProperties
+}
+
+func (d *DiscoverMarketoMigrationsResponse) require(field *big.Int) {
+	if d.explicitFields == nil {
+		d.explicitFields = big.NewInt(0)
+	}
+	d.explicitFields.Or(d.explicitFields, field)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DiscoverMarketoMigrationsResponse) SetData(data *DiscoverMarketoMigrationsResponseData) {
+	d.Data = data
+	d.require(discoverMarketoMigrationsResponseFieldData)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DiscoverMarketoMigrationsResponse) SetSuccess(success bool) {
+	d.Success = success
+	d.require(discoverMarketoMigrationsResponseFieldSuccess)
+}
+
+func (d *DiscoverMarketoMigrationsResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler DiscoverMarketoMigrationsResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*d = DiscoverMarketoMigrationsResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *d)
+	if err != nil {
+		return err
+	}
+	d.extraProperties = extraProperties
+	d.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (d *DiscoverMarketoMigrationsResponse) MarshalJSON() ([]byte, error) {
+	type embed DiscoverMarketoMigrationsResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*d),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, d.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (d *DiscoverMarketoMigrationsResponse) String() string {
+	if d == nil {
+		return "<nil>"
+	}
+	if len(d.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(d); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", d)
+}
+
+var (
+	discoverMarketoMigrationsResponseDataFieldID     = big.NewInt(1 << 0)
+	discoverMarketoMigrationsResponseDataFieldStatus = big.NewInt(1 << 1)
+)
+
+type DiscoverMarketoMigrationsResponseData struct {
+	ID     string                                      `json:"id" url:"id"`
+	Status DiscoverMarketoMigrationsResponseDataStatus `json:"status" url:"status"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (d *DiscoverMarketoMigrationsResponseData) GetID() string {
+	if d == nil {
+		return ""
+	}
+	return d.ID
+}
+
+func (d *DiscoverMarketoMigrationsResponseData) GetStatus() DiscoverMarketoMigrationsResponseDataStatus {
+	if d == nil {
+		return ""
+	}
+	return d.Status
+}
+
+func (d *DiscoverMarketoMigrationsResponseData) GetExtraProperties() map[string]interface{} {
+	if d == nil {
+		return nil
+	}
+	return d.extraProperties
+}
+
+func (d *DiscoverMarketoMigrationsResponseData) require(field *big.Int) {
+	if d.explicitFields == nil {
+		d.explicitFields = big.NewInt(0)
+	}
+	d.explicitFields.Or(d.explicitFields, field)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DiscoverMarketoMigrationsResponseData) SetID(id string) {
+	d.ID = id
+	d.require(discoverMarketoMigrationsResponseDataFieldID)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DiscoverMarketoMigrationsResponseData) SetStatus(status DiscoverMarketoMigrationsResponseDataStatus) {
+	d.Status = status
+	d.require(discoverMarketoMigrationsResponseDataFieldStatus)
+}
+
+func (d *DiscoverMarketoMigrationsResponseData) UnmarshalJSON(data []byte) error {
+	type unmarshaler DiscoverMarketoMigrationsResponseData
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*d = DiscoverMarketoMigrationsResponseData(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *d)
+	if err != nil {
+		return err
+	}
+	d.extraProperties = extraProperties
+	d.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (d *DiscoverMarketoMigrationsResponseData) MarshalJSON() ([]byte, error) {
+	type embed DiscoverMarketoMigrationsResponseData
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*d),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, d.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (d *DiscoverMarketoMigrationsResponseData) String() string {
+	if d == nil {
+		return "<nil>"
+	}
+	if len(d.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(d); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", d)
+}
+
+type DiscoverMarketoMigrationsResponseDataStatus string
+
+const (
+	DiscoverMarketoMigrationsResponseDataStatusDiscovering DiscoverMarketoMigrationsResponseDataStatus = "discovering"
+)
+
+func NewDiscoverMarketoMigrationsResponseDataStatusFromString(s string) (DiscoverMarketoMigrationsResponseDataStatus, error) {
+	switch s {
+	case "discovering":
+		return DiscoverMarketoMigrationsResponseDataStatusDiscovering, nil
+	}
+	var t DiscoverMarketoMigrationsResponseDataStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (d DiscoverMarketoMigrationsResponseDataStatus) Ptr() *DiscoverMarketoMigrationsResponseDataStatus {
+	return &d
 }
 
 var (

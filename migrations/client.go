@@ -124,6 +124,33 @@ func (c *Client) ConnectSource(
 	return response.Body, nil
 }
 
+// Requires integrations:manage and a verified account in the selected workspace. Saves an encrypted connection and queues a read-only scan of visible static lists, people, consent, fields, emails and Smart Campaigns. Each request creates a run. Check the existing run before retrying an uncertain request. Review the inventory and issues before approving and starting.
+//
+// Example:
+//
+//	request := &sequenzygo.DiscoverMarketoMigrationsRequest{
+//	    Credential: "credential",
+//	}
+//	client.Migrations.DiscoverMarketo(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) DiscoverMarketo(
+	ctx context.Context,
+	request *sequenzygo.DiscoverMarketoMigrationsRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.DiscoverMarketoMigrationsResponse, error) {
+	response, err := c.WithRawResponse.DiscoverMarketo(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Queues provider discovery for a migration run.
 //
 // Example:
@@ -178,7 +205,7 @@ func (c *Client) GetAgentPackage(
 	return response.Body, nil
 }
 
-// Returns provider-neutral migration status, discovery, plan, progress, and report.
+// Returns provider-neutral migration status, discovery, plan, progress, report and updatedAt. Use updatedAt as reviewedAt when approving or starting a Marketo run. While a run imports, progress.source (when the provider reports it, Klaviyo today) has step, stepLabel, profilesRead, profilesEstimate (lower bound or null), groupsDone, groupsTotal, contentDone, contentTotal, completedResourceIds and updatedAt.
 //
 // Example:
 //

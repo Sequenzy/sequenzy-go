@@ -395,55 +395,56 @@ func (c *ConfigureInboundWebhookSequencesRequest) MarshalJSON() ([]byte, error) 
 }
 
 var (
-	sequenceCreateRequestFieldActiveSubscribersOnly       = big.NewInt(1 << 0)
-	sequenceCreateRequestFieldAdditionalTriggers          = big.NewInt(1 << 1)
-	sequenceCreateRequestFieldBccEmails                   = big.NewInt(1 << 2)
-	sequenceCreateRequestFieldCustomIntegration           = big.NewInt(1 << 3)
-	sequenceCreateRequestFieldDescription                 = big.NewInt(1 << 4)
-	sequenceCreateRequestFieldDurationDays                = big.NewInt(1 << 5)
-	sequenceCreateRequestFieldEmailCount                  = big.NewInt(1 << 6)
-	sequenceCreateRequestFieldEmailStyle                  = big.NewInt(1 << 7)
-	sequenceCreateRequestFieldEnrollmentFieldPath         = big.NewInt(1 << 8)
-	sequenceCreateRequestFieldEnrollmentMode              = big.NewInt(1 << 9)
-	sequenceCreateRequestFieldEventName                   = big.NewInt(1 << 10)
-	sequenceCreateRequestFieldFieldFromValue              = big.NewInt(1 << 11)
-	sequenceCreateRequestFieldFieldName                   = big.NewInt(1 << 12)
-	sequenceCreateRequestFieldFieldOperator               = big.NewInt(1 << 13)
-	sequenceCreateRequestFieldFieldValue                  = big.NewInt(1 << 14)
-	sequenceCreateRequestFieldFieldValues                 = big.NewInt(1 << 15)
-	sequenceCreateRequestFieldFrequencyCapEnabled         = big.NewInt(1 << 16)
-	sequenceCreateRequestFieldFromEmail                   = big.NewInt(1 << 17)
-	sequenceCreateRequestFieldFromName                    = big.NewInt(1 << 18)
-	sequenceCreateRequestFieldGoal                        = big.NewInt(1 << 19)
-	sequenceCreateRequestFieldInactiveDays                = big.NewInt(1 << 20)
-	sequenceCreateRequestFieldInactivityBaseline          = big.NewInt(1 << 21)
-	sequenceCreateRequestFieldIntegrationEventKey         = big.NewInt(1 << 22)
-	sequenceCreateRequestFieldIntegrationSlug             = big.NewInt(1 << 23)
-	sequenceCreateRequestFieldKeyDates                    = big.NewInt(1 << 24)
-	sequenceCreateRequestFieldLabels                      = big.NewInt(1 << 25)
-	sequenceCreateRequestFieldListID                      = big.NewInt(1 << 26)
-	sequenceCreateRequestFieldListIDs                     = big.NewInt(1 << 27)
-	sequenceCreateRequestFieldListScope                   = big.NewInt(1 << 28)
-	sequenceCreateRequestFieldMinCount                    = big.NewInt(1 << 29)
-	sequenceCreateRequestFieldName                        = big.NewInt(1 << 30)
-	sequenceCreateRequestFieldPropertyFilters             = big.NewInt(1 << 31)
-	sequenceCreateRequestFieldPublicName                  = big.NewInt(1 << 32)
-	sequenceCreateRequestFieldReplyProfileID              = big.NewInt(1 << 33)
-	sequenceCreateRequestFieldReplyTo                     = big.NewInt(1 << 34)
-	sequenceCreateRequestFieldReplyToName                 = big.NewInt(1 << 35)
-	sequenceCreateRequestFieldSegmentID                   = big.NewInt(1 << 36)
-	sequenceCreateRequestFieldSenderProfileID             = big.NewInt(1 << 37)
-	sequenceCreateRequestFieldSendingWindow               = big.NewInt(1 << 38)
-	sequenceCreateRequestFieldSendToNotSubscribed         = big.NewInt(1 << 39)
-	sequenceCreateRequestFieldShowSequenceUnsubscribeLink = big.NewInt(1 << 40)
-	sequenceCreateRequestFieldSteps                       = big.NewInt(1 << 41)
-	sequenceCreateRequestFieldStopCondition               = big.NewInt(1 << 42)
-	sequenceCreateRequestFieldStopOnSegmentExit           = big.NewInt(1 << 43)
-	sequenceCreateRequestFieldTagName                     = big.NewInt(1 << 44)
-	sequenceCreateRequestFieldTagNames                    = big.NewInt(1 << 45)
-	sequenceCreateRequestFieldTimeWindowDays              = big.NewInt(1 << 46)
-	sequenceCreateRequestFieldTrigger                     = big.NewInt(1 << 47)
-	sequenceCreateRequestFieldUserCancellable             = big.NewInt(1 << 48)
+	sequenceCreateRequestFieldActiveSubscribersOnly          = big.NewInt(1 << 0)
+	sequenceCreateRequestFieldAdditionalTriggers             = big.NewInt(1 << 1)
+	sequenceCreateRequestFieldBccEmails                      = big.NewInt(1 << 2)
+	sequenceCreateRequestFieldCustomIntegration              = big.NewInt(1 << 3)
+	sequenceCreateRequestFieldDescription                    = big.NewInt(1 << 4)
+	sequenceCreateRequestFieldDurationDays                   = big.NewInt(1 << 5)
+	sequenceCreateRequestFieldEmailCount                     = big.NewInt(1 << 6)
+	sequenceCreateRequestFieldEmailStyle                     = big.NewInt(1 << 7)
+	sequenceCreateRequestFieldEnrollmentFieldPath            = big.NewInt(1 << 8)
+	sequenceCreateRequestFieldEnrollmentMode                 = big.NewInt(1 << 9)
+	sequenceCreateRequestFieldEventName                      = big.NewInt(1 << 10)
+	sequenceCreateRequestFieldFieldFromValue                 = big.NewInt(1 << 11)
+	sequenceCreateRequestFieldFieldName                      = big.NewInt(1 << 12)
+	sequenceCreateRequestFieldFieldOperator                  = big.NewInt(1 << 13)
+	sequenceCreateRequestFieldFieldValue                     = big.NewInt(1 << 14)
+	sequenceCreateRequestFieldFieldValues                    = big.NewInt(1 << 15)
+	sequenceCreateRequestFieldFrequencyCapEnabled            = big.NewInt(1 << 16)
+	sequenceCreateRequestFieldFromEmail                      = big.NewInt(1 << 17)
+	sequenceCreateRequestFieldFromName                       = big.NewInt(1 << 18)
+	sequenceCreateRequestFieldGoal                           = big.NewInt(1 << 19)
+	sequenceCreateRequestFieldInactiveDays                   = big.NewInt(1 << 20)
+	sequenceCreateRequestFieldInactivityBaseline             = big.NewInt(1 << 21)
+	sequenceCreateRequestFieldIntegrationEventKey            = big.NewInt(1 << 22)
+	sequenceCreateRequestFieldIntegrationSlug                = big.NewInt(1 << 23)
+	sequenceCreateRequestFieldKeyDates                       = big.NewInt(1 << 24)
+	sequenceCreateRequestFieldLabels                         = big.NewInt(1 << 25)
+	sequenceCreateRequestFieldListID                         = big.NewInt(1 << 26)
+	sequenceCreateRequestFieldListIDs                        = big.NewInt(1 << 27)
+	sequenceCreateRequestFieldListScope                      = big.NewInt(1 << 28)
+	sequenceCreateRequestFieldMinCount                       = big.NewInt(1 << 29)
+	sequenceCreateRequestFieldName                           = big.NewInt(1 << 30)
+	sequenceCreateRequestFieldPropertyFilters                = big.NewInt(1 << 31)
+	sequenceCreateRequestFieldPublicName                     = big.NewInt(1 << 32)
+	sequenceCreateRequestFieldReplyProfileID                 = big.NewInt(1 << 33)
+	sequenceCreateRequestFieldReplyTo                        = big.NewInt(1 << 34)
+	sequenceCreateRequestFieldReplyToName                    = big.NewInt(1 << 35)
+	sequenceCreateRequestFieldSegmentID                      = big.NewInt(1 << 36)
+	sequenceCreateRequestFieldSenderProfileID                = big.NewInt(1 << 37)
+	sequenceCreateRequestFieldSendingWindow                  = big.NewInt(1 << 38)
+	sequenceCreateRequestFieldSendToNotSubscribed            = big.NewInt(1 << 39)
+	sequenceCreateRequestFieldSequenceUnsubscribeRedirectURL = big.NewInt(1 << 40)
+	sequenceCreateRequestFieldShowSequenceUnsubscribeLink    = big.NewInt(1 << 41)
+	sequenceCreateRequestFieldSteps                          = big.NewInt(1 << 42)
+	sequenceCreateRequestFieldStopCondition                  = big.NewInt(1 << 43)
+	sequenceCreateRequestFieldStopOnSegmentExit              = big.NewInt(1 << 44)
+	sequenceCreateRequestFieldTagName                        = big.NewInt(1 << 45)
+	sequenceCreateRequestFieldTagNames                       = big.NewInt(1 << 46)
+	sequenceCreateRequestFieldTimeWindowDays                 = big.NewInt(1 << 47)
+	sequenceCreateRequestFieldTrigger                        = big.NewInt(1 << 48)
+	sequenceCreateRequestFieldUserCancellable                = big.NewInt(1 << 49)
 )
 
 type SequenceCreateRequest struct {
@@ -523,6 +524,8 @@ type SequenceCreateRequest struct {
 	SendingWindow   *SequenceSendingWindow `json:"sendingWindow,omitempty" url:"-"`
 	// Whether marketing emails in this sequence also go to contacts whose status is `not_subscribed` (never opted in, never opted out). Omit it or pass `null` to use the default for the trigger: `true` when the only trigger is the `ecommerce.checkout_started` event, `false` otherwise. Unsubscribed and bounced contacts never receive marketing email. With `activeSubscribersOnly: true`, not subscribed contacts do not enter the sequence at all.
 	SendToNotSubscribed *bool `json:"sendToNotSubscribed,omitempty" url:"-"`
+	// Optional static HTTPS URL without credentials, up to 2048 characters. Redirects only after confirmed sequence-only cancellation. Defaults to null. Omit on update to preserve or pass null or blank to clear. Set sequenceUnsubscribePlacement on footer blocks to inline (default) or above.
+	SequenceUnsubscribeRedirectURL *string `json:"sequenceUnsubscribeRedirectUrl,omitempty" url:"-"`
 	// Include a separate "Unsubscribe from this sequence" link alongside the default unsubscribe link in footers of emails sent by this sequence (default `false`).
 	ShowSequenceUnsubscribeLink *bool `json:"showSequenceUnsubscribeLink,omitempty" url:"-"`
 	// Explicit email and action steps. Provide either steps or goal, or omit both for a blank dashboard-compatible draft.
@@ -830,6 +833,13 @@ func (s *SequenceCreateRequest) SetSendingWindow(sendingWindow *SequenceSendingW
 func (s *SequenceCreateRequest) SetSendToNotSubscribed(sendToNotSubscribed *bool) {
 	s.SendToNotSubscribed = sendToNotSubscribed
 	s.require(sequenceCreateRequestFieldSendToNotSubscribed)
+}
+
+// SetSequenceUnsubscribeRedirectURL sets the SequenceUnsubscribeRedirectURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceCreateRequest) SetSequenceUnsubscribeRedirectURL(sequenceUnsubscribeRedirectURL *string) {
+	s.SequenceUnsubscribeRedirectURL = sequenceUnsubscribeRedirectURL
+	s.require(sequenceCreateRequestFieldSequenceUnsubscribeRedirectURL)
 }
 
 // SetShowSequenceUnsubscribeLink sets the ShowSequenceUnsubscribeLink field and marks it as non-optional;
@@ -13096,19 +13106,20 @@ func (s SequenceDefinitionPushResultSequenceManagedBy) Ptr() *SequenceDefinition
 }
 
 var (
-	sequenceDefinitionSettingsFieldActiveSubscribersOnly       = big.NewInt(1 << 0)
-	sequenceDefinitionSettingsFieldBccEmails                   = big.NewInt(1 << 1)
-	sequenceDefinitionSettingsFieldEnrollmentFieldPath         = big.NewInt(1 << 2)
-	sequenceDefinitionSettingsFieldEnrollmentMode              = big.NewInt(1 << 3)
-	sequenceDefinitionSettingsFieldFrequencyCapEnabled         = big.NewInt(1 << 4)
-	sequenceDefinitionSettingsFieldPublicName                  = big.NewInt(1 << 5)
-	sequenceDefinitionSettingsFieldReplyProfileID              = big.NewInt(1 << 6)
-	sequenceDefinitionSettingsFieldSenderProfileID             = big.NewInt(1 << 7)
-	sequenceDefinitionSettingsFieldSendingWindow               = big.NewInt(1 << 8)
-	sequenceDefinitionSettingsFieldSendToNotSubscribed         = big.NewInt(1 << 9)
-	sequenceDefinitionSettingsFieldShowSequenceUnsubscribeLink = big.NewInt(1 << 10)
-	sequenceDefinitionSettingsFieldStopCondition               = big.NewInt(1 << 11)
-	sequenceDefinitionSettingsFieldUserCancellable             = big.NewInt(1 << 12)
+	sequenceDefinitionSettingsFieldActiveSubscribersOnly          = big.NewInt(1 << 0)
+	sequenceDefinitionSettingsFieldBccEmails                      = big.NewInt(1 << 1)
+	sequenceDefinitionSettingsFieldEnrollmentFieldPath            = big.NewInt(1 << 2)
+	sequenceDefinitionSettingsFieldEnrollmentMode                 = big.NewInt(1 << 3)
+	sequenceDefinitionSettingsFieldFrequencyCapEnabled            = big.NewInt(1 << 4)
+	sequenceDefinitionSettingsFieldPublicName                     = big.NewInt(1 << 5)
+	sequenceDefinitionSettingsFieldReplyProfileID                 = big.NewInt(1 << 6)
+	sequenceDefinitionSettingsFieldSenderProfileID                = big.NewInt(1 << 7)
+	sequenceDefinitionSettingsFieldSendingWindow                  = big.NewInt(1 << 8)
+	sequenceDefinitionSettingsFieldSendToNotSubscribed            = big.NewInt(1 << 9)
+	sequenceDefinitionSettingsFieldSequenceUnsubscribeRedirectURL = big.NewInt(1 << 10)
+	sequenceDefinitionSettingsFieldShowSequenceUnsubscribeLink    = big.NewInt(1 << 11)
+	sequenceDefinitionSettingsFieldStopCondition                  = big.NewInt(1 << 12)
+	sequenceDefinitionSettingsFieldUserCancellable                = big.NewInt(1 << 13)
 )
 
 type SequenceDefinitionSettings struct {
@@ -13126,6 +13137,8 @@ type SequenceDefinitionSettings struct {
 	SendingWindow   map[string]any `json:"sendingWindow,omitempty" url:"sendingWindow,omitempty"`
 	// Whether marketing emails also go to contacts whose status is `not_subscribed`. `null` uses the default for the trigger (`true` for `ecommerce.checkout_started`, `false` otherwise). Omit it to keep the stored value.
 	SendToNotSubscribed *bool `json:"sendToNotSubscribed,omitempty" url:"sendToNotSubscribed,omitempty"`
+	// Optional static HTTPS URL without credentials, up to 2048 characters. Redirects only after confirmed sequence-only cancellation. Defaults to null. Omit on update to preserve or pass null or blank to clear. Set sequenceUnsubscribePlacement on footer blocks to inline (default) or above.
+	SequenceUnsubscribeRedirectURL *string `json:"sequenceUnsubscribeRedirectUrl,omitempty" url:"sequenceUnsubscribeRedirectUrl,omitempty"`
 	// Whether footers of emails sent by this sequence include a separate "Unsubscribe from this sequence" link alongside the default unsubscribe link.
 	ShowSequenceUnsubscribeLink *bool                                    `json:"showSequenceUnsubscribeLink,omitempty" url:"showSequenceUnsubscribeLink,omitempty"`
 	StopCondition               *SequenceDefinitionSettingsStopCondition `json:"stopCondition,omitempty" url:"stopCondition,omitempty"`
@@ -13206,6 +13219,13 @@ func (s *SequenceDefinitionSettings) GetSendToNotSubscribed() *bool {
 		return nil
 	}
 	return s.SendToNotSubscribed
+}
+
+func (s *SequenceDefinitionSettings) GetSequenceUnsubscribeRedirectURL() *string {
+	if s == nil {
+		return nil
+	}
+	return s.SequenceUnsubscribeRedirectURL
 }
 
 func (s *SequenceDefinitionSettings) GetShowSequenceUnsubscribeLink() *bool {
@@ -13311,6 +13331,13 @@ func (s *SequenceDefinitionSettings) SetSendingWindow(sendingWindow map[string]a
 func (s *SequenceDefinitionSettings) SetSendToNotSubscribed(sendToNotSubscribed *bool) {
 	s.SendToNotSubscribed = sendToNotSubscribed
 	s.require(sequenceDefinitionSettingsFieldSendToNotSubscribed)
+}
+
+// SetSequenceUnsubscribeRedirectURL sets the SequenceUnsubscribeRedirectURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceDefinitionSettings) SetSequenceUnsubscribeRedirectURL(sequenceUnsubscribeRedirectURL *string) {
+	s.SequenceUnsubscribeRedirectURL = sequenceUnsubscribeRedirectURL
+	s.require(sequenceDefinitionSettingsFieldSequenceUnsubscribeRedirectURL)
 }
 
 // SetShowSequenceUnsubscribeLink sets the ShowSequenceUnsubscribeLink field and marks it as non-optional;
@@ -15009,57 +15036,58 @@ func (s *SequenceDelayOffsetInput) String() string {
 }
 
 var (
-	sequenceDetailsFieldAcceptsNewEnrollments        = big.NewInt(1 << 0)
-	sequenceDetailsFieldActiveSubscribersOnly        = big.NewInt(1 << 1)
-	sequenceDetailsFieldAudienceAutoEnroll           = big.NewInt(1 << 2)
-	sequenceDetailsFieldBccEmails                    = big.NewInt(1 << 3)
-	sequenceDetailsFieldCreatedAt                    = big.NewInt(1 << 4)
-	sequenceDetailsFieldDescription                  = big.NewInt(1 << 5)
-	sequenceDetailsFieldEffectiveStatus              = big.NewInt(1 << 6)
-	sequenceDetailsFieldEffectiveStatusSummary       = big.NewInt(1 << 7)
-	sequenceDetailsFieldEnrollmentPaused             = big.NewInt(1 << 8)
-	sequenceDetailsFieldFrequencyCapEnabled          = big.NewInt(1 << 9)
-	sequenceDetailsFieldFromEmail                    = big.NewInt(1 << 10)
-	sequenceDetailsFieldFromName                     = big.NewInt(1 << 11)
-	sequenceDetailsFieldID                           = big.NewInt(1 << 12)
-	sequenceDetailsFieldKey                          = big.NewInt(1 << 13)
-	sequenceDetailsFieldKeyDates                     = big.NewInt(1 << 14)
-	sequenceDetailsFieldLabelIDs                     = big.NewInt(1 << 15)
-	sequenceDetailsFieldLabels                       = big.NewInt(1 << 16)
-	sequenceDetailsFieldManagedBy                    = big.NewInt(1 << 17)
-	sequenceDetailsFieldName                         = big.NewInt(1 << 18)
-	sequenceDetailsFieldPausedAt                     = big.NewInt(1 << 19)
-	sequenceDetailsFieldPausedByUser                 = big.NewInt(1 << 20)
-	sequenceDetailsFieldPausedByUserID               = big.NewInt(1 << 21)
-	sequenceDetailsFieldPauseReason                  = big.NewInt(1 << 22)
-	sequenceDetailsFieldPauseSource                  = big.NewInt(1 << 23)
-	sequenceDetailsFieldProcessesExistingEnrollments = big.NewInt(1 << 24)
-	sequenceDetailsFieldPublicName                   = big.NewInt(1 << 25)
-	sequenceDetailsFieldRecurringEnrollment          = big.NewInt(1 << 26)
-	sequenceDetailsFieldReplyProfileID               = big.NewInt(1 << 27)
-	sequenceDetailsFieldReplyToEmail                 = big.NewInt(1 << 28)
-	sequenceDetailsFieldReplyToName                  = big.NewInt(1 << 29)
-	sequenceDetailsFieldSenderProfileID              = big.NewInt(1 << 30)
-	sequenceDetailsFieldSendingWindow                = big.NewInt(1 << 31)
-	sequenceDetailsFieldSendToNotSubscribed          = big.NewInt(1 << 32)
-	sequenceDetailsFieldShowSequenceUnsubscribeLink  = big.NewInt(1 << 33)
-	sequenceDetailsFieldStatus                       = big.NewInt(1 << 34)
-	sequenceDetailsFieldTrigger                      = big.NewInt(1 << 35)
-	sequenceDetailsFieldTriggerConfig                = big.NewInt(1 << 36)
-	sequenceDetailsFieldUpdatedAt                    = big.NewInt(1 << 37)
-	sequenceDetailsFieldUserCancellable              = big.NewInt(1 << 38)
-	sequenceDetailsFieldAbTestCount                  = big.NewInt(1 << 39)
-	sequenceDetailsFieldDiscountCount                = big.NewInt(1 << 40)
-	sequenceDetailsFieldEdges                        = big.NewInt(1 << 41)
-	sequenceDetailsFieldEmailCount                   = big.NewInt(1 << 42)
-	sequenceDetailsFieldEmails                       = big.NewInt(1 << 43)
-	sequenceDetailsFieldEnrichedCount                = big.NewInt(1 << 44)
-	sequenceDetailsFieldEnrichmentStatus             = big.NewInt(1 << 45)
-	sequenceDetailsFieldGraphRevision                = big.NewInt(1 << 46)
-	sequenceDetailsFieldImportReview                 = big.NewInt(1 << 47)
-	sequenceDetailsFieldNodes                        = big.NewInt(1 << 48)
-	sequenceDetailsFieldStopCondition                = big.NewInt(1 << 49)
-	sequenceDetailsFieldSubscriberUpdateCount        = big.NewInt(1 << 50)
+	sequenceDetailsFieldAcceptsNewEnrollments          = big.NewInt(1 << 0)
+	sequenceDetailsFieldActiveSubscribersOnly          = big.NewInt(1 << 1)
+	sequenceDetailsFieldAudienceAutoEnroll             = big.NewInt(1 << 2)
+	sequenceDetailsFieldBccEmails                      = big.NewInt(1 << 3)
+	sequenceDetailsFieldCreatedAt                      = big.NewInt(1 << 4)
+	sequenceDetailsFieldDescription                    = big.NewInt(1 << 5)
+	sequenceDetailsFieldEffectiveStatus                = big.NewInt(1 << 6)
+	sequenceDetailsFieldEffectiveStatusSummary         = big.NewInt(1 << 7)
+	sequenceDetailsFieldEnrollmentPaused               = big.NewInt(1 << 8)
+	sequenceDetailsFieldFrequencyCapEnabled            = big.NewInt(1 << 9)
+	sequenceDetailsFieldFromEmail                      = big.NewInt(1 << 10)
+	sequenceDetailsFieldFromName                       = big.NewInt(1 << 11)
+	sequenceDetailsFieldID                             = big.NewInt(1 << 12)
+	sequenceDetailsFieldKey                            = big.NewInt(1 << 13)
+	sequenceDetailsFieldKeyDates                       = big.NewInt(1 << 14)
+	sequenceDetailsFieldLabelIDs                       = big.NewInt(1 << 15)
+	sequenceDetailsFieldLabels                         = big.NewInt(1 << 16)
+	sequenceDetailsFieldManagedBy                      = big.NewInt(1 << 17)
+	sequenceDetailsFieldName                           = big.NewInt(1 << 18)
+	sequenceDetailsFieldPausedAt                       = big.NewInt(1 << 19)
+	sequenceDetailsFieldPausedByUser                   = big.NewInt(1 << 20)
+	sequenceDetailsFieldPausedByUserID                 = big.NewInt(1 << 21)
+	sequenceDetailsFieldPauseReason                    = big.NewInt(1 << 22)
+	sequenceDetailsFieldPauseSource                    = big.NewInt(1 << 23)
+	sequenceDetailsFieldProcessesExistingEnrollments   = big.NewInt(1 << 24)
+	sequenceDetailsFieldPublicName                     = big.NewInt(1 << 25)
+	sequenceDetailsFieldRecurringEnrollment            = big.NewInt(1 << 26)
+	sequenceDetailsFieldReplyProfileID                 = big.NewInt(1 << 27)
+	sequenceDetailsFieldReplyToEmail                   = big.NewInt(1 << 28)
+	sequenceDetailsFieldReplyToName                    = big.NewInt(1 << 29)
+	sequenceDetailsFieldSenderProfileID                = big.NewInt(1 << 30)
+	sequenceDetailsFieldSendingWindow                  = big.NewInt(1 << 31)
+	sequenceDetailsFieldSendToNotSubscribed            = big.NewInt(1 << 32)
+	sequenceDetailsFieldSequenceUnsubscribeRedirectURL = big.NewInt(1 << 33)
+	sequenceDetailsFieldShowSequenceUnsubscribeLink    = big.NewInt(1 << 34)
+	sequenceDetailsFieldStatus                         = big.NewInt(1 << 35)
+	sequenceDetailsFieldTrigger                        = big.NewInt(1 << 36)
+	sequenceDetailsFieldTriggerConfig                  = big.NewInt(1 << 37)
+	sequenceDetailsFieldUpdatedAt                      = big.NewInt(1 << 38)
+	sequenceDetailsFieldUserCancellable                = big.NewInt(1 << 39)
+	sequenceDetailsFieldAbTestCount                    = big.NewInt(1 << 40)
+	sequenceDetailsFieldDiscountCount                  = big.NewInt(1 << 41)
+	sequenceDetailsFieldEdges                          = big.NewInt(1 << 42)
+	sequenceDetailsFieldEmailCount                     = big.NewInt(1 << 43)
+	sequenceDetailsFieldEmails                         = big.NewInt(1 << 44)
+	sequenceDetailsFieldEnrichedCount                  = big.NewInt(1 << 45)
+	sequenceDetailsFieldEnrichmentStatus               = big.NewInt(1 << 46)
+	sequenceDetailsFieldGraphRevision                  = big.NewInt(1 << 47)
+	sequenceDetailsFieldImportReview                   = big.NewInt(1 << 48)
+	sequenceDetailsFieldNodes                          = big.NewInt(1 << 49)
+	sequenceDetailsFieldStopCondition                  = big.NewInt(1 << 50)
+	sequenceDetailsFieldSubscriberUpdateCount          = big.NewInt(1 << 51)
 )
 
 type SequenceDetails struct {
@@ -15108,6 +15136,8 @@ type SequenceDetails struct {
 	SendingWindow       *SequenceSendingWindow       `json:"sendingWindow,omitempty" url:"sendingWindow,omitempty"`
 	// Whether marketing emails in this sequence also go to contacts whose status is `not_subscribed`. This is the value in effect, after the trigger default is applied.
 	SendToNotSubscribed *bool `json:"sendToNotSubscribed,omitempty" url:"sendToNotSubscribed,omitempty"`
+	// Optional static HTTPS URL without credentials, up to 2048 characters. Redirects only after confirmed sequence-only cancellation. Defaults to null. Omit on update to preserve or pass null or blank to clear. Set sequenceUnsubscribePlacement on footer blocks to inline (default) or above.
+	SequenceUnsubscribeRedirectURL *string `json:"sequenceUnsubscribeRedirectUrl,omitempty" url:"sequenceUnsubscribeRedirectUrl,omitempty"`
 	// Whether footers of emails sent by this sequence include a separate "Unsubscribe from this sequence" link alongside the default unsubscribe link.
 	ShowSequenceUnsubscribeLink *bool           `json:"showSequenceUnsubscribeLink,omitempty" url:"showSequenceUnsubscribeLink,omitempty"`
 	Status                      *SequenceStatus `json:"status,omitempty" url:"status,omitempty"`
@@ -15127,7 +15157,7 @@ type SequenceDetails struct {
 	EnrichmentStatus *SequenceDetailsEnrichmentStatus `json:"enrichmentStatus,omitempty" url:"enrichmentStatus,omitempty"`
 	// Revision token for optimistic graph edits. Supply this as graphEdit.expectedRevision.
 	GraphRevision *string `json:"graphRevision,omitempty" url:"graphRevision,omitempty"`
-	// Contacts whose sequence email waits for a short Sequenzy review. Only emails of new accounts are reviewed.
+	// Contacts waiting at a sequence email on a new account. Individual signups can continue while imported contacts wait for review.
 	ImportReview          *SequenceDetailsImportReview `json:"importReview,omitempty" url:"importReview,omitempty"`
 	Nodes                 []*SequenceNode              `json:"nodes,omitempty" url:"nodes,omitempty"`
 	StopCondition         *SequenceStopCondition       `json:"stopCondition,omitempty" url:"stopCondition,omitempty"`
@@ -15369,6 +15399,13 @@ func (s *SequenceDetails) GetSendToNotSubscribed() *bool {
 		return nil
 	}
 	return s.SendToNotSubscribed
+}
+
+func (s *SequenceDetails) GetSequenceUnsubscribeRedirectURL() *string {
+	if s == nil {
+		return nil
+	}
+	return s.SequenceUnsubscribeRedirectURL
 }
 
 func (s *SequenceDetails) GetShowSequenceUnsubscribeLink() *bool {
@@ -15742,6 +15779,13 @@ func (s *SequenceDetails) SetSendToNotSubscribed(sendToNotSubscribed *bool) {
 	s.require(sequenceDetailsFieldSendToNotSubscribed)
 }
 
+// SetSequenceUnsubscribeRedirectURL sets the SequenceUnsubscribeRedirectURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceDetails) SetSequenceUnsubscribeRedirectURL(sequenceUnsubscribeRedirectURL *string) {
+	s.SequenceUnsubscribeRedirectURL = sequenceUnsubscribeRedirectURL
+	s.require(sequenceDetailsFieldSequenceUnsubscribeRedirectURL)
+}
+
 // SetShowSequenceUnsubscribeLink sets the ShowSequenceUnsubscribeLink field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (s *SequenceDetails) SetShowSequenceUnsubscribeLink(showSequenceUnsubscribeLink *bool) {
@@ -15951,14 +15995,14 @@ func (s SequenceDetailsEnrichmentStatus) Ptr() *SequenceDetailsEnrichmentStatus 
 	return &s
 }
 
-// Contacts whose sequence email waits for a short Sequenzy review. Only emails of new accounts are reviewed.
+// Contacts waiting at a sequence email on a new account. Individual signups can continue while imported contacts wait for review.
 var (
 	sequenceDetailsImportReviewFieldDeclined = big.NewInt(1 << 0)
 	sequenceDetailsImportReviewFieldInReview = big.NewInt(1 << 1)
 )
 
 type SequenceDetailsImportReview struct {
-	// The email was not approved. Changing the email starts a new review.
+	// This version of the email was rejected for everyone, including individual signups. Changing it lets eligible contacts continue and may start another review.
 	Declined int `json:"declined" url:"declined"`
 	// Waiting for the review. They continue automatically once the email is approved.
 	InReview int `json:"inReview" url:"inReview"`
@@ -25803,46 +25847,47 @@ func (s *SequenceLinearStepInsertionInput) String() string {
 }
 
 var (
-	sequenceListItemFieldAcceptsNewEnrollments        = big.NewInt(1 << 0)
-	sequenceListItemFieldActiveSubscribersOnly        = big.NewInt(1 << 1)
-	sequenceListItemFieldAudienceAutoEnroll           = big.NewInt(1 << 2)
-	sequenceListItemFieldBccEmails                    = big.NewInt(1 << 3)
-	sequenceListItemFieldCreatedAt                    = big.NewInt(1 << 4)
-	sequenceListItemFieldDescription                  = big.NewInt(1 << 5)
-	sequenceListItemFieldEffectiveStatus              = big.NewInt(1 << 6)
-	sequenceListItemFieldEffectiveStatusSummary       = big.NewInt(1 << 7)
-	sequenceListItemFieldEnrollmentPaused             = big.NewInt(1 << 8)
-	sequenceListItemFieldFrequencyCapEnabled          = big.NewInt(1 << 9)
-	sequenceListItemFieldFromEmail                    = big.NewInt(1 << 10)
-	sequenceListItemFieldFromName                     = big.NewInt(1 << 11)
-	sequenceListItemFieldID                           = big.NewInt(1 << 12)
-	sequenceListItemFieldKey                          = big.NewInt(1 << 13)
-	sequenceListItemFieldKeyDates                     = big.NewInt(1 << 14)
-	sequenceListItemFieldLabelIDs                     = big.NewInt(1 << 15)
-	sequenceListItemFieldLabels                       = big.NewInt(1 << 16)
-	sequenceListItemFieldManagedBy                    = big.NewInt(1 << 17)
-	sequenceListItemFieldName                         = big.NewInt(1 << 18)
-	sequenceListItemFieldPausedAt                     = big.NewInt(1 << 19)
-	sequenceListItemFieldPausedByUser                 = big.NewInt(1 << 20)
-	sequenceListItemFieldPausedByUserID               = big.NewInt(1 << 21)
-	sequenceListItemFieldPauseReason                  = big.NewInt(1 << 22)
-	sequenceListItemFieldPauseSource                  = big.NewInt(1 << 23)
-	sequenceListItemFieldProcessesExistingEnrollments = big.NewInt(1 << 24)
-	sequenceListItemFieldPublicName                   = big.NewInt(1 << 25)
-	sequenceListItemFieldRecurringEnrollment          = big.NewInt(1 << 26)
-	sequenceListItemFieldReplyProfileID               = big.NewInt(1 << 27)
-	sequenceListItemFieldReplyToEmail                 = big.NewInt(1 << 28)
-	sequenceListItemFieldReplyToName                  = big.NewInt(1 << 29)
-	sequenceListItemFieldSenderProfileID              = big.NewInt(1 << 30)
-	sequenceListItemFieldSendingWindow                = big.NewInt(1 << 31)
-	sequenceListItemFieldSendToNotSubscribed          = big.NewInt(1 << 32)
-	sequenceListItemFieldShowSequenceUnsubscribeLink  = big.NewInt(1 << 33)
-	sequenceListItemFieldStatus                       = big.NewInt(1 << 34)
-	sequenceListItemFieldTrigger                      = big.NewInt(1 << 35)
-	sequenceListItemFieldTriggerConfig                = big.NewInt(1 << 36)
-	sequenceListItemFieldUpdatedAt                    = big.NewInt(1 << 37)
-	sequenceListItemFieldUserCancellable              = big.NewInt(1 << 38)
-	sequenceListItemFieldEmailCount                   = big.NewInt(1 << 39)
+	sequenceListItemFieldAcceptsNewEnrollments          = big.NewInt(1 << 0)
+	sequenceListItemFieldActiveSubscribersOnly          = big.NewInt(1 << 1)
+	sequenceListItemFieldAudienceAutoEnroll             = big.NewInt(1 << 2)
+	sequenceListItemFieldBccEmails                      = big.NewInt(1 << 3)
+	sequenceListItemFieldCreatedAt                      = big.NewInt(1 << 4)
+	sequenceListItemFieldDescription                    = big.NewInt(1 << 5)
+	sequenceListItemFieldEffectiveStatus                = big.NewInt(1 << 6)
+	sequenceListItemFieldEffectiveStatusSummary         = big.NewInt(1 << 7)
+	sequenceListItemFieldEnrollmentPaused               = big.NewInt(1 << 8)
+	sequenceListItemFieldFrequencyCapEnabled            = big.NewInt(1 << 9)
+	sequenceListItemFieldFromEmail                      = big.NewInt(1 << 10)
+	sequenceListItemFieldFromName                       = big.NewInt(1 << 11)
+	sequenceListItemFieldID                             = big.NewInt(1 << 12)
+	sequenceListItemFieldKey                            = big.NewInt(1 << 13)
+	sequenceListItemFieldKeyDates                       = big.NewInt(1 << 14)
+	sequenceListItemFieldLabelIDs                       = big.NewInt(1 << 15)
+	sequenceListItemFieldLabels                         = big.NewInt(1 << 16)
+	sequenceListItemFieldManagedBy                      = big.NewInt(1 << 17)
+	sequenceListItemFieldName                           = big.NewInt(1 << 18)
+	sequenceListItemFieldPausedAt                       = big.NewInt(1 << 19)
+	sequenceListItemFieldPausedByUser                   = big.NewInt(1 << 20)
+	sequenceListItemFieldPausedByUserID                 = big.NewInt(1 << 21)
+	sequenceListItemFieldPauseReason                    = big.NewInt(1 << 22)
+	sequenceListItemFieldPauseSource                    = big.NewInt(1 << 23)
+	sequenceListItemFieldProcessesExistingEnrollments   = big.NewInt(1 << 24)
+	sequenceListItemFieldPublicName                     = big.NewInt(1 << 25)
+	sequenceListItemFieldRecurringEnrollment            = big.NewInt(1 << 26)
+	sequenceListItemFieldReplyProfileID                 = big.NewInt(1 << 27)
+	sequenceListItemFieldReplyToEmail                   = big.NewInt(1 << 28)
+	sequenceListItemFieldReplyToName                    = big.NewInt(1 << 29)
+	sequenceListItemFieldSenderProfileID                = big.NewInt(1 << 30)
+	sequenceListItemFieldSendingWindow                  = big.NewInt(1 << 31)
+	sequenceListItemFieldSendToNotSubscribed            = big.NewInt(1 << 32)
+	sequenceListItemFieldSequenceUnsubscribeRedirectURL = big.NewInt(1 << 33)
+	sequenceListItemFieldShowSequenceUnsubscribeLink    = big.NewInt(1 << 34)
+	sequenceListItemFieldStatus                         = big.NewInt(1 << 35)
+	sequenceListItemFieldTrigger                        = big.NewInt(1 << 36)
+	sequenceListItemFieldTriggerConfig                  = big.NewInt(1 << 37)
+	sequenceListItemFieldUpdatedAt                      = big.NewInt(1 << 38)
+	sequenceListItemFieldUserCancellable                = big.NewInt(1 << 39)
+	sequenceListItemFieldEmailCount                     = big.NewInt(1 << 40)
 )
 
 type SequenceListItem struct {
@@ -25891,6 +25936,8 @@ type SequenceListItem struct {
 	SendingWindow       *SequenceSendingWindow       `json:"sendingWindow,omitempty" url:"sendingWindow,omitempty"`
 	// Whether marketing emails in this sequence also go to contacts whose status is `not_subscribed`. This is the value in effect, after the trigger default is applied.
 	SendToNotSubscribed *bool `json:"sendToNotSubscribed,omitempty" url:"sendToNotSubscribed,omitempty"`
+	// Optional static HTTPS URL without credentials, up to 2048 characters. Redirects only after confirmed sequence-only cancellation. Defaults to null. Omit on update to preserve or pass null or blank to clear. Set sequenceUnsubscribePlacement on footer blocks to inline (default) or above.
+	SequenceUnsubscribeRedirectURL *string `json:"sequenceUnsubscribeRedirectUrl,omitempty" url:"sequenceUnsubscribeRedirectUrl,omitempty"`
 	// Whether footers of emails sent by this sequence include a separate "Unsubscribe from this sequence" link alongside the default unsubscribe link.
 	ShowSequenceUnsubscribeLink *bool           `json:"showSequenceUnsubscribeLink,omitempty" url:"showSequenceUnsubscribeLink,omitempty"`
 	Status                      *SequenceStatus `json:"status,omitempty" url:"status,omitempty"`
@@ -26137,6 +26184,13 @@ func (s *SequenceListItem) GetSendToNotSubscribed() *bool {
 		return nil
 	}
 	return s.SendToNotSubscribed
+}
+
+func (s *SequenceListItem) GetSequenceUnsubscribeRedirectURL() *string {
+	if s == nil {
+		return nil
+	}
+	return s.SequenceUnsubscribeRedirectURL
 }
 
 func (s *SequenceListItem) GetShowSequenceUnsubscribeLink() *bool {
@@ -26431,6 +26485,13 @@ func (s *SequenceListItem) SetSendingWindow(sendingWindow *SequenceSendingWindow
 func (s *SequenceListItem) SetSendToNotSubscribed(sendToNotSubscribed *bool) {
 	s.SendToNotSubscribed = sendToNotSubscribed
 	s.require(sequenceListItemFieldSendToNotSubscribed)
+}
+
+// SetSequenceUnsubscribeRedirectURL sets the SequenceUnsubscribeRedirectURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceListItem) SetSequenceUnsubscribeRedirectURL(sequenceUnsubscribeRedirectURL *string) {
+	s.SequenceUnsubscribeRedirectURL = sequenceUnsubscribeRedirectURL
+	s.require(sequenceListItemFieldSequenceUnsubscribeRedirectURL)
 }
 
 // SetShowSequenceUnsubscribeLink sets the ShowSequenceUnsubscribeLink field and marks it as non-optional;
@@ -31967,45 +32028,46 @@ func (s *SequenceSubscriberUpdateStepUpdateInput) String() string {
 }
 
 var (
-	sequenceSummaryFieldAcceptsNewEnrollments        = big.NewInt(1 << 0)
-	sequenceSummaryFieldActiveSubscribersOnly        = big.NewInt(1 << 1)
-	sequenceSummaryFieldAudienceAutoEnroll           = big.NewInt(1 << 2)
-	sequenceSummaryFieldBccEmails                    = big.NewInt(1 << 3)
-	sequenceSummaryFieldCreatedAt                    = big.NewInt(1 << 4)
-	sequenceSummaryFieldDescription                  = big.NewInt(1 << 5)
-	sequenceSummaryFieldEffectiveStatus              = big.NewInt(1 << 6)
-	sequenceSummaryFieldEffectiveStatusSummary       = big.NewInt(1 << 7)
-	sequenceSummaryFieldEnrollmentPaused             = big.NewInt(1 << 8)
-	sequenceSummaryFieldFrequencyCapEnabled          = big.NewInt(1 << 9)
-	sequenceSummaryFieldFromEmail                    = big.NewInt(1 << 10)
-	sequenceSummaryFieldFromName                     = big.NewInt(1 << 11)
-	sequenceSummaryFieldID                           = big.NewInt(1 << 12)
-	sequenceSummaryFieldKey                          = big.NewInt(1 << 13)
-	sequenceSummaryFieldKeyDates                     = big.NewInt(1 << 14)
-	sequenceSummaryFieldLabelIDs                     = big.NewInt(1 << 15)
-	sequenceSummaryFieldLabels                       = big.NewInt(1 << 16)
-	sequenceSummaryFieldManagedBy                    = big.NewInt(1 << 17)
-	sequenceSummaryFieldName                         = big.NewInt(1 << 18)
-	sequenceSummaryFieldPausedAt                     = big.NewInt(1 << 19)
-	sequenceSummaryFieldPausedByUser                 = big.NewInt(1 << 20)
-	sequenceSummaryFieldPausedByUserID               = big.NewInt(1 << 21)
-	sequenceSummaryFieldPauseReason                  = big.NewInt(1 << 22)
-	sequenceSummaryFieldPauseSource                  = big.NewInt(1 << 23)
-	sequenceSummaryFieldProcessesExistingEnrollments = big.NewInt(1 << 24)
-	sequenceSummaryFieldPublicName                   = big.NewInt(1 << 25)
-	sequenceSummaryFieldRecurringEnrollment          = big.NewInt(1 << 26)
-	sequenceSummaryFieldReplyProfileID               = big.NewInt(1 << 27)
-	sequenceSummaryFieldReplyToEmail                 = big.NewInt(1 << 28)
-	sequenceSummaryFieldReplyToName                  = big.NewInt(1 << 29)
-	sequenceSummaryFieldSenderProfileID              = big.NewInt(1 << 30)
-	sequenceSummaryFieldSendingWindow                = big.NewInt(1 << 31)
-	sequenceSummaryFieldSendToNotSubscribed          = big.NewInt(1 << 32)
-	sequenceSummaryFieldShowSequenceUnsubscribeLink  = big.NewInt(1 << 33)
-	sequenceSummaryFieldStatus                       = big.NewInt(1 << 34)
-	sequenceSummaryFieldTrigger                      = big.NewInt(1 << 35)
-	sequenceSummaryFieldTriggerConfig                = big.NewInt(1 << 36)
-	sequenceSummaryFieldUpdatedAt                    = big.NewInt(1 << 37)
-	sequenceSummaryFieldUserCancellable              = big.NewInt(1 << 38)
+	sequenceSummaryFieldAcceptsNewEnrollments          = big.NewInt(1 << 0)
+	sequenceSummaryFieldActiveSubscribersOnly          = big.NewInt(1 << 1)
+	sequenceSummaryFieldAudienceAutoEnroll             = big.NewInt(1 << 2)
+	sequenceSummaryFieldBccEmails                      = big.NewInt(1 << 3)
+	sequenceSummaryFieldCreatedAt                      = big.NewInt(1 << 4)
+	sequenceSummaryFieldDescription                    = big.NewInt(1 << 5)
+	sequenceSummaryFieldEffectiveStatus                = big.NewInt(1 << 6)
+	sequenceSummaryFieldEffectiveStatusSummary         = big.NewInt(1 << 7)
+	sequenceSummaryFieldEnrollmentPaused               = big.NewInt(1 << 8)
+	sequenceSummaryFieldFrequencyCapEnabled            = big.NewInt(1 << 9)
+	sequenceSummaryFieldFromEmail                      = big.NewInt(1 << 10)
+	sequenceSummaryFieldFromName                       = big.NewInt(1 << 11)
+	sequenceSummaryFieldID                             = big.NewInt(1 << 12)
+	sequenceSummaryFieldKey                            = big.NewInt(1 << 13)
+	sequenceSummaryFieldKeyDates                       = big.NewInt(1 << 14)
+	sequenceSummaryFieldLabelIDs                       = big.NewInt(1 << 15)
+	sequenceSummaryFieldLabels                         = big.NewInt(1 << 16)
+	sequenceSummaryFieldManagedBy                      = big.NewInt(1 << 17)
+	sequenceSummaryFieldName                           = big.NewInt(1 << 18)
+	sequenceSummaryFieldPausedAt                       = big.NewInt(1 << 19)
+	sequenceSummaryFieldPausedByUser                   = big.NewInt(1 << 20)
+	sequenceSummaryFieldPausedByUserID                 = big.NewInt(1 << 21)
+	sequenceSummaryFieldPauseReason                    = big.NewInt(1 << 22)
+	sequenceSummaryFieldPauseSource                    = big.NewInt(1 << 23)
+	sequenceSummaryFieldProcessesExistingEnrollments   = big.NewInt(1 << 24)
+	sequenceSummaryFieldPublicName                     = big.NewInt(1 << 25)
+	sequenceSummaryFieldRecurringEnrollment            = big.NewInt(1 << 26)
+	sequenceSummaryFieldReplyProfileID                 = big.NewInt(1 << 27)
+	sequenceSummaryFieldReplyToEmail                   = big.NewInt(1 << 28)
+	sequenceSummaryFieldReplyToName                    = big.NewInt(1 << 29)
+	sequenceSummaryFieldSenderProfileID                = big.NewInt(1 << 30)
+	sequenceSummaryFieldSendingWindow                  = big.NewInt(1 << 31)
+	sequenceSummaryFieldSendToNotSubscribed            = big.NewInt(1 << 32)
+	sequenceSummaryFieldSequenceUnsubscribeRedirectURL = big.NewInt(1 << 33)
+	sequenceSummaryFieldShowSequenceUnsubscribeLink    = big.NewInt(1 << 34)
+	sequenceSummaryFieldStatus                         = big.NewInt(1 << 35)
+	sequenceSummaryFieldTrigger                        = big.NewInt(1 << 36)
+	sequenceSummaryFieldTriggerConfig                  = big.NewInt(1 << 37)
+	sequenceSummaryFieldUpdatedAt                      = big.NewInt(1 << 38)
+	sequenceSummaryFieldUserCancellable                = big.NewInt(1 << 39)
 )
 
 type SequenceSummary struct {
@@ -32054,6 +32116,8 @@ type SequenceSummary struct {
 	SendingWindow       *SequenceSendingWindow       `json:"sendingWindow,omitempty" url:"sendingWindow,omitempty"`
 	// Whether marketing emails in this sequence also go to contacts whose status is `not_subscribed`. This is the value in effect, after the trigger default is applied.
 	SendToNotSubscribed *bool `json:"sendToNotSubscribed,omitempty" url:"sendToNotSubscribed,omitempty"`
+	// Optional static HTTPS URL without credentials, up to 2048 characters. Redirects only after confirmed sequence-only cancellation. Defaults to null. Omit on update to preserve or pass null or blank to clear. Set sequenceUnsubscribePlacement on footer blocks to inline (default) or above.
+	SequenceUnsubscribeRedirectURL *string `json:"sequenceUnsubscribeRedirectUrl,omitempty" url:"sequenceUnsubscribeRedirectUrl,omitempty"`
 	// Whether footers of emails sent by this sequence include a separate "Unsubscribe from this sequence" link alongside the default unsubscribe link.
 	ShowSequenceUnsubscribeLink *bool           `json:"showSequenceUnsubscribeLink,omitempty" url:"showSequenceUnsubscribeLink,omitempty"`
 	Status                      *SequenceStatus `json:"status,omitempty" url:"status,omitempty"`
@@ -32298,6 +32362,13 @@ func (s *SequenceSummary) GetSendToNotSubscribed() *bool {
 		return nil
 	}
 	return s.SendToNotSubscribed
+}
+
+func (s *SequenceSummary) GetSequenceUnsubscribeRedirectURL() *string {
+	if s == nil {
+		return nil
+	}
+	return s.SequenceUnsubscribeRedirectURL
 }
 
 func (s *SequenceSummary) GetShowSequenceUnsubscribeLink() *bool {
@@ -32585,6 +32656,13 @@ func (s *SequenceSummary) SetSendingWindow(sendingWindow *SequenceSendingWindow)
 func (s *SequenceSummary) SetSendToNotSubscribed(sendToNotSubscribed *bool) {
 	s.SendToNotSubscribed = sendToNotSubscribed
 	s.require(sequenceSummaryFieldSendToNotSubscribed)
+}
+
+// SetSequenceUnsubscribeRedirectURL sets the SequenceUnsubscribeRedirectURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceSummary) SetSequenceUnsubscribeRedirectURL(sequenceUnsubscribeRedirectURL *string) {
+	s.SequenceUnsubscribeRedirectURL = sequenceUnsubscribeRedirectURL
+	s.require(sequenceSummaryFieldSequenceUnsubscribeRedirectURL)
 }
 
 // SetShowSequenceUnsubscribeLink sets the ShowSequenceUnsubscribeLink field and marks it as non-optional;
@@ -48430,63 +48508,64 @@ func (u *UndiscardDraftSequencesRequest) SetDraftID(draftID string) {
 }
 
 var (
-	sequenceUpdateRequestFieldSequenceID                  = big.NewInt(1 << 0)
-	sequenceUpdateRequestFieldActiveSubscribersOnly       = big.NewInt(1 << 1)
-	sequenceUpdateRequestFieldAdditionalTriggers          = big.NewInt(1 << 2)
-	sequenceUpdateRequestFieldAudienceAutoEnroll          = big.NewInt(1 << 3)
-	sequenceUpdateRequestFieldBccEmails                   = big.NewInt(1 << 4)
-	sequenceUpdateRequestFieldBranch                      = big.NewInt(1 << 5)
-	sequenceUpdateRequestFieldConfirmLiveChange           = big.NewInt(1 << 6)
-	sequenceUpdateRequestFieldConfirmStructuralChange     = big.NewInt(1 << 7)
-	sequenceUpdateRequestFieldCustomIntegration           = big.NewInt(1 << 8)
-	sequenceUpdateRequestFieldDescription                 = big.NewInt(1 << 9)
-	sequenceUpdateRequestFieldEmails                      = big.NewInt(1 << 10)
-	sequenceUpdateRequestFieldEnrollmentFieldPath         = big.NewInt(1 << 11)
-	sequenceUpdateRequestFieldEnrollmentMode              = big.NewInt(1 << 12)
-	sequenceUpdateRequestFieldEnrollmentPaused            = big.NewInt(1 << 13)
-	sequenceUpdateRequestFieldEventName                   = big.NewInt(1 << 14)
-	sequenceUpdateRequestFieldFieldFromValue              = big.NewInt(1 << 15)
-	sequenceUpdateRequestFieldFieldName                   = big.NewInt(1 << 16)
-	sequenceUpdateRequestFieldFieldOperator               = big.NewInt(1 << 17)
-	sequenceUpdateRequestFieldFieldValue                  = big.NewInt(1 << 18)
-	sequenceUpdateRequestFieldFieldValues                 = big.NewInt(1 << 19)
-	sequenceUpdateRequestFieldFrequencyCapEnabled         = big.NewInt(1 << 20)
-	sequenceUpdateRequestFieldFromEmail                   = big.NewInt(1 << 21)
-	sequenceUpdateRequestFieldFromName                    = big.NewInt(1 << 22)
-	sequenceUpdateRequestFieldGraphEdit                   = big.NewInt(1 << 23)
-	sequenceUpdateRequestFieldInactiveDays                = big.NewInt(1 << 24)
-	sequenceUpdateRequestFieldInactivityBaseline          = big.NewInt(1 << 25)
-	sequenceUpdateRequestFieldInsertSteps                 = big.NewInt(1 << 26)
-	sequenceUpdateRequestFieldIntegrationEventKey         = big.NewInt(1 << 27)
-	sequenceUpdateRequestFieldIntegrationSlug             = big.NewInt(1 << 28)
-	sequenceUpdateRequestFieldKeyDates                    = big.NewInt(1 << 29)
-	sequenceUpdateRequestFieldLabels                      = big.NewInt(1 << 30)
-	sequenceUpdateRequestFieldListID                      = big.NewInt(1 << 31)
-	sequenceUpdateRequestFieldListIDs                     = big.NewInt(1 << 32)
-	sequenceUpdateRequestFieldListScope                   = big.NewInt(1 << 33)
-	sequenceUpdateRequestFieldMinCount                    = big.NewInt(1 << 34)
-	sequenceUpdateRequestFieldName                        = big.NewInt(1 << 35)
-	sequenceUpdateRequestFieldNodeUpdates                 = big.NewInt(1 << 36)
-	sequenceUpdateRequestFieldPropertyFilters             = big.NewInt(1 << 37)
-	sequenceUpdateRequestFieldPublicName                  = big.NewInt(1 << 38)
-	sequenceUpdateRequestFieldReplyProfileID              = big.NewInt(1 << 39)
-	sequenceUpdateRequestFieldReplyTo                     = big.NewInt(1 << 40)
-	sequenceUpdateRequestFieldReplyToName                 = big.NewInt(1 << 41)
-	sequenceUpdateRequestFieldSegmentID                   = big.NewInt(1 << 42)
-	sequenceUpdateRequestFieldSenderProfileID             = big.NewInt(1 << 43)
-	sequenceUpdateRequestFieldSendingWindow               = big.NewInt(1 << 44)
-	sequenceUpdateRequestFieldSendToNotSubscribed         = big.NewInt(1 << 45)
-	sequenceUpdateRequestFieldShowSequenceUnsubscribeLink = big.NewInt(1 << 46)
-	sequenceUpdateRequestFieldSmsSteps                    = big.NewInt(1 << 47)
-	sequenceUpdateRequestFieldSteps                       = big.NewInt(1 << 48)
-	sequenceUpdateRequestFieldStopCondition               = big.NewInt(1 << 49)
-	sequenceUpdateRequestFieldStopOnSegmentExit           = big.NewInt(1 << 50)
-	sequenceUpdateRequestFieldSubscriberUpdateSteps       = big.NewInt(1 << 51)
-	sequenceUpdateRequestFieldTagName                     = big.NewInt(1 << 52)
-	sequenceUpdateRequestFieldTagNames                    = big.NewInt(1 << 53)
-	sequenceUpdateRequestFieldTimeWindowDays              = big.NewInt(1 << 54)
-	sequenceUpdateRequestFieldTrigger                     = big.NewInt(1 << 55)
-	sequenceUpdateRequestFieldUserCancellable             = big.NewInt(1 << 56)
+	sequenceUpdateRequestFieldSequenceID                     = big.NewInt(1 << 0)
+	sequenceUpdateRequestFieldActiveSubscribersOnly          = big.NewInt(1 << 1)
+	sequenceUpdateRequestFieldAdditionalTriggers             = big.NewInt(1 << 2)
+	sequenceUpdateRequestFieldAudienceAutoEnroll             = big.NewInt(1 << 3)
+	sequenceUpdateRequestFieldBccEmails                      = big.NewInt(1 << 4)
+	sequenceUpdateRequestFieldBranch                         = big.NewInt(1 << 5)
+	sequenceUpdateRequestFieldConfirmLiveChange              = big.NewInt(1 << 6)
+	sequenceUpdateRequestFieldConfirmStructuralChange        = big.NewInt(1 << 7)
+	sequenceUpdateRequestFieldCustomIntegration              = big.NewInt(1 << 8)
+	sequenceUpdateRequestFieldDescription                    = big.NewInt(1 << 9)
+	sequenceUpdateRequestFieldEmails                         = big.NewInt(1 << 10)
+	sequenceUpdateRequestFieldEnrollmentFieldPath            = big.NewInt(1 << 11)
+	sequenceUpdateRequestFieldEnrollmentMode                 = big.NewInt(1 << 12)
+	sequenceUpdateRequestFieldEnrollmentPaused               = big.NewInt(1 << 13)
+	sequenceUpdateRequestFieldEventName                      = big.NewInt(1 << 14)
+	sequenceUpdateRequestFieldFieldFromValue                 = big.NewInt(1 << 15)
+	sequenceUpdateRequestFieldFieldName                      = big.NewInt(1 << 16)
+	sequenceUpdateRequestFieldFieldOperator                  = big.NewInt(1 << 17)
+	sequenceUpdateRequestFieldFieldValue                     = big.NewInt(1 << 18)
+	sequenceUpdateRequestFieldFieldValues                    = big.NewInt(1 << 19)
+	sequenceUpdateRequestFieldFrequencyCapEnabled            = big.NewInt(1 << 20)
+	sequenceUpdateRequestFieldFromEmail                      = big.NewInt(1 << 21)
+	sequenceUpdateRequestFieldFromName                       = big.NewInt(1 << 22)
+	sequenceUpdateRequestFieldGraphEdit                      = big.NewInt(1 << 23)
+	sequenceUpdateRequestFieldInactiveDays                   = big.NewInt(1 << 24)
+	sequenceUpdateRequestFieldInactivityBaseline             = big.NewInt(1 << 25)
+	sequenceUpdateRequestFieldInsertSteps                    = big.NewInt(1 << 26)
+	sequenceUpdateRequestFieldIntegrationEventKey            = big.NewInt(1 << 27)
+	sequenceUpdateRequestFieldIntegrationSlug                = big.NewInt(1 << 28)
+	sequenceUpdateRequestFieldKeyDates                       = big.NewInt(1 << 29)
+	sequenceUpdateRequestFieldLabels                         = big.NewInt(1 << 30)
+	sequenceUpdateRequestFieldListID                         = big.NewInt(1 << 31)
+	sequenceUpdateRequestFieldListIDs                        = big.NewInt(1 << 32)
+	sequenceUpdateRequestFieldListScope                      = big.NewInt(1 << 33)
+	sequenceUpdateRequestFieldMinCount                       = big.NewInt(1 << 34)
+	sequenceUpdateRequestFieldName                           = big.NewInt(1 << 35)
+	sequenceUpdateRequestFieldNodeUpdates                    = big.NewInt(1 << 36)
+	sequenceUpdateRequestFieldPropertyFilters                = big.NewInt(1 << 37)
+	sequenceUpdateRequestFieldPublicName                     = big.NewInt(1 << 38)
+	sequenceUpdateRequestFieldReplyProfileID                 = big.NewInt(1 << 39)
+	sequenceUpdateRequestFieldReplyTo                        = big.NewInt(1 << 40)
+	sequenceUpdateRequestFieldReplyToName                    = big.NewInt(1 << 41)
+	sequenceUpdateRequestFieldSegmentID                      = big.NewInt(1 << 42)
+	sequenceUpdateRequestFieldSenderProfileID                = big.NewInt(1 << 43)
+	sequenceUpdateRequestFieldSendingWindow                  = big.NewInt(1 << 44)
+	sequenceUpdateRequestFieldSendToNotSubscribed            = big.NewInt(1 << 45)
+	sequenceUpdateRequestFieldSequenceUnsubscribeRedirectURL = big.NewInt(1 << 46)
+	sequenceUpdateRequestFieldShowSequenceUnsubscribeLink    = big.NewInt(1 << 47)
+	sequenceUpdateRequestFieldSmsSteps                       = big.NewInt(1 << 48)
+	sequenceUpdateRequestFieldSteps                          = big.NewInt(1 << 49)
+	sequenceUpdateRequestFieldStopCondition                  = big.NewInt(1 << 50)
+	sequenceUpdateRequestFieldStopOnSegmentExit              = big.NewInt(1 << 51)
+	sequenceUpdateRequestFieldSubscriberUpdateSteps          = big.NewInt(1 << 52)
+	sequenceUpdateRequestFieldTagName                        = big.NewInt(1 << 53)
+	sequenceUpdateRequestFieldTagNames                       = big.NewInt(1 << 54)
+	sequenceUpdateRequestFieldTimeWindowDays                 = big.NewInt(1 << 55)
+	sequenceUpdateRequestFieldTrigger                        = big.NewInt(1 << 56)
+	sequenceUpdateRequestFieldUserCancellable                = big.NewInt(1 << 57)
 )
 
 type SequenceUpdateRequest struct {
@@ -48572,6 +48651,8 @@ type SequenceUpdateRequest struct {
 	SendingWindow   *SequenceSendingWindow `json:"sendingWindow,omitempty" url:"-"`
 	// Whether marketing emails in this sequence also go to contacts whose status is `not_subscribed` (never opted in, never opted out). Omit it to keep the current choice. Pass `null` to go back to the default for the trigger: `true` when the only trigger is the `ecommerce.checkout_started` event, `false` otherwise. Unsubscribed and bounced contacts never receive marketing email. With `activeSubscribersOnly: true`, not subscribed contacts do not enter the sequence at all.
 	SendToNotSubscribed *bool `json:"sendToNotSubscribed,omitempty" url:"-"`
+	// Optional static HTTPS URL without credentials, up to 2048 characters. Redirects only after confirmed sequence-only cancellation. Defaults to null. Omit on update to preserve or pass null or blank to clear. Set sequenceUnsubscribePlacement on footer blocks to inline (default) or above.
+	SequenceUnsubscribeRedirectURL *string `json:"sequenceUnsubscribeRedirectUrl,omitempty" url:"-"`
 	// Include a separate "Unsubscribe from this sequence" link alongside the default unsubscribe link in footers of emails sent by this sequence (default `false`).
 	ShowSequenceUnsubscribeLink *bool `json:"showSequenceUnsubscribeLink,omitempty" url:"-"`
 	// Content updates for existing SMS steps, targeted by action_sms nodeId. Content-only edits; use insertSteps to create new SMS steps.
@@ -48924,6 +49005,13 @@ func (s *SequenceUpdateRequest) SetSendingWindow(sendingWindow *SequenceSendingW
 func (s *SequenceUpdateRequest) SetSendToNotSubscribed(sendToNotSubscribed *bool) {
 	s.SendToNotSubscribed = sendToNotSubscribed
 	s.require(sequenceUpdateRequestFieldSendToNotSubscribed)
+}
+
+// SetSequenceUnsubscribeRedirectURL sets the SequenceUnsubscribeRedirectURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SequenceUpdateRequest) SetSequenceUnsubscribeRedirectURL(sequenceUnsubscribeRedirectURL *string) {
+	s.SequenceUnsubscribeRedirectURL = sequenceUnsubscribeRedirectURL
+	s.require(sequenceUpdateRequestFieldSequenceUnsubscribeRedirectURL)
 }
 
 // SetShowSequenceUnsubscribeLink sets the ShowSequenceUnsubscribeLink field and marks it as non-optional;

@@ -1225,6 +1225,14 @@ func TestSettersSequenceCreateRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetSequenceUnsubscribeRedirectURL", func(t *testing.T) {
+		obj := &SequenceCreateRequest{}
+		var fernTestValueSequenceUnsubscribeRedirectURL *string
+		obj.SetSequenceUnsubscribeRedirectURL(fernTestValueSequenceUnsubscribeRedirectURL)
+		assert.Equal(t, fernTestValueSequenceUnsubscribeRedirectURL, obj.SequenceUnsubscribeRedirectURL)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetShowSequenceUnsubscribeLink", func(t *testing.T) {
 		obj := &SequenceCreateRequest{}
 		var fernTestValueShowSequenceUnsubscribeLink *bool
@@ -2517,6 +2525,37 @@ func TestSettersMarkExplicitSequenceCreateRequest(t *testing.T) {
 
 		// Act
 		obj.SetSendToNotSubscribed(fernTestValueSendToNotSubscribed)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSequenceUnsubscribeRedirectURL_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceCreateRequest{}
+		var fernTestValueSequenceUnsubscribeRedirectURL *string
+
+		// Act
+		obj.SetSequenceUnsubscribeRedirectURL(fernTestValueSequenceUnsubscribeRedirectURL)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -33220,6 +33259,14 @@ func TestSettersSequenceDefinitionSettings(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetSequenceUnsubscribeRedirectURL", func(t *testing.T) {
+		obj := &SequenceDefinitionSettings{}
+		var fernTestValueSequenceUnsubscribeRedirectURL *string
+		obj.SetSequenceUnsubscribeRedirectURL(fernTestValueSequenceUnsubscribeRedirectURL)
+		assert.Equal(t, fernTestValueSequenceUnsubscribeRedirectURL, obj.SequenceUnsubscribeRedirectURL)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetShowSequenceUnsubscribeLink", func(t *testing.T) {
 		obj := &SequenceDefinitionSettings{}
 		var fernTestValueShowSequenceUnsubscribeLink *bool
@@ -33575,6 +33622,39 @@ func TestGettersSequenceDefinitionSettings(t *testing.T) {
 			}
 		}()
 		_ = obj.GetSendToNotSubscribed() // Should return zero value
+	})
+
+	t.Run("GetSequenceUnsubscribeRedirectURL", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceDefinitionSettings{}
+		var expected *string
+		obj.SequenceUnsubscribeRedirectURL = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSequenceUnsubscribeRedirectURL(), "getter should return the property value")
+	})
+
+	t.Run("GetSequenceUnsubscribeRedirectURL_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceDefinitionSettings{}
+		obj.SequenceUnsubscribeRedirectURL = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSequenceUnsubscribeRedirectURL(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSequenceUnsubscribeRedirectURL_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceDefinitionSettings
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSequenceUnsubscribeRedirectURL() // Should return zero value
 	})
 
 	t.Run("GetShowSequenceUnsubscribeLink", func(t *testing.T) {
@@ -33966,6 +34046,37 @@ func TestSettersMarkExplicitSequenceDefinitionSettings(t *testing.T) {
 
 		// Act
 		obj.SetSendToNotSubscribed(fernTestValueSendToNotSubscribed)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSequenceUnsubscribeRedirectURL_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceDefinitionSettings{}
+		var fernTestValueSequenceUnsubscribeRedirectURL *string
+
+		// Act
+		obj.SetSequenceUnsubscribeRedirectURL(fernTestValueSequenceUnsubscribeRedirectURL)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -38487,6 +38598,14 @@ func TestSettersSequenceDetails(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetSequenceUnsubscribeRedirectURL", func(t *testing.T) {
+		obj := &SequenceDetails{}
+		var fernTestValueSequenceUnsubscribeRedirectURL *string
+		obj.SetSequenceUnsubscribeRedirectURL(fernTestValueSequenceUnsubscribeRedirectURL)
+		assert.Equal(t, fernTestValueSequenceUnsubscribeRedirectURL, obj.SequenceUnsubscribeRedirectURL)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetShowSequenceUnsubscribeLink", func(t *testing.T) {
 		obj := &SequenceDetails{}
 		var fernTestValueShowSequenceUnsubscribeLink *bool
@@ -39721,6 +39840,39 @@ func TestGettersSequenceDetails(t *testing.T) {
 			}
 		}()
 		_ = obj.GetSendToNotSubscribed() // Should return zero value
+	})
+
+	t.Run("GetSequenceUnsubscribeRedirectURL", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceDetails{}
+		var expected *string
+		obj.SequenceUnsubscribeRedirectURL = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSequenceUnsubscribeRedirectURL(), "getter should return the property value")
+	})
+
+	t.Run("GetSequenceUnsubscribeRedirectURL_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceDetails{}
+		obj.SequenceUnsubscribeRedirectURL = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSequenceUnsubscribeRedirectURL(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSequenceUnsubscribeRedirectURL_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceDetails
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSequenceUnsubscribeRedirectURL() // Should return zero value
 	})
 
 	t.Run("GetShowSequenceUnsubscribeLink", func(t *testing.T) {
@@ -41320,6 +41472,37 @@ func TestSettersMarkExplicitSequenceDetails(t *testing.T) {
 
 		// Act
 		obj.SetSendToNotSubscribed(fernTestValueSendToNotSubscribed)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSequenceUnsubscribeRedirectURL_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceDetails{}
+		var fernTestValueSequenceUnsubscribeRedirectURL *string
+
+		// Act
+		obj.SetSequenceUnsubscribeRedirectURL(fernTestValueSequenceUnsubscribeRedirectURL)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -68518,6 +68701,14 @@ func TestSettersSequenceListItem(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetSequenceUnsubscribeRedirectURL", func(t *testing.T) {
+		obj := &SequenceListItem{}
+		var fernTestValueSequenceUnsubscribeRedirectURL *string
+		obj.SetSequenceUnsubscribeRedirectURL(fernTestValueSequenceUnsubscribeRedirectURL)
+		assert.Equal(t, fernTestValueSequenceUnsubscribeRedirectURL, obj.SequenceUnsubscribeRedirectURL)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetShowSequenceUnsubscribeLink", func(t *testing.T) {
 		obj := &SequenceListItem{}
 		var fernTestValueShowSequenceUnsubscribeLink *bool
@@ -69664,6 +69855,39 @@ func TestGettersSequenceListItem(t *testing.T) {
 			}
 		}()
 		_ = obj.GetSendToNotSubscribed() // Should return zero value
+	})
+
+	t.Run("GetSequenceUnsubscribeRedirectURL", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceListItem{}
+		var expected *string
+		obj.SequenceUnsubscribeRedirectURL = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSequenceUnsubscribeRedirectURL(), "getter should return the property value")
+	})
+
+	t.Run("GetSequenceUnsubscribeRedirectURL_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceListItem{}
+		obj.SequenceUnsubscribeRedirectURL = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSequenceUnsubscribeRedirectURL(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSequenceUnsubscribeRedirectURL_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceListItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSequenceUnsubscribeRedirectURL() // Should return zero value
 	})
 
 	t.Run("GetShowSequenceUnsubscribeLink", func(t *testing.T) {
@@ -70900,6 +71124,37 @@ func TestSettersMarkExplicitSequenceListItem(t *testing.T) {
 
 		// Act
 		obj.SetSendToNotSubscribed(fernTestValueSendToNotSubscribed)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSequenceUnsubscribeRedirectURL_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceListItem{}
+		var fernTestValueSequenceUnsubscribeRedirectURL *string
+
+		// Act
+		obj.SetSequenceUnsubscribeRedirectURL(fernTestValueSequenceUnsubscribeRedirectURL)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -83521,6 +83776,14 @@ func TestSettersSequenceSummary(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetSequenceUnsubscribeRedirectURL", func(t *testing.T) {
+		obj := &SequenceSummary{}
+		var fernTestValueSequenceUnsubscribeRedirectURL *string
+		obj.SetSequenceUnsubscribeRedirectURL(fernTestValueSequenceUnsubscribeRedirectURL)
+		assert.Equal(t, fernTestValueSequenceUnsubscribeRedirectURL, obj.SequenceUnsubscribeRedirectURL)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetShowSequenceUnsubscribeLink", func(t *testing.T) {
 		obj := &SequenceSummary{}
 		var fernTestValueShowSequenceUnsubscribeLink *bool
@@ -84659,6 +84922,39 @@ func TestGettersSequenceSummary(t *testing.T) {
 			}
 		}()
 		_ = obj.GetSendToNotSubscribed() // Should return zero value
+	})
+
+	t.Run("GetSequenceUnsubscribeRedirectURL", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceSummary{}
+		var expected *string
+		obj.SequenceUnsubscribeRedirectURL = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetSequenceUnsubscribeRedirectURL(), "getter should return the property value")
+	})
+
+	t.Run("GetSequenceUnsubscribeRedirectURL_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceSummary{}
+		obj.SequenceUnsubscribeRedirectURL = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetSequenceUnsubscribeRedirectURL(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetSequenceUnsubscribeRedirectURL_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *SequenceSummary
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetSequenceUnsubscribeRedirectURL() // Should return zero value
 	})
 
 	t.Run("GetShowSequenceUnsubscribeLink", func(t *testing.T) {
@@ -85862,6 +86158,37 @@ func TestSettersMarkExplicitSequenceSummary(t *testing.T) {
 
 		// Act
 		obj.SetSendToNotSubscribed(fernTestValueSendToNotSubscribed)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSequenceUnsubscribeRedirectURL_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceSummary{}
+		var fernTestValueSequenceUnsubscribeRedirectURL *string
+
+		// Act
+		obj.SetSequenceUnsubscribeRedirectURL(fernTestValueSequenceUnsubscribeRedirectURL)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -120262,6 +120589,14 @@ func TestSettersSequenceUpdateRequest(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetSequenceUnsubscribeRedirectURL", func(t *testing.T) {
+		obj := &SequenceUpdateRequest{}
+		var fernTestValueSequenceUnsubscribeRedirectURL *string
+		obj.SetSequenceUnsubscribeRedirectURL(fernTestValueSequenceUnsubscribeRedirectURL)
+		assert.Equal(t, fernTestValueSequenceUnsubscribeRedirectURL, obj.SequenceUnsubscribeRedirectURL)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetShowSequenceUnsubscribeLink", func(t *testing.T) {
 		obj := &SequenceUpdateRequest{}
 		var fernTestValueShowSequenceUnsubscribeLink *bool
@@ -121756,6 +122091,37 @@ func TestSettersMarkExplicitSequenceUpdateRequest(t *testing.T) {
 
 		// Act
 		obj.SetSendToNotSubscribed(fernTestValueSendToNotSubscribed)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetSequenceUnsubscribeRedirectURL_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &SequenceUpdateRequest{}
+		var fernTestValueSequenceUnsubscribeRedirectURL *string
+
+		// Act
+		obj.SetSequenceUnsubscribeRedirectURL(fernTestValueSequenceUnsubscribeRedirectURL)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)

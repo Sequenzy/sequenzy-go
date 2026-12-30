@@ -900,6 +900,32 @@ func (g *GetImportSubscribersRequest) SetImportID(importID string) {
 }
 
 var (
+	getLeadScoreRequestFieldID = big.NewInt(1 << 0)
+)
+
+type GetLeadScoreRequest struct {
+	// Subscriber ID in this workspace.
+	ID string `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (g *GetLeadScoreRequest) require(field *big.Int) {
+	if g.explicitFields == nil {
+		g.explicitFields = big.NewInt(0)
+	}
+	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetLeadScoreRequest) SetID(id string) {
+	g.ID = id
+	g.require(getLeadScoreRequestFieldID)
+}
+
+var (
 	getOperationSubscribersRequestFieldID = big.NewInt(1 << 0)
 )
 
@@ -1171,6 +1197,32 @@ func (l *ListAttributesSubscribersRequest) require(field *big.Int) {
 func (l *ListAttributesSubscribersRequest) SetIncludeNested(includeNested *ListAttributesSubscribersRequestIncludeNested) {
 	l.IncludeNested = includeNested
 	l.require(listAttributesSubscribersRequestFieldIncludeNested)
+}
+
+var (
+	listLeadScoreChangesRequestFieldAfter = big.NewInt(1 << 0)
+)
+
+type ListLeadScoreChangesRequest struct {
+	// Exclusive workspace cursor. Start at zero.
+	After *int `json:"-" url:"after,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (l *ListLeadScoreChangesRequest) require(field *big.Int) {
+	if l.explicitFields == nil {
+		l.explicitFields = big.NewInt(0)
+	}
+	l.explicitFields.Or(l.explicitFields, field)
+}
+
+// SetAfter sets the After field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListLeadScoreChangesRequest) SetAfter(after *int) {
+	l.After = after
+	l.require(listLeadScoreChangesRequestFieldAfter)
 }
 
 var (
@@ -3438,6 +3490,1970 @@ func (d *DetailedSubscriber) String() string {
 		return value
 	}
 	return fmt.Sprintf("%#v", d)
+}
+
+var (
+	leadDestinationFieldID   = big.NewInt(1 << 0)
+	leadDestinationFieldName = big.NewInt(1 << 1)
+)
+
+type LeadDestination struct {
+	ID   string `json:"id" url:"id"`
+	Name string `json:"name" url:"name"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (l *LeadDestination) GetID() string {
+	if l == nil {
+		return ""
+	}
+	return l.ID
+}
+
+func (l *LeadDestination) GetName() string {
+	if l == nil {
+		return ""
+	}
+	return l.Name
+}
+
+func (l *LeadDestination) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
+	return l.extraProperties
+}
+
+func (l *LeadDestination) require(field *big.Int) {
+	if l.explicitFields == nil {
+		l.explicitFields = big.NewInt(0)
+	}
+	l.explicitFields.Or(l.explicitFields, field)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadDestination) SetID(id string) {
+	l.ID = id
+	l.require(leadDestinationFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadDestination) SetName(name string) {
+	l.Name = name
+	l.require(leadDestinationFieldName)
+}
+
+func (l *LeadDestination) UnmarshalJSON(data []byte) error {
+	type unmarshaler LeadDestination
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*l = LeadDestination(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *l)
+	if err != nil {
+		return err
+	}
+	l.extraProperties = extraProperties
+	l.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (l *LeadDestination) MarshalJSON() ([]byte, error) {
+	type embed LeadDestination
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*l),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (l *LeadDestination) String() string {
+	if l == nil {
+		return "<nil>"
+	}
+	if len(l.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(l); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", l)
+}
+
+var (
+	leadDestinationsFieldMembers   = big.NewInt(1 << 0)
+	leadDestinationsFieldSequences = big.NewInt(1 << 1)
+)
+
+type LeadDestinations struct {
+	Members   []*LeadDestination `json:"members" url:"members"`
+	Sequences []*LeadDestination `json:"sequences" url:"sequences"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (l *LeadDestinations) GetMembers() []*LeadDestination {
+	if l == nil {
+		return nil
+	}
+	return l.Members
+}
+
+func (l *LeadDestinations) GetSequences() []*LeadDestination {
+	if l == nil {
+		return nil
+	}
+	return l.Sequences
+}
+
+func (l *LeadDestinations) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
+	return l.extraProperties
+}
+
+func (l *LeadDestinations) require(field *big.Int) {
+	if l.explicitFields == nil {
+		l.explicitFields = big.NewInt(0)
+	}
+	l.explicitFields.Or(l.explicitFields, field)
+}
+
+// SetMembers sets the Members field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadDestinations) SetMembers(members []*LeadDestination) {
+	l.Members = members
+	l.require(leadDestinationsFieldMembers)
+}
+
+// SetSequences sets the Sequences field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadDestinations) SetSequences(sequences []*LeadDestination) {
+	l.Sequences = sequences
+	l.require(leadDestinationsFieldSequences)
+}
+
+func (l *LeadDestinations) UnmarshalJSON(data []byte) error {
+	type unmarshaler LeadDestinations
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*l = LeadDestinations(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *l)
+	if err != nil {
+		return err
+	}
+	l.extraProperties = extraProperties
+	l.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (l *LeadDestinations) MarshalJSON() ([]byte, error) {
+	type embed LeadDestinations
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*l),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (l *LeadDestinations) String() string {
+	if l == nil {
+		return "<nil>"
+	}
+	if len(l.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(l); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", l)
+}
+
+type LeadPoints = int
+
+var (
+	leadReasonFieldLabel  = big.NewInt(1 << 0)
+	leadReasonFieldPoints = big.NewInt(1 << 1)
+)
+
+type LeadReason struct {
+	Label string `json:"label" url:"label"`
+	// Signed points for this reason.
+	Points int `json:"points" url:"points"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (l *LeadReason) GetLabel() string {
+	if l == nil {
+		return ""
+	}
+	return l.Label
+}
+
+func (l *LeadReason) GetPoints() int {
+	if l == nil {
+		return 0
+	}
+	return l.Points
+}
+
+func (l *LeadReason) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
+	return l.extraProperties
+}
+
+func (l *LeadReason) require(field *big.Int) {
+	if l.explicitFields == nil {
+		l.explicitFields = big.NewInt(0)
+	}
+	l.explicitFields.Or(l.explicitFields, field)
+}
+
+// SetLabel sets the Label field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadReason) SetLabel(label string) {
+	l.Label = label
+	l.require(leadReasonFieldLabel)
+}
+
+// SetPoints sets the Points field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadReason) SetPoints(points int) {
+	l.Points = points
+	l.require(leadReasonFieldPoints)
+}
+
+func (l *LeadReason) UnmarshalJSON(data []byte) error {
+	type unmarshaler LeadReason
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*l = LeadReason(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *l)
+	if err != nil {
+		return err
+	}
+	l.extraProperties = extraProperties
+	l.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (l *LeadReason) MarshalJSON() ([]byte, error) {
+	type embed LeadReason
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*l),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (l *LeadReason) String() string {
+	if l == nil {
+		return "<nil>"
+	}
+	if len(l.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(l); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", l)
+}
+
+var (
+	leadScoreFieldDecayAt      = big.NewInt(1 << 0)
+	leadScoreFieldEnabled      = big.NewInt(1 << 1)
+	leadScoreFieldHistory      = big.NewInt(1 << 2)
+	leadScoreFieldLastActivity = big.NewInt(1 << 3)
+	leadScoreFieldProfile      = big.NewInt(1 << 4)
+	leadScoreFieldQualified    = big.NewInt(1 << 5)
+	leadScoreFieldRefreshing   = big.NewInt(1 << 6)
+	leadScoreFieldScore        = big.NewInt(1 << 7)
+	leadScoreFieldStalled      = big.NewInt(1 << 8)
+	leadScoreFieldSubscriberID = big.NewInt(1 << 9)
+)
+
+type LeadScore struct {
+	// Next reduction if the contact stays inactive.
+	DecayAt *time.Time         `json:"decayAt,omitempty" url:"decayAt,omitempty"`
+	Enabled bool               `json:"enabled" url:"enabled"`
+	History []*LeadScoreChange `json:"history" url:"history"`
+	// Last observed activity or initial scoring baseline.
+	LastActivity *time.Time    `json:"lastActivity,omitempty" url:"lastActivity,omitempty"`
+	Profile      []*LeadReason `json:"profile" url:"profile"`
+	Qualified    []string      `json:"qualified" url:"qualified"`
+	// The score has yet to reflect the current revision.
+	Refreshing bool `json:"refreshing" url:"refreshing"`
+	Score      int  `json:"score" url:"score"`
+	// The workspace refresh is overdue.
+	Stalled      bool   `json:"stalled" url:"stalled"`
+	SubscriberID string `json:"subscriberId" url:"subscriberId"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (l *LeadScore) GetDecayAt() *time.Time {
+	if l == nil {
+		return nil
+	}
+	return l.DecayAt
+}
+
+func (l *LeadScore) GetEnabled() bool {
+	if l == nil {
+		return false
+	}
+	return l.Enabled
+}
+
+func (l *LeadScore) GetHistory() []*LeadScoreChange {
+	if l == nil {
+		return nil
+	}
+	return l.History
+}
+
+func (l *LeadScore) GetLastActivity() *time.Time {
+	if l == nil {
+		return nil
+	}
+	return l.LastActivity
+}
+
+func (l *LeadScore) GetProfile() []*LeadReason {
+	if l == nil {
+		return nil
+	}
+	return l.Profile
+}
+
+func (l *LeadScore) GetQualified() []string {
+	if l == nil {
+		return nil
+	}
+	return l.Qualified
+}
+
+func (l *LeadScore) GetRefreshing() bool {
+	if l == nil {
+		return false
+	}
+	return l.Refreshing
+}
+
+func (l *LeadScore) GetScore() int {
+	if l == nil {
+		return 0
+	}
+	return l.Score
+}
+
+func (l *LeadScore) GetStalled() bool {
+	if l == nil {
+		return false
+	}
+	return l.Stalled
+}
+
+func (l *LeadScore) GetSubscriberID() string {
+	if l == nil {
+		return ""
+	}
+	return l.SubscriberID
+}
+
+func (l *LeadScore) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
+	return l.extraProperties
+}
+
+func (l *LeadScore) require(field *big.Int) {
+	if l.explicitFields == nil {
+		l.explicitFields = big.NewInt(0)
+	}
+	l.explicitFields.Or(l.explicitFields, field)
+}
+
+// SetDecayAt sets the DecayAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScore) SetDecayAt(decayAt *time.Time) {
+	l.DecayAt = decayAt
+	l.require(leadScoreFieldDecayAt)
+}
+
+// SetEnabled sets the Enabled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScore) SetEnabled(enabled bool) {
+	l.Enabled = enabled
+	l.require(leadScoreFieldEnabled)
+}
+
+// SetHistory sets the History field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScore) SetHistory(history []*LeadScoreChange) {
+	l.History = history
+	l.require(leadScoreFieldHistory)
+}
+
+// SetLastActivity sets the LastActivity field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScore) SetLastActivity(lastActivity *time.Time) {
+	l.LastActivity = lastActivity
+	l.require(leadScoreFieldLastActivity)
+}
+
+// SetProfile sets the Profile field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScore) SetProfile(profile []*LeadReason) {
+	l.Profile = profile
+	l.require(leadScoreFieldProfile)
+}
+
+// SetQualified sets the Qualified field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScore) SetQualified(qualified []string) {
+	l.Qualified = qualified
+	l.require(leadScoreFieldQualified)
+}
+
+// SetRefreshing sets the Refreshing field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScore) SetRefreshing(refreshing bool) {
+	l.Refreshing = refreshing
+	l.require(leadScoreFieldRefreshing)
+}
+
+// SetScore sets the Score field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScore) SetScore(score int) {
+	l.Score = score
+	l.require(leadScoreFieldScore)
+}
+
+// SetStalled sets the Stalled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScore) SetStalled(stalled bool) {
+	l.Stalled = stalled
+	l.require(leadScoreFieldStalled)
+}
+
+// SetSubscriberID sets the SubscriberID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScore) SetSubscriberID(subscriberID string) {
+	l.SubscriberID = subscriberID
+	l.require(leadScoreFieldSubscriberID)
+}
+
+func (l *LeadScore) UnmarshalJSON(data []byte) error {
+	type embed LeadScore
+	var unmarshaler = struct {
+		embed
+		DecayAt      *internal.DateTime `json:"decayAt,omitempty"`
+		LastActivity *internal.DateTime `json:"lastActivity,omitempty"`
+	}{
+		embed: embed(*l),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*l = LeadScore(unmarshaler.embed)
+	l.DecayAt = unmarshaler.DecayAt.TimePtr()
+	l.LastActivity = unmarshaler.LastActivity.TimePtr()
+	extraProperties, err := internal.ExtractExtraProperties(data, *l)
+	if err != nil {
+		return err
+	}
+	l.extraProperties = extraProperties
+	l.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (l *LeadScore) MarshalJSON() ([]byte, error) {
+	type embed LeadScore
+	var marshaler = struct {
+		embed
+		DecayAt      *internal.DateTime `json:"decayAt,omitempty"`
+		LastActivity *internal.DateTime `json:"lastActivity,omitempty"`
+	}{
+		embed:        embed(*l),
+		DecayAt:      internal.NewOptionalDateTime(l.DecayAt),
+		LastActivity: internal.NewOptionalDateTime(l.LastActivity),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (l *LeadScore) String() string {
+	if l == nil {
+		return "<nil>"
+	}
+	if len(l.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(l); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", l)
+}
+
+var (
+	leadScoreChangeFieldChangedAt     = big.NewInt(1 << 0)
+	leadScoreChangeFieldCursor        = big.NewInt(1 << 1)
+	leadScoreChangeFieldEntered       = big.NewInt(1 << 2)
+	leadScoreChangeFieldExited        = big.NewInt(1 << 3)
+	leadScoreChangeFieldLive          = big.NewInt(1 << 4)
+	leadScoreChangeFieldPreviousScore = big.NewInt(1 << 5)
+	leadScoreChangeFieldQualified     = big.NewInt(1 << 6)
+	leadScoreChangeFieldReasons       = big.NewInt(1 << 7)
+	leadScoreChangeFieldRevision      = big.NewInt(1 << 8)
+	leadScoreChangeFieldScore         = big.NewInt(1 << 9)
+	leadScoreChangeFieldSubscriberID  = big.NewInt(1 << 10)
+)
+
+type LeadScoreChange struct {
+	ChangedAt time.Time `json:"changedAt" url:"changedAt"`
+	// Increasing workspace change ID. Gaps are possible.
+	Cursor  int      `json:"cursor" url:"cursor"`
+	Entered []string `json:"entered" url:"entered"`
+	Exited  []string `json:"exited" url:"exited"`
+	// Live unrestricted change. This does not indicate delivery or consent.
+	Live          bool `json:"live" url:"live"`
+	PreviousScore int  `json:"previousScore" url:"previousScore"`
+	// All stages reached after this change.
+	Qualified    []string      `json:"qualified" url:"qualified"`
+	Reasons      []*LeadReason `json:"reasons" url:"reasons"`
+	Revision     int           `json:"revision" url:"revision"`
+	Score        int           `json:"score" url:"score"`
+	SubscriberID string        `json:"subscriberId" url:"subscriberId"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (l *LeadScoreChange) GetChangedAt() time.Time {
+	if l == nil {
+		return time.Time{}
+	}
+	return l.ChangedAt
+}
+
+func (l *LeadScoreChange) GetCursor() int {
+	if l == nil {
+		return 0
+	}
+	return l.Cursor
+}
+
+func (l *LeadScoreChange) GetEntered() []string {
+	if l == nil {
+		return nil
+	}
+	return l.Entered
+}
+
+func (l *LeadScoreChange) GetExited() []string {
+	if l == nil {
+		return nil
+	}
+	return l.Exited
+}
+
+func (l *LeadScoreChange) GetLive() bool {
+	if l == nil {
+		return false
+	}
+	return l.Live
+}
+
+func (l *LeadScoreChange) GetPreviousScore() int {
+	if l == nil {
+		return 0
+	}
+	return l.PreviousScore
+}
+
+func (l *LeadScoreChange) GetQualified() []string {
+	if l == nil {
+		return nil
+	}
+	return l.Qualified
+}
+
+func (l *LeadScoreChange) GetReasons() []*LeadReason {
+	if l == nil {
+		return nil
+	}
+	return l.Reasons
+}
+
+func (l *LeadScoreChange) GetRevision() int {
+	if l == nil {
+		return 0
+	}
+	return l.Revision
+}
+
+func (l *LeadScoreChange) GetScore() int {
+	if l == nil {
+		return 0
+	}
+	return l.Score
+}
+
+func (l *LeadScoreChange) GetSubscriberID() string {
+	if l == nil {
+		return ""
+	}
+	return l.SubscriberID
+}
+
+func (l *LeadScoreChange) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
+	return l.extraProperties
+}
+
+func (l *LeadScoreChange) require(field *big.Int) {
+	if l.explicitFields == nil {
+		l.explicitFields = big.NewInt(0)
+	}
+	l.explicitFields.Or(l.explicitFields, field)
+}
+
+// SetChangedAt sets the ChangedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoreChange) SetChangedAt(changedAt time.Time) {
+	l.ChangedAt = changedAt
+	l.require(leadScoreChangeFieldChangedAt)
+}
+
+// SetCursor sets the Cursor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoreChange) SetCursor(cursor int) {
+	l.Cursor = cursor
+	l.require(leadScoreChangeFieldCursor)
+}
+
+// SetEntered sets the Entered field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoreChange) SetEntered(entered []string) {
+	l.Entered = entered
+	l.require(leadScoreChangeFieldEntered)
+}
+
+// SetExited sets the Exited field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoreChange) SetExited(exited []string) {
+	l.Exited = exited
+	l.require(leadScoreChangeFieldExited)
+}
+
+// SetLive sets the Live field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoreChange) SetLive(live bool) {
+	l.Live = live
+	l.require(leadScoreChangeFieldLive)
+}
+
+// SetPreviousScore sets the PreviousScore field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoreChange) SetPreviousScore(previousScore int) {
+	l.PreviousScore = previousScore
+	l.require(leadScoreChangeFieldPreviousScore)
+}
+
+// SetQualified sets the Qualified field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoreChange) SetQualified(qualified []string) {
+	l.Qualified = qualified
+	l.require(leadScoreChangeFieldQualified)
+}
+
+// SetReasons sets the Reasons field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoreChange) SetReasons(reasons []*LeadReason) {
+	l.Reasons = reasons
+	l.require(leadScoreChangeFieldReasons)
+}
+
+// SetRevision sets the Revision field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoreChange) SetRevision(revision int) {
+	l.Revision = revision
+	l.require(leadScoreChangeFieldRevision)
+}
+
+// SetScore sets the Score field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoreChange) SetScore(score int) {
+	l.Score = score
+	l.require(leadScoreChangeFieldScore)
+}
+
+// SetSubscriberID sets the SubscriberID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoreChange) SetSubscriberID(subscriberID string) {
+	l.SubscriberID = subscriberID
+	l.require(leadScoreChangeFieldSubscriberID)
+}
+
+func (l *LeadScoreChange) UnmarshalJSON(data []byte) error {
+	type embed LeadScoreChange
+	var unmarshaler = struct {
+		embed
+		ChangedAt *internal.DateTime `json:"changedAt"`
+	}{
+		embed: embed(*l),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*l = LeadScoreChange(unmarshaler.embed)
+	l.ChangedAt = unmarshaler.ChangedAt.Time()
+	extraProperties, err := internal.ExtractExtraProperties(data, *l)
+	if err != nil {
+		return err
+	}
+	l.extraProperties = extraProperties
+	l.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (l *LeadScoreChange) MarshalJSON() ([]byte, error) {
+	type embed LeadScoreChange
+	var marshaler = struct {
+		embed
+		ChangedAt *internal.DateTime `json:"changedAt"`
+	}{
+		embed:     embed(*l),
+		ChangedAt: internal.NewDateTime(l.ChangedAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (l *LeadScoreChange) String() string {
+	if l == nil {
+		return "<nil>"
+	}
+	if len(l.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(l); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", l)
+}
+
+var (
+	leadScorePageFieldItems      = big.NewInt(1 << 0)
+	leadScorePageFieldNextCursor = big.NewInt(1 << 1)
+)
+
+type LeadScorePage struct {
+	Items []*LeadScoreChange `json:"items" url:"items"`
+	// Save this workspace cursor after processing the page. It can advance past deleted contacts even on an empty page.
+	NextCursor int `json:"nextCursor" url:"nextCursor"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (l *LeadScorePage) GetItems() []*LeadScoreChange {
+	if l == nil {
+		return nil
+	}
+	return l.Items
+}
+
+func (l *LeadScorePage) GetNextCursor() int {
+	if l == nil {
+		return 0
+	}
+	return l.NextCursor
+}
+
+func (l *LeadScorePage) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
+	return l.extraProperties
+}
+
+func (l *LeadScorePage) require(field *big.Int) {
+	if l.explicitFields == nil {
+		l.explicitFields = big.NewInt(0)
+	}
+	l.explicitFields.Or(l.explicitFields, field)
+}
+
+// SetItems sets the Items field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScorePage) SetItems(items []*LeadScoreChange) {
+	l.Items = items
+	l.require(leadScorePageFieldItems)
+}
+
+// SetNextCursor sets the NextCursor field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScorePage) SetNextCursor(nextCursor int) {
+	l.NextCursor = nextCursor
+	l.require(leadScorePageFieldNextCursor)
+}
+
+func (l *LeadScorePage) UnmarshalJSON(data []byte) error {
+	type unmarshaler LeadScorePage
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*l = LeadScorePage(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *l)
+	if err != nil {
+		return err
+	}
+	l.extraProperties = extraProperties
+	l.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (l *LeadScorePage) MarshalJSON() ([]byte, error) {
+	type embed LeadScorePage
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*l),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (l *LeadScorePage) String() string {
+	if l == nil {
+		return "<nil>"
+	}
+	if len(l.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(l); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", l)
+}
+
+var (
+	leadScoringConfigFieldDecay      = big.NewInt(1 << 0)
+	leadScoringConfigFieldEnabled    = big.NewInt(1 << 1)
+	leadScoringConfigFieldRules      = big.NewInt(1 << 2)
+	leadScoringConfigFieldThresholds = big.NewInt(1 << 3)
+)
+
+type LeadScoringConfig struct {
+	// Subtract points per complete idle period down to zero. Null disables decay.
+	Decay *LeadScoringConfigDecay `json:"decay,omitempty" url:"decay,omitempty"`
+	// Pausing freezes scores and suppresses pending actions. Enable with at least one rule.
+	Enabled bool `json:"enabled" url:"enabled"`
+	// Use each criterion once. Points are signed nonzero integers.
+	Rules []*LeadScoringConfigRulesItem `json:"rules" url:"rules"`
+	// Unique stage names and scores. Set either destination to null to disable it.
+	Thresholds []*LeadScoringConfigThresholdsItem `json:"thresholds" url:"thresholds"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (l *LeadScoringConfig) GetDecay() *LeadScoringConfigDecay {
+	if l == nil {
+		return nil
+	}
+	return l.Decay
+}
+
+func (l *LeadScoringConfig) GetEnabled() bool {
+	if l == nil {
+		return false
+	}
+	return l.Enabled
+}
+
+func (l *LeadScoringConfig) GetRules() []*LeadScoringConfigRulesItem {
+	if l == nil {
+		return nil
+	}
+	return l.Rules
+}
+
+func (l *LeadScoringConfig) GetThresholds() []*LeadScoringConfigThresholdsItem {
+	if l == nil {
+		return nil
+	}
+	return l.Thresholds
+}
+
+func (l *LeadScoringConfig) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
+	return l.extraProperties
+}
+
+func (l *LeadScoringConfig) require(field *big.Int) {
+	if l.explicitFields == nil {
+		l.explicitFields = big.NewInt(0)
+	}
+	l.explicitFields.Or(l.explicitFields, field)
+}
+
+// SetDecay sets the Decay field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoringConfig) SetDecay(decay *LeadScoringConfigDecay) {
+	l.Decay = decay
+	l.require(leadScoringConfigFieldDecay)
+}
+
+// SetEnabled sets the Enabled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoringConfig) SetEnabled(enabled bool) {
+	l.Enabled = enabled
+	l.require(leadScoringConfigFieldEnabled)
+}
+
+// SetRules sets the Rules field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoringConfig) SetRules(rules []*LeadScoringConfigRulesItem) {
+	l.Rules = rules
+	l.require(leadScoringConfigFieldRules)
+}
+
+// SetThresholds sets the Thresholds field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoringConfig) SetThresholds(thresholds []*LeadScoringConfigThresholdsItem) {
+	l.Thresholds = thresholds
+	l.require(leadScoringConfigFieldThresholds)
+}
+
+func (l *LeadScoringConfig) UnmarshalJSON(data []byte) error {
+	type unmarshaler LeadScoringConfig
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*l = LeadScoringConfig(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *l)
+	if err != nil {
+		return err
+	}
+	l.extraProperties = extraProperties
+	l.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (l *LeadScoringConfig) MarshalJSON() ([]byte, error) {
+	type embed LeadScoringConfig
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*l),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (l *LeadScoringConfig) String() string {
+	if l == nil {
+		return "<nil>"
+	}
+	if len(l.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(l); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", l)
+}
+
+// Subtract points per complete idle period down to zero. Null disables decay.
+var (
+	leadScoringConfigDecayFieldDays   = big.NewInt(1 << 0)
+	leadScoringConfigDecayFieldPoints = big.NewInt(1 << 1)
+)
+
+type LeadScoringConfigDecay struct {
+	Days   int `json:"days" url:"days"`
+	Points int `json:"points" url:"points"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (l *LeadScoringConfigDecay) GetDays() int {
+	if l == nil {
+		return 0
+	}
+	return l.Days
+}
+
+func (l *LeadScoringConfigDecay) GetPoints() int {
+	if l == nil {
+		return 0
+	}
+	return l.Points
+}
+
+func (l *LeadScoringConfigDecay) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
+	return l.extraProperties
+}
+
+func (l *LeadScoringConfigDecay) require(field *big.Int) {
+	if l.explicitFields == nil {
+		l.explicitFields = big.NewInt(0)
+	}
+	l.explicitFields.Or(l.explicitFields, field)
+}
+
+// SetDays sets the Days field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoringConfigDecay) SetDays(days int) {
+	l.Days = days
+	l.require(leadScoringConfigDecayFieldDays)
+}
+
+// SetPoints sets the Points field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoringConfigDecay) SetPoints(points int) {
+	l.Points = points
+	l.require(leadScoringConfigDecayFieldPoints)
+}
+
+func (l *LeadScoringConfigDecay) UnmarshalJSON(data []byte) error {
+	type unmarshaler LeadScoringConfigDecay
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*l = LeadScoringConfigDecay(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *l)
+	if err != nil {
+		return err
+	}
+	l.extraProperties = extraProperties
+	l.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (l *LeadScoringConfigDecay) MarshalJSON() ([]byte, error) {
+	type embed LeadScoringConfigDecay
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*l),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (l *LeadScoringConfigDecay) String() string {
+	if l == nil {
+		return "<nil>"
+	}
+	if len(l.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(l); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", l)
+}
+
+type LeadScoringConfigRulesItem struct {
+	Type       string
+	Engagement *LeadScoringConfigRulesItemEngagement
+	Event      *LeadScoringConfigRulesItemEvent
+	Profile    *LeadScoringConfigRulesItemProfile
+
+	rawJSON json.RawMessage
+}
+
+func (l *LeadScoringConfigRulesItem) GetType() string {
+	if l == nil {
+		return ""
+	}
+	return l.Type
+}
+
+func (l *LeadScoringConfigRulesItem) GetEngagement() *LeadScoringConfigRulesItemEngagement {
+	if l == nil {
+		return nil
+	}
+	return l.Engagement
+}
+
+func (l *LeadScoringConfigRulesItem) GetEvent() *LeadScoringConfigRulesItemEvent {
+	if l == nil {
+		return nil
+	}
+	return l.Event
+}
+
+func (l *LeadScoringConfigRulesItem) GetProfile() *LeadScoringConfigRulesItemProfile {
+	if l == nil {
+		return nil
+	}
+	return l.Profile
+}
+
+func (l *LeadScoringConfigRulesItem) UnmarshalJSON(data []byte) error {
+	var unmarshaler struct {
+		Type string `json:"type"`
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	l.Type = unmarshaler.Type
+	if unmarshaler.Type == "" {
+		return fmt.Errorf("%T did not include discriminant type", l)
+	}
+	switch unmarshaler.Type {
+	case "engagement":
+		value := new(LeadScoringConfigRulesItemEngagement)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		l.Engagement = value
+	case "event":
+		value := new(LeadScoringConfigRulesItemEvent)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		l.Event = value
+	case "profile":
+		value := new(LeadScoringConfigRulesItemProfile)
+		if err := json.Unmarshal(data, &value); err != nil {
+			return err
+		}
+		l.Profile = value
+	}
+	l.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (l LeadScoringConfigRulesItem) MarshalJSON() ([]byte, error) {
+	if err := l.validate(); err != nil {
+		return nil, err
+	}
+	if l.Engagement != nil {
+		return internal.MarshalJSONWithExtraProperty(l.Engagement, "type", "engagement")
+	}
+	if l.Event != nil {
+		return internal.MarshalJSONWithExtraProperty(l.Event, "type", "event")
+	}
+	if l.Profile != nil {
+		return internal.MarshalJSONWithExtraProperty(l.Profile, "type", "profile")
+	}
+	if len(l.rawJSON) > 0 {
+		return l.rawJSON, nil
+	}
+	return nil, fmt.Errorf("type %T does not define a non-empty union type", l)
+}
+
+type LeadScoringConfigRulesItemVisitor interface {
+	VisitEngagement(*LeadScoringConfigRulesItemEngagement) error
+	VisitEvent(*LeadScoringConfigRulesItemEvent) error
+	VisitProfile(*LeadScoringConfigRulesItemProfile) error
+}
+
+func (l *LeadScoringConfigRulesItem) Accept(visitor LeadScoringConfigRulesItemVisitor) error {
+	if l.Engagement != nil {
+		return visitor.VisitEngagement(l.Engagement)
+	}
+	if l.Event != nil {
+		return visitor.VisitEvent(l.Event)
+	}
+	if l.Profile != nil {
+		return visitor.VisitProfile(l.Profile)
+	}
+	return fmt.Errorf("type %T does not define a non-empty union type", l)
+}
+
+func (l *LeadScoringConfigRulesItem) validate() error {
+	if l == nil {
+		return fmt.Errorf("type %T is nil", l)
+	}
+	var fields []string
+	if l.Engagement != nil {
+		fields = append(fields, "engagement")
+	}
+	if l.Event != nil {
+		fields = append(fields, "event")
+	}
+	if l.Profile != nil {
+		fields = append(fields, "profile")
+	}
+	if len(fields) == 0 {
+		if l.Type != "" {
+			if len(l.rawJSON) > 0 {
+				return nil
+			}
+			return fmt.Errorf("type %T defines a discriminant set to %q but the field is not set", l, l.Type)
+		}
+		return fmt.Errorf("type %T is empty", l)
+	}
+	if len(fields) > 1 {
+		return fmt.Errorf("type %T defines values for %s, but only one value is allowed", l, fields)
+	}
+	if l.Type != "" {
+		field := fields[0]
+		if l.Type != field {
+			return fmt.Errorf(
+				"type %T defines a discriminant set to %q, but it does not match the %T field; either remove or update the discriminant to match",
+				l,
+				l.Type,
+				l,
+			)
+		}
+	}
+	return nil
+}
+
+var (
+	leadScoringConfigRulesItemEngagementFieldName   = big.NewInt(1 << 0)
+	leadScoringConfigRulesItemEngagementFieldPoints = big.NewInt(1 << 1)
+)
+
+type LeadScoringConfigRulesItemEngagement struct {
+	Name   LeadScoringConfigRulesItemEngagementName `json:"name" url:"name"`
+	Points LeadPoints                               `json:"points" url:"points"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (l *LeadScoringConfigRulesItemEngagement) GetName() LeadScoringConfigRulesItemEngagementName {
+	if l == nil {
+		return ""
+	}
+	return l.Name
+}
+
+func (l *LeadScoringConfigRulesItemEngagement) GetPoints() LeadPoints {
+	if l == nil {
+		return 0
+	}
+	return l.Points
+}
+
+func (l *LeadScoringConfigRulesItemEngagement) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
+	return l.extraProperties
+}
+
+func (l *LeadScoringConfigRulesItemEngagement) require(field *big.Int) {
+	if l.explicitFields == nil {
+		l.explicitFields = big.NewInt(0)
+	}
+	l.explicitFields.Or(l.explicitFields, field)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoringConfigRulesItemEngagement) SetName(name LeadScoringConfigRulesItemEngagementName) {
+	l.Name = name
+	l.require(leadScoringConfigRulesItemEngagementFieldName)
+}
+
+// SetPoints sets the Points field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoringConfigRulesItemEngagement) SetPoints(points LeadPoints) {
+	l.Points = points
+	l.require(leadScoringConfigRulesItemEngagementFieldPoints)
+}
+
+func (l *LeadScoringConfigRulesItemEngagement) UnmarshalJSON(data []byte) error {
+	type unmarshaler LeadScoringConfigRulesItemEngagement
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*l = LeadScoringConfigRulesItemEngagement(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *l)
+	if err != nil {
+		return err
+	}
+	l.extraProperties = extraProperties
+	l.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (l *LeadScoringConfigRulesItemEngagement) MarshalJSON() ([]byte, error) {
+	type embed LeadScoringConfigRulesItemEngagement
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*l),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (l *LeadScoringConfigRulesItemEngagement) String() string {
+	if l == nil {
+		return "<nil>"
+	}
+	if len(l.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(l); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", l)
+}
+
+type LeadScoringConfigRulesItemEngagementName string
+
+const (
+	LeadScoringConfigRulesItemEngagementNameEmailOpened  LeadScoringConfigRulesItemEngagementName = "email.opened"
+	LeadScoringConfigRulesItemEngagementNameEmailClicked LeadScoringConfigRulesItemEngagementName = "email.clicked"
+)
+
+func NewLeadScoringConfigRulesItemEngagementNameFromString(s string) (LeadScoringConfigRulesItemEngagementName, error) {
+	switch s {
+	case "email.opened":
+		return LeadScoringConfigRulesItemEngagementNameEmailOpened, nil
+	case "email.clicked":
+		return LeadScoringConfigRulesItemEngagementNameEmailClicked, nil
+	}
+	var t LeadScoringConfigRulesItemEngagementName
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (l LeadScoringConfigRulesItemEngagementName) Ptr() *LeadScoringConfigRulesItemEngagementName {
+	return &l
+}
+
+var (
+	leadScoringConfigRulesItemEventFieldName   = big.NewInt(1 << 0)
+	leadScoringConfigRulesItemEventFieldPoints = big.NewInt(1 << 1)
+)
+
+type LeadScoringConfigRulesItemEvent struct {
+	// Exact live event name. Use engagement for tracked opens and clicks.
+	Name   string     `json:"name" url:"name"`
+	Points LeadPoints `json:"points" url:"points"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (l *LeadScoringConfigRulesItemEvent) GetName() string {
+	if l == nil {
+		return ""
+	}
+	return l.Name
+}
+
+func (l *LeadScoringConfigRulesItemEvent) GetPoints() LeadPoints {
+	if l == nil {
+		return 0
+	}
+	return l.Points
+}
+
+func (l *LeadScoringConfigRulesItemEvent) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
+	return l.extraProperties
+}
+
+func (l *LeadScoringConfigRulesItemEvent) require(field *big.Int) {
+	if l.explicitFields == nil {
+		l.explicitFields = big.NewInt(0)
+	}
+	l.explicitFields.Or(l.explicitFields, field)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoringConfigRulesItemEvent) SetName(name string) {
+	l.Name = name
+	l.require(leadScoringConfigRulesItemEventFieldName)
+}
+
+// SetPoints sets the Points field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoringConfigRulesItemEvent) SetPoints(points LeadPoints) {
+	l.Points = points
+	l.require(leadScoringConfigRulesItemEventFieldPoints)
+}
+
+func (l *LeadScoringConfigRulesItemEvent) UnmarshalJSON(data []byte) error {
+	type unmarshaler LeadScoringConfigRulesItemEvent
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*l = LeadScoringConfigRulesItemEvent(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *l)
+	if err != nil {
+		return err
+	}
+	l.extraProperties = extraProperties
+	l.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (l *LeadScoringConfigRulesItemEvent) MarshalJSON() ([]byte, error) {
+	type embed LeadScoringConfigRulesItemEvent
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*l),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (l *LeadScoringConfigRulesItemEvent) String() string {
+	if l == nil {
+		return "<nil>"
+	}
+	if len(l.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(l); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", l)
+}
+
+var (
+	leadScoringConfigRulesItemProfileFieldName     = big.NewInt(1 << 0)
+	leadScoringConfigRulesItemProfileFieldOperator = big.NewInt(1 << 1)
+	leadScoringConfigRulesItemProfileFieldPoints   = big.NewInt(1 << 2)
+	leadScoringConfigRulesItemProfileFieldValue    = big.NewInt(1 << 3)
+)
+
+type LeadScoringConfigRulesItemProfile struct {
+	// email, emailDomain, firstName, lastName or a scalar custom attribute.
+	Name     string                                    `json:"name" url:"name"`
+	Operator LeadScoringConfigRulesItemProfileOperator `json:"operator" url:"operator"`
+	Points   LeadPoints                                `json:"points" url:"points"`
+	// Empty for exists, numeric text for gte and lte, otherwise nonempty text.
+	Value string `json:"value" url:"value"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (l *LeadScoringConfigRulesItemProfile) GetName() string {
+	if l == nil {
+		return ""
+	}
+	return l.Name
+}
+
+func (l *LeadScoringConfigRulesItemProfile) GetOperator() LeadScoringConfigRulesItemProfileOperator {
+	if l == nil {
+		return ""
+	}
+	return l.Operator
+}
+
+func (l *LeadScoringConfigRulesItemProfile) GetPoints() LeadPoints {
+	if l == nil {
+		return 0
+	}
+	return l.Points
+}
+
+func (l *LeadScoringConfigRulesItemProfile) GetValue() string {
+	if l == nil {
+		return ""
+	}
+	return l.Value
+}
+
+func (l *LeadScoringConfigRulesItemProfile) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
+	return l.extraProperties
+}
+
+func (l *LeadScoringConfigRulesItemProfile) require(field *big.Int) {
+	if l.explicitFields == nil {
+		l.explicitFields = big.NewInt(0)
+	}
+	l.explicitFields.Or(l.explicitFields, field)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoringConfigRulesItemProfile) SetName(name string) {
+	l.Name = name
+	l.require(leadScoringConfigRulesItemProfileFieldName)
+}
+
+// SetOperator sets the Operator field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoringConfigRulesItemProfile) SetOperator(operator LeadScoringConfigRulesItemProfileOperator) {
+	l.Operator = operator
+	l.require(leadScoringConfigRulesItemProfileFieldOperator)
+}
+
+// SetPoints sets the Points field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoringConfigRulesItemProfile) SetPoints(points LeadPoints) {
+	l.Points = points
+	l.require(leadScoringConfigRulesItemProfileFieldPoints)
+}
+
+// SetValue sets the Value field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoringConfigRulesItemProfile) SetValue(value string) {
+	l.Value = value
+	l.require(leadScoringConfigRulesItemProfileFieldValue)
+}
+
+func (l *LeadScoringConfigRulesItemProfile) UnmarshalJSON(data []byte) error {
+	type unmarshaler LeadScoringConfigRulesItemProfile
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*l = LeadScoringConfigRulesItemProfile(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *l)
+	if err != nil {
+		return err
+	}
+	l.extraProperties = extraProperties
+	l.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (l *LeadScoringConfigRulesItemProfile) MarshalJSON() ([]byte, error) {
+	type embed LeadScoringConfigRulesItemProfile
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*l),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (l *LeadScoringConfigRulesItemProfile) String() string {
+	if l == nil {
+		return "<nil>"
+	}
+	if len(l.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(l); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", l)
+}
+
+type LeadScoringConfigRulesItemProfileOperator string
+
+const (
+	LeadScoringConfigRulesItemProfileOperatorEquals   LeadScoringConfigRulesItemProfileOperator = "equals"
+	LeadScoringConfigRulesItemProfileOperatorContains LeadScoringConfigRulesItemProfileOperator = "contains"
+	LeadScoringConfigRulesItemProfileOperatorGte      LeadScoringConfigRulesItemProfileOperator = "gte"
+	LeadScoringConfigRulesItemProfileOperatorLte      LeadScoringConfigRulesItemProfileOperator = "lte"
+	LeadScoringConfigRulesItemProfileOperatorExists   LeadScoringConfigRulesItemProfileOperator = "exists"
+)
+
+func NewLeadScoringConfigRulesItemProfileOperatorFromString(s string) (LeadScoringConfigRulesItemProfileOperator, error) {
+	switch s {
+	case "equals":
+		return LeadScoringConfigRulesItemProfileOperatorEquals, nil
+	case "contains":
+		return LeadScoringConfigRulesItemProfileOperatorContains, nil
+	case "gte":
+		return LeadScoringConfigRulesItemProfileOperatorGte, nil
+	case "lte":
+		return LeadScoringConfigRulesItemProfileOperatorLte, nil
+	case "exists":
+		return LeadScoringConfigRulesItemProfileOperatorExists, nil
+	}
+	var t LeadScoringConfigRulesItemProfileOperator
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (l LeadScoringConfigRulesItemProfileOperator) Ptr() *LeadScoringConfigRulesItemProfileOperator {
+	return &l
+}
+
+var (
+	leadScoringConfigThresholdsItemFieldName         = big.NewInt(1 << 0)
+	leadScoringConfigThresholdsItemFieldNotifyUserID = big.NewInt(1 << 1)
+	leadScoringConfigThresholdsItemFieldScore        = big.NewInt(1 << 2)
+	leadScoringConfigThresholdsItemFieldSequenceID   = big.NewInt(1 << 3)
+)
+
+type LeadScoringConfigThresholdsItem struct {
+	Name string `json:"name" url:"name"`
+	// Verified workspace member ID for a sales alert.
+	NotifyUserID *string `json:"notifyUserId,omitempty" url:"notifyUserId,omitempty"`
+	Score        int     `json:"score" url:"score"`
+	// Active manual sequence ID. Its steps can message contacts.
+	SequenceID *string `json:"sequenceId,omitempty" url:"sequenceId,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (l *LeadScoringConfigThresholdsItem) GetName() string {
+	if l == nil {
+		return ""
+	}
+	return l.Name
+}
+
+func (l *LeadScoringConfigThresholdsItem) GetNotifyUserID() *string {
+	if l == nil {
+		return nil
+	}
+	return l.NotifyUserID
+}
+
+func (l *LeadScoringConfigThresholdsItem) GetScore() int {
+	if l == nil {
+		return 0
+	}
+	return l.Score
+}
+
+func (l *LeadScoringConfigThresholdsItem) GetSequenceID() *string {
+	if l == nil {
+		return nil
+	}
+	return l.SequenceID
+}
+
+func (l *LeadScoringConfigThresholdsItem) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
+	return l.extraProperties
+}
+
+func (l *LeadScoringConfigThresholdsItem) require(field *big.Int) {
+	if l.explicitFields == nil {
+		l.explicitFields = big.NewInt(0)
+	}
+	l.explicitFields.Or(l.explicitFields, field)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoringConfigThresholdsItem) SetName(name string) {
+	l.Name = name
+	l.require(leadScoringConfigThresholdsItemFieldName)
+}
+
+// SetNotifyUserID sets the NotifyUserID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoringConfigThresholdsItem) SetNotifyUserID(notifyUserID *string) {
+	l.NotifyUserID = notifyUserID
+	l.require(leadScoringConfigThresholdsItemFieldNotifyUserID)
+}
+
+// SetScore sets the Score field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoringConfigThresholdsItem) SetScore(score int) {
+	l.Score = score
+	l.require(leadScoringConfigThresholdsItemFieldScore)
+}
+
+// SetSequenceID sets the SequenceID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoringConfigThresholdsItem) SetSequenceID(sequenceID *string) {
+	l.SequenceID = sequenceID
+	l.require(leadScoringConfigThresholdsItemFieldSequenceID)
+}
+
+func (l *LeadScoringConfigThresholdsItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler LeadScoringConfigThresholdsItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*l = LeadScoringConfigThresholdsItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *l)
+	if err != nil {
+		return err
+	}
+	l.extraProperties = extraProperties
+	l.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (l *LeadScoringConfigThresholdsItem) MarshalJSON() ([]byte, error) {
+	type embed LeadScoringConfigThresholdsItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*l),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (l *LeadScoringConfigThresholdsItem) String() string {
+	if l == nil {
+		return "<nil>"
+	}
+	if len(l.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(l); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", l)
+}
+
+var (
+	leadScoringSettingsFieldConfig     = big.NewInt(1 << 0)
+	leadScoringSettingsFieldPreset     = big.NewInt(1 << 1)
+	leadScoringSettingsFieldRefreshing = big.NewInt(1 << 2)
+	leadScoringSettingsFieldRevision   = big.NewInt(1 << 3)
+	leadScoringSettingsFieldStalled    = big.NewInt(1 << 4)
+)
+
+type LeadScoringSettings struct {
+	Config *LeadScoringConfig `json:"config" url:"config"`
+	// Unsaved suggestion on GET at revision zero only. Disabled with no actions. Copy into config and review before enabling.
+	Preset *LeadScoringConfig `json:"preset,omitempty" url:"preset,omitempty"`
+	// A workspace profile refresh is due or in progress.
+	Refreshing bool `json:"refreshing" url:"refreshing"`
+	// Zero before first save.
+	Revision int `json:"revision" url:"revision"`
+	// The refresh is over ten minutes overdue.
+	Stalled bool `json:"stalled" url:"stalled"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (l *LeadScoringSettings) GetConfig() *LeadScoringConfig {
+	if l == nil {
+		return nil
+	}
+	return l.Config
+}
+
+func (l *LeadScoringSettings) GetPreset() *LeadScoringConfig {
+	if l == nil {
+		return nil
+	}
+	return l.Preset
+}
+
+func (l *LeadScoringSettings) GetRefreshing() bool {
+	if l == nil {
+		return false
+	}
+	return l.Refreshing
+}
+
+func (l *LeadScoringSettings) GetRevision() int {
+	if l == nil {
+		return 0
+	}
+	return l.Revision
+}
+
+func (l *LeadScoringSettings) GetStalled() bool {
+	if l == nil {
+		return false
+	}
+	return l.Stalled
+}
+
+func (l *LeadScoringSettings) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
+	return l.extraProperties
+}
+
+func (l *LeadScoringSettings) require(field *big.Int) {
+	if l.explicitFields == nil {
+		l.explicitFields = big.NewInt(0)
+	}
+	l.explicitFields.Or(l.explicitFields, field)
+}
+
+// SetConfig sets the Config field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoringSettings) SetConfig(config *LeadScoringConfig) {
+	l.Config = config
+	l.require(leadScoringSettingsFieldConfig)
+}
+
+// SetPreset sets the Preset field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoringSettings) SetPreset(preset *LeadScoringConfig) {
+	l.Preset = preset
+	l.require(leadScoringSettingsFieldPreset)
+}
+
+// SetRefreshing sets the Refreshing field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoringSettings) SetRefreshing(refreshing bool) {
+	l.Refreshing = refreshing
+	l.require(leadScoringSettingsFieldRefreshing)
+}
+
+// SetRevision sets the Revision field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoringSettings) SetRevision(revision int) {
+	l.Revision = revision
+	l.require(leadScoringSettingsFieldRevision)
+}
+
+// SetStalled sets the Stalled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *LeadScoringSettings) SetStalled(stalled bool) {
+	l.Stalled = stalled
+	l.require(leadScoringSettingsFieldStalled)
+}
+
+func (l *LeadScoringSettings) UnmarshalJSON(data []byte) error {
+	type unmarshaler LeadScoringSettings
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*l = LeadScoringSettings(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *l)
+	if err != nil {
+		return err
+	}
+	l.extraProperties = extraProperties
+	l.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (l *LeadScoringSettings) MarshalJSON() ([]byte, error) {
+	type embed LeadScoringSettings
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*l),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (l *LeadScoringSettings) String() string {
+	if l == nil {
+		return "<nil>"
+	}
+	if len(l.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(l); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", l)
 }
 
 var (
@@ -9956,6 +11972,206 @@ func (g *GetImportSubscribersResponse) String() string {
 }
 
 var (
+	getLeadScoreResponseFieldData    = big.NewInt(1 << 0)
+	getLeadScoreResponseFieldSuccess = big.NewInt(1 << 1)
+)
+
+type GetLeadScoreResponse struct {
+	Data    *LeadScore `json:"data" url:"data"`
+	Success bool       `json:"success" url:"success"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (g *GetLeadScoreResponse) GetData() *LeadScore {
+	if g == nil {
+		return nil
+	}
+	return g.Data
+}
+
+func (g *GetLeadScoreResponse) GetSuccess() bool {
+	if g == nil {
+		return false
+	}
+	return g.Success
+}
+
+func (g *GetLeadScoreResponse) GetExtraProperties() map[string]interface{} {
+	if g == nil {
+		return nil
+	}
+	return g.extraProperties
+}
+
+func (g *GetLeadScoreResponse) require(field *big.Int) {
+	if g.explicitFields == nil {
+		g.explicitFields = big.NewInt(0)
+	}
+	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetLeadScoreResponse) SetData(data *LeadScore) {
+	g.Data = data
+	g.require(getLeadScoreResponseFieldData)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetLeadScoreResponse) SetSuccess(success bool) {
+	g.Success = success
+	g.require(getLeadScoreResponseFieldSuccess)
+}
+
+func (g *GetLeadScoreResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler GetLeadScoreResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*g = GetLeadScoreResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *g)
+	if err != nil {
+		return err
+	}
+	g.extraProperties = extraProperties
+	g.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (g *GetLeadScoreResponse) MarshalJSON() ([]byte, error) {
+	type embed GetLeadScoreResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*g),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, g.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (g *GetLeadScoreResponse) String() string {
+	if g == nil {
+		return "<nil>"
+	}
+	if len(g.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(g.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(g); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", g)
+}
+
+var (
+	getLeadScoringResponseFieldData    = big.NewInt(1 << 0)
+	getLeadScoringResponseFieldSuccess = big.NewInt(1 << 1)
+)
+
+type GetLeadScoringResponse struct {
+	Data    *LeadScoringSettings `json:"data" url:"data"`
+	Success bool                 `json:"success" url:"success"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (g *GetLeadScoringResponse) GetData() *LeadScoringSettings {
+	if g == nil {
+		return nil
+	}
+	return g.Data
+}
+
+func (g *GetLeadScoringResponse) GetSuccess() bool {
+	if g == nil {
+		return false
+	}
+	return g.Success
+}
+
+func (g *GetLeadScoringResponse) GetExtraProperties() map[string]interface{} {
+	if g == nil {
+		return nil
+	}
+	return g.extraProperties
+}
+
+func (g *GetLeadScoringResponse) require(field *big.Int) {
+	if g.explicitFields == nil {
+		g.explicitFields = big.NewInt(0)
+	}
+	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetLeadScoringResponse) SetData(data *LeadScoringSettings) {
+	g.Data = data
+	g.require(getLeadScoringResponseFieldData)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetLeadScoringResponse) SetSuccess(success bool) {
+	g.Success = success
+	g.require(getLeadScoringResponseFieldSuccess)
+}
+
+func (g *GetLeadScoringResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler GetLeadScoringResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*g = GetLeadScoringResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *g)
+	if err != nil {
+		return err
+	}
+	g.extraProperties = extraProperties
+	g.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (g *GetLeadScoringResponse) MarshalJSON() ([]byte, error) {
+	type embed GetLeadScoringResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*g),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, g.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (g *GetLeadScoringResponse) String() string {
+	if g == nil {
+		return "<nil>"
+	}
+	if len(g.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(g.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(g); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", g)
+}
+
+var (
 	getSubscribersResponseFieldSubscriber = big.NewInt(1 << 0)
 	getSubscribersResponseFieldSuccess    = big.NewInt(1 << 1)
 )
@@ -11068,6 +13284,206 @@ func NewListAttributesSubscribersResponseAttributesItemValueTypeFromString(s str
 
 func (l ListAttributesSubscribersResponseAttributesItemValueType) Ptr() *ListAttributesSubscribersResponseAttributesItemValueType {
 	return &l
+}
+
+var (
+	listLeadDestinationsResponseFieldData    = big.NewInt(1 << 0)
+	listLeadDestinationsResponseFieldSuccess = big.NewInt(1 << 1)
+)
+
+type ListLeadDestinationsResponse struct {
+	Data    *LeadDestinations `json:"data" url:"data"`
+	Success bool              `json:"success" url:"success"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (l *ListLeadDestinationsResponse) GetData() *LeadDestinations {
+	if l == nil {
+		return nil
+	}
+	return l.Data
+}
+
+func (l *ListLeadDestinationsResponse) GetSuccess() bool {
+	if l == nil {
+		return false
+	}
+	return l.Success
+}
+
+func (l *ListLeadDestinationsResponse) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
+	return l.extraProperties
+}
+
+func (l *ListLeadDestinationsResponse) require(field *big.Int) {
+	if l.explicitFields == nil {
+		l.explicitFields = big.NewInt(0)
+	}
+	l.explicitFields.Or(l.explicitFields, field)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListLeadDestinationsResponse) SetData(data *LeadDestinations) {
+	l.Data = data
+	l.require(listLeadDestinationsResponseFieldData)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListLeadDestinationsResponse) SetSuccess(success bool) {
+	l.Success = success
+	l.require(listLeadDestinationsResponseFieldSuccess)
+}
+
+func (l *ListLeadDestinationsResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler ListLeadDestinationsResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*l = ListLeadDestinationsResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *l)
+	if err != nil {
+		return err
+	}
+	l.extraProperties = extraProperties
+	l.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (l *ListLeadDestinationsResponse) MarshalJSON() ([]byte, error) {
+	type embed ListLeadDestinationsResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*l),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (l *ListLeadDestinationsResponse) String() string {
+	if l == nil {
+		return "<nil>"
+	}
+	if len(l.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(l); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", l)
+}
+
+var (
+	listLeadScoreChangesResponseFieldData    = big.NewInt(1 << 0)
+	listLeadScoreChangesResponseFieldSuccess = big.NewInt(1 << 1)
+)
+
+type ListLeadScoreChangesResponse struct {
+	Data    *LeadScorePage `json:"data" url:"data"`
+	Success bool           `json:"success" url:"success"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (l *ListLeadScoreChangesResponse) GetData() *LeadScorePage {
+	if l == nil {
+		return nil
+	}
+	return l.Data
+}
+
+func (l *ListLeadScoreChangesResponse) GetSuccess() bool {
+	if l == nil {
+		return false
+	}
+	return l.Success
+}
+
+func (l *ListLeadScoreChangesResponse) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
+	return l.extraProperties
+}
+
+func (l *ListLeadScoreChangesResponse) require(field *big.Int) {
+	if l.explicitFields == nil {
+		l.explicitFields = big.NewInt(0)
+	}
+	l.explicitFields.Or(l.explicitFields, field)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListLeadScoreChangesResponse) SetData(data *LeadScorePage) {
+	l.Data = data
+	l.require(listLeadScoreChangesResponseFieldData)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListLeadScoreChangesResponse) SetSuccess(success bool) {
+	l.Success = success
+	l.require(listLeadScoreChangesResponseFieldSuccess)
+}
+
+func (l *ListLeadScoreChangesResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler ListLeadScoreChangesResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*l = ListLeadScoreChangesResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *l)
+	if err != nil {
+		return err
+	}
+	l.extraProperties = extraProperties
+	l.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (l *ListLeadScoreChangesResponse) MarshalJSON() ([]byte, error) {
+	type embed ListLeadScoreChangesResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*l),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (l *ListLeadScoreChangesResponse) String() string {
+	if l == nil {
+		return "<nil>"
+	}
+	if len(l.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(l); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", l)
 }
 
 var (
@@ -12529,6 +14945,106 @@ func (u *UpdateByExternalIDSubscribersResponse) String() string {
 	return fmt.Sprintf("%#v", u)
 }
 
+var (
+	updateLeadScoringResponseFieldData    = big.NewInt(1 << 0)
+	updateLeadScoringResponseFieldSuccess = big.NewInt(1 << 1)
+)
+
+type UpdateLeadScoringResponse struct {
+	Data    *LeadScoringSettings `json:"data" url:"data"`
+	Success bool                 `json:"success" url:"success"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (u *UpdateLeadScoringResponse) GetData() *LeadScoringSettings {
+	if u == nil {
+		return nil
+	}
+	return u.Data
+}
+
+func (u *UpdateLeadScoringResponse) GetSuccess() bool {
+	if u == nil {
+		return false
+	}
+	return u.Success
+}
+
+func (u *UpdateLeadScoringResponse) GetExtraProperties() map[string]interface{} {
+	if u == nil {
+		return nil
+	}
+	return u.extraProperties
+}
+
+func (u *UpdateLeadScoringResponse) require(field *big.Int) {
+	if u.explicitFields == nil {
+		u.explicitFields = big.NewInt(0)
+	}
+	u.explicitFields.Or(u.explicitFields, field)
+}
+
+// SetData sets the Data field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateLeadScoringResponse) SetData(data *LeadScoringSettings) {
+	u.Data = data
+	u.require(updateLeadScoringResponseFieldData)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateLeadScoringResponse) SetSuccess(success bool) {
+	u.Success = success
+	u.require(updateLeadScoringResponseFieldSuccess)
+}
+
+func (u *UpdateLeadScoringResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateLeadScoringResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*u = UpdateLeadScoringResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *u)
+	if err != nil {
+		return err
+	}
+	u.extraProperties = extraProperties
+	u.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (u *UpdateLeadScoringResponse) MarshalJSON() ([]byte, error) {
+	type embed UpdateLeadScoringResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (u *UpdateLeadScoringResponse) String() string {
+	if u == nil {
+		return "<nil>"
+	}
+	if len(u.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(u.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(u); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", u)
+}
+
 // How to apply customAttributes. replace replaces the existing public custom-attribute map. merge overwrites only provided keys and retains unspecified existing keys.
 type UpdateSubscribersRequestCustomAttributesStrategy string
 
@@ -13221,6 +15737,61 @@ func (u *UpdateByExternalIDPathSubscribersRequest) UnmarshalJSON(data []byte) er
 
 func (u *UpdateByExternalIDPathSubscribersRequest) MarshalJSON() ([]byte, error) {
 	type embed UpdateByExternalIDPathSubscribersRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	updateLeadScoringRequestFieldConfig   = big.NewInt(1 << 0)
+	updateLeadScoringRequestFieldRevision = big.NewInt(1 << 1)
+)
+
+type UpdateLeadScoringRequest struct {
+	Config   *LeadScoringConfig `json:"config" url:"-"`
+	Revision int                `json:"revision" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (u *UpdateLeadScoringRequest) require(field *big.Int) {
+	if u.explicitFields == nil {
+		u.explicitFields = big.NewInt(0)
+	}
+	u.explicitFields.Or(u.explicitFields, field)
+}
+
+// SetConfig sets the Config field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateLeadScoringRequest) SetConfig(config *LeadScoringConfig) {
+	u.Config = config
+	u.require(updateLeadScoringRequestFieldConfig)
+}
+
+// SetRevision sets the Revision field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateLeadScoringRequest) SetRevision(revision int) {
+	u.Revision = revision
+	u.require(updateLeadScoringRequestFieldRevision)
+}
+
+func (u *UpdateLeadScoringRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateLeadScoringRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*u = UpdateLeadScoringRequest(body)
+	return nil
+}
+
+func (u *UpdateLeadScoringRequest) MarshalJSON() ([]byte, error) {
+	type embed UpdateLeadScoringRequest
 	var marshaler = struct {
 		embed
 	}{

@@ -572,6 +572,54 @@ func (c *Client) GetImport(
 	return response.Body, nil
 }
 
+// Read the current score and up to 25 recent changes, newest first. Requires subscribers:read.
+//
+// Example:
+//
+//	request := &sequenzygo.GetLeadScoreRequest{
+//	    ID: "id",
+//	}
+//	client.Subscribers.GetLeadScore(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) GetLeadScore(
+	ctx context.Context,
+	request *sequenzygo.GetLeadScoreRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.GetLeadScoreResponse, error) {
+	response, err := c.WithRawResponse.GetLeadScore(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Read the workspace model and revision. Requires subscribers:read and sequences:read.
+//
+// Example:
+//
+//	client.Subscribers.GetLeadScoring(
+//	    context.TODO(),
+//	)
+func (c *Client) GetLeadScoring(
+	ctx context.Context,
+	opts ...option.RequestOption,
+) (*sequenzygo.GetLeadScoringResponse, error) {
+	response, err := c.WithRawResponse.GetLeadScoring(
+		ctx,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
 // Requires subscribers:read. Tagging and cancelling a tagging task also require subscribers:tag; creating tag definitions requires tags:write; triggering automations requires automations:trigger. Personal keys retain current company role restrictions. Company keys retain company-scoped authority. Workers recheck authority on every page.
 //
 // Example:
@@ -675,6 +723,52 @@ func (c *Client) ListAttributes(
 	opts ...option.RequestOption,
 ) (*sequenzygo.ListAttributesSubscribersResponse, error) {
 	response, err := c.WithRawResponse.ListAttributes(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Find verified workspace members and active manual sequences. Requires team:read and sequences:read.
+//
+// Example:
+//
+//	client.Subscribers.ListLeadDestinations(
+//	    context.TODO(),
+//	)
+func (c *Client) ListLeadDestinations(
+	ctx context.Context,
+	opts ...option.RequestOption,
+) (*sequenzygo.ListLeadDestinationsResponse, error) {
+	response, err := c.WithRawResponse.ListLeadDestinations(
+		ctx,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Read up to 100 changes in increasing cursor order. Requires subscribers:read.
+//
+// Example:
+//
+//	request := &sequenzygo.ListLeadScoreChangesRequest{}
+//	client.Subscribers.ListLeadScoreChanges(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) ListLeadScoreChanges(
+	ctx context.Context,
+	request *sequenzygo.ListLeadScoreChangesRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.ListLeadScoreChangesResponse, error) {
+	response, err := c.WithRawResponse.ListLeadScoreChanges(
 		ctx,
 		request,
 		opts...,
@@ -884,6 +978,50 @@ func (c *Client) UpdateByExternalIDPath(
 	opts ...option.RequestOption,
 ) (*sequenzygo.UpdateByExternalIDPathSubscribersResponse, error) {
 	response, err := c.WithRawResponse.UpdateByExternalIDPath(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Replace the complete scoring model. Requires companies:manage, subscribers:read, sequences:enroll and automations:trigger, a verified account and workspace management access.
+//
+// Example:
+//
+//	request := &sequenzygo.UpdateLeadScoringRequest{
+//	    Config: &sequenzygo.LeadScoringConfig{
+//	        Enabled: true,
+//	        Rules: []*sequenzygo.LeadScoringConfigRulesItem{
+//	            &sequenzygo.LeadScoringConfigRulesItem{
+//	                Event: &sequenzygo.LeadScoringConfigRulesItemEvent{
+//	                    Name: "name",
+//	                    Points: 1,
+//	                },
+//	            },
+//	        },
+//	        Thresholds: []*sequenzygo.LeadScoringConfigThresholdsItem{
+//	            &sequenzygo.LeadScoringConfigThresholdsItem{
+//	                Name: "name",
+//	                Score: 1,
+//	            },
+//	        },
+//	    },
+//	    Revision: 1,
+//	}
+//	client.Subscribers.UpdateLeadScoring(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) UpdateLeadScoring(
+	ctx context.Context,
+	request *sequenzygo.UpdateLeadScoringRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.UpdateLeadScoringResponse, error) {
+	response, err := c.WithRawResponse.UpdateLeadScoring(
 		ctx,
 		request,
 		opts...,

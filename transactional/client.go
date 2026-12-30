@@ -229,6 +229,7 @@ func (c *Client) ListTransactionalConditionalBlockSubscribersAlias(
 //
 // **Recipients:**
 // - `to` can be a single email or an array of up to 50 emails
+// - Each `to`, `cc`, or `bcc` address must be valid and at most 254 characters, with at most 64 before `@`. An invalid address returns 400 before any email is queued. Correct it before retrying.
 // - Duplicate emails are automatically deduplicated
 // - Marketing mode requires exactly one `to` recipient and does not support `cc` or `bcc`
 //

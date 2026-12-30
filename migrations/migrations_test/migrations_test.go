@@ -160,6 +160,32 @@ func TestMigrationsConnectSourceWithWireMock(
 	VerifyRequestCount(t, "TestMigrationsConnectSourceWithWireMock", "POST", "/migrations/runId/connect-source", nil, 1)
 }
 
+func TestMigrationsDiscoverMarketoWithWireMock(
+	t *testing.T,
+) {
+	WireMockBaseURL := os.Getenv("WIREMOCK_URL")
+	if WireMockBaseURL == "" {
+		WireMockBaseURL = "http://localhost:8080"
+	}
+	client := client.NewClient(
+		option.WithBaseURL(WireMockBaseURL),
+		option.WithAPIKey("test-token"),
+	)
+	request := &sequenzygo.DiscoverMarketoMigrationsRequest{
+		Credential: "credential",
+	}
+	_, invocationErr := client.Migrations.DiscoverMarketo(
+		context.TODO(),
+		request,
+		option.WithHTTPHeader(
+			http.Header{"X-Test-Id": []string{"TestMigrationsDiscoverMarketoWithWireMock"}},
+		),
+	)
+
+	require.NoError(t, invocationErr, "Client method call should succeed")
+	VerifyRequestCount(t, "TestMigrationsDiscoverMarketoWithWireMock", "POST", "/migrations/marketo", nil, 1)
+}
+
 func TestMigrationsDiscoverSourceWithWireMock(
 	t *testing.T,
 ) {

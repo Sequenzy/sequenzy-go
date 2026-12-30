@@ -138,7 +138,7 @@ var (
 )
 
 type DisconnectIntegrationsRequest struct {
-	// Lemon Squeezy or SparkLoop integration ID.
+	// Salesforce, Lemon Squeezy or SparkLoop integration ID.
 	ID string `json:"-" url:"-"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
@@ -235,6 +235,42 @@ func (g *GetPixelIntegrationsRequest) require(field *big.Int) {
 func (g *GetPixelIntegrationsRequest) SetID(id string) {
 	g.ID = id
 	g.require(getPixelIntegrationsRequestFieldID)
+}
+
+var (
+	getSalesforceSettingsRequestFieldID      = big.NewInt(1 << 0)
+	getSalesforceSettingsRequestFieldCatalog = big.NewInt(1 << 1)
+)
+
+type GetSalesforceSettingsRequest struct {
+	// Salesforce integration ID.
+	ID string `json:"-" url:"-"`
+	// Include up to 2,000 recently modified visible Salesforce Campaigns and available Lead and Contact checkboxes.
+	Catalog *bool `json:"-" url:"catalog,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (g *GetSalesforceSettingsRequest) require(field *big.Int) {
+	if g.explicitFields == nil {
+		g.explicitFields = big.NewInt(0)
+	}
+	g.explicitFields.Or(g.explicitFields, field)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetSalesforceSettingsRequest) SetID(id string) {
+	g.ID = id
+	g.require(getSalesforceSettingsRequestFieldID)
+}
+
+// SetCatalog sets the Catalog field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetSalesforceSettingsRequest) SetCatalog(catalog *bool) {
+	g.Catalog = catalog
+	g.require(getSalesforceSettingsRequestFieldCatalog)
 }
 
 var (
@@ -4426,16 +4462,17 @@ func (i *IntegrationProviderCapability) String() string {
 type IntegrationProviderCapabilityActionsItem string
 
 const (
-	IntegrationProviderCapabilityActionsItemConnect                 IntegrationProviderCapabilityActionsItem = "connect"
-	IntegrationProviderCapabilityActionsItemDisconnect              IntegrationProviderCapabilityActionsItem = "disconnect"
-	IntegrationProviderCapabilityActionsItemEnableSync              IntegrationProviderCapabilityActionsItem = "enable_sync"
-	IntegrationProviderCapabilityActionsItemDisableSync             IntegrationProviderCapabilityActionsItem = "disable_sync"
-	IntegrationProviderCapabilityActionsItemSyncNow                 IntegrationProviderCapabilityActionsItem = "sync_now"
-	IntegrationProviderCapabilityActionsItemSyncProducts            IntegrationProviderCapabilityActionsItem = "sync_products"
-	IntegrationProviderCapabilityActionsItemSetListTargeting        IntegrationProviderCapabilityActionsItem = "set_list_targeting"
-	IntegrationProviderCapabilityActionsItemActivatePixel           IntegrationProviderCapabilityActionsItem = "activate_pixel"
-	IntegrationProviderCapabilityActionsItemUpdateAttioSettings     IntegrationProviderCapabilityActionsItem = "update_attio_settings"
-	IntegrationProviderCapabilityActionsItemUpdateAmplitudeSettings IntegrationProviderCapabilityActionsItem = "update_amplitude_settings"
+	IntegrationProviderCapabilityActionsItemConnect                  IntegrationProviderCapabilityActionsItem = "connect"
+	IntegrationProviderCapabilityActionsItemDisconnect               IntegrationProviderCapabilityActionsItem = "disconnect"
+	IntegrationProviderCapabilityActionsItemEnableSync               IntegrationProviderCapabilityActionsItem = "enable_sync"
+	IntegrationProviderCapabilityActionsItemDisableSync              IntegrationProviderCapabilityActionsItem = "disable_sync"
+	IntegrationProviderCapabilityActionsItemSyncNow                  IntegrationProviderCapabilityActionsItem = "sync_now"
+	IntegrationProviderCapabilityActionsItemSyncProducts             IntegrationProviderCapabilityActionsItem = "sync_products"
+	IntegrationProviderCapabilityActionsItemSetListTargeting         IntegrationProviderCapabilityActionsItem = "set_list_targeting"
+	IntegrationProviderCapabilityActionsItemActivatePixel            IntegrationProviderCapabilityActionsItem = "activate_pixel"
+	IntegrationProviderCapabilityActionsItemUpdateAttioSettings      IntegrationProviderCapabilityActionsItem = "update_attio_settings"
+	IntegrationProviderCapabilityActionsItemUpdateSalesforceSettings IntegrationProviderCapabilityActionsItem = "update_salesforce_settings"
+	IntegrationProviderCapabilityActionsItemUpdateAmplitudeSettings  IntegrationProviderCapabilityActionsItem = "update_amplitude_settings"
 )
 
 func NewIntegrationProviderCapabilityActionsItemFromString(s string) (IntegrationProviderCapabilityActionsItem, error) {
@@ -4458,6 +4495,8 @@ func NewIntegrationProviderCapabilityActionsItemFromString(s string) (Integratio
 		return IntegrationProviderCapabilityActionsItemActivatePixel, nil
 	case "update_attio_settings":
 		return IntegrationProviderCapabilityActionsItemUpdateAttioSettings, nil
+	case "update_salesforce_settings":
+		return IntegrationProviderCapabilityActionsItemUpdateSalesforceSettings, nil
 	case "update_amplitude_settings":
 		return IntegrationProviderCapabilityActionsItemUpdateAmplitudeSettings, nil
 	}
@@ -5946,6 +5985,1055 @@ func (i IntegrationSyncSkipSummaryRecordsItemOutcome) Ptr() *IntegrationSyncSkip
 }
 
 var (
+	salesforceConfigFieldCampaignID        = big.NewInt(1 << 0)
+	salesforceConfigFieldCampaignWrites    = big.NewInt(1 << 1)
+	salesforceConfigFieldClickTasks        = big.NewInt(1 << 2)
+	salesforceConfigFieldContactOptInField = big.NewInt(1 << 3)
+	salesforceConfigFieldEnabled           = big.NewInt(1 << 4)
+	salesforceConfigFieldLeadOptInField    = big.NewInt(1 << 5)
+	salesforceConfigFieldMappings          = big.NewInt(1 << 6)
+	salesforceConfigFieldMembersOnly       = big.NewInt(1 << 7)
+	salesforceConfigFieldScope             = big.NewInt(1 << 8)
+	salesforceConfigFieldStageEvents       = big.NewInt(1 << 9)
+)
+
+type SalesforceConfig struct {
+	// Salesforce Campaign ID. Omit or pass null to clear.
+	CampaignID *string `json:"campaignId,omitempty" url:"campaignId,omitempty"`
+	// Apply sf_campaign_request changes to Campaign members. Can add members only when membersOnly is false. Requires campaignId.
+	CampaignWrites *bool `json:"campaignWrites,omitempty" url:"campaignWrites,omitempty"`
+	// Create owner Tasks for new campaign clicks after the first pass.
+	ClickTasks *bool `json:"clickTasks,omitempty" url:"clickTasks,omitempty"`
+	// Optional custom checkbox API name for confirmed marketing permission on new Contacts. Choose from optInFields. Omit or pass null to clear.
+	ContactOptInField *string `json:"contactOptInField,omitempty" url:"contactOptInField,omitempty"`
+	// Enable recurring sync. Starts disabled after OAuth.
+	Enabled bool `json:"enabled" url:"enabled"`
+	// Optional custom checkbox API name for confirmed marketing permission on new Leads. Choose from optInFields. Omit or pass null to clear.
+	LeadOptInField *string `json:"leadOptInField,omitempty" url:"leadOptInField,omitempty"`
+	// Omit or pass an empty array to clear mappings. Use each field and attribute once per object.
+	Mappings []*SalesforceConfigMappingsItem `json:"mappings,omitempty" url:"mappings,omitempty"`
+	// Only import members of the selected Campaign. Requires campaignId.
+	MembersOnly *bool `json:"membersOnly,omitempty" url:"membersOnly,omitempty"`
+	// Select visible people with email addresses. Converted Leads are excluded.
+	Scope SalesforceConfigScope `json:"scope" url:"scope"`
+	// Trigger opportunity stage events for subscribed contacts after the first pass.
+	StageEvents *bool `json:"stageEvents,omitempty" url:"stageEvents,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SalesforceConfig) GetCampaignID() *string {
+	if s == nil {
+		return nil
+	}
+	return s.CampaignID
+}
+
+func (s *SalesforceConfig) GetCampaignWrites() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.CampaignWrites
+}
+
+func (s *SalesforceConfig) GetClickTasks() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.ClickTasks
+}
+
+func (s *SalesforceConfig) GetContactOptInField() *string {
+	if s == nil {
+		return nil
+	}
+	return s.ContactOptInField
+}
+
+func (s *SalesforceConfig) GetEnabled() bool {
+	if s == nil {
+		return false
+	}
+	return s.Enabled
+}
+
+func (s *SalesforceConfig) GetLeadOptInField() *string {
+	if s == nil {
+		return nil
+	}
+	return s.LeadOptInField
+}
+
+func (s *SalesforceConfig) GetMappings() []*SalesforceConfigMappingsItem {
+	if s == nil {
+		return nil
+	}
+	return s.Mappings
+}
+
+func (s *SalesforceConfig) GetMembersOnly() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.MembersOnly
+}
+
+func (s *SalesforceConfig) GetScope() SalesforceConfigScope {
+	if s == nil {
+		return ""
+	}
+	return s.Scope
+}
+
+func (s *SalesforceConfig) GetStageEvents() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.StageEvents
+}
+
+func (s *SalesforceConfig) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SalesforceConfig) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetCampaignID sets the CampaignID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceConfig) SetCampaignID(campaignID *string) {
+	s.CampaignID = campaignID
+	s.require(salesforceConfigFieldCampaignID)
+}
+
+// SetCampaignWrites sets the CampaignWrites field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceConfig) SetCampaignWrites(campaignWrites *bool) {
+	s.CampaignWrites = campaignWrites
+	s.require(salesforceConfigFieldCampaignWrites)
+}
+
+// SetClickTasks sets the ClickTasks field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceConfig) SetClickTasks(clickTasks *bool) {
+	s.ClickTasks = clickTasks
+	s.require(salesforceConfigFieldClickTasks)
+}
+
+// SetContactOptInField sets the ContactOptInField field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceConfig) SetContactOptInField(contactOptInField *string) {
+	s.ContactOptInField = contactOptInField
+	s.require(salesforceConfigFieldContactOptInField)
+}
+
+// SetEnabled sets the Enabled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceConfig) SetEnabled(enabled bool) {
+	s.Enabled = enabled
+	s.require(salesforceConfigFieldEnabled)
+}
+
+// SetLeadOptInField sets the LeadOptInField field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceConfig) SetLeadOptInField(leadOptInField *string) {
+	s.LeadOptInField = leadOptInField
+	s.require(salesforceConfigFieldLeadOptInField)
+}
+
+// SetMappings sets the Mappings field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceConfig) SetMappings(mappings []*SalesforceConfigMappingsItem) {
+	s.Mappings = mappings
+	s.require(salesforceConfigFieldMappings)
+}
+
+// SetMembersOnly sets the MembersOnly field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceConfig) SetMembersOnly(membersOnly *bool) {
+	s.MembersOnly = membersOnly
+	s.require(salesforceConfigFieldMembersOnly)
+}
+
+// SetScope sets the Scope field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceConfig) SetScope(scope SalesforceConfigScope) {
+	s.Scope = scope
+	s.require(salesforceConfigFieldScope)
+}
+
+// SetStageEvents sets the StageEvents field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceConfig) SetStageEvents(stageEvents *bool) {
+	s.StageEvents = stageEvents
+	s.require(salesforceConfigFieldStageEvents)
+}
+
+func (s *SalesforceConfig) UnmarshalJSON(data []byte) error {
+	type unmarshaler SalesforceConfig
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SalesforceConfig(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SalesforceConfig) MarshalJSON() ([]byte, error) {
+	type embed SalesforceConfig
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SalesforceConfig) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	salesforceConfigMappingsItemFieldAttribute = big.NewInt(1 << 0)
+	salesforceConfigMappingsItemFieldDirection = big.NewInt(1 << 1)
+	salesforceConfigMappingsItemFieldField     = big.NewInt(1 << 2)
+	salesforceConfigMappingsItemFieldObject    = big.NewInt(1 << 3)
+)
+
+type SalesforceConfigMappingsItem struct {
+	// Pull into sf_custom_* attributes. Push from non-sf_ attributes.
+	Attribute string                                `json:"attribute" url:"attribute"`
+	Direction SalesforceConfigMappingsItemDirection `json:"direction" url:"direction"`
+	// Salesforce API name. Push only to Sequenzy_*__c fields.
+	Field  string                             `json:"field" url:"field"`
+	Object SalesforceConfigMappingsItemObject `json:"object" url:"object"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SalesforceConfigMappingsItem) GetAttribute() string {
+	if s == nil {
+		return ""
+	}
+	return s.Attribute
+}
+
+func (s *SalesforceConfigMappingsItem) GetDirection() SalesforceConfigMappingsItemDirection {
+	if s == nil {
+		return ""
+	}
+	return s.Direction
+}
+
+func (s *SalesforceConfigMappingsItem) GetField() string {
+	if s == nil {
+		return ""
+	}
+	return s.Field
+}
+
+func (s *SalesforceConfigMappingsItem) GetObject() SalesforceConfigMappingsItemObject {
+	if s == nil {
+		return ""
+	}
+	return s.Object
+}
+
+func (s *SalesforceConfigMappingsItem) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SalesforceConfigMappingsItem) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetAttribute sets the Attribute field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceConfigMappingsItem) SetAttribute(attribute string) {
+	s.Attribute = attribute
+	s.require(salesforceConfigMappingsItemFieldAttribute)
+}
+
+// SetDirection sets the Direction field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceConfigMappingsItem) SetDirection(direction SalesforceConfigMappingsItemDirection) {
+	s.Direction = direction
+	s.require(salesforceConfigMappingsItemFieldDirection)
+}
+
+// SetField sets the Field field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceConfigMappingsItem) SetField(field string) {
+	s.Field = field
+	s.require(salesforceConfigMappingsItemFieldField)
+}
+
+// SetObject sets the Object field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceConfigMappingsItem) SetObject(object SalesforceConfigMappingsItemObject) {
+	s.Object = object
+	s.require(salesforceConfigMappingsItemFieldObject)
+}
+
+func (s *SalesforceConfigMappingsItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler SalesforceConfigMappingsItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SalesforceConfigMappingsItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SalesforceConfigMappingsItem) MarshalJSON() ([]byte, error) {
+	type embed SalesforceConfigMappingsItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SalesforceConfigMappingsItem) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+type SalesforceConfigMappingsItemDirection string
+
+const (
+	SalesforceConfigMappingsItemDirectionPull SalesforceConfigMappingsItemDirection = "pull"
+	SalesforceConfigMappingsItemDirectionPush SalesforceConfigMappingsItemDirection = "push"
+)
+
+func NewSalesforceConfigMappingsItemDirectionFromString(s string) (SalesforceConfigMappingsItemDirection, error) {
+	switch s {
+	case "pull":
+		return SalesforceConfigMappingsItemDirectionPull, nil
+	case "push":
+		return SalesforceConfigMappingsItemDirectionPush, nil
+	}
+	var t SalesforceConfigMappingsItemDirection
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SalesforceConfigMappingsItemDirection) Ptr() *SalesforceConfigMappingsItemDirection {
+	return &s
+}
+
+type SalesforceConfigMappingsItemObject string
+
+const (
+	SalesforceConfigMappingsItemObjectLead    SalesforceConfigMappingsItemObject = "Lead"
+	SalesforceConfigMappingsItemObjectContact SalesforceConfigMappingsItemObject = "Contact"
+)
+
+func NewSalesforceConfigMappingsItemObjectFromString(s string) (SalesforceConfigMappingsItemObject, error) {
+	switch s {
+	case "Lead":
+		return SalesforceConfigMappingsItemObjectLead, nil
+	case "Contact":
+		return SalesforceConfigMappingsItemObjectContact, nil
+	}
+	var t SalesforceConfigMappingsItemObject
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SalesforceConfigMappingsItemObject) Ptr() *SalesforceConfigMappingsItemObject {
+	return &s
+}
+
+// Select visible people with email addresses. Converted Leads are excluded.
+type SalesforceConfigScope string
+
+const (
+	SalesforceConfigScopeLeads    SalesforceConfigScope = "leads"
+	SalesforceConfigScopeContacts SalesforceConfigScope = "contacts"
+	SalesforceConfigScopeBoth     SalesforceConfigScope = "both"
+)
+
+func NewSalesforceConfigScopeFromString(s string) (SalesforceConfigScope, error) {
+	switch s {
+	case "leads":
+		return SalesforceConfigScopeLeads, nil
+	case "contacts":
+		return SalesforceConfigScopeContacts, nil
+	case "both":
+		return SalesforceConfigScopeBoth, nil
+	}
+	var t SalesforceConfigScope
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SalesforceConfigScope) Ptr() *SalesforceConfigScope {
+	return &s
+}
+
+var (
+	salesforceSettingsFieldCampaigns     = big.NewInt(1 << 0)
+	salesforceSettingsFieldConfig        = big.NewInt(1 << 1)
+	salesforceSettingsFieldError         = big.NewInt(1 << 2)
+	salesforceSettingsFieldErrors        = big.NewInt(1 << 3)
+	salesforceSettingsFieldIntegrationID = big.NewInt(1 << 4)
+	salesforceSettingsFieldLastSyncAt    = big.NewInt(1 << 5)
+	salesforceSettingsFieldNextAttemptAt = big.NewInt(1 << 6)
+	salesforceSettingsFieldOptInFields   = big.NewInt(1 << 7)
+	salesforceSettingsFieldOrgID         = big.NewInt(1 << 8)
+	salesforceSettingsFieldPhase         = big.NewInt(1 << 9)
+	salesforceSettingsFieldProvider      = big.NewInt(1 << 10)
+	salesforceSettingsFieldRevision      = big.NewInt(1 << 11)
+	salesforceSettingsFieldSkipped       = big.NewInt(1 << 12)
+	salesforceSettingsFieldStatus        = big.NewInt(1 << 13)
+	salesforceSettingsFieldSynced        = big.NewInt(1 << 14)
+)
+
+type SalesforceSettings struct {
+	// Present only on reads with catalog=true.
+	Campaigns     []*SalesforceSettingsCampaignsItem `json:"campaigns,omitempty" url:"campaigns,omitempty"`
+	Config        *SalesforceConfig                  `json:"config" url:"config"`
+	Error         *string                            `json:"error,omitempty" url:"error,omitempty"`
+	Errors        int                                `json:"errors" url:"errors"`
+	IntegrationID string                             `json:"integrationId" url:"integrationId"`
+	LastSyncAt    *time.Time                         `json:"lastSyncAt,omitempty" url:"lastSyncAt,omitempty"`
+	NextAttemptAt *time.Time                         `json:"nextAttemptAt,omitempty" url:"nextAttemptAt,omitempty"`
+	// Eligible custom checkboxes on catalog reads. Preselected and calculated fields are excluded. You must confirm which field records marketing permission.
+	OptInFields []*SalesforceSettingsOptInFieldsItem `json:"optInFields,omitempty" url:"optInFields,omitempty"`
+	OrgID       string                               `json:"orgId" url:"orgId"`
+	Phase       *SalesforceSettingsPhase             `json:"phase,omitempty" url:"phase,omitempty"`
+	Provider    SalesforceSettingsProvider           `json:"provider" url:"provider"`
+	Revision    string                               `json:"revision" url:"revision"`
+	Skipped     int                                  `json:"skipped" url:"skipped"`
+	// Idle, queued, syncing, completed, degraded or failed, in lowercase.
+	Status *string `json:"status,omitempty" url:"status,omitempty"`
+	Synced int     `json:"synced" url:"synced"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SalesforceSettings) GetCampaigns() []*SalesforceSettingsCampaignsItem {
+	if s == nil {
+		return nil
+	}
+	return s.Campaigns
+}
+
+func (s *SalesforceSettings) GetConfig() *SalesforceConfig {
+	if s == nil {
+		return nil
+	}
+	return s.Config
+}
+
+func (s *SalesforceSettings) GetError() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Error
+}
+
+func (s *SalesforceSettings) GetErrors() int {
+	if s == nil {
+		return 0
+	}
+	return s.Errors
+}
+
+func (s *SalesforceSettings) GetIntegrationID() string {
+	if s == nil {
+		return ""
+	}
+	return s.IntegrationID
+}
+
+func (s *SalesforceSettings) GetLastSyncAt() *time.Time {
+	if s == nil {
+		return nil
+	}
+	return s.LastSyncAt
+}
+
+func (s *SalesforceSettings) GetNextAttemptAt() *time.Time {
+	if s == nil {
+		return nil
+	}
+	return s.NextAttemptAt
+}
+
+func (s *SalesforceSettings) GetOptInFields() []*SalesforceSettingsOptInFieldsItem {
+	if s == nil {
+		return nil
+	}
+	return s.OptInFields
+}
+
+func (s *SalesforceSettings) GetOrgID() string {
+	if s == nil {
+		return ""
+	}
+	return s.OrgID
+}
+
+func (s *SalesforceSettings) GetPhase() *SalesforceSettingsPhase {
+	if s == nil {
+		return nil
+	}
+	return s.Phase
+}
+
+func (s *SalesforceSettings) GetProvider() SalesforceSettingsProvider {
+	if s == nil {
+		return ""
+	}
+	return s.Provider
+}
+
+func (s *SalesforceSettings) GetRevision() string {
+	if s == nil {
+		return ""
+	}
+	return s.Revision
+}
+
+func (s *SalesforceSettings) GetSkipped() int {
+	if s == nil {
+		return 0
+	}
+	return s.Skipped
+}
+
+func (s *SalesforceSettings) GetStatus() *string {
+	if s == nil {
+		return nil
+	}
+	return s.Status
+}
+
+func (s *SalesforceSettings) GetSynced() int {
+	if s == nil {
+		return 0
+	}
+	return s.Synced
+}
+
+func (s *SalesforceSettings) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SalesforceSettings) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetCampaigns sets the Campaigns field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceSettings) SetCampaigns(campaigns []*SalesforceSettingsCampaignsItem) {
+	s.Campaigns = campaigns
+	s.require(salesforceSettingsFieldCampaigns)
+}
+
+// SetConfig sets the Config field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceSettings) SetConfig(config *SalesforceConfig) {
+	s.Config = config
+	s.require(salesforceSettingsFieldConfig)
+}
+
+// SetError sets the Error field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceSettings) SetError(error_ *string) {
+	s.Error = error_
+	s.require(salesforceSettingsFieldError)
+}
+
+// SetErrors sets the Errors field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceSettings) SetErrors(errors int) {
+	s.Errors = errors
+	s.require(salesforceSettingsFieldErrors)
+}
+
+// SetIntegrationID sets the IntegrationID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceSettings) SetIntegrationID(integrationID string) {
+	s.IntegrationID = integrationID
+	s.require(salesforceSettingsFieldIntegrationID)
+}
+
+// SetLastSyncAt sets the LastSyncAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceSettings) SetLastSyncAt(lastSyncAt *time.Time) {
+	s.LastSyncAt = lastSyncAt
+	s.require(salesforceSettingsFieldLastSyncAt)
+}
+
+// SetNextAttemptAt sets the NextAttemptAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceSettings) SetNextAttemptAt(nextAttemptAt *time.Time) {
+	s.NextAttemptAt = nextAttemptAt
+	s.require(salesforceSettingsFieldNextAttemptAt)
+}
+
+// SetOptInFields sets the OptInFields field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceSettings) SetOptInFields(optInFields []*SalesforceSettingsOptInFieldsItem) {
+	s.OptInFields = optInFields
+	s.require(salesforceSettingsFieldOptInFields)
+}
+
+// SetOrgID sets the OrgID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceSettings) SetOrgID(orgID string) {
+	s.OrgID = orgID
+	s.require(salesforceSettingsFieldOrgID)
+}
+
+// SetPhase sets the Phase field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceSettings) SetPhase(phase *SalesforceSettingsPhase) {
+	s.Phase = phase
+	s.require(salesforceSettingsFieldPhase)
+}
+
+// SetProvider sets the Provider field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceSettings) SetProvider(provider SalesforceSettingsProvider) {
+	s.Provider = provider
+	s.require(salesforceSettingsFieldProvider)
+}
+
+// SetRevision sets the Revision field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceSettings) SetRevision(revision string) {
+	s.Revision = revision
+	s.require(salesforceSettingsFieldRevision)
+}
+
+// SetSkipped sets the Skipped field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceSettings) SetSkipped(skipped int) {
+	s.Skipped = skipped
+	s.require(salesforceSettingsFieldSkipped)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceSettings) SetStatus(status *string) {
+	s.Status = status
+	s.require(salesforceSettingsFieldStatus)
+}
+
+// SetSynced sets the Synced field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceSettings) SetSynced(synced int) {
+	s.Synced = synced
+	s.require(salesforceSettingsFieldSynced)
+}
+
+func (s *SalesforceSettings) UnmarshalJSON(data []byte) error {
+	type embed SalesforceSettings
+	var unmarshaler = struct {
+		embed
+		LastSyncAt    *internal.DateTime `json:"lastSyncAt,omitempty"`
+		NextAttemptAt *internal.DateTime `json:"nextAttemptAt,omitempty"`
+	}{
+		embed: embed(*s),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*s = SalesforceSettings(unmarshaler.embed)
+	s.LastSyncAt = unmarshaler.LastSyncAt.TimePtr()
+	s.NextAttemptAt = unmarshaler.NextAttemptAt.TimePtr()
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SalesforceSettings) MarshalJSON() ([]byte, error) {
+	type embed SalesforceSettings
+	var marshaler = struct {
+		embed
+		LastSyncAt    *internal.DateTime `json:"lastSyncAt,omitempty"`
+		NextAttemptAt *internal.DateTime `json:"nextAttemptAt,omitempty"`
+	}{
+		embed:         embed(*s),
+		LastSyncAt:    internal.NewOptionalDateTime(s.LastSyncAt),
+		NextAttemptAt: internal.NewOptionalDateTime(s.NextAttemptAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SalesforceSettings) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	salesforceSettingsCampaignsItemFieldID   = big.NewInt(1 << 0)
+	salesforceSettingsCampaignsItemFieldName = big.NewInt(1 << 1)
+)
+
+type SalesforceSettingsCampaignsItem struct {
+	ID   string `json:"id" url:"id"`
+	Name string `json:"name" url:"name"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SalesforceSettingsCampaignsItem) GetID() string {
+	if s == nil {
+		return ""
+	}
+	return s.ID
+}
+
+func (s *SalesforceSettingsCampaignsItem) GetName() string {
+	if s == nil {
+		return ""
+	}
+	return s.Name
+}
+
+func (s *SalesforceSettingsCampaignsItem) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SalesforceSettingsCampaignsItem) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceSettingsCampaignsItem) SetID(id string) {
+	s.ID = id
+	s.require(salesforceSettingsCampaignsItemFieldID)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceSettingsCampaignsItem) SetName(name string) {
+	s.Name = name
+	s.require(salesforceSettingsCampaignsItemFieldName)
+}
+
+func (s *SalesforceSettingsCampaignsItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler SalesforceSettingsCampaignsItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SalesforceSettingsCampaignsItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SalesforceSettingsCampaignsItem) MarshalJSON() ([]byte, error) {
+	type embed SalesforceSettingsCampaignsItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SalesforceSettingsCampaignsItem) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+var (
+	salesforceSettingsOptInFieldsItemFieldLabel  = big.NewInt(1 << 0)
+	salesforceSettingsOptInFieldsItemFieldName   = big.NewInt(1 << 1)
+	salesforceSettingsOptInFieldsItemFieldObject = big.NewInt(1 << 2)
+)
+
+type SalesforceSettingsOptInFieldsItem struct {
+	// Display name in Salesforce.
+	Label string `json:"label" url:"label"`
+	// Field API name.
+	Name   string                                  `json:"name" url:"name"`
+	Object SalesforceSettingsOptInFieldsItemObject `json:"object" url:"object"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (s *SalesforceSettingsOptInFieldsItem) GetLabel() string {
+	if s == nil {
+		return ""
+	}
+	return s.Label
+}
+
+func (s *SalesforceSettingsOptInFieldsItem) GetName() string {
+	if s == nil {
+		return ""
+	}
+	return s.Name
+}
+
+func (s *SalesforceSettingsOptInFieldsItem) GetObject() SalesforceSettingsOptInFieldsItemObject {
+	if s == nil {
+		return ""
+	}
+	return s.Object
+}
+
+func (s *SalesforceSettingsOptInFieldsItem) GetExtraProperties() map[string]interface{} {
+	if s == nil {
+		return nil
+	}
+	return s.extraProperties
+}
+
+func (s *SalesforceSettingsOptInFieldsItem) require(field *big.Int) {
+	if s.explicitFields == nil {
+		s.explicitFields = big.NewInt(0)
+	}
+	s.explicitFields.Or(s.explicitFields, field)
+}
+
+// SetLabel sets the Label field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceSettingsOptInFieldsItem) SetLabel(label string) {
+	s.Label = label
+	s.require(salesforceSettingsOptInFieldsItemFieldLabel)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceSettingsOptInFieldsItem) SetName(name string) {
+	s.Name = name
+	s.require(salesforceSettingsOptInFieldsItemFieldName)
+}
+
+// SetObject sets the Object field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *SalesforceSettingsOptInFieldsItem) SetObject(object SalesforceSettingsOptInFieldsItemObject) {
+	s.Object = object
+	s.require(salesforceSettingsOptInFieldsItemFieldObject)
+}
+
+func (s *SalesforceSettingsOptInFieldsItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler SalesforceSettingsOptInFieldsItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*s = SalesforceSettingsOptInFieldsItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *s)
+	if err != nil {
+		return err
+	}
+	s.extraProperties = extraProperties
+	s.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (s *SalesforceSettingsOptInFieldsItem) MarshalJSON() ([]byte, error) {
+	type embed SalesforceSettingsOptInFieldsItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*s),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, s.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (s *SalesforceSettingsOptInFieldsItem) String() string {
+	if s == nil {
+		return "<nil>"
+	}
+	if len(s.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(s.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(s); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", s)
+}
+
+type SalesforceSettingsOptInFieldsItemObject string
+
+const (
+	SalesforceSettingsOptInFieldsItemObjectLead    SalesforceSettingsOptInFieldsItemObject = "Lead"
+	SalesforceSettingsOptInFieldsItemObjectContact SalesforceSettingsOptInFieldsItemObject = "Contact"
+)
+
+func NewSalesforceSettingsOptInFieldsItemObjectFromString(s string) (SalesforceSettingsOptInFieldsItemObject, error) {
+	switch s {
+	case "Lead":
+		return SalesforceSettingsOptInFieldsItemObjectLead, nil
+	case "Contact":
+		return SalesforceSettingsOptInFieldsItemObjectContact, nil
+	}
+	var t SalesforceSettingsOptInFieldsItemObject
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SalesforceSettingsOptInFieldsItemObject) Ptr() *SalesforceSettingsOptInFieldsItemObject {
+	return &s
+}
+
+type SalesforceSettingsPhase string
+
+const (
+	SalesforceSettingsPhaseLead    SalesforceSettingsPhase = "Lead"
+	SalesforceSettingsPhaseContact SalesforceSettingsPhase = "Contact"
+	SalesforceSettingsPhaseCleanup SalesforceSettingsPhase = "cleanup"
+)
+
+func NewSalesforceSettingsPhaseFromString(s string) (SalesforceSettingsPhase, error) {
+	switch s {
+	case "Lead":
+		return SalesforceSettingsPhaseLead, nil
+	case "Contact":
+		return SalesforceSettingsPhaseContact, nil
+	case "cleanup":
+		return SalesforceSettingsPhaseCleanup, nil
+	}
+	var t SalesforceSettingsPhase
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SalesforceSettingsPhase) Ptr() *SalesforceSettingsPhase {
+	return &s
+}
+
+type SalesforceSettingsProvider string
+
+const (
+	SalesforceSettingsProviderSalesforce SalesforceSettingsProvider = "salesforce"
+)
+
+func NewSalesforceSettingsProviderFromString(s string) (SalesforceSettingsProvider, error) {
+	switch s {
+	case "salesforce":
+		return SalesforceSettingsProviderSalesforce, nil
+	}
+	var t SalesforceSettingsProvider
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (s SalesforceSettingsProvider) Ptr() *SalesforceSettingsProvider {
+	return &s
+}
+
+var (
 	activatePixelIntegrationsResponseFieldDependentEvents = big.NewInt(1 << 0)
 	activatePixelIntegrationsResponseFieldIntegrationID   = big.NewInt(1 << 1)
 	activatePixelIntegrationsResponseFieldMessage         = big.NewInt(1 << 2)
@@ -7218,7 +8306,7 @@ var (
 )
 
 type DisconnectIntegrationsResponse struct {
-	// Null when cleanup succeeded or no managed webhook exists. Otherwise repeat disconnect to retry Lemon Squeezy cleanup, or delete the SparkLoop webhook in SparkLoop.
+	// Null when cleanup succeeded or no managed webhook exists. On failure revoke Salesforce access manually, repeat disconnect for Lemon Squeezy or delete the SparkLoop webhook.
 	CleanupWarning *string                                `json:"cleanupWarning,omitempty" url:"cleanupWarning,omitempty"`
 	IntegrationID  string                                 `json:"integrationId" url:"integrationId"`
 	Message        string                                 `json:"message" url:"message"`
@@ -7363,6 +8451,7 @@ type DisconnectIntegrationsResponseProvider string
 const (
 	DisconnectIntegrationsResponseProviderLemonSqueezy DisconnectIntegrationsResponseProvider = "lemon_squeezy"
 	DisconnectIntegrationsResponseProviderSparkloop    DisconnectIntegrationsResponseProvider = "sparkloop"
+	DisconnectIntegrationsResponseProviderSalesforce   DisconnectIntegrationsResponseProvider = "salesforce"
 )
 
 func NewDisconnectIntegrationsResponseProviderFromString(s string) (DisconnectIntegrationsResponseProvider, error) {
@@ -7371,6 +8460,8 @@ func NewDisconnectIntegrationsResponseProviderFromString(s string) (DisconnectIn
 		return DisconnectIntegrationsResponseProviderLemonSqueezy, nil
 	case "sparkloop":
 		return DisconnectIntegrationsResponseProviderSparkloop, nil
+	case "salesforce":
+		return DisconnectIntegrationsResponseProviderSalesforce, nil
 	}
 	var t DisconnectIntegrationsResponseProvider
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -9306,6 +10397,72 @@ func (u *UpdateAttioSettingsRequest) UnmarshalJSON(data []byte) error {
 
 func (u *UpdateAttioSettingsRequest) MarshalJSON() ([]byte, error) {
 	type embed UpdateAttioSettingsRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*u),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, u.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	updateSalesforceSettingsRequestFieldID       = big.NewInt(1 << 0)
+	updateSalesforceSettingsRequestFieldConfig   = big.NewInt(1 << 1)
+	updateSalesforceSettingsRequestFieldRevision = big.NewInt(1 << 2)
+)
+
+type UpdateSalesforceSettingsRequest struct {
+	// Salesforce integration ID.
+	ID     string            `json:"-" url:"-"`
+	Config *SalesforceConfig `json:"config" url:"-"`
+	// Latest revision from getSalesforceSettings. Read again before retrying an uncertain write.
+	Revision string `json:"revision" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (u *UpdateSalesforceSettingsRequest) require(field *big.Int) {
+	if u.explicitFields == nil {
+		u.explicitFields = big.NewInt(0)
+	}
+	u.explicitFields.Or(u.explicitFields, field)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateSalesforceSettingsRequest) SetID(id string) {
+	u.ID = id
+	u.require(updateSalesforceSettingsRequestFieldID)
+}
+
+// SetConfig sets the Config field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateSalesforceSettingsRequest) SetConfig(config *SalesforceConfig) {
+	u.Config = config
+	u.require(updateSalesforceSettingsRequestFieldConfig)
+}
+
+// SetRevision sets the Revision field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateSalesforceSettingsRequest) SetRevision(revision string) {
+	u.Revision = revision
+	u.require(updateSalesforceSettingsRequestFieldRevision)
+}
+
+func (u *UpdateSalesforceSettingsRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler UpdateSalesforceSettingsRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*u = UpdateSalesforceSettingsRequest(body)
+	return nil
+}
+
+func (u *UpdateSalesforceSettingsRequest) MarshalJSON() ([]byte, error) {
+	type embed UpdateSalesforceSettingsRequest
 	var marshaler = struct {
 		embed
 	}{

@@ -278,12 +278,18 @@ func (t *TrackingSettingsAutoUtm) String() string {
 
 // Signup consent settings, as opposed to engagement measurement.
 var (
-	trackingSettingsConsentFieldDoubleOptInEmailID     = big.NewInt(1 << 0)
-	trackingSettingsConsentFieldDoubleOptInEnabled     = big.NewInt(1 << 1)
-	trackingSettingsConsentFieldDoubleOptInRedirectURL = big.NewInt(1 << 2)
+	trackingSettingsConsentFieldBlockedSignupCountries = big.NewInt(1 << 0)
+	trackingSettingsConsentFieldBlockedSignupDomains   = big.NewInt(1 << 1)
+	trackingSettingsConsentFieldDoubleOptInEmailID     = big.NewInt(1 << 2)
+	trackingSettingsConsentFieldDoubleOptInEnabled     = big.NewInt(1 << 3)
+	trackingSettingsConsentFieldDoubleOptInRedirectURL = big.NewInt(1 << 4)
 )
 
 type TrackingSettingsConsent struct {
+	// Two-letter ISO country codes blocked for public signup and marketing email. Unknown locations pass. Defaults to empty. Replace the list or send [] to clear.
+	BlockedSignupCountries []string `json:"blockedSignupCountries,omitempty" url:"blockedSignupCountries,omitempty"`
+	// Domains and their subdomains blocked for public signup and marketing email. Defaults to empty. Replace the list or send [] to clear.
+	BlockedSignupDomains []string `json:"blockedSignupDomains,omitempty" url:"blockedSignupDomains,omitempty"`
 	// Confirmation email sent to pending contacts. Null when double opt-in has never been enabled; enabling it provisions one automatically.
 	DoubleOptInEmailID *string `json:"doubleOptInEmailId,omitempty" url:"doubleOptInEmailId,omitempty"`
 	// Whether new contacts must confirm by email before they become subscribed. When on, contacts added by forms, the API, and integrations start pending and are never sent marketing email until they confirm.
@@ -296,6 +302,20 @@ type TrackingSettingsConsent struct {
 
 	extraProperties map[string]interface{}
 	rawJSON         json.RawMessage
+}
+
+func (t *TrackingSettingsConsent) GetBlockedSignupCountries() []string {
+	if t == nil {
+		return nil
+	}
+	return t.BlockedSignupCountries
+}
+
+func (t *TrackingSettingsConsent) GetBlockedSignupDomains() []string {
+	if t == nil {
+		return nil
+	}
+	return t.BlockedSignupDomains
 }
 
 func (t *TrackingSettingsConsent) GetDoubleOptInEmailID() *string {
@@ -331,6 +351,20 @@ func (t *TrackingSettingsConsent) require(field *big.Int) {
 		t.explicitFields = big.NewInt(0)
 	}
 	t.explicitFields.Or(t.explicitFields, field)
+}
+
+// SetBlockedSignupCountries sets the BlockedSignupCountries field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TrackingSettingsConsent) SetBlockedSignupCountries(blockedSignupCountries []string) {
+	t.BlockedSignupCountries = blockedSignupCountries
+	t.require(trackingSettingsConsentFieldBlockedSignupCountries)
+}
+
+// SetBlockedSignupDomains sets the BlockedSignupDomains field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (t *TrackingSettingsConsent) SetBlockedSignupDomains(blockedSignupDomains []string) {
+	t.BlockedSignupDomains = blockedSignupDomains
+	t.require(trackingSettingsConsentFieldBlockedSignupDomains)
 }
 
 // SetDoubleOptInEmailID sets the DoubleOptInEmailID field and marks it as non-optional;
@@ -1265,17 +1299,19 @@ func (u *UpdateTrackingSettingsResponse) String() string {
 var (
 	updateTrackingSettingsRequestFieldAutoUtmEnabled                    = big.NewInt(1 << 0)
 	updateTrackingSettingsRequestFieldAutoUtmSettings                   = big.NewInt(1 << 1)
-	updateTrackingSettingsRequestFieldClickTrackingEnabled              = big.NewInt(1 << 2)
-	updateTrackingSettingsRequestFieldDefaultAttributionWindowHours     = big.NewInt(1 << 3)
-	updateTrackingSettingsRequestFieldDoubleOptInEnabled                = big.NewInt(1 << 4)
-	updateTrackingSettingsRequestFieldDoubleOptInRedirectURL            = big.NewInt(1 << 5)
-	updateTrackingSettingsRequestFieldEmailContentStorageEnabled        = big.NewInt(1 << 6)
-	updateTrackingSettingsRequestFieldOpenTrackingEnabled               = big.NewInt(1 << 7)
-	updateTrackingSettingsRequestFieldStrictBotFilteringEnabled         = big.NewInt(1 << 8)
-	updateTrackingSettingsRequestFieldTransactionalClickTrackingEnabled = big.NewInt(1 << 9)
-	updateTrackingSettingsRequestFieldTransactionalOpenTrackingEnabled  = big.NewInt(1 << 10)
-	updateTrackingSettingsRequestFieldTransactionalReplyTrackingEnabled = big.NewInt(1 << 11)
-	updateTrackingSettingsRequestFieldUnsubscribeTrackingEnabled        = big.NewInt(1 << 12)
+	updateTrackingSettingsRequestFieldBlockedSignupCountries            = big.NewInt(1 << 2)
+	updateTrackingSettingsRequestFieldBlockedSignupDomains              = big.NewInt(1 << 3)
+	updateTrackingSettingsRequestFieldClickTrackingEnabled              = big.NewInt(1 << 4)
+	updateTrackingSettingsRequestFieldDefaultAttributionWindowHours     = big.NewInt(1 << 5)
+	updateTrackingSettingsRequestFieldDoubleOptInEnabled                = big.NewInt(1 << 6)
+	updateTrackingSettingsRequestFieldDoubleOptInRedirectURL            = big.NewInt(1 << 7)
+	updateTrackingSettingsRequestFieldEmailContentStorageEnabled        = big.NewInt(1 << 8)
+	updateTrackingSettingsRequestFieldOpenTrackingEnabled               = big.NewInt(1 << 9)
+	updateTrackingSettingsRequestFieldStrictBotFilteringEnabled         = big.NewInt(1 << 10)
+	updateTrackingSettingsRequestFieldTransactionalClickTrackingEnabled = big.NewInt(1 << 11)
+	updateTrackingSettingsRequestFieldTransactionalOpenTrackingEnabled  = big.NewInt(1 << 12)
+	updateTrackingSettingsRequestFieldTransactionalReplyTrackingEnabled = big.NewInt(1 << 13)
+	updateTrackingSettingsRequestFieldUnsubscribeTrackingEnabled        = big.NewInt(1 << 14)
 )
 
 type UpdateTrackingSettingsRequest struct {
@@ -1283,6 +1319,10 @@ type UpdateTrackingSettingsRequest struct {
 	AutoUtmEnabled *bool `json:"autoUtmEnabled,omitempty" url:"-"`
 	// UTM templates merged over the stored ones. Null resets every parameter to the platform defaults; a null field stops that parameter being emitted.
 	AutoUtmSettings *UpdateTrackingSettingsRequestAutoUtmSettings `json:"autoUtmSettings,omitempty" url:"-"`
+	// Two-letter ISO country codes blocked for public signup and marketing email. Unknown locations pass. Defaults to empty. Replace the list or send [] to clear.
+	BlockedSignupCountries []string `json:"blockedSignupCountries,omitempty" url:"-"`
+	// Domains and their subdomains blocked for public signup and marketing email. Defaults to empty. Replace the list or send [] to clear.
+	BlockedSignupDomains []string `json:"blockedSignupDomains,omitempty" url:"-"`
 	// Whether to rewrite links through the click-tracking redirect.
 	ClickTrackingEnabled *bool `json:"clickTrackingEnabled,omitempty" url:"-"`
 	// Default revenue attribution window in hours.
@@ -1329,6 +1369,20 @@ func (u *UpdateTrackingSettingsRequest) SetAutoUtmEnabled(autoUtmEnabled *bool) 
 func (u *UpdateTrackingSettingsRequest) SetAutoUtmSettings(autoUtmSettings *UpdateTrackingSettingsRequestAutoUtmSettings) {
 	u.AutoUtmSettings = autoUtmSettings
 	u.require(updateTrackingSettingsRequestFieldAutoUtmSettings)
+}
+
+// SetBlockedSignupCountries sets the BlockedSignupCountries field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateTrackingSettingsRequest) SetBlockedSignupCountries(blockedSignupCountries []string) {
+	u.BlockedSignupCountries = blockedSignupCountries
+	u.require(updateTrackingSettingsRequestFieldBlockedSignupCountries)
+}
+
+// SetBlockedSignupDomains sets the BlockedSignupDomains field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateTrackingSettingsRequest) SetBlockedSignupDomains(blockedSignupDomains []string) {
+	u.BlockedSignupDomains = blockedSignupDomains
+	u.require(updateTrackingSettingsRequestFieldBlockedSignupDomains)
 }
 
 // SetClickTrackingEnabled sets the ClickTrackingEnabled field and marks it as non-optional;

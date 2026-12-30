@@ -125,6 +125,89 @@ func (b *BulkUpdateStatusConversationsRequest) MarshalJSON() ([]byte, error) {
 }
 
 var (
+	createInboxRequestFieldDomain = big.NewInt(1 << 0)
+	createInboxRequestFieldName   = big.NewInt(1 << 1)
+)
+
+type CreateInboxRequest struct {
+	// One of the domains from List inboxes. Defaults to the oldest verified receiving domain, else inbound.sequenzy.com.
+	Domain *string `json:"domain,omitempty" url:"-"`
+	// Name before the @.
+	Name string `json:"name" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (c *CreateInboxRequest) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetDomain sets the Domain field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateInboxRequest) SetDomain(domain *string) {
+	c.Domain = domain
+	c.require(createInboxRequestFieldDomain)
+}
+
+// SetName sets the Name field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateInboxRequest) SetName(name string) {
+	c.Name = name
+	c.require(createInboxRequestFieldName)
+}
+
+func (c *CreateInboxRequest) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateInboxRequest
+	var body unmarshaler
+	if err := json.Unmarshal(data, &body); err != nil {
+		return err
+	}
+	*c = CreateInboxRequest(body)
+	return nil
+}
+
+func (c *CreateInboxRequest) MarshalJSON() ([]byte, error) {
+	type embed CreateInboxRequest
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+var (
+	deleteInboxRequestFieldInbox = big.NewInt(1 << 0)
+)
+
+type DeleteInboxRequest struct {
+	// Inbox ID or URL-encoded address.
+	Inbox string `json:"-" url:"-"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+}
+
+func (d *DeleteInboxRequest) require(field *big.Int) {
+	if d.explicitFields == nil {
+		d.explicitFields = big.NewInt(0)
+	}
+	d.explicitFields.Or(d.explicitFields, field)
+}
+
+// SetInbox sets the Inbox field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteInboxRequest) SetInbox(inbox string) {
+	d.Inbox = inbox
+	d.require(deleteInboxRequestFieldInbox)
+}
+
+var (
 	forwardMessageConversationsRequestFieldConversationID  = big.NewInt(1 << 0)
 	forwardMessageConversationsRequestFieldMessageID       = big.NewInt(1 << 1)
 	forwardMessageConversationsRequestFieldSenderProfileID = big.NewInt(1 << 2)
@@ -966,7 +1049,7 @@ type ConversationSummary struct {
 	// Plain-text preview of the latest subscriber or team reply, with quoted history, signatures and markup removed and truncated to 200 characters. Internal notes are not included. Null when no reply has readable text.
 	LastMessagePreview *ConversationSummaryLastMessagePreview `json:"lastMessagePreview,omitempty" url:"lastMessagePreview,omitempty"`
 	MessageCount       *int                                   `json:"messageCount,omitempty" url:"messageCount,omitempty"`
-	// Inbox address the conversation started at, such as admin@acme.com. Null for replies to your emails.
+	// Inbox address the conversation started at, such as admin@acme.com. Null for replies to your emails, unless the reply went to an inbox you created.
 	RecipientAddress *string `json:"recipientAddress,omitempty" url:"recipientAddress,omitempty"`
 	// True when the conversation is in the Spam folder: mail the inbound spam or virus scan flagged, or a conversation moved there.
 	Spam            *bool                      `json:"spam,omitempty" url:"spam,omitempty"`
@@ -1510,6 +1593,163 @@ func (c ConversationSummaryStatus) Ptr() *ConversationSummaryStatus {
 	return &c
 }
 
+var (
+	inboxFieldAddress   = big.NewInt(1 << 0)
+	inboxFieldCreatedAt = big.NewInt(1 << 1)
+	inboxFieldDomain    = big.NewInt(1 << 2)
+	inboxFieldID        = big.NewInt(1 << 3)
+	inboxFieldStatus    = big.NewInt(1 << 4)
+)
+
+type Inbox struct {
+	Address   string    `json:"address" url:"address"`
+	CreatedAt time.Time `json:"createdAt" url:"createdAt"`
+	Domain    string    `json:"domain" url:"domain"`
+	ID        string    `json:"id" url:"id"`
+	// Pending while the inbox's receiving domain is not verified.
+	Status InboxStatus `json:"status" url:"status"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (i *Inbox) GetAddress() string {
+	if i == nil {
+		return ""
+	}
+	return i.Address
+}
+
+func (i *Inbox) GetCreatedAt() time.Time {
+	if i == nil {
+		return time.Time{}
+	}
+	return i.CreatedAt
+}
+
+func (i *Inbox) GetDomain() string {
+	if i == nil {
+		return ""
+	}
+	return i.Domain
+}
+
+func (i *Inbox) GetID() string {
+	if i == nil {
+		return ""
+	}
+	return i.ID
+}
+
+func (i *Inbox) GetStatus() InboxStatus {
+	if i == nil {
+		return ""
+	}
+	return i.Status
+}
+
+func (i *Inbox) GetExtraProperties() map[string]interface{} {
+	if i == nil {
+		return nil
+	}
+	return i.extraProperties
+}
+
+func (i *Inbox) require(field *big.Int) {
+	if i.explicitFields == nil {
+		i.explicitFields = big.NewInt(0)
+	}
+	i.explicitFields.Or(i.explicitFields, field)
+}
+
+// SetAddress sets the Address field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *Inbox) SetAddress(address string) {
+	i.Address = address
+	i.require(inboxFieldAddress)
+}
+
+// SetCreatedAt sets the CreatedAt field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *Inbox) SetCreatedAt(createdAt time.Time) {
+	i.CreatedAt = createdAt
+	i.require(inboxFieldCreatedAt)
+}
+
+// SetDomain sets the Domain field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *Inbox) SetDomain(domain string) {
+	i.Domain = domain
+	i.require(inboxFieldDomain)
+}
+
+// SetID sets the ID field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *Inbox) SetID(id string) {
+	i.ID = id
+	i.require(inboxFieldID)
+}
+
+// SetStatus sets the Status field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (i *Inbox) SetStatus(status InboxStatus) {
+	i.Status = status
+	i.require(inboxFieldStatus)
+}
+
+func (i *Inbox) UnmarshalJSON(data []byte) error {
+	type embed Inbox
+	var unmarshaler = struct {
+		embed
+		CreatedAt *internal.DateTime `json:"createdAt"`
+	}{
+		embed: embed(*i),
+	}
+	if err := json.Unmarshal(data, &unmarshaler); err != nil {
+		return err
+	}
+	*i = Inbox(unmarshaler.embed)
+	i.CreatedAt = unmarshaler.CreatedAt.Time()
+	extraProperties, err := internal.ExtractExtraProperties(data, *i)
+	if err != nil {
+		return err
+	}
+	i.extraProperties = extraProperties
+	i.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (i *Inbox) MarshalJSON() ([]byte, error) {
+	type embed Inbox
+	var marshaler = struct {
+		embed
+		CreatedAt *internal.DateTime `json:"createdAt"`
+	}{
+		embed:     embed(*i),
+		CreatedAt: internal.NewDateTime(i.CreatedAt),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, i.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (i *Inbox) String() string {
+	if i == nil {
+		return "<nil>"
+	}
+	if len(i.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(i.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(i); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", i)
+}
+
 // The branded address you chose, or null.
 var (
 	inboxCustomAddressFieldAddress   = big.NewInt(1 << 0)
@@ -1666,6 +1906,29 @@ func NewInboxCustomAddressStatusFromString(s string) (InboxCustomAddressStatus, 
 }
 
 func (i InboxCustomAddressStatus) Ptr() *InboxCustomAddressStatus {
+	return &i
+}
+
+// Pending while the inbox's receiving domain is not verified.
+type InboxStatus string
+
+const (
+	InboxStatusActive  InboxStatus = "active"
+	InboxStatusPending InboxStatus = "pending"
+)
+
+func NewInboxStatusFromString(s string) (InboxStatus, error) {
+	switch s {
+	case "active":
+		return InboxStatusActive, nil
+	case "pending":
+		return InboxStatusPending, nil
+	}
+	var t InboxStatus
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (i InboxStatus) Ptr() *InboxStatus {
 	return &i
 }
 
@@ -2150,6 +2413,223 @@ func NewBulkUpdateStatusConversationsResponseStatusFromString(s string) (BulkUpd
 
 func (b BulkUpdateStatusConversationsResponseStatus) Ptr() *BulkUpdateStatusConversationsResponseStatus {
 	return &b
+}
+
+var (
+	createInboxResponseFieldCreated = big.NewInt(1 << 0)
+	createInboxResponseFieldInbox   = big.NewInt(1 << 1)
+	createInboxResponseFieldSuccess = big.NewInt(1 << 2)
+)
+
+type CreateInboxResponse struct {
+	// False when the company already had this inbox.
+	Created *bool  `json:"created,omitempty" url:"created,omitempty"`
+	Inbox   *Inbox `json:"inbox,omitempty" url:"inbox,omitempty"`
+	Success *bool  `json:"success,omitempty" url:"success,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (c *CreateInboxResponse) GetCreated() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.Created
+}
+
+func (c *CreateInboxResponse) GetInbox() *Inbox {
+	if c == nil {
+		return nil
+	}
+	return c.Inbox
+}
+
+func (c *CreateInboxResponse) GetSuccess() *bool {
+	if c == nil {
+		return nil
+	}
+	return c.Success
+}
+
+func (c *CreateInboxResponse) GetExtraProperties() map[string]interface{} {
+	if c == nil {
+		return nil
+	}
+	return c.extraProperties
+}
+
+func (c *CreateInboxResponse) require(field *big.Int) {
+	if c.explicitFields == nil {
+		c.explicitFields = big.NewInt(0)
+	}
+	c.explicitFields.Or(c.explicitFields, field)
+}
+
+// SetCreated sets the Created field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateInboxResponse) SetCreated(created *bool) {
+	c.Created = created
+	c.require(createInboxResponseFieldCreated)
+}
+
+// SetInbox sets the Inbox field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateInboxResponse) SetInbox(inbox *Inbox) {
+	c.Inbox = inbox
+	c.require(createInboxResponseFieldInbox)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateInboxResponse) SetSuccess(success *bool) {
+	c.Success = success
+	c.require(createInboxResponseFieldSuccess)
+}
+
+func (c *CreateInboxResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler CreateInboxResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*c = CreateInboxResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *c)
+	if err != nil {
+		return err
+	}
+	c.extraProperties = extraProperties
+	c.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (c *CreateInboxResponse) MarshalJSON() ([]byte, error) {
+	type embed CreateInboxResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*c),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, c.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (c *CreateInboxResponse) String() string {
+	if c == nil {
+		return "<nil>"
+	}
+	if len(c.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(c.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(c); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", c)
+}
+
+var (
+	deleteInboxResponseFieldInbox   = big.NewInt(1 << 0)
+	deleteInboxResponseFieldSuccess = big.NewInt(1 << 1)
+)
+
+type DeleteInboxResponse struct {
+	Inbox   *Inbox `json:"inbox,omitempty" url:"inbox,omitempty"`
+	Success *bool  `json:"success,omitempty" url:"success,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (d *DeleteInboxResponse) GetInbox() *Inbox {
+	if d == nil {
+		return nil
+	}
+	return d.Inbox
+}
+
+func (d *DeleteInboxResponse) GetSuccess() *bool {
+	if d == nil {
+		return nil
+	}
+	return d.Success
+}
+
+func (d *DeleteInboxResponse) GetExtraProperties() map[string]interface{} {
+	if d == nil {
+		return nil
+	}
+	return d.extraProperties
+}
+
+func (d *DeleteInboxResponse) require(field *big.Int) {
+	if d.explicitFields == nil {
+		d.explicitFields = big.NewInt(0)
+	}
+	d.explicitFields.Or(d.explicitFields, field)
+}
+
+// SetInbox sets the Inbox field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteInboxResponse) SetInbox(inbox *Inbox) {
+	d.Inbox = inbox
+	d.require(deleteInboxResponseFieldInbox)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (d *DeleteInboxResponse) SetSuccess(success *bool) {
+	d.Success = success
+	d.require(deleteInboxResponseFieldSuccess)
+}
+
+func (d *DeleteInboxResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler DeleteInboxResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*d = DeleteInboxResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *d)
+	if err != nil {
+		return err
+	}
+	d.extraProperties = extraProperties
+	d.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (d *DeleteInboxResponse) MarshalJSON() ([]byte, error) {
+	type embed DeleteInboxResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*d),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, d.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (d *DeleteInboxResponse) String() string {
+	if d == nil {
+		return "<nil>"
+	}
+	if len(d.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(d.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(d); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", d)
 }
 
 var (
@@ -2981,6 +3461,122 @@ func (l *ListConversationsResponse) MarshalJSON() ([]byte, error) {
 }
 
 func (l *ListConversationsResponse) String() string {
+	if l == nil {
+		return "<nil>"
+	}
+	if len(l.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(l.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(l); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", l)
+}
+
+var (
+	listInboxesResponseFieldDomains = big.NewInt(1 << 0)
+	listInboxesResponseFieldInboxes = big.NewInt(1 << 1)
+	listInboxesResponseFieldSuccess = big.NewInt(1 << 2)
+)
+
+type ListInboxesResponse struct {
+	Domains []string `json:"domains,omitempty" url:"domains,omitempty"`
+	Inboxes []*Inbox `json:"inboxes,omitempty" url:"inboxes,omitempty"`
+	Success *bool    `json:"success,omitempty" url:"success,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (l *ListInboxesResponse) GetDomains() []string {
+	if l == nil {
+		return nil
+	}
+	return l.Domains
+}
+
+func (l *ListInboxesResponse) GetInboxes() []*Inbox {
+	if l == nil {
+		return nil
+	}
+	return l.Inboxes
+}
+
+func (l *ListInboxesResponse) GetSuccess() *bool {
+	if l == nil {
+		return nil
+	}
+	return l.Success
+}
+
+func (l *ListInboxesResponse) GetExtraProperties() map[string]interface{} {
+	if l == nil {
+		return nil
+	}
+	return l.extraProperties
+}
+
+func (l *ListInboxesResponse) require(field *big.Int) {
+	if l.explicitFields == nil {
+		l.explicitFields = big.NewInt(0)
+	}
+	l.explicitFields.Or(l.explicitFields, field)
+}
+
+// SetDomains sets the Domains field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListInboxesResponse) SetDomains(domains []string) {
+	l.Domains = domains
+	l.require(listInboxesResponseFieldDomains)
+}
+
+// SetInboxes sets the Inboxes field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListInboxesResponse) SetInboxes(inboxes []*Inbox) {
+	l.Inboxes = inboxes
+	l.require(listInboxesResponseFieldInboxes)
+}
+
+// SetSuccess sets the Success field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListInboxesResponse) SetSuccess(success *bool) {
+	l.Success = success
+	l.require(listInboxesResponseFieldSuccess)
+}
+
+func (l *ListInboxesResponse) UnmarshalJSON(data []byte) error {
+	type unmarshaler ListInboxesResponse
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*l = ListInboxesResponse(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *l)
+	if err != nil {
+		return err
+	}
+	l.extraProperties = extraProperties
+	l.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (l *ListInboxesResponse) MarshalJSON() ([]byte, error) {
+	type embed ListInboxesResponse
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*l),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, l.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (l *ListInboxesResponse) String() string {
 	if l == nil {
 		return "<nil>"
 	}

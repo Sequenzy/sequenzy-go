@@ -15842,13 +15842,13 @@ type UpdateCampaignsRequest struct {
 	CampaignID string `json:"-" url:"-"`
 	// Replaces the files sent with every recipient's email (up to 10 files, 5MB in total). Send an empty array or null to remove them; omit to leave them unchanged. Base64 content is stored only after every other field in the request has been validated; if storing fails, the response is 503 and the campaign is unchanged.
 	Attachments []*CampaignAttachmentInput `json:"attachments,omitempty" url:"-"`
-	// Addresses BCC'd on every recipient's email for this campaign. Send an empty array or null to clear them.
+	// Addresses BCC'd on every recipient's email for this campaign. The 254-character limit applies after trimming each address. Send an empty array or null to clear them.
 	BccEmails []string `json:"bccEmails,omitempty" url:"-"`
 	// Updated Sequenzy email blocks. Mutually exclusive with `html`. Put visual styling under styles; top-level style keys such as backgroundColor, backgroundOpacity, borderColor, borderWidth, and borderRadius are normalized into styles.
 	Blocks []map[string]any `json:"blocks,omitempty" url:"-"`
 	// Campaign-scoped JSON data available while rendering this campaign. Top-level arrays can contain up to 500 items. Set to null to clear it.
 	CampaignData map[string]any `json:"campaignData,omitempty" url:"-"`
-	// Addresses CC'd on every recipient's email for this campaign. Send an empty array or null to clear them.
+	// Addresses CC'd on every recipient's email for this campaign. The 254-character limit applies after trimming each address. Send an empty array or null to clear them.
 	CcEmails []string `json:"ccEmails,omitempty" url:"-"`
 	// Personalized list definitions computed from campaignData. Keys can use letters, numbers, underscores, and dots. Use maxItems to cap each subscriber's list length. Pass an empty array to clear computed lists.
 	ComputedLists []map[string]any `json:"computedLists,omitempty" url:"-"`

@@ -92,7 +92,7 @@ func (c *Client) Connect(
 	return response.Body, nil
 }
 
-// Disconnects Lemon Squeezy or SparkLoop locally before removing its managed webhook. Manual webhooks remain under your control. Requires integrations:manage; personal keys require owner or admin access. A cleanupWarning means ingestion is stopped but provider cleanup failed. For Lemon Squeezy, repeat this request to retry cleanup, including when the integration is already inactive. SparkLoop clears its stored credentials, so delete a leftover webhook in SparkLoop. Other providers require the dashboard. Existing subscribers and history are retained. No request body is required.
+// Stops Salesforce sync locally before revoking OAuth access, or disconnects Lemon Squeezy or SparkLoop before removing its managed webhook. On a Salesforce cleanup warning revoke access in Salesforce. Manual webhooks remain under your control. Requires integrations:manage; personal keys require owner or admin access. A cleanupWarning means ingestion is stopped but provider cleanup failed. For Lemon Squeezy, repeat this request to retry cleanup, including when the integration is already inactive. SparkLoop clears its stored credentials, so delete a leftover webhook in SparkLoop. Other providers require the dashboard. Existing subscribers and history are retained. No request body is required.
 //
 // Example:
 //
@@ -190,6 +190,33 @@ func (c *Client) GetPixel(
 	opts ...option.RequestOption,
 ) (*sequenzygo.IntegrationPixelState, error) {
 	response, err := c.WithRawResponse.GetPixel(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Read sync settings, progress and optional Campaigns after dashboard authorization. Requires integrations:manage.
+//
+// Example:
+//
+//	request := &sequenzygo.GetSalesforceSettingsRequest{
+//	    ID: "id",
+//	}
+//	client.Integrations.GetSalesforceSettings(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) GetSalesforceSettings(
+	ctx context.Context,
+	request *sequenzygo.GetSalesforceSettingsRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.SalesforceSettings, error) {
+	response, err := c.WithRawResponse.GetSalesforceSettings(
 		ctx,
 		request,
 		opts...,
@@ -367,6 +394,38 @@ func (c *Client) UpdateAttioSettings(
 	opts ...option.RequestOption,
 ) (*sequenzygo.IntegrationAttioMapping, error) {
 	response, err := c.WithRawResponse.UpdateAttioSettings(
+		ctx,
+		request,
+		opts...,
+	)
+	if err != nil {
+		return nil, err
+	}
+	return response.Body, nil
+}
+
+// Replace all settings with the latest revision. Enabling queues a new import with opt-out and field writes. Omitted switches turn off and omitted mappings clear. Requires integrations:manage.
+//
+// Example:
+//
+//	request := &sequenzygo.UpdateSalesforceSettingsRequest{
+//	    ID: "id",
+//	    Config: &sequenzygo.SalesforceConfig{
+//	        Enabled: true,
+//	        Scope: sequenzygo.SalesforceConfigScopeLeads,
+//	    },
+//	    Revision: "revision",
+//	}
+//	client.Integrations.UpdateSalesforceSettings(
+//	    context.TODO(),
+//	    request,
+//	)
+func (c *Client) UpdateSalesforceSettings(
+	ctx context.Context,
+	request *sequenzygo.UpdateSalesforceSettingsRequest,
+	opts ...option.RequestOption,
+) (*sequenzygo.SalesforceSettings, error) {
+	response, err := c.WithRawResponse.UpdateSalesforceSettings(
 		ctx,
 		request,
 		opts...,
