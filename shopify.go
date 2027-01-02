@@ -265,16 +265,19 @@ func (s *ShopifyCartAbandonmentSettings) String() string {
 }
 
 var (
-	shopifyPriceDropSettingsFieldCooldownDays = big.NewInt(1 << 0)
-	shopifyPriceDropSettingsFieldEnabled      = big.NewInt(1 << 1)
-	shopifyPriceDropSettingsFieldLookbackDays = big.NewInt(1 << 2)
-	shopifyPriceDropSettingsFieldMinPercent   = big.NewInt(1 << 3)
+	shopifyPriceDropSettingsFieldCooldownDays        = big.NewInt(1 << 0)
+	shopifyPriceDropSettingsFieldDefaultEmailEnabled = big.NewInt(1 << 1)
+	shopifyPriceDropSettingsFieldEnabled             = big.NewInt(1 << 2)
+	shopifyPriceDropSettingsFieldLookbackDays        = big.NewInt(1 << 3)
+	shopifyPriceDropSettingsFieldMinPercent          = big.NewInt(1 << 4)
 )
 
 type ShopifyPriceDropSettings struct {
 	// Minimum days between price-drop events per subscriber and product (default 7, max 90).
 	CooldownDays *float64 `json:"cooldownDays,omitempty" url:"cooldownDays,omitempty"`
-	// Whether price-drop events fire for this store (default true).
+	// Whether active subscribers get a built-in email when no sequence handles a price drop. Stays `false` until the store turns it on. Sending `true` without `enabled` also turns price-drop events, and the sequences they start, back on.
+	DefaultEmailEnabled *bool `json:"defaultEmailEnabled,omitempty" url:"defaultEmailEnabled,omitempty"`
+	// Whether price-drop events fire and start sequences for this store (default true). Sending `true` also turns the built-in email on unless `defaultEmailEnabled` is `false`; sending `false` turns both off.
 	Enabled *bool `json:"enabled,omitempty" url:"enabled,omitempty"`
 	// How many days back product viewers qualify as the audience (default 30, max 90).
 	LookbackDays *float64 `json:"lookbackDays,omitempty" url:"lookbackDays,omitempty"`
@@ -293,6 +296,13 @@ func (s *ShopifyPriceDropSettings) GetCooldownDays() *float64 {
 		return nil
 	}
 	return s.CooldownDays
+}
+
+func (s *ShopifyPriceDropSettings) GetDefaultEmailEnabled() *bool {
+	if s == nil {
+		return nil
+	}
+	return s.DefaultEmailEnabled
 }
 
 func (s *ShopifyPriceDropSettings) GetEnabled() *bool {
@@ -335,6 +345,13 @@ func (s *ShopifyPriceDropSettings) require(field *big.Int) {
 func (s *ShopifyPriceDropSettings) SetCooldownDays(cooldownDays *float64) {
 	s.CooldownDays = cooldownDays
 	s.require(shopifyPriceDropSettingsFieldCooldownDays)
+}
+
+// SetDefaultEmailEnabled sets the DefaultEmailEnabled field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (s *ShopifyPriceDropSettings) SetDefaultEmailEnabled(defaultEmailEnabled *bool) {
+	s.DefaultEmailEnabled = defaultEmailEnabled
+	s.require(shopifyPriceDropSettingsFieldDefaultEmailEnabled)
 }
 
 // SetEnabled sets the Enabled field and marks it as non-optional;

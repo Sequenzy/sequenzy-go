@@ -59,7 +59,7 @@ func (c *Client) Get(
 	return response.Body, nil
 }
 
-// Updates the account-wide and Transactional API tracking defaults - open, click, and unsubscribe tracking, strict bot filtering, the default attribution window, and automatic UTM tagging - plus the double opt-in requirement for new contacts. Applies to emails sent afterwards; already-sent emails keep the links they were rendered with. Reply tracking is updated through the company endpoint.
+// Updates the account-wide and Transactional API tracking defaults - open, click, and unsubscribe tracking, strict bot filtering, the default attribution window, and automatic UTM tagging - plus the double opt-in requirement for new contacts. Tracking defaults apply to future sends. One-click confirmation and redirect changes also apply to existing valid links. Reply tracking is updated through the company endpoint.
 //
 // Example:
 //

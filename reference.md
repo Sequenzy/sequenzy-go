@@ -39399,7 +39399,7 @@ client.TrackingSettings.Get(
 <dl>
 <dd>
 
-Updates the account-wide and Transactional API tracking defaults - open, click, and unsubscribe tracking, strict bot filtering, the default attribution window, and automatic UTM tagging - plus the double opt-in requirement for new contacts. Applies to emails sent afterwards; already-sent emails keep the links they were rendered with. Reply tracking is updated through the company endpoint.
+Updates the account-wide and Transactional API tracking defaults - open, click, and unsubscribe tracking, strict bot filtering, the default attribution window, and automatic UTM tagging - plus the double opt-in requirement for new contacts. Tracking defaults apply to future sends. One-click confirmation and redirect changes also apply to existing valid links. Reply tracking is updated through the company endpoint.
 </dd>
 </dl>
 </dd>
@@ -39482,6 +39482,14 @@ client.TrackingSettings.Update(
 <dd>
 
 **doubleOptInEnabled:** `*bool` — Whether new contacts must confirm by email before they become subscribed. This is the account-wide default that the per-request optInMode on subscriber creation overrides. Enabling it requires a sender profile and provisions the confirmation email automatically; it does not change contacts that are already active.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**doubleOptInOneClick:** `*bool` — Allow confirmation from the email click in supported browsers for all valid workspace links. Some email scanners may confirm automatically. False requires a second click. Omit on update to keep the current value.
     
 </dd>
 </dl>
